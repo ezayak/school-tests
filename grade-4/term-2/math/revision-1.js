@@ -11,6 +11,10 @@
 // subtracted, one off); « choose all the factor pairs » became « which list has all the pairs »; « choose all » became one right answer.
 // The bar diagrams, arrays and angles are drawn here in SVG, as in the lessons. Left out: the open answers (What do you notice?,
 // Reflect, « write a word problem for 35 ÷ 5 ») and the drawing tasks (14-2 On My Own 7–9, 12, Extra Practice 3).
+// Added 2026-11-25 (the parent: « check if any question is missing, add only extra »): the lessons' practice games, at the end of each lesson
+// (4-3 Missing factor, How many times?; 4-4 Divide to compare, Multiply or divide?; 5-1 Is it a factor?, Find the partner; 5-2 Prime or composite?
+// without 37, already in the class sheet; 14-2 Acute, right or obtuse?): 59 questions; the words Symbol (4-3) and Equal rows (5-1) in the matching rounds.
+// Not added again (the same question as one above): Practice Book 5-1 factor pairs of 14, 24, 65 and Extra Practice 14-2 the two right angles.
 
 const fmt = (n) => n.toLocaleString("en-US");
 const TF = ["True", "False"];
@@ -242,6 +246,27 @@ const rowsTF = (l, q, n, k, x) =>
         ? `${n} = ${k} × ${n / k}: ${k} is a factor of ${n}.`
         : `${k} is not a factor of ${n}: ${k} × ${Math.floor(n / k)} = ${k * Math.floor(n / k)}, ${k} × ${Math.floor(n / k) + 1} = ${k * (Math.floor(n / k) + 1)}.`),
     YN,
+  );
+
+// "42 = 6 × ?" (the 4-3 game « Missing factor »; mistakes: subtracted, one off)
+const factorQ = (l, q, n, k) =>
+  numQ(
+    l,
+    q,
+    n / k,
+    [n - k, n / k + 1, n / k - 1],
+    lines(q),
+    `${n} = ${k} × ${n / k}.`,
+  );
+// "3 is a factor of 24. What is its partner?" (the 5-1 game « Find the partner »)
+const partnerQ = (k, n) =>
+  numQ(
+    "5-1",
+    `${k} is a factor of ${n}. What is its partner?`,
+    n / k,
+    [n - k, n / k + 1, n / k - 1],
+    lines(`${k} × ? = ${n}`),
+    `${k} × ${n / k} = ${n}: ${k} and ${n / k} are a factor pair.`,
   );
 
 // angles
@@ -516,6 +541,69 @@ window.QUEST = {
       "# flowers",
     ),
 
+    // the lesson's practice games (Missing factor · How many times?)
+    factorQ("4-3", "42 = 6 × ?", 42, 6),
+    factorQ("4-3", "36 = ? × 9", 36, 9),
+    factorQ("4-3", "45 = 5 × ?", 45, 5),
+    factorQ("4-3", "28 = ? × 4", 28, 4),
+    factorQ("4-3", "64 = 8 × ?", 64, 8),
+    factorQ("4-3", "27 = ? × 9", 27, 9),
+    factorQ("4-3", "54 = 9 × ?", 54, 9),
+    factorQ("4-3", "40 = ? × 4", 40, 4),
+    howQ(
+      "4-3",
+      "40 is ? times as many as 5.",
+      40,
+      5,
+      howBar("", 40, "", 5),
+      undefined,
+      "#",
+    ),
+    howQ(
+      "4-3",
+      "18 is ? times as many as 3.",
+      18,
+      3,
+      howBar("", 18, "", 3),
+      undefined,
+      "#",
+    ),
+    howQ(
+      "4-3",
+      "49 is ? times as many as 7.",
+      49,
+      7,
+      howBar("", 49, "", 7),
+      undefined,
+      "#",
+    ),
+    howQ(
+      "4-3",
+      "30 is ? times as many as 10.",
+      30,
+      10,
+      howBar("", 30, "", 10),
+      undefined,
+      "#",
+    ),
+    howQ(
+      "4-3",
+      "24 is ? times as many as 6.",
+      24,
+      6,
+      howBar("", 24, "", 6),
+      undefined,
+      "#",
+    ),
+    howQ(
+      "4-3",
+      "72 is ? times as many as 8.",
+      72,
+      8,
+      howBar("", 72, "", 8),
+      undefined,
+      "#",
+    ),
     /* ===== Lesson 4-4 · Solve comparison problems using division ===== */
     {
       l: "4-4",
@@ -705,6 +793,133 @@ window.QUEST = {
       "# muffins",
     ),
 
+    // the lesson's practice games (Divide to compare · Multiply or divide?)
+    divQ(
+      "4-4",
+      "36 is 4 times as much as ?",
+      36,
+      4,
+      partBar("", 36, 4, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "42 is 7 times as much as ?",
+      42,
+      7,
+      partBar("", 42, 7, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "30 is 5 times as much as ?",
+      30,
+      5,
+      partBar("", 30, 5, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "64 is 8 times as much as ?",
+      64,
+      8,
+      partBar("", 64, 8, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "27 is 9 times as much as ?",
+      27,
+      9,
+      partBar("", 27, 9, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "48 is 6 times as much as ?",
+      48,
+      6,
+      partBar("", 48, 6, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "80 is 10 times as much as ?",
+      80,
+      10,
+      partBar("", 80, 10, ""),
+      undefined,
+      "#",
+    ),
+    divQ(
+      "4-4",
+      "18 is 2 times as much as ?",
+      18,
+      2,
+      partBar("", 18, 2, ""),
+      undefined,
+      "#",
+    ),
+    {
+      l: "4-4",
+      e: "🐕 👨",
+      q: "A dog weighs 8 kg. A man weighs 9 times as much. How much does the man weigh? Multiply or divide?",
+      o: ["Multiply", "Divide"],
+      c: 0,
+      k: 1,
+      x: "The man is the bigger amount: 9 × 8 = 72 kg. Multiply.",
+    },
+    {
+      l: "4-4",
+      e: "👨 🐕",
+      q: "A man weighs 72 kg. That is 9 times as much as his dog. How much does the dog weigh? Multiply or divide?",
+      o: ["Multiply", "Divide"],
+      c: 1,
+      k: 1,
+      x: "The dog is the smaller amount: 72 ÷ 9 = 8 kg. Divide.",
+    },
+    {
+      l: "4-4",
+      e: "🖊️ 📕",
+      q: "A pen costs $3. A book costs 6 times as much. How much is the book? Multiply or divide?",
+      o: ["Multiply", "Divide"],
+      c: 0,
+      k: 1,
+      x: "The book is the bigger amount: 6 × $3 = $18. Multiply.",
+    },
+    {
+      l: "4-4",
+      e: "📕 🖊️",
+      q: "A book costs $18. That is 6 times as much as a pen. How much is the pen? Multiply or divide?",
+      o: ["Multiply", "Divide"],
+      c: 1,
+      k: 1,
+      x: "The pen is the smaller amount: $18 ÷ 6 = $3. Divide.",
+    },
+    {
+      l: "4-4",
+      e: "🃏 🃏",
+      q: "Sam has 40 cards. Lee has 8 cards. How many times as many cards does Sam have? Multiply or divide?",
+      o: ["Multiply", "Divide"],
+      c: 1,
+      k: 1,
+      x: "How many times? 40 ÷ 8 = 5. Divide.",
+    },
+    {
+      l: "4-4",
+      e: "🃏 🃏",
+      q: "Lee has 8 cards. Sam has 5 times as many. How many cards does Sam have? Multiply or divide?",
+      o: ["Multiply", "Divide"],
+      c: 0,
+      k: 1,
+      x: "Sam has the bigger amount: 5 × 8 = 40. Multiply.",
+    },
     /* ===== Lesson 5-1 · Understand factors of a number ===== */
     {
       l: "5-1",
@@ -818,6 +1033,21 @@ window.QUEST = {
       4,
     ),
 
+    // the lesson's practice games (Is it a factor? · Find the partner)
+    rowsTF("5-1", "Is 6 a factor of 42?", 42, 6),
+    rowsTF("5-1", "Is 4 a factor of 35?", 35, 4),
+    rowsTF("5-1", "Is 9 a factor of 27?", 27, 9),
+    rowsTF("5-1", "Is 6 a factor of 40?", 40, 6),
+    rowsTF("5-1", "Is 4 a factor of 36?", 36, 4),
+    rowsTF("5-1", "Is 3 a factor of 29?", 29, 3),
+    rowsTF("5-1", "Is 7 a factor of 56?", 56, 7),
+    rowsTF("5-1", "Is 8 a factor of 50?", 50, 8),
+    partnerQ(3, 24),
+    partnerQ(4, 36),
+    partnerQ(5, 45),
+    partnerQ(7, 28),
+    partnerQ(6, 60),
+    partnerQ(8, 32),
     /* ===== Lesson 5-2 · Understand prime and composite numbers ===== */
     {
       l: "5-2",
@@ -1027,6 +1257,16 @@ window.QUEST = {
       x: "Every number = 1 × itself.",
     },
 
+    // the lesson's practice games (Prime or composite?; 37 is in the class sheet above)
+    primeQ("5-2", 7),
+    primeQ("5-2", 21),
+    primeQ("5-2", 29),
+    primeQ("5-2", 49),
+    primeQ("5-2", 11),
+    primeQ("5-2", 27),
+    primeQ("5-2", 57),
+    primeQ("5-2", 13),
+    primeQ("5-2", 91),
     /* ===== Lesson 14-2 · Classify angles ===== */
     classQ("∠ABC: what kind of angle is it?", 90, 0),
     classQ("∠PQR: what kind of angle is it?", 135, 0),
@@ -1104,6 +1344,15 @@ window.QUEST = {
       k: 1,
       x: "A is wider than a square corner: more than ¼. B is less, C is exactly ¼.",
     },
+    // the lesson's practice games (Acute, right or obtuse?)
+    classQ("What kind of angle is it?", 35, 10),
+    classQ("What kind of angle is it?", 90, 30),
+    classQ("What kind of angle is it?", 150, 0),
+    classQ("What kind of angle is it?", 60, 100),
+    classQ("What kind of angle is it?", 110, 40),
+    classQ("What kind of angle is it?", 90, 180),
+    classQ("What kind of angle is it?", 20, 160),
+    classQ("What kind of angle is it?", 125, 200),
   ],
   mt: [
     {
@@ -1114,6 +1363,7 @@ window.QUEST = {
         ["❓", "Unknown", "the number we look for: ? or a letter"],
         ["🔢", "Factor", "a number we multiply: in 3 × 7, 3 and 7"],
         ["📊", "Bar diagram", "bars that show the amounts in a problem"],
+        ["🔣", "Symbol", "a sign for the unknown: ?, a, b, c …"],
       ],
     },
     {
@@ -1144,6 +1394,7 @@ window.QUEST = {
         ["👫", "Factor pair", "two factors that make the number: 3 × 6 = 18"],
         ["🎯", "Product", "the answer of a multiplication: 18"],
         ["⭐", "Array", "things in equal rows and columns"],
+        ["🟰", "Equal rows", "every row has the same number of things"],
       ],
     },
     {
