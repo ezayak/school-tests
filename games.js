@@ -436,6 +436,21 @@ window.GAMES = [
     grade: 3,
     term: 2,
     period: "Mid-term exam",
+    subject: "Religion",
+    title: "Religion · Teacher's Revision",
+    lesson:
+      "مُرَاجَعَةُ الْمُعَلِّمَةِ · Teacher's revision, November (the sheet of 28 November), Units 2–3",
+    topics:
+      "Daniel, Joseph in prison and at Pharaoh's palace, the Holy Family in Egypt, the bunch of grapes, the widow's son at Nain · true or false, choose, who am I, who said it, answer · 5 verses to write from memory",
+    path: "grade-3/term-2/religion/revision-2.html",
+    questions: 42,
+    year: "2026–2027",
+    // the page is offline through the Grade 3 Religion entry's "also" (pictures: the lessons')
+  },
+  {
+    grade: 3,
+    term: 2,
+    period: "Mid-term exam",
     subject: "Arabic",
     title: "Arabic Revision",
     lesson:
@@ -1432,6 +1447,8 @@ window.GAMES = [
       "grade-3/term-1/religion/u3-lesson-6.js",
       "grade-3/term-2/religion/revision-november.html",
       "grade-3/term-2/religion/revision-november.js",
+      "grade-3/term-2/religion/revision-2.html",
+      "grade-3/term-2/religion/revision-2.js",
       "grade-3/term-1/religion/img/u3-lesson-6/fight.jpg",
       "grade-3/term-1/religion/img/u3-lesson-6/friends.jpg",
       "grade-3/term-1/religion/img/u3-lesson-6/goliath.jpg",
