@@ -27,5 +27,13 @@ window.FR_LESSONS = {
       cover: "img/lesson-3/comic.jpg",
       note: "Story · 35 words · 7 games · 9 exercises",
     },
+    {
+      n: 4,
+      title: "En classe",
+      en: "In the classroom · Qu’est-ce qu’il y a… ? Il y a…, C’est… / Ce sont…, les sons « é » et « è », la phrase interrogative",
+      path: "lesson-4.html",
+      cover: "img/lesson-4/comic.jpg",
+      note: "Story · 19 words · 7 games · 10 exercises",
+    },
   ],
 };
