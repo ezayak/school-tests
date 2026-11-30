@@ -643,6 +643,22 @@ next to the Multiplication and Division games of `grade-4/math/times/`). Nothing
   that starts the same (кити → кит). Arabic is looked up without tashkeel, with one alef, ى → ي and ة → ه (the same in the script and in `MyDict`).
 - Styles: `shared/dictation-maker.css`. The two shared files are in CORE of `sw.js`; the pages and emoji lists in `also` of the My dictations entry.
 
+## My texts (made by parents)
+
+Reading practice with any text a parent pastes: the **My texts** card in the Games part of the home page (`period: "Games"`, subject `Reading`).
+Nothing is built in the repo; the texts live in the browser (`localStorage` "my-texts", at most 100 texts of 30 000 letters).
+
+- `my-texts/index.html` + `maker.js`: the list (▶ Read · ✏️ Edit · 🗑) and **+ New text**: a name, the language (English · Українська · العربية:
+  picked from the letters while the text is pasted, or tapped), 📄 Story or article / 🎵 Poem (guessed: most lines short), one text box.
+  Prose: an empty line starts a paragraph; inside a block, a line that does not end a sentence goes on in the next one (a PDF's broken lines),
+  one that does starts a new paragraph. A poem keeps its lines, an empty line starts a new verse. With no name, a short first line without a full stop becomes the name.
+- `my-texts/read.html` + `read.js` (`read.html#<id>`): the text in the text reader `shared/text-reader.js` (the reader of the Optima reading lessons):
+  📄 whole · 🧩 syllables · 👆 words · 📏 sentences, ← → or a tap, ▶ stopwatch, ⏩ by itself, 🔊 the voice. Buttons in Ukrainian for a Ukrainian text, in English otherwise.
+  English syllables: `shared/hyph-en.js` + a phonics pass; Arabic: right to left, syllables from the tashkeel (no 🧩 without it),
+  Google's online voice (`Kit.voice("ar", {online: true})`, the page has `<meta name="referrer" content="no-referrer" />`). One set of reader settings for all texts ("my-texts-reader").
+- `shared/text-store.js` (`MyTexts`): saving, checking what is read from storage (`MyTexts.clean`), the language, the text → paragraphs or verses.
+  Styles: the list uses `shared/dictation-maker.css` (the look of My dictations); the reader `lesson.css`, `math-uk.css`, `text-reader.css` (`<body data-page="my-texts">`: blue).
+
 ## Arabic lessons (Grade 3)
 
 Folder: `grade-3/term-1/arabic/`. One card on the home page ("Arabic Lessons") opens `index.html`, which lists the lessons from `lessons.js`.

@@ -64,6 +64,7 @@
     Body: "var(--speech)",
     Grammar: "var(--speech)",
     Dictations: "var(--blue)",
+    Reading: "var(--blue)",
   };
   const ALL = window.GAMES || [];
   // the Games part (games.js period "Games"): for every grade, so they have no grade and are kept out of the grade filter

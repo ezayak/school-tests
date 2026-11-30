@@ -34,6 +34,19 @@ window.GAMES = [
   },
   {
     period: "Games",
+    subject: "Reading",
+    title: "My texts",
+    hub: true,
+    lesson:
+      "Paste any text and read it: whole, syllable by syllable, word by word or sentence by sentence",
+    topics:
+      "Your own reading texts · English, Українська, العربية · the words in colour, a stopwatch, ⏩ by itself, 🔊 the voice",
+    path: "my-texts/index.html",
+    countLabel: "Made on this device",
+    also: ["my-texts/maker.js", "my-texts/read.html", "my-texts/read.js"],
+  },
+  {
+    period: "Games",
     subject: "Math",
     title: "Multiplication games",
     lesson: "Times tables 2–12 or random",
