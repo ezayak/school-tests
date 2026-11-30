@@ -21,7 +21,7 @@
 }
 .ur-modes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 .ur-modes button {
@@ -49,8 +49,20 @@
 .ur-ctl[hidden] {
   display: none;
 }
-.ur-ctl #playBtn {
-  min-width: 9.5em;
+/* ⏹ ▶ ⏱: the stopwatch, in every mode */
+.ur-run {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.ur-run #playBtn {
+  min-width: 7.5em;
+}
+.ur-clk {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 4.2em;
 }
 .ur-speed {
   display: inline-flex;
@@ -76,7 +88,7 @@
 .ur-body.one {
   grid-template-columns: minmax(0, 1fr);
 }
-/* under the text, the whole width: ← ▶ → and the speed (by hand, the thumb is there), the pages on the right */
+/* under the text, the whole width: the pages on the left; on the right (the child's hand) the stopwatch, the speed and ← → */
 .ur-col {
   min-width: 0;
 }
@@ -96,7 +108,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-left: auto;
   font-weight: 800;
 }
 .ur-pic {
@@ -188,10 +199,26 @@
 .follow .ur-t.past {
   color: var(--muted);
 }
-.ur-t.on {
+.ur-t.on,
+.ur-sy.on {
   background: var(--hl);
   color: #1b2440;
   box-shadow: 0 0 0 3px var(--hl);
+}
+/* «По складах»: a soft dot between the syllables (none after a hyphen), the word on show underlined */
+.ur-text.syl .ur-sy + .ur-sy:not(.h)::before {
+  content: "·";
+  color: var(--muted);
+  padding: 0 0.08em;
+}
+.ur-sy {
+  border-radius: 6px;
+}
+.follow .ur-sy.past {
+  color: var(--muted);
+}
+.ur-t.cur {
+  box-shadow: inset 0 -3px 0 var(--accent);
 }
 
 /* ---------- ✏️ exercises ---------- */
@@ -281,20 +308,24 @@
   }
 }
 @media (max-width: 480px) {
+  .ur-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .ur-modes button {
     font-size: 0.95rem;
   }
   .ur-ctl {
     gap: 6px;
   }
+  .ur-ctl,
+  .ur-run {
+    margin-left: auto;
+  }
   .ur-ctl .btn,
-  .ur-ctl .abtn {
+  .ur-ctl .abtn,
+  .ur-run .btn {
     padding: 6px 10px;
     font-size: 0.95rem;
-  }
-  .ur-ctl #playBtn {
-    min-width: 0;
-    flex: 1;
   }
 }
 

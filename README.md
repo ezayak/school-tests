@@ -197,8 +197,10 @@ A lesson page (`data-view="lesson"`, the same `data-subject`) loads `shared/comm
 
 - language: **📘 Урок** (one tile per slide: the rule with the book's examples, ← →, 🔊) and **✏️ Вправи** (one tile per group of exercises);
 - reading: **📖 Текст** (one tile per text) and **❓ Питання** (one tile per group of questions).
-- The reader: 📄 Увесь текст · 👆 По словах · 📏 По реченнях; the word or sentence in colour, read ones grey; ← → or a tap on the text by hand, ▶ by itself at 🐢 … 🐇,
-  🔊 Вголос reads each one (device voice, Ukrainian), a tap on a word starts there. The buttons are in a bar under the text (it stays at the bottom edge on a phone).
+- The reader: 📄 Увесь текст · 🧩 По складах · 👆 По словах · 📏 По реченнях; the syllable, word or sentence in colour, read ones grey; ← → or a tap on the text by hand (the stopwatch runs on), with ⏩ Само ▶ moves it by itself at 🐢 … 🐇,
+  🔊 Вголос reads each one (device voice, Ukrainian), a tap on a word starts there. Syllables are split by the engine (school rules, a dot between them).
+  ⏹ ▶ Старт / ⏸ Пауза ⏱ is a stopwatch in every mode; ⏹ shows the time and goes back to the start, the end shows it too.
+  The buttons are in a bar under the text (it stays at the bottom edge on a phone): the pages on the left, the stopwatch, speed and ← → on the right (the child's hand).
   A text in `pages` shows one page at a time (◀ Сторінка 1 з 2 ▶); following the words turns the page by itself. The end marks the text read.
 - An exercise / a question: one at a time with a strip of them on top (green ✓ = done), 💡 Підказка (`help`), 📝 Відповідь (the answers and `x`), ✓ Готово, «Далі →» always works.
 

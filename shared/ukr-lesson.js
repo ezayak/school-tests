@@ -3,9 +3,11 @@
 // <body data-view="list">   → the subject page: window.UA_LESSONS (lessons.js), a side bar with the book's sections, one card per lesson;
 //                             on the reading page also «🚀 Складова ракета» (window.READINGS from texts.js, the shared/reading.js texts).
 // <body data-view="lesson"> → one lesson: window.UA_LESSON (lesson-N.js). Home = the title and two tabs of tiles:
-//   reading (L.texts):  📖 Текст   – one tile per text; the reader shows it whole, word by word or sentence by sentence
-//                                    (the word / sentence in colour; ▶ goes on by itself at the 🐢 … 🐇 speed, ← → or a tap by hand;
-//                                    🔊 reads each one aloud; a tap on a word starts there). Read to the end → ✓.
+//   reading (L.texts):  📖 Текст   – one tile per text; the reader shows it whole, syllable by syllable, word by word or
+//                                    sentence by sentence (the syllable / word / sentence in colour; ← → or a tap by hand;
+//                                    🔊 reads each one aloud; a tap on a word starts there). ▶ Старт / ⏸ Пауза / ⏹ Стоп run a
+//                                    stopwatch (every mode) while the child moves the colour; with ⏩ Само on, ▶ also moves it
+//                                    by itself at the 🐢 … 🐇 speed. Read to the end → ✓ (and the time).
 //                       ❓ Питання – one tile per group; a group shows its questions one at a time, as slides.
 //   language (L.learn): 📘 Урок    – one tile per slide: the rule with the book's examples (← →).
 //                       ✏️ Вправи  – one tile per group of exercises, one exercise at a time, with a strip of them on top.
@@ -237,10 +239,11 @@
   // A sentence ends after a token ending in . ! ? … (quotes and brackets after it count too).
   const MODES = [
     { k: "all", t: "📄 Увесь текст" },
+    { k: "syl", t: "🧩 По складах" },
     { k: "word", t: "👆 По словах" },
     { k: "sent", t: "📏 По реченнях" },
   ];
-  // one word on the screen for so long at each speed (ms); a sentence: its words × this × 0.8
+  // one word on the screen for so long at each speed (ms); a sentence: its words × this × 0.8; a syllable: × 0.6
   const SPEED = [2600, 1900, 1400, 1000, 700];
   // A long text is shown a page at a time, so that one page fits a landscape tablet with the buttons under it.
   // x.pages: [[paras of page 1], …] sets the pages by hand; otherwise they are made here: a poem gets whole stanzas,
@@ -288,6 +291,65 @@
     });
     return pages;
   }
+  // «По складах»: a word → its syllables (the texts don't mark them). One vowel in each; one consonant between vowels
+  // starts the next syllable (ма-ма), of two or more only the last one does (Бог-дан, доб-ре, сон-це), but after й
+  // all of them (знай-шла); ь and ' stay with the consonant before them (пі-р'я, день-ки), дж / дз are one sound (хо-джу);
+  // a prefix before a consonant keeps its own syllable (без-при-туль-но-го, роз-по-ві-да-ла, під-зем-ний);
+  // a hyphen cuts too (дзінь-дзі-лінь), but not next to a part with no vowel (з-під). A word with no vowel (з, в)
+  // is one piece. Checked against the hand-marked «Складова ракета» texts: the same in 237 of 245 words
+  // (the rest: the book itself is not consistent).
+  const VOWELS = "аеєиіїоуюя";
+  const PREFIX =
+    /^(без|роз|від|під|над|об|перед|понад|через|між)(?=[бвгґджзклмнпрстфхцчшщ])/;
+  function syllables(w) {
+    const chars = [...w];
+    // where a prefix ends (the index of the letter after it), or -1
+    const f = chars.findIndex((ch) => /\p{L}/u.test(ch));
+    const m =
+      f < 0 ? null : chars.slice(f).join("").toLowerCase().match(PREFIX);
+    const pre = m ? f + m[1].length : -1;
+    const segs = [[]]; // the letters between hyphens: {i (index in chars), c (the letters of one sound, small)}
+    chars.forEach((ch, i) => {
+      const c = ch.toLowerCase();
+      const seg = segs[segs.length - 1];
+      const last = seg[seg.length - 1];
+      if (!/[\p{L}'’ʼ]/u.test(ch)) {
+        if (seg.length) segs.push([]);
+      } else if (
+        last &&
+        ((/[ь'’ʼ]/.test(c) && !VOWELS.includes(last.c[0])) ||
+          (/[жз]/.test(c) && last.c === "д" && i !== pre))
+      )
+        last.c += c;
+      else seg.push({ i, c });
+    });
+    const cuts = [];
+    const has = (u) => u.some((x) => VOWELS.includes(x.c)); // «з-під», «Р-р-рип»: no cut at the hyphen
+    segs.forEach((u, n) => {
+      if (n && has(u) && has(segs[n - 1])) cuts.push(u[0].i);
+      const pe = n ? -1 : u.findIndex((x) => x.i === pre);
+      const v = u
+        .map((x, k) => (VOWELS.includes(x.c) ? k : -1))
+        .filter((k) => k >= 0);
+      for (let k = 1; k < v.length; k++) {
+        const a = v[k - 1];
+        const b = v[k];
+        const at =
+          pe > a && pe < b
+            ? pe
+            : b - a < 3
+              ? a + 1
+              : u[a + 1].c === "й"
+                ? a + 2
+                : b - 1;
+        cuts.push(u[Math.min(at, b)].i);
+      }
+    });
+    if (!cuts.length || !segs[0].length) return [w];
+    return [0, ...cuts].map((c, k) =>
+      chars.slice(k ? c : 0, cuts[k] ?? chars.length).join(""),
+    );
+  }
   // each token knows its sentence (s) and page (p); a paragraph is {lines: [[token indexes]], cont}
   function tokens(x) {
     const out = [];
@@ -306,6 +368,7 @@
               out.push({
                 w,
                 word: /[\p{L}\d]/u.test(w),
+                sy: syllables(w),
                 s,
                 p,
                 acro: acro && !j,
@@ -324,16 +387,52 @@
     const { toks, pages } = tokens(X);
     const words = toks.map((t, i) => (t.word ? i : -1)).filter((i) => i >= 0);
     const sents = [...new Set(toks.filter((t) => t.word).map((t) => t.s))];
+    // the syllables of the words: {t (token), k (its place in the word), n (the word's syllables)}
+    const syls = words.flatMap((t) =>
+      toks[t].sy.map((_, k) => ({ t, k, n: toks[t].sy.length })),
+    );
     const set = store.get(K + "-reader", {});
     let mode = set.mode || "word";
     let level = set.level ?? 1;
     let loud = !!set.loud;
+    let bySelf = !!set.self; // ⏩ Само: while the stopwatch runs the colour goes on by itself (off: the child moves it, ← → or a tap)
     let pos = -1; // the unit on show (-1: not started)
     let page = 0; // the page on show
+    // ▶ Старт … ⏸ Пауза: the stopwatch runs (with ⏩ Само on, the colour also goes on by itself)
     let playing = false;
     let run = 0; // the timer's generation: a new one stops the old one
-    const save = () => store.set(K + "-reader", { mode, level, loud });
-    const units = () => (mode === "word" ? words : sents);
+    let took = 0; // the stopwatch: ms up to the last ▶
+    let since = 0; // when ▶ was pressed (0: not running)
+    let clock = 0; // the interval that shows the time
+    const elapsed = () => took + (since ? Date.now() - since : 0);
+    const mmss = (ms) => {
+      const s = Math.floor(ms / 1000);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    };
+    const save = () =>
+      store.set(K + "-reader", { mode, level, loud, self: bySelf });
+    const ticking = () => playing && bySelf && mode !== "all";
+    const units = () =>
+      mode === "word" ? words : mode === "syl" ? syls : sents;
+    // the unit holding token t (the first of its syllables)
+    const unitOf = (t) =>
+      mode === "word"
+        ? words.indexOf(t)
+        : mode === "syl"
+          ? syls.findIndex((y) => y.t === t)
+          : sents.indexOf(toks[t].s);
+    // a word: one span a syllable (the dot between them shows only «По складах»; none after a hyphen)
+    let y0 = 0;
+    const sylHTML = (i) =>
+      toks[i].sy
+        .map((x, k) => {
+          const h =
+            toks[i].acro && !k
+              ? `<b class="ur-acro">${esc(x[0])}</b>${esc(x.slice(1))}`
+              : esc(x);
+          return `<span class="ur-sy${k && /-$/.test(toks[i].sy[k - 1]) ? " h" : ""}" data-t="${i}" data-y="${y0++}">${h}</span>`;
+        })
+        .join("");
     // a token's text: the space after it stays inside the span when the next one is in the same sentence and line,
     // so a sentence is coloured as one band
     const stanzas = (html) =>
@@ -355,7 +454,7 @@
                             : " "
                           : ""
                         : "";
-                      return `<span class="ur-t${t.word ? " wd" : ""}" data-t="${i}" data-s="${t.s}"><span class="ur-nb">${t.acro ? `<b class="ur-acro">${esc(t.w[0])}</b>${esc(t.w.slice(1))}` : esc(t.w)}</span>${sp}</span>${nx && nx.s !== t.s ? " " : ""}`;
+                      return `<span class="ur-t${t.word ? " wd" : ""}" data-t="${i}" data-s="${t.s}"><span class="ur-nb">${t.word ? sylHTML(i) : esc(t.w)}</span>${sp}</span>${nx && nx.s !== t.s ? " " : ""}`;
                     })
                     .join("")}</span>`,
               )
@@ -383,15 +482,19 @@
       ${X.img ? `<img class="mu-pic ur-pic" src="${esc(pic(X.img))}" alt="">` : `<span class="ur-pic ur-emo" aria-hidden="true">${esc(X.ic || "📖")}</span>`}
     </div>
     <div class="ur-bar">
-      <div class="ur-ctl" id="ctl">
-        <button type="button" class="btn ghost" id="backBtn" aria-label="Назад">←</button>
+      ${many ? `<div class="ur-pnav"><button type="button" class="abtn" id="pgPrev" aria-label="Попередня сторінка">◀</button><span id="pgN"></span><button type="button" class="abtn" id="pgNext" aria-label="Наступна сторінка">▶</button></div>` : ""}
+      <div class="ur-run">
+        <button type="button" class="abtn" id="stopBtn" aria-label="Стоп">⏹</button>
         <button type="button" class="btn" id="playBtn"></button>
-        <button type="button" class="btn ghost" id="fwdBtn" aria-label="Далі">→</button>
+        <span class="ur-clk" id="clk" role="timer"></span>
+      </div>
+      <div class="ur-ctl" id="ctl">
+        <button type="button" class="abtn ur-loud" id="selfBtn" aria-pressed="${bySelf}">⏩ Само</button>
         <span class="ur-speed" role="group" aria-label="Швидкість"><button type="button" class="abtn" id="slowBtn" aria-label="Повільніше">🐢</button><span class="ur-lv" id="lv"></span><button type="button" class="abtn" id="fastBtn" aria-label="Швидше">🐇</button></span>
         ${V.ok ? `<button type="button" class="abtn ur-loud" id="loudBtn" aria-pressed="${loud}">🔊 Вголос</button>` : ""}
-        <button type="button" class="abtn" id="startBtn" aria-label="Спочатку">⏮</button>
+        <button type="button" class="btn ghost" id="backBtn" aria-label="Назад">←</button>
+        <button type="button" class="btn ghost" id="fwdBtn" aria-label="Далі">→</button>
       </div>
-      ${many ? `<div class="ur-pnav"><button type="button" class="abtn" id="pgPrev" aria-label="Попередня сторінка">◀</button><span id="pgN"></span><button type="button" class="abtn" id="pgNext" aria-label="Наступна сторінка">▶</button></div>` : ""}
     </div>
     <div class="mu-fb" id="fb" aria-live="polite"></div>
     ${X.from ? `<span class="mu-from">📖 ${esc(X.from)}</span>` : ""}
@@ -400,28 +503,50 @@
     const txt = document.getElementById("txt");
     const pageEls = [...txt.querySelectorAll(".ur-page")];
     const spans = [...txt.querySelectorAll(".ur-t")];
+    const sylEls = [...txt.querySelectorAll(".ur-sy")];
     const fb = document.getElementById("fb");
     const playBtn = document.getElementById("playBtn");
     const ofUnit = (p) =>
       mode === "word"
         ? [spans[words[p]]]
-        : spans.filter((el) => +el.dataset.s === sents[p]);
+        : mode === "syl"
+          ? [sylEls[p]]
+          : spans.filter((el) => +el.dataset.s === sents[p]);
     const unitText = (p) =>
       ofUnit(p)
         .map((el) => el.textContent)
         .join("")
         .trim();
+    // 🔊: the word / sentence; a syllable (its letters only), then after the last one of a word the whole word
+    let said = 0;
+    async function speak(p) {
+      const n = ++said;
+      V.hush();
+      if (mode !== "syl") return V.say(unitText(p));
+      const y = syls[p];
+      await V.say(
+        unitText(p)
+          .replace(/[^\p{L}'’ʼ]/gu, "")
+          .toLowerCase(),
+      );
+      if (y.n > 1 && y.k === y.n - 1 && n === said)
+        await V.say(spans[y.t].textContent.trim());
+    }
     function paint() {
       document.getElementById("ctl").hidden = mode === "all";
       txt.classList.toggle("follow", mode !== "all");
+      txt.classList.toggle("syl", mode === "syl");
       app.querySelector(".ur-card").classList.toggle("follow", mode !== "all");
       document.getElementById("lv").textContent =
         "●".repeat(level + 1) + "○".repeat(SPEED.length - level - 1);
-      playBtn.textContent = playing ? "⏸ Пауза" : "▶ Читати";
+      playBtn.textContent = playing ? "⏸ Пауза" : "▶ Старт";
+      document.getElementById("stopBtn").disabled = !playing && !took;
+      document.getElementById("clk").textContent = `⏱ ${mmss(elapsed())}`;
       app
         .querySelectorAll("[data-m]")
         .forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === mode));
-      spans.forEach((el) => el.classList.remove("on", "past"));
+      spans.forEach((el) => el.classList.remove("on", "past", "cur"));
+      sylEls.forEach((el) => el.classList.remove("on", "past"));
       // following the words: the page of the word / sentence on show
       const cur =
         mode === "all" || pos < 0
@@ -442,15 +567,28 @@
       });
       if (pos < units().length) {
         cur.forEach((el) => el.classList.add("on"));
+        // a syllable: its word underlined, the syllables before it in the word grey
+        if (mode === "syl") {
+          spans[first].classList.add("cur");
+          for (let k = pos - syls[pos].k; k < pos; k++)
+            sylEls[k].classList.add("past");
+        }
         cur[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
       } else spans.forEach((el) => el.classList.add("past"));
     }
+    // the stopwatch stops and starts again from 0:00; the time it showed
+    function stopClock() {
+      play(false);
+      const t = took;
+      took = 0;
+      paint();
+      return t >= 1000 ? `⏱ Час читання: ${mmss(t)}` : "";
+    }
     function end() {
-      playing = false;
-      run++;
+      const t = stopClock();
       read[xi] = true;
       store.set(K + "-read", read);
-      fb.innerHTML = `<div class="fb ok"><b>🎉 Кінець! Текст прочитано.</b><span>${L.groups.length ? "Тепер — питання до тексту." : ""}</span>${L.groups.length ? '<button type="button" class="btn" id="toQ">❓ До питань →</button>' : ""}</div>`;
+      fb.innerHTML = `<div class="fb ok"><b>🎉 Кінець! Текст прочитано.</b><span>${t ? `${t}. ` : ""}${L.groups.length ? "Тепер — питання до тексту." : ""}</span>${L.groups.length ? '<button type="button" class="btn" id="toQ">❓ До питань →</button>' : ""}</div>`;
       const q = document.getElementById("toQ");
       if (q)
         q.onclick = () => {
@@ -466,27 +604,22 @@
       pos = Math.max(0, p);
       if (pos >= units().length) return end();
       paint();
-      if (loud && !playing) {
-        V.hush();
-        V.say(unitText(pos));
-      }
+      if (loud && !ticking()) speak(pos);
     }
     // ▶: one unit after another; with 🔊 the next one waits for the voice too
     async function tick(gen) {
       if (gen !== run || !playing) return;
       const t0 = Date.now();
-      const n =
-        mode === "word"
-          ? 1
-          : ofUnit(pos).filter((el) => el.classList.contains("wd")).length;
-      const len = mode === "word" ? unitText(pos).length : 0;
       const ms =
         mode === "word"
-          ? SPEED[level] * Math.max(1, len / 6)
-          : SPEED[level] * n * 0.8;
+          ? SPEED[level] * Math.max(1, unitText(pos).length / 6)
+          : mode === "syl"
+            ? SPEED[level] * 0.6
+            : SPEED[level] *
+              ofUnit(pos).filter((el) => el.classList.contains("wd")).length *
+              0.8;
       if (loud) {
-        V.hush();
-        await V.say(unitText(pos));
+        await speak(pos);
         // the device voice may still be talking after say() gives up waiting
         for (
           let k = 0;
@@ -507,20 +640,45 @@
         Math.max(loud ? 350 : 0, ms - (Date.now() - t0)),
       );
     }
-    function play(on) {
-      playing = on;
+    // ▶ with ⏩ Само: the colour goes on by itself from the unit on show
+    function auto() {
       run++;
+      if (ticking()) {
+        V.hush();
+        tick(run);
+      }
+    }
+    // a jump by hand (← →, a tap, a page): the stopwatch runs on; with ⏩ Само the colour goes on from there
+    function jump(p) {
+      go(p);
+      if (pos < units().length) auto();
+    }
+    function play(on) {
+      if (on && !since) since = Date.now();
+      if (!on && since) {
+        took += Date.now() - since;
+        since = 0;
+      }
+      playing = on;
+      clearInterval(clock);
       V.hush();
       if (on) {
+        clock = setInterval(
+          () =>
+            (document.getElementById("clk").textContent =
+              `⏱ ${mmss(elapsed())}`),
+          500,
+        );
         fb.innerHTML = "";
-        if (pos < 0 || pos >= units().length) pos = 0;
-        paint();
-        tick(run);
-      } else paint();
+        if (mode !== "all" && (pos < 0 || pos >= units().length)) pos = 0;
+      }
+      paint();
+      auto();
     }
     stopFn = () => {
       playing = false;
       run++;
+      clearInterval(clock);
     };
     app.querySelectorAll("[data-m]").forEach(
       (b) =>
@@ -534,13 +692,22 @@
           pos =
             at < 0
               ? -1
-              : mode === "word"
-                ? words.findIndex((i) => i >= at)
-                : sents.indexOf(toks[at].s);
+              : mode === "sent"
+                ? sents.indexOf(toks[at].s)
+                : units().findIndex((u) => (u.t ?? u) >= at);
           paint();
         }),
     );
     playBtn.onclick = () => play(!playing);
+    // ⏹: the stopwatch stops (its time in the box under the text), the text goes back to its start
+    document.getElementById("stopBtn").onclick = () => {
+      const t = stopClock();
+      pos = -1;
+      page = 0;
+      paint();
+      fb.innerHTML = t ? `<div class="fb"><b>${t}</b></div>` : "";
+      top0();
+    };
     // ◀ ▶ pages: the whole text just turns the page; following the words starts at the top of that page
     const turn = (d) => {
       const p = Math.min(pages.length - 1, Math.max(0, page + d));
@@ -548,29 +715,16 @@
         page = p;
         return paint();
       }
-      play(false);
       const at = toks.findIndex((t) => t.p === p && t.word);
-      go(mode === "word" ? words.indexOf(at) : sents.indexOf(toks[at].s));
+      jump(unitOf(at));
     };
     if (many) {
       document.getElementById("pgPrev").onclick = () => turn(-1);
       document.getElementById("pgNext").onclick = () => turn(1);
     }
-    document.getElementById("fwdBtn").onclick = () => {
-      play(false);
-      go(pos + 1);
-    };
-    document.getElementById("backBtn").onclick = () => {
-      play(false);
-      go(Math.max(0, pos - 1));
-    };
-    document.getElementById("startBtn").onclick = () => {
-      play(false);
-      fb.innerHTML = "";
-      pos = -1;
-      paint();
-      top0();
-    };
+    document.getElementById("fwdBtn").onclick = () => jump(pos + 1);
+    document.getElementById("backBtn").onclick = () =>
+      jump(Math.max(0, pos - 1));
     document.getElementById("slowBtn").onclick = () => {
       level = Math.max(0, level - 1);
       save();
@@ -580,6 +734,13 @@
       level = Math.min(SPEED.length - 1, level + 1);
       save();
       paint();
+    };
+    const sb = document.getElementById("selfBtn");
+    sb.onclick = () => {
+      bySelf = !bySelf;
+      sb.setAttribute("aria-pressed", bySelf);
+      save();
+      auto();
     };
     const lb = document.getElementById("loudBtn");
     if (lb)
@@ -599,20 +760,18 @@
         }
         return;
       }
-      const wasPlaying = playing;
-      play(false);
-      if (el) {
-        const t = +el.dataset.t;
-        go(mode === "word" ? words.indexOf(t) : sents.indexOf(toks[t].s));
-        if (wasPlaying) play(true);
-      } else go(pos + 1);
+      const sy = mode === "syl" && e.target.closest(".ur-sy");
+      if (sy) jump(+sy.dataset.y);
+      else if (el) jump(unitOf(+el.dataset.t));
+      else jump(pos + 1);
     };
     keyFn = (e) => {
-      if (mode === "all") return false;
-      if (e.key === "ArrowRight") document.getElementById("fwdBtn").click();
+      if (e.key === " ") playBtn.click();
+      else if (mode === "all") return false;
+      else if (e.key === "ArrowRight")
+        document.getElementById("fwdBtn").click();
       else if (e.key === "ArrowLeft")
         document.getElementById("backBtn").click();
-      else if (e.key === " ") playBtn.click();
       else return false;
       return true;
     };

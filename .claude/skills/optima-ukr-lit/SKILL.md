@@ -97,9 +97,11 @@ Check: the whole text is there in reading order (two columns on a tablet), each 
 
 ## The reader (shared/ukr-lesson.js)
 
-📄 Увесь текст · 👆 По словах · 📏 По реченнях. In the two last modes: ← → by hand (or a tap on the text), ▶ goes on by itself
-(🐢 … 🐇: 2.6 s … 0.7 s a word, longer words longer, a sentence = its words × 0.8), 🔊 Вголос reads each word / sentence (▶ then waits for the voice), a tap on a word starts there,
-read words turn grey. The buttons sit in a bar under the text, the page buttons on its right; following the words turns the page. A sentence ends after . ! ? … (with » after it), so «— Дзелень! Дзелень!» is two. Reaching the end marks the text ✓ and offers «❓ До питань».
+📄 Увесь текст · 🧩 По складах · 👆 По словах · 📏 По реченнях. In the three last modes: ← → by hand (or a tap on the text; the stopwatch runs on), with ⏩ Само (off at first) ▶ also goes on by itself
+(🐢 … 🐇: 2.6 s … 0.7 s a word, longer words longer, a syllable × 0.6, a sentence = its words × 0.8), 🔊 Вголос reads each syllable / word / sentence (a syllable, then the word after its last one; ▶ then waits for the voice), a tap on a word starts there,
+read words turn grey. Syllables are split by the engine (`syllables()`, the school rules; the same as the hand-marked «Складова ракета» texts in 237 of 245 words): don't mark them in the data.
+⏹ ▶ Старт / ⏸ Пауза ⏱: a stopwatch in every mode (⏹ shows the time and goes back to the start; the end shows it too).
+The buttons sit in a bar under the text: the page buttons on its left, the stopwatch, the speed and ← → on its right (the child's hand); following the words turns the page. A sentence ends after . ! ? … (with » after it), so «— Дзелень! Дзелень!» is two. Reaching the end marks the text ✓ and offers «❓ До питань».
 Pages are made by the engine (poem: whole stanzas up to 16 lines, 12 when a line is over 34 letters and the poem goes in one column;
 a block of lines longer than a page is cut; prose: paragraphs up to 480 letters, a longer one at a sentence end). Set `pages` only to cut by hand.
 `acro: true | N` colours the first letters of the lines (an acrostic). A text with no picture in the book: leave out `img`, its `ic` is shown big.
