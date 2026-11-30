@@ -792,6 +792,20 @@ window.GAMES = [
   },
   {
     grade: 4,
+    term: 2,
+    period: "Mid-term exam",
+    subject: "French",
+    title: "Révision · Mi-terme 2",
+    lesson: "Leçon 3 Quel âge tu as ? · Leçon 4 En classe",
+    topics:
+      "Le verbe avoir (by spelling), les nombres de 1 à 10 en lettres (by spelling), En classe, dans le cartable, dans la trousse (by spelling), Livre p. 12–13 et 18–19, Cahier p. 8–9 et 14–15",
+    path: "grade-4/term-1/french/revision-2.html",
+    countLabel: "3 spelling games · 19 exercises",
+    year: "2026–2027",
+    // the page sits next to the lessons (its pictures are Leçon 3's and 4's); offline through the Français entry's "also"
+  },
+  {
+    grade: 4,
     term: 1,
     period: "Final exam",
     subject: "English",
@@ -2252,6 +2266,8 @@ window.GAMES = [
       "grade-4/term-1/french/lesson-3.js",
       "grade-4/term-1/french/lesson-4.html",
       "grade-4/term-1/french/lesson-4.js",
+      "grade-4/term-1/french/revision-2.html",
+      "grade-4/term-1/french/revision-2.js",
       "grade-4/term-1/french/img/lesson-3/alice.jpg",
       "grade-4/term-1/french/img/lesson-3/bongo.jpg",
       "grade-4/term-1/french/img/lesson-3/c-anniv.jpg",
