@@ -51,6 +51,14 @@ const BOOK = [
     cover: "img/unite-5/p4.jpg",
     note: "Livre p. 44–51 · 3 videos · 31 words · 7 games · 11 exercises",
   },
+  {
+    n: 6,
+    title: "Bonnes vacances !",
+    en: "Happy holidays! · Quel temps fait-il ?, il pleut, il neige…, la météo, la valise (le maillot de bain, les tongs…), nager, lire…, le son [o]",
+    path: "unite-6.html",
+    cover: "img/unite-6/p2b.jpg",
+    note: "Livre p. 52–61 · 3 videos · 42 words · 7 games · 11 exercises",
+  },
 ];
 const TEACHER = [
   {
