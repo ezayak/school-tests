@@ -883,15 +883,30 @@ window.GAMES = [
   },
   {
     grade: 3,
+    term: 2,
+    period: "Mid-term exam",
+    subject: "English",
+    title: "Mid-term 2 Revision",
+    lesson:
+      "Unit 2 Week 5 · Unit 4 Week 5 · Unit 3 Week 2 · the Mid-term 2 memo",
+    topics:
+      "The 4 words (bounce, imagine, inventor, observer), poetry words (limerick, free verse, alliteration, rhyme), consonant digraphs (th, ch, sh, tch, wh), similes, possessive nouns, poetry and point of view, metaphors, present-tense verbs (subject-verb agreement)",
+    path: "grade-3/term-2/english/revision-1.html",
+    countLabel: "41 exercises · 3 games",
+    year: "2026–2027",
+    // the page and its pictures are offline through the English entry's "also"
+  },
+  {
+    grade: 3,
     period: "Subjects",
     subject: "English",
     title: "English",
     hub: true,
     lesson: "Dictations · Learn, Match, Listen & spell, Build the word",
     topics:
-      "Long O Words (oa, o_e, ow, old) · Long A Words (ai, ay, a_e, eigh, ey) · Term 2: Unit 2 Week 5 (consonant digraphs ch, tch, th, wh, sh)",
+      "Long O Words (oa, o_e, ow, old) · Long A Words (ai, ay, a_e, eigh, ey) · Term 2: Unit 2 Week 5 (consonant digraphs ch, tch, th, wh, sh) · Mid-term 2 Revision under Revision 2",
     path: "grade-3/term-1/english/index.html",
-    countLabel: "3 dictations",
+    countLabel: "3 dictations · 1 revision",
     year: "2026–2027",
     also: [
       "grade-3/term-1/english/dictations.js",
@@ -903,6 +918,11 @@ window.GAMES = [
       "grade-3/term-1/english/english-long-a.js",
       "grade-3/term-1/english/english-digraphs.html",
       "grade-3/term-1/english/english-digraphs.js",
+      "grade-3/term-2/english/revision-1.html",
+      "grade-3/term-2/english/revision-1.js",
+      "grade-3/term-2/english/img/revision-1/cover.jpg",
+      "grade-3/term-2/english/img/revision-1/learning-to-read.jpg",
+      "grade-3/term-2/english/img/revision-1/limericks.jpg",
     ],
   },
   {
