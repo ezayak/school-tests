@@ -8,8 +8,8 @@
 //   m: the letters to colour (indexes in w; not for Arabic: its letters join).
 // Arabic words and sentences are kept without tashkeel (plain), even when the parent pastes them with it.
 // Saved in localStorage ("my-dictations"): it stays on this device until the browser's site data is cleared.
-// Share code: the dictation without id, packed (deflate) and written in URL-safe letters; "1…" packed, "0…" not packed
-// (an old browser without CompressionStream). A link is my-dictations/index.html#add=<code>.
+// Share code: the dictation without id, packed by Kit.pack (shared/common.js: deflate, URL-safe letters).
+// A link is my-dictations/index.html#add=<code>.
 window.MyDict = (function () {
   const KEY = "my-dictations";
   const LANGS = {
@@ -131,22 +131,6 @@ window.MyDict = (function () {
   }
 
   /* ---------- share code ---------- */
-  const b64 = (bytes) => {
-    let s = "";
-    for (let i = 0; i < bytes.length; i += 0x8000)
-      s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  };
-  const unb64 = (t) => {
-    const s = atob(t.replace(/-/g, "+").replace(/_/g, "/"));
-    return Uint8Array.from(s, (c) => c.charCodeAt(0));
-  };
-  const pipe = async (bytes, stream) =>
-    new Uint8Array(
-      await new Response(
-        new Blob([bytes]).stream().pipeThrough(stream),
-      ).arrayBuffer(),
-    );
   // short keys: t title, l language, i items [w, picture, 1 = sentence, letters…];
   // with translations also o: the language to, and each item [w, picture, 1 = sentence, translation, letters…]
   async function encode(d) {
@@ -163,9 +147,7 @@ window.MyDict = (function () {
         ...(it.m || []),
       ]),
     };
-    const bytes = new TextEncoder().encode(JSON.stringify(pack));
-    if (typeof CompressionStream === "undefined") return "0" + b64(bytes);
-    return "1" + b64(await pipe(bytes, new CompressionStream("deflate-raw")));
+    return Kit.pack(pack);
   }
   // a code, or a whole link / message that has one; null when it cannot be read
   async function decode(text) {
@@ -174,10 +156,7 @@ window.MyDict = (function () {
       s.match(/add=([A-Za-z0-9_-]+)/) || s.match(/^([01][A-Za-z0-9_-]{8,})$/);
     if (!m) return null;
     try {
-      let bytes = unb64(m[1].slice(1));
-      if (m[1][0] === "1")
-        bytes = await pipe(bytes, new DecompressionStream("deflate-raw"));
-      const p = JSON.parse(new TextDecoder().decode(bytes));
+      const p = await Kit.unpack(m[1]);
       if (!p || !Array.isArray(p.i)) return null;
       const tr = typeof p.o === "string";
       return clean({

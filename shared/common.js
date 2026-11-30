@@ -767,6 +767,37 @@ window.Kit = (function () {
         ? `<div class="scene" role="img" aria-label="Picture for the question"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">${q.ps ? tiles(q.ps, dir) : q.svg ? QSKY + q.svg : emo(q.e)}</svg></div>`
         : "";
 
+  /* ---------- share codes: data in a link (My dictations, My texts) ---------- */
+  // Kit.pack(obj) → a code: the JSON packed (deflate) in URL-safe letters, "1…"; "0…" not packed (an old browser
+  // without CompressionStream). Kit.unpack(code) → the object again (throws when the code is broken).
+  const b64 = (bytes) => {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 0x8000)
+      s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const unb64 = (t) => {
+    const s = atob(t.replace(/-/g, "+").replace(/_/g, "/"));
+    return Uint8Array.from(s, (c) => c.charCodeAt(0));
+  };
+  const pipe = async (bytes, stream) =>
+    new Uint8Array(
+      await new Response(
+        new Blob([bytes]).stream().pipeThrough(stream),
+      ).arrayBuffer(),
+    );
+  async function pack(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream === "undefined") return "0" + b64(bytes);
+    return "1" + b64(await pipe(bytes, new CompressionStream("deflate-raw")));
+  }
+  async function unpack(code) {
+    let bytes = unb64(code.slice(1));
+    if (code[0] === "1")
+      bytes = await pipe(bytes, new DecompressionStream("deflate-raw"));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
   return {
     esc,
     shuf,
@@ -784,5 +815,7 @@ window.Kit = (function () {
     fracSay,
     review,
     saved,
+    pack,
+    unpack,
   };
 })();
