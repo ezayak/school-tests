@@ -2,7 +2,10 @@
 // (the syllable / word / sentence in colour; ← → or a tap by hand; 🔊 reads each one aloud; a tap on a word starts there).
 // ▶ Старт / ⏸ Пауза / ⏹ Стоп run a stopwatch (every mode) while the child moves the colour; with ⏩ Само on, ▶ also moves it
 // by itself at the 🐢 … 🐇 speed. A long text is shown a page at a time.
-// Used by shared/ukr-lesson.js (📖 Текст). A page loads shared/common.js, this file, then its engine; styles: text-reader.css
+// Languages (o.lang): Ukrainian "uk" (the default), English "en", Arabic "ar" (right to left, syllables only with tashkeel);
+// the buttons in Ukrainian (o.ui "uk", the default) or English ("en").
+// Used by shared/ukr-lesson.js (📖 Текст) and my-texts/ (My texts). A page loads shared/common.js, this file
+// (an English text also shared/hyph-en.js before it), then its engine; styles: text-reader.css
 // (after lesson.css and math-uk.css: .card, .hud, .fb, .mu-pic).
 // TextReader.open(o) draws the reader; TextReader.syllables / tokens / paginate are the pure parts (for checks in node).
 (function () {
@@ -12,13 +15,66 @@
 
   // A text: {t, author, kind, ic, task, img, poem, paras}; a text without a picture shows its emoji (ic) big instead. A poem's paras are stanzas (arrays of lines), prose paras are strings.
   // Tokens: every piece between spaces; a token with a letter or a digit is a word (a stop of «По словах»).
-  // A sentence ends after a token ending in . ! ? … (quotes and brackets after it count too).
-  const MODES = [
-    { k: "all", t: "📄 Увесь текст" },
-    { k: "syl", t: "🧩 По складах" },
-    { k: "word", t: "👆 По словах" },
-    { k: "sent", t: "📏 По реченнях" },
-  ];
+  // A sentence ends after a token ending in . ! ? … (؟ in English and Arabic; quotes and brackets after it count too).
+  const MODE_KEYS = ["all", "syl", "word", "sent"];
+  // the words on the buttons
+  const UI = {
+    uk: {
+      modes: [
+        "📄 Увесь текст",
+        "🧩 По складах",
+        "👆 По словах",
+        "📏 По реченнях",
+      ],
+      how: "Як читати",
+      prevPg: "Попередня сторінка",
+      nextPg: "Наступна сторінка",
+      stop: "Стоп",
+      self: "⏩ Само",
+      speed: "Швидкість",
+      slow: "Повільніше",
+      fast: "Швидше",
+      loud: "🔊 Вголос",
+      back: "Назад",
+      fwd: "Далі",
+      start: "▶ Старт",
+      pause: "⏸ Пауза",
+      page: (a, b) => `Сторінка ${a} з ${b}`,
+      time: "⏱ Час читання",
+    },
+    en: {
+      modes: [
+        "📄 Whole text",
+        "🧩 By syllables",
+        "👆 By words",
+        "📏 By sentences",
+      ],
+      how: "How to read",
+      prevPg: "Previous page",
+      nextPg: "Next page",
+      stop: "Stop",
+      self: "⏩ By itself",
+      speed: "Speed",
+      slow: "Slower",
+      fast: "Faster",
+      loud: "🔊 Aloud",
+      back: "Back",
+      fwd: "Next",
+      start: "▶ Start",
+      pause: "⏸ Pause",
+      page: (a, b) => `Page ${a} of ${b}`,
+      time: "⏱ Reading time",
+    },
+  };
+  // the end of a sentence (a token ending so), and where a long paragraph may be cut (before the next sentence's start)
+  const LANG = {
+    uk: { end: /[.!?…][»")]*$/, next: /(?<=[.!?…][»")]*)\s+(?=[—«\p{Lu}])/u },
+    en: {
+      end: /[.!?…][»")”’']*$/,
+      next: /(?<=[.!?…][»")”’']*)\s+(?=[—«"“‘'(\p{Lu}\d])/u,
+    },
+    ar: { end: /[.!?…؟][»")”]*$/, next: /(?<=[.!?…؟][»")”]*)\s+(?=\S)/u },
+  };
   // one word on the screen for so long at each speed (ms); a sentence: its words × this × 0.8; a syllable: × 0.6
   const SPEED = [2600, 1900, 1400, 1000, 700];
   // A long text is shown a page at a time, so that one page fits a landscape tablet with the buttons under it.
@@ -29,7 +85,7 @@
   const PAGE = { lines: 16, wideLines: 12, chars: 480 };
   const isWide = (x) =>
     x.poem && (x.pages || [x.paras]).flat(2).some((l) => l.length > 34);
-  function paginate(x) {
+  function paginate(x, lang = "uk") {
     if (x.pages) return x.pages;
     const size = (q) => (x.poem ? q.length : (q.t || q).length);
     let paras = x.paras;
@@ -37,7 +93,7 @@
       paras = paras.flatMap((q) => {
         if (q.length <= PAGE.chars) return [q];
         const out = [""];
-        q.split(/(?<=[.!?…][»")]*)\s+(?=[—«\p{Lu}])/u).forEach((sn) => {
+        q.split(LANG[lang].next).forEach((sn) => {
           const last = out.length - 1;
           if (out[last] && out[last].length + sn.length > PAGE.chars)
             out.push(sn);
@@ -77,7 +133,7 @@
   const VOWELS = "аеєиіїоуюя";
   const PREFIX =
     /^(без|роз|від|під|над|об|перед|понад|через|між)(?=[бвгґджзклмнпрстфхцчшщ])/;
-  function syllables(w) {
+  function sylUk(w) {
     const chars = [...w];
     // where a prefix ends (the index of the letter after it), or -1
     const f = chars.findIndex((ch) => /\p{L}/u.test(ch));
@@ -126,12 +182,149 @@
       chars.slice(k ? c : 0, cuts[k] ?? chars.length).join(""),
     );
   }
+  /* English: the breaks of the hyphenation patterns (shared/hyph-en.js, F. M. Liang), then within each piece the
+     phonics rule: one consonant (or ch sh th ph wh) between two vowels starts the next syllable (a-bout, ba-na-na).
+     A final e after a consonant is silent (make, bounce; not in "the"), and so is the e of -ed (not after t, d) and of -es
+     (not after s, x, z, c, g, ch, sh); y is a vowel except at the start of a word; the u after q is not. */
+  let HYPH = null; // pattern (letters) → its numbers by position
+  function hyphPieces(w) {
+    if (!HYPH) {
+      HYPH = new Map();
+      String(window.HYPH_EN || "")
+        .split(" ")
+        .filter(Boolean)
+        .forEach((p) => {
+          const v = [];
+          let i = 0;
+          for (const ch of p) {
+            if (ch >= "0" && ch <= "9") v[i] = +ch;
+            else i++;
+          }
+          HYPH.set(p.replace(/\d/g, ""), v);
+        });
+    }
+    const s = "." + w + ".";
+    const v = new Array(s.length + 1).fill(0);
+    for (let i = 0; i < s.length; i++)
+      for (let j = i + 1; j <= s.length; j++) {
+        const p = HYPH.get(s.slice(i, j));
+        if (p)
+          p.forEach((x, k) => {
+            if (x > v[i + k]) v[i + k] = x;
+          });
+      }
+    // a break after letter i when its number is odd: not after the first letter's left, not before the last two letters
+    const cuts = [];
+    for (let i = 1; i < w.length - 1; i++) if (v[i + 1] % 2) cuts.push(i);
+    return cuts;
+  }
+  function sylEnWord(w) {
+    const n = w.length;
+    const vow = [...w].map((c, i) =>
+      /[aeiou]/.test(c) ? !(c === "u" && w[i - 1] === "q") : c === "y" && i > 0,
+    );
+    // silent endings
+    const others = (to) => vow.slice(0, to).some(Boolean);
+    if (/[^aeiouy]e$/.test(w) && !/[^aeiouy]le$/.test(w) && others(n - 2))
+      vow[n - 1] = false;
+    if (/[^aeiouytd]ed$/.test(w) && others(n - 2)) vow[n - 2] = false;
+    if (/[^aeiouysxzcgh]es$/.test(w) && !/[cs]hes$/.test(w) && others(n - 2))
+      vow[n - 2] = false;
+    const cuts = new Set(hyphPieces(w));
+    const bounds = [0, ...[...cuts].sort((a, b) => a - b), n];
+    for (let k = 1; k < bounds.length; k++) {
+      // a piece inside the word ending in consonant + e: that e is silent too (some·one, im·me·di·ate·ly, care·ful)
+      const [p0, p1] = [bounds[k - 1], bounds[k]];
+      if (
+        p1 < n &&
+        w[p1 - 1] === "e" &&
+        !vow[p1 - 2] &&
+        vow.slice(p0, p1 - 2).some(Boolean)
+      )
+        vow[p1 - 1] = false;
+      // the vowel groups of the piece: [first, last]
+      const g = [];
+      for (let i = bounds[k - 1]; i < bounds[k]; i++)
+        if (vow[i]) {
+          if (g.length && g[g.length - 1][1] === i - 1) g[g.length - 1][1] = i;
+          else g.push([i, i]);
+        }
+      for (let m = 1; m < g.length; m++) {
+        const a = g[m - 1][1];
+        const b = g[m][0];
+        const mid = w.slice(a + 1, b);
+        if (mid.length === 1 && mid !== "x") cuts.add(a + 1);
+        else if (/^(ch|sh|th|ph|wh)$/.test(mid)) cuts.add(a + 1);
+      }
+    }
+    // every syllable has a vowel (a letter of aeiouy): a piece without one joins the next (the last one: the one before)
+    const at = [...cuts].sort((a, b) => a - b);
+    const has = (a, b) => /[aeiouy]/.test(w.slice(a, b));
+    const keep = at.filter(
+      (c, k) => has(k ? at[k - 1] : 0, c) && has(c, at[k + 1] ?? n),
+    );
+    return [0, ...keep].map((c, k) => w.slice(c, keep[k] ?? n));
+  }
+  function sylEn(w) {
+    // the letters of the word (the marks and quotes around it stay with its first and last syllable); a hyphen cuts too
+    const m = w.match(/^([^a-z]*)([a-z]+(?:-[a-z]+)*)([^a-z]*)$/i);
+    if (!m || !window.HYPH_EN) return [w];
+    const parts = m[2].split("-").flatMap((p, k, all) => {
+      const sy = p.length < 4 ? [p] : sylEnWord(p.toLowerCase());
+      // back to the word's own capitals
+      let i = 0;
+      const out = sy.map((x) => p.slice(i, (i += x.length)));
+      if (k < all.length - 1) out[out.length - 1] += "-";
+      return out;
+    });
+    parts[0] = m[1] + parts[0];
+    parts[parts.length - 1] += m[3];
+    return parts;
+  }
+  /* Arabic, read from the tashkeel: a letter with a short vowel or tanween (ـَ ـُ ـِ ـً ـٌ ـٍ) starts a syllable; a letter with
+     sukun, shadda or no mark (a long vowel ا و ي, ال) stays with the syllable before it (كِ-تَا-بٌ, مَدْ-رَ-سَةٌ, الْ-قَ-مَرُ,
+     الشَّمْ-سُ), and so does the sun letter after ال (وَالصَّ-بَّا-رُ). A shadda letter with its vowel starts a syllable (مُ-عَ-لِّ-مٌ). A word with no tashkeel stays whole. */
+  const AR_LETTER = /[\u0621-\u064A]/;
+  const AR_VOWEL = /[\u064B-\u0650]/;
+  const AR_MARK = /[\u064B-\u065F\u0670]/;
+  function sylAr(w) {
+    const units = []; // a letter (or any other sign) with the marks after it
+    for (const ch of w)
+      if (AR_MARK.test(ch) && units.length) units[units.length - 1] += ch;
+      else units.push(ch);
+    if (!units.some((u) => /[\u064B-\u0652]/.test(u))) return [w];
+    const out = [];
+    units.forEach((u, k) => {
+      const last = out[out.length - 1];
+      // the sun letter after ال (an ل with no mark) stays with it: وَالصَّ·بَّا·رُ, like الشَّمْ·سُ
+      const sun = u.includes("\u0651") && units[k - 1] === "\u0644";
+      if (
+        last != null &&
+        AR_LETTER.test(u[0]) &&
+        AR_VOWEL.test(u) &&
+        !sun &&
+        /[\u064B-\u0652]/.test(last)
+      )
+        out.push(u);
+      else if (last == null) out.push(u);
+      else out[out.length - 1] += u;
+    });
+    return out;
+  }
+  // a text with tashkeel: most of its Arabic letters have a mark after them
+  const arMarked = (text) => {
+    const letters = (text.match(/[\u0621-\u064A]/g) || []).length;
+    const marks = (text.match(/[\u064B-\u0652]/g) || []).length;
+    return letters > 0 && marks / letters > 0.3;
+  };
+  const syllables = (w, lang = "uk") =>
+    lang === "en" ? sylEn(w) : lang === "ar" ? sylAr(w) : sylUk(w);
   // each token knows its sentence (s) and page (p); a paragraph is {lines: [[token indexes]], cont}
-  function tokens(x) {
+  function tokens(x, lang = "uk") {
     const out = [];
     let s = 0;
     let line = 0; // lines of a poem so far: an acrostic (x.acro) marks the first letter of the first x.acro lines (true: all)
-    const pages = paginate(x).map((paras, p) =>
+    const pages = paginate(x, lang).map((paras, p) =>
       paras.map((q) => ({
         cont: !!q.cont,
         lines: (x.poem ? q : [q.t || q]).map((l) => {
@@ -144,12 +337,12 @@
               out.push({
                 w,
                 word: /[\p{L}\d]/u.test(w),
-                sy: syllables(w),
+                sy: syllables(w, lang),
                 s,
                 p,
                 acro: acro && !j,
               });
-              if (/[.!?…][»")]*$/.test(w)) s++;
+              if (LANG[lang].end.test(w)) s++;
               return i;
             });
         }),
@@ -157,14 +350,29 @@
     );
     return { toks: out, pages };
   }
-  // o: {host, text, voice, hud (html above the card), task (html), img (picture url), set (saved settings),
-  //     save(settings), end(time, fb) (read to the end: fills the box under the text)}
+  // o: {host, text, voice, lang ("uk" | "en" | "ar"), ui ("uk" | "en": the buttons), hud (html above the card), task (html),
+  //     img (picture url), set (saved settings), save(settings), end(time, fb) (read to the end: fills the box under the text)}
   // → {stop() (stops the timers), key(e) (← → space; true when used)}
   function open(o) {
     const app = o.host;
     const X = o.text;
     const V = o.voice;
-    const { toks, pages } = tokens(X);
+    const lang = LANG[o.lang] ? o.lang : "uk";
+    const T = UI[o.ui] || UI.uk;
+    const rtl = lang === "ar";
+    // 🧩 only where the syllables can be found: an Arabic text needs its tashkeel
+    const MODES = MODE_KEYS.map((k, i) => ({ k, t: T.modes[i] })).filter(
+      (m) =>
+        m.k !== "syl" ||
+        lang !== "ar" ||
+        arMarked(
+          (X.pages || X.paras)
+            .flat(3)
+            .map((q) => q.t || q)
+            .join(" "),
+        ),
+    );
+    const { toks, pages } = tokens(X, lang);
     const words = toks.map((t, i) => (t.word ? i : -1)).filter((i) => i >= 0);
     const sents = [...new Set(toks.filter((t) => t.word).map((t) => t.s))];
     // the syllables of the words: {t (token), k (its place in the word), n (the word's syllables)}
@@ -173,6 +381,7 @@
     );
     const set = o.set || {};
     let mode = set.mode || "word";
+    if (!MODES.some((m) => m.k === mode)) mode = "word";
     let level = set.level ?? 1;
     let loud = !!set.loud;
     let bySelf = !!set.self; // ⏩ Само: while the stopwatch runs the colour goes on by itself (off: the child moves it, ← → or a tap)
@@ -209,7 +418,16 @@
             toks[i].acro && !k
               ? `<b class="ur-acro">${esc(x[0])}</b>${esc(x.slice(1))}`
               : esc(x);
-          return `<span class="ur-sy${k && /-$/.test(toks[i].sy[k - 1]) ? " h" : ""}" data-t="${i}" data-y="${y0++}">${h}</span>`;
+          // Arabic: after a letter that joins the next one, a ـ keeps the word joined across the cut
+          const j =
+            rtl &&
+            k &&
+            /[\u0626\u0628-\u062D\u0633-\u064A](?=[\u064B-\u0670]*$)/.test(
+              toks[i].sy[k - 1],
+            )
+              ? " j"
+              : "";
+          return `<span class="ur-sy${k && /-$/.test(toks[i].sy[k - 1]) ? " h" : ""}${j}" data-t="${i}" data-y="${y0++}">${h}</span>`;
         })
         .join("");
     // a token's text: the space after it stays inside the span when the next one is in the same sentence and line,
@@ -248,12 +466,14 @@
       )
       .join("");
     const many = pages.length > 1;
+    // back · next buttons: right to left, «next» is on the left
+    const pair = (a, mid, b) => (rtl ? b + mid + a : a + mid + b);
     app.innerHTML = `${o.hud || ""}<section class="card pop ur-card">
     ${o.task ? `<p class="ur-task">${o.task}</p>` : ""}
-    <div class="ur-modes" role="group" aria-label="Як читати">${MODES.map((m) => `<button type="button" data-m="${m.k}" aria-pressed="${mode === m.k}">${m.t}</button>`).join("")}</div>
+    <div class="ur-modes${MODES.length < 4 ? " three" : ""}" role="group" aria-label="${T.how}">${MODES.map((m) => `<button type="button" data-m="${m.k}" aria-pressed="${mode === m.k}">${m.t}</button>`).join("")}</div>
     <div class="ur-body">
       <div class="ur-col">
-        <div class="ur-text" id="txt">
+        <div class="ur-text" id="txt"${lang === "uk" ? "" : ` lang="${lang}"${rtl ? ' dir="rtl"' : ""}`}>
           <h2 class="ur-title">${esc(X.t)}</h2>${X.author ? `<p class="ur-author">${esc(X.author)}</p>` : ""}
           ${textHTML}
         </div>
@@ -261,18 +481,17 @@
       ${o.img ? `<img class="mu-pic ur-pic" src="${esc(o.img)}" alt="">` : `<span class="ur-pic ur-emo" aria-hidden="true">${esc(X.ic || "📖")}</span>`}
     </div>
     <div class="ur-bar">
-      ${many ? `<div class="ur-pnav"><button type="button" class="abtn" id="pgPrev" aria-label="Попередня сторінка">◀</button><span id="pgN"></span><button type="button" class="abtn" id="pgNext" aria-label="Наступна сторінка">▶</button></div>` : ""}
+      ${many ? `<div class="ur-pnav">${pair(`<button type="button" class="abtn" id="pgPrev" aria-label="${T.prevPg}">${rtl ? "▶" : "◀"}</button>`, '<span id="pgN"></span>', `<button type="button" class="abtn" id="pgNext" aria-label="${T.nextPg}">${rtl ? "◀" : "▶"}</button>`)}</div>` : ""}
       <div class="ur-run">
-        <button type="button" class="abtn" id="stopBtn" aria-label="Стоп">⏹</button>
+        <button type="button" class="abtn" id="stopBtn" aria-label="${T.stop}">⏹</button>
         <button type="button" class="btn" id="playBtn"></button>
         <span class="ur-clk" id="clk" role="timer"></span>
       </div>
       <div class="ur-ctl" id="ctl">
-        <button type="button" class="abtn ur-loud" id="selfBtn" aria-pressed="${bySelf}">⏩ Само</button>
-        <span class="ur-speed" role="group" aria-label="Швидкість"><button type="button" class="abtn" id="slowBtn" aria-label="Повільніше">🐢</button><span class="ur-lv" id="lv"></span><button type="button" class="abtn" id="fastBtn" aria-label="Швидше">🐇</button></span>
-        ${V.ok ? `<button type="button" class="abtn ur-loud" id="loudBtn" aria-pressed="${loud}">🔊 Вголос</button>` : ""}
-        <button type="button" class="btn ghost" id="backBtn" aria-label="Назад">←</button>
-        <button type="button" class="btn ghost" id="fwdBtn" aria-label="Далі">→</button>
+        <button type="button" class="abtn ur-loud" id="selfBtn" aria-pressed="${bySelf}">${T.self}</button>
+        <span class="ur-speed" role="group" aria-label="${T.speed}"><button type="button" class="abtn" id="slowBtn" aria-label="${T.slow}">🐢</button><span class="ur-lv" id="lv"></span><button type="button" class="abtn" id="fastBtn" aria-label="${T.fast}">🐇</button></span>
+        ${V.ok ? `<button type="button" class="abtn ur-loud" id="loudBtn" aria-pressed="${loud}">${T.loud}</button>` : ""}
+        ${pair(`<button type="button" class="btn ghost" id="backBtn" aria-label="${T.back}">${rtl ? "→" : "←"}</button>`, "\n        ", `<button type="button" class="btn ghost" id="fwdBtn" aria-label="${T.fwd}">${rtl ? "←" : "→"}</button>`)}
       </div>
     </div>
     <div class="mu-fb" id="fb" aria-live="polite"></div>
@@ -304,7 +523,7 @@
       const y = syls[p];
       await V.say(
         unitText(p)
-          .replace(/[^\p{L}'’ʼ]/gu, "")
+          .replace(/[^\p{L}\p{M}'’ʼ]/gu, "")
           .toLowerCase(),
       );
       if (y.n > 1 && y.k === y.n - 1 && n === said)
@@ -317,7 +536,7 @@
       app.querySelector(".ur-card").classList.toggle("follow", mode !== "all");
       document.getElementById("lv").textContent =
         "●".repeat(level + 1) + "○".repeat(SPEED.length - level - 1);
-      playBtn.textContent = playing ? "⏸ Пауза" : "▶ Старт";
+      playBtn.textContent = playing ? T.pause : T.start;
       document.getElementById("stopBtn").disabled = !playing && !took;
       document.getElementById("clk").textContent = `⏱ ${mmss(elapsed())}`;
       app
@@ -333,8 +552,10 @@
       if (cur) page = toks[+cur[0].dataset.t].p;
       pageEls.forEach((el) => (el.hidden = +el.dataset.p !== page));
       if (many) {
-        document.getElementById("pgN").textContent =
-          `Сторінка ${page + 1} з ${pages.length}`;
+        document.getElementById("pgN").textContent = T.page(
+          page + 1,
+          pages.length,
+        );
         document.getElementById("pgPrev").disabled = page === 0;
         document.getElementById("pgNext").disabled = page === pages.length - 1;
       }
@@ -360,7 +581,7 @@
       const t = took;
       took = 0;
       paint();
-      return t >= 1000 ? `⏱ Час читання: ${mmss(t)}` : "";
+      return t >= 1000 ? `${T.time}: ${mmss(t)}` : "";
     }
     function end() {
       o.end(stopClock(), fb);
@@ -531,10 +752,12 @@
     const key = (e) => {
       if (e.key === " ") playBtn.click();
       else if (mode === "all") return false;
-      else if (e.key === "ArrowRight")
-        document.getElementById("fwdBtn").click();
-      else if (e.key === "ArrowLeft")
-        document.getElementById("backBtn").click();
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft")
+        document
+          .getElementById(
+            (e.key === "ArrowLeft") === rtl ? "fwdBtn" : "backBtn",
+          )
+          .click();
       else return false;
       return true;
     };

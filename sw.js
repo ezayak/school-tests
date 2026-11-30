@@ -2,7 +2,7 @@
 // Every game listed in games.js is downloaded automatically, so adding a game
 // only needs games.js to change. Shared styles/scripts live in shared/ and are listed in CORE.
 // Bump VERSION if you want to force a full refresh.
-const VERSION = "v296";
+const VERSION = "v297";
 const CACHE = "study-games-" + VERSION;
 const CORE = [
   "./",
@@ -45,6 +45,7 @@ const CORE = [
   "./shared/reading.js",
   "./shared/text-reader.css",
   "./shared/text-reader.js",
+  "./shared/hyph-en.js",
   "./shared/ukr-lesson.css",
   "./shared/ukr-lesson.js",
   "./shared/speed-reading.css",

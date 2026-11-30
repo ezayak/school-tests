@@ -216,6 +216,31 @@
   box-shadow: inset 0 -3px 0 var(--accent);
 }
 
+/* an Arabic text without tashkeel: no 🧩, three buttons */
+.ur-modes.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* Arabic: right to left, a bigger Naskh, room for the tashkeel */
+.ur-text[lang="ar"] {
+  font-family:
+    "Noto Naskh Arabic", "Geeza Pro", "Arabic Typesetting", "Times New Roman",
+    serif;
+  font-size: 1.9rem;
+  line-height: 2;
+}
+.ur-text[lang="ar"] .ur-title {
+  font-family: inherit;
+}
+/* Arabic syllables: no dot (it would cut the letters apart); a ـ after a letter that joins the next one, a small gap after one that does not */
+.ur-text.syl[lang="ar"] .ur-sy + .ur-sy:not(.h)::before {
+  content: "";
+  padding: 0 0.12em;
+}
+.ur-text.syl[lang="ar"] .ur-sy.j::before {
+  content: "ـ";
+  padding: 0;
+}
+
 @media (max-width: 760px) {
   .ur-body {
     grid-template-columns: minmax(0, 1fr);
