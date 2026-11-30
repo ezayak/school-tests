@@ -1,6 +1,6 @@
 // How Vera Helped (Wonders Genre Passages, Grade 4 Unit 3 Weeks 1 and 2, realistic fiction). Classwork Booklet Term 2, pages 28–30. Engine: shared/story.js.
 // The booklet has no Talk About It page for this week: the question is not the book's Essential Question (UNVERIFIED.md).
-// No answer key: the open answers are unverified (UNVERIFIED.md).
+// Questions 5–7: answers from the school's model answer of 27 Nov (Genre Passages O3).
 window.STORY = {
   key: "en4-vera",
   title: "How Vera Helped",
@@ -279,7 +279,7 @@ window.STORY = {
         ],
       },
       q: "Reread the second paragraph. How do you think Brad feels about Vera asking for leftover food? Give a detail.",
-      a: "Brad is annoyed. He thinks, “Not again,” when Vera asks for his juice box, and later he rolls his eyes and says, “She’s so weird.”",
+      a: "Brad probably feels annoyed, because he thought “Not again” and he said, “Um, I guess not.”",
     },
     {
       tag: "Text evidence",
@@ -293,7 +293,7 @@ window.STORY = {
         ],
       },
       q: "Which details from the story are part of a flashback?",
-      a: "The flashback tells about September: Vera had been collecting food since the beginning of the school year. The first time she asked Brad, he was deciding whether to eat his extra apple, and he was so surprised that he just handed it to her.",
+      a: "The first time Vera asked Brad for his leftover food was back in September. Brad had been in the middle of deciding whether to eat his extra apple when Vera asked him if she could have it.",
     },
     {
       tag: "Text evidence",
@@ -308,7 +308,7 @@ window.STORY = {
         ],
       },
       q: "How does Brad’s perspective on Vera change by the end of the story?",
-      a: "At first Brad thinks Vera is weird and maybe eats all the food. At the end he learns that she brings the food to older neighbors who cannot easily leave their homes. He thinks it is a great idea and asks how he can help.",
+      a: "At first, Brad thinks that Vera is weird for collecting leftover food. When he finds out she takes food to people who need help, he thinks she has a great idea and wants to help.",
     },
   ],
 };

@@ -1,5 +1,5 @@
 // The Magic of Rain (a lyric poem). Homework Booklet Term 2, pages 14–15, Unit 2 Week 5, poetry. Engine: shared/story.js.
-// One page per stanza (poem: true keeps the lines). No answer key: the answers are unverified (UNVERIFIED.md).
+// One page per stanza (poem: true keeps the lines). Questions 1–4: answers from the school's model answer of 27 Nov (Comprehension – Poetry).
 window.STORY = {
   key: "en4-magic-rain",
   title: "The Magic of Rain",

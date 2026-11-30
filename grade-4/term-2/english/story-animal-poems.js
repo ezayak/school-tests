@@ -1,7 +1,8 @@
 // Animal poems: "Dog", "The Eagle", "Chimpanzee", "Rat" (Wonders Reading/Writing Companion, Grade 4 Unit 2 Text Set 3, Shared Read). Engine: shared/story.js.
 // Book: english-book-1.pdf, pages 174–175 (Build Knowledge, Build Vocabulary) and 178–181 (the poems and Find Text Evidence). Homework Booklet Term 2, page 9 (writing frame).
 // One page per poem or stanza (poem: true keeps the lines). Homework p. 9 typo fixed: "The writers tells" → "The writer tells".
-// No answer key: the answers are unverified (UNVERIFIED.md).
+// Book pages 184–187 (Comprehension skills: Rhyme and Structure, Lyric Poetry and Haiku, Character Perspective): three Your Turn questions.
+// Answers from the school's model answers of 27 Nov (Shared Read pp. 178–181, Comprehension Skills pp. 184–187); the rest are unverified (UNVERIFIED.md).
 window.STORY = {
   key: "en4-animal-poems",
   title: "Animal Poems",
@@ -154,7 +155,7 @@ window.STORY = {
     },
   ],
   questions: [
-    // the book's Find Text Evidence (pages 178–181); unverified
+    // the book's Find Text Evidence (pages 178–181); model answer of 27 Nov
     {
       tag: "Character perspective",
       type: "open",
@@ -188,7 +189,7 @@ window.STORY = {
       type: "open",
       img: "img/animal-poems/chimp.jpg",
       q: "“Chimpanzee”: Which words rhyme in the first two stanzas? What do you notice about where the rhyming words are?",
-      a: "leap and heap; bare and there. The rhyming words are at the end of the second and the fourth line of each stanza.",
+      a: "leap and heap; bare and there. The rhyming words are at the end of the second and the fourth line of each stanza. They end the sentences.",
     },
     {
       tag: "Rhyme and structure",
@@ -258,6 +259,28 @@ window.STORY = {
       },
       q: "What animal would you write a poem about? What details about the animal would you focus on?",
       a: "I would write about a turtle. I would focus on its hard shell, how slowly it walks, and how it hides its head when it is scared.",
+    },
+    // the book's Comprehension skills, Your Turn (pages 184–187); model answer of 27 Nov
+    {
+      tag: "Rhyme and structure",
+      type: "open",
+      img: "img/animal-poems/eagle.jpg",
+      q: "Book p. 184: Reread the second stanza of “The Eagle.” What words rhyme? What idea do you think the speaker is trying to communicate?",
+      a: "The words that rhyme are “crawls”, “walls” and “falls”. “Falls” and “crawls” rhyme, so our attention is drawn to those images. The speaker is comparing the action of the eagle to the sea. The sea “crawls”: it is slow. But the eagle, “like a thunderbolt”, falls. The eagle is shown here as more powerful than the sea.",
+    },
+    {
+      tag: "Lyric poetry and haiku",
+      type: "open",
+      img: "img/animal-poems/dog.jpg",
+      q: "Book p. 185: Reread the poem “Dog.” Identify the form of the poem and give evidence. Then tell what is being described.",
+      a: "The poem is a haiku because it has the 5-7-5 syllable structure. It describes the actions of the speaker’s dog and how the speaker sees the dog. The speaker compares the dog to a boomerang because the dog always returns to the speaker’s arms.",
+    },
+    {
+      tag: "Character perspective",
+      type: "open",
+      img: "img/animal-poems/chimp.jpg",
+      q: "Book pp. 186–187: Reread the rest of “Chimpanzee.” List important details. Use the details to figure out the chimpanzee’s perspective.",
+      a: "Details: “I use my teeth to rip off leaves.” “Then find the hole the bugs come out and patiently wait there.” “I pick them off one by one and crunch them like potato chips!” Perspective: the chimpanzee is confident about finding and getting food for itself.",
     },
     {
       tag: "Build vocabulary",

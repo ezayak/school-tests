@@ -1,5 +1,5 @@
 // The Nautilus (Wonders Genre Passages, Grade 4 Unit 2 Week 5, lyric poem). Classwork Booklet Term 2, page 12. Engine: shared/story.js.
-// One page per stanza (poem: true keeps the lines). No answer key: the open answers are unverified (UNVERIFIED.md).
+// One page per stanza (poem: true keeps the lines). Answers from the school's model answer of 27 Nov (Genre Passages O3).
 window.STORY = {
   key: "en4-nautilus",
   title: "The Nautilus",
@@ -159,7 +159,7 @@ window.STORY = {
         ],
       },
       q: "What makes this poem a lyric poem?",
-      a: "The speaker shares thoughts and feelings about the nautilus (“The oddest always seemed to me”), and the poem has rhyme and rhythm, like a song.",
+      a: "The poet uses meter and rhyme to describe how the poet feels about the nautilus (“The oddest always seemed to me”).",
     },
     {
       tag: "Text evidence",
@@ -172,7 +172,7 @@ window.STORY = {
         ],
       },
       q: "What rhyme scheme is used in this poem?",
-      a: "ABAB: every other line rhymes. Sea rhymes with me, octopus with nautilus, shell with well, and trip with ship.",
+      a: "The rhyme scheme is ABAB and CDCD. Stanza 1: sea – me (A), octopus – nautilus (B). Stanza 2: shell – well (C), trip – ship (D).",
     },
     {
       tag: "Text evidence",
@@ -186,7 +186,7 @@ window.STORY = {
         ],
       },
       q: "What words show you how the speaker feels about the nautilus?",
-      a: "“Strangest”, “oddest”, “baffling” and “puzzling”. They show that the speaker thinks the nautilus is very strange and wonders about it.",
+      a: "Words such as “oddest”, “baffling” and “puzzling” show that the speaker thinks the nautilus doesn’t make sense.",
     },
   ],
 };

@@ -1,5 +1,5 @@
 // The Beauty of Nature (a haiku). Homework Booklet Term 2, page 13, Unit 2 Week 5, poetry. Engine: shared/story.js.
-// The booklet's questions 1–2 are multiple choice; no answer key: the answers are unverified (UNVERIFIED.md).
+// The booklet's questions 1–2 are multiple choice; answers from the school's model answer of 27 Nov (Comprehension – Poetry).
 window.STORY = {
   key: "en4-beauty-nature",
   title: "The Beauty of Nature",
@@ -113,7 +113,7 @@ window.STORY = {
         ],
       },
       q: "What season is the Haiku describing?",
-      a: "Autumn. The poem says “Autumn’s song begins”, and the golden leaves are falling.",
+      a: "Autumn (fall). The poem says “Autumn’s song begins”, and the golden leaves are falling.",
     },
     {
       tag: "Haiku 5 · 7 · 5",

@@ -1,6 +1,6 @@
 // Deer (Wonders Genre Passages, Grade 4 Unit 2 Week 5, poetry). Classwork Booklet Term 2, pages 10–11. Engine: shared/story.js.
 // One page per stanza (poem: true keeps the lines). The book breaks two long lines for the picture: here they are one line each.
-// No answer key: the open answers are unverified (UNVERIFIED.md).
+// Questions 7–9: answers from the school's model answer of 27 Nov (Genre Passages O2). Questions 10–12 (the E sheet): unverified (UNVERIFIED.md).
 window.STORY = {
   key: "en4-deer",
   title: "Deer",
@@ -273,7 +273,7 @@ window.STORY = {
       type: "open",
       img: "img/deer/deer.jpg",
       q: "How does the author use simile and metaphor to help the deer come alive?",
-      a: "The similes “like a photo of a family”, “as quick as spears” and “calm as ponds” show how the deer look and move. The metaphor “six white arrows” makes us see their white tails pointing up. So we can picture the deer, as if they were alive in front of us.",
+      a: "In the third stanza, the author compares the deer’s movement to spears (“as quick as spears”) to show how fast they are. In the fifth stanza, the deer are compared to still ponds (“calm as ponds”) to show how calm they can be.",
     },
     {
       tag: "Text evidence",
@@ -287,7 +287,7 @@ window.STORY = {
         ],
       },
       q: "In stanzas two and three, how does the rhyme affect the rhythm of the poem?",
-      a: "Every line ends with a rhyme (high, sky, goodbye; disappear, spears, here). The rhymes give the poem a quick, steady beat, so it moves fast, like the deer running away.",
+      a: "The stanzas are about how fast the deer move. The rhyme (high, sky, goodbye; disappear, spears, here) makes the rhythm speed up.",
     },
     {
       tag: "Text evidence",
@@ -301,7 +301,7 @@ window.STORY = {
         ],
       },
       q: "How does the last line of the poem show you what the speaker wonders about the deer?",
-      a: "The last line is a question: “where do they go when it gets light?” It shows that the speaker wonders where the deer hide in the daytime.",
+      a: "The speaker wonders where the deer go in the daytime, because they are only seen at night and seem to have a secret place. They are mysterious to the speaker.",
     },
     // the easier (E) question sheet, teacher's file of 7 Nov (E2); unverified
     {
