@@ -1,0 +1,256 @@
+/* The text reader (shared/text-reader.js): Optima Українська мова · Українська література (📖 Текст).
+   Loads after shared/theme.css, shared/lesson.css and shared/math-uk.css (.card, .hud, .fb, .mu-pic). */
+.ur-card {
+  gap: 12px;
+}
+.ur-task {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.ur-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.ur-modes button {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px 6px;
+  cursor: pointer;
+}
+.ur-modes button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.ur-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.ur-ctl[hidden] {
+  display: none;
+}
+/* ⏹ ▶ ⏱: the stopwatch, in every mode */
+.ur-run {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.ur-run #playBtn {
+  min-width: 7.5em;
+}
+.ur-clk {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 4.2em;
+}
+.ur-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ur-lv {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.ur-loud[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.ur-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 14px 22px;
+  align-items: start;
+}
+.ur-body.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* under the text, the whole width: the pages on the left; on the right (the child's hand) the stopwatch, the speed and ← → */
+.ur-col {
+  min-width: 0;
+}
+.ur-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  /* a text taller than the screen (a phone): the buttons stay at the bottom edge */
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--card);
+  padding: 8px 0;
+}
+.ur-pnav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.ur-pic {
+  position: sticky;
+  top: 12px;
+}
+/* a text without a picture in the book: its emoji, big */
+.ur-emo {
+  display: block;
+  text-align: center;
+  font-family: var(--emoji);
+  font-size: 7rem;
+  line-height: 1.2;
+}
+.ur-text {
+  font-size: 1.45rem;
+  line-height: 1.6;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 10px 18px 14px;
+}
+.ur-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin: 0;
+  text-align: center;
+}
+.ur-author {
+  margin: 0 0 6px;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.ur-para {
+  text-indent: 1.4em;
+  margin: 0 0 6px;
+}
+.ur-para.cont {
+  text-indent: 0;
+}
+.ur-stanza {
+  margin: 0 0 12px;
+}
+.poem .ur-line {
+  display: block;
+}
+/* a poem's stanzas in two columns when there is room: down the left one, then the right one, as in the book */
+.ur-page.poem {
+  columns: 2 13em;
+  column-gap: 24px;
+}
+.ur-page.poem.wide {
+  columns: 1;
+  font-size: 0.9em; /* long lines: a little smaller, so 12 lines fit a tablet */
+  line-height: 1.5;
+}
+/* an acrostic: the first letters of the lines, as the book prints them */
+.ur-acro {
+  color: var(--accent);
+  font-weight: 800;
+}
+.ur-page[hidden] {
+  display: none;
+}
+.ur-stanza {
+  break-inside: avoid;
+}
+/* a long block of lines (more than 8) may go on in the next column */
+.ur-stanza.long {
+  break-inside: auto;
+}
+.ur-t {
+  border-radius: 6px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+/* a word is not cut at its hyphen («дзінь-дзілінь»); the space after it still breaks the line */
+.ur-nb {
+  white-space: nowrap;
+}
+.follow .ur-t.wd {
+  cursor: pointer;
+}
+.follow .ur-t.past {
+  color: var(--muted);
+  opacity: 0.45; /* read: faint, so the eye goes on to the next one */
+}
+.ur-t.on,
+.ur-sy.on {
+  background: var(--hl);
+  color: #1b2440;
+  box-shadow: 0 0 0 3px var(--hl);
+}
+/* «По складах»: more room between the words, a soft dot between the syllables (none after a hyphen), the word on show underlined */
+.ur-text.syl {
+  word-spacing: 0.4em;
+}
+.ur-text.syl .ur-sy + .ur-sy:not(.h)::before {
+  content: "·";
+  color: var(--muted);
+  padding: 0 0.08em;
+}
+.ur-sy {
+  border-radius: 6px;
+}
+.follow .ur-sy.past {
+  color: var(--muted);
+  opacity: 0.45; /* read: faint, so the eye goes on to the next one */
+}
+/* the word only, not the space after it (that is inside .ur-t, outside .ur-nb) */
+.ur-t.cur > .ur-nb {
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+@media (max-width: 760px) {
+  .ur-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ur-pic {
+    position: static;
+    max-height: 180px;
+    order: -1;
+  }
+  /* following the words on a phone: the text gets the room */
+  .ur-card.follow .ur-pic {
+    display: none;
+  }
+  .ur-text {
+    font-size: 1.3rem;
+  }
+}
+@media (max-width: 480px) {
+  .ur-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ur-modes button {
+    font-size: 0.95rem;
+  }
+  .ur-ctl {
+    gap: 6px;
+  }
+  .ur-ctl,
+  .ur-run {
+    margin-left: auto;
+  }
+  .ur-ctl .btn,
+  .ur-ctl .abtn,
+  .ur-run .btn {
+    padding: 6px 10px;
+    font-size: 0.95rem;
+  }
+}

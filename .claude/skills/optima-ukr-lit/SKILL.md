@@ -95,7 +95,7 @@ Check: the whole text is there in reading order (two columns on a tablet), each 
 - One commit per lesson (the lesson's files, `lessons.js`, `games.js`); `VERSION` bump in `sw.js` once, in the last commit.
 - Show the user: the text, the questions and their answers (the oral ones with the model answer), what was left out.
 
-## The reader (shared/ukr-lesson.js)
+## The reader (shared/text-reader.js, called by shared/ukr-lesson.js)
 
 📄 Увесь текст · 🧩 По складах · 👆 По словах · 📏 По реченнях. In the three last modes: ← → by hand (or a tap on the text; the stopwatch runs on), with ⏩ Само (off at first) ▶ also goes on by itself
 (🐢 … 🐇: 2.6 s … 0.7 s a word, longer words longer, a syllable × 0.6, a sentence = its words × 0.8), 🔊 Вголос reads each syllable / word / sentence (a syllable, then the word after its last one; ▶ then waits for the voice), a tap on a word starts there,

@@ -142,6 +142,10 @@ else {
     "shared/math-uk.css",
     'translate="no"',
     `data-subject="${L.subject}"`,
+    // the reader of the texts
+    ...((L.texts || []).length
+      ? ["shared/text-reader.js", "shared/text-reader.css"]
+      : []),
   ])
     if (!h.includes(s)) err(`${html}: no ${s}`);
   if (!h.includes(`<title>${L.title} · ${L.subject}</title>`))
