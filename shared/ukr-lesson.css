@@ -205,7 +205,10 @@
   color: #1b2440;
   box-shadow: 0 0 0 3px var(--hl);
 }
-/* «По складах»: a soft dot between the syllables (none after a hyphen), the word on show underlined */
+/* «По складах»: more room between the words, a soft dot between the syllables (none after a hyphen), the word on show underlined */
+.ur-text.syl {
+  word-spacing: 0.4em;
+}
 .ur-text.syl .ur-sy + .ur-sy:not(.h)::before {
   content: "·";
   color: var(--muted);
@@ -217,7 +220,8 @@
 .follow .ur-sy.past {
   color: var(--muted);
 }
-.ur-t.cur {
+/* the word only, not the space after it (that is inside .ur-t, outside .ur-nb) */
+.ur-t.cur > .ur-nb {
   box-shadow: inset 0 -3px 0 var(--accent);
 }
 
