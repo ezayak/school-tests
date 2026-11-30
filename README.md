@@ -825,7 +825,8 @@ A lesson page has three tabs, like the Arabic lessons (the last tab used is reme
   `bword` (letters, from `build`), `bsent` (word cards or letters, from `sentences`), `ilelle` (Il ou Elle ?),
   or `game` with its own `t`, `en` and `items` (e.g. Un ou une ?)
 - **Dictée** (only when the lesson has `dictee`) – spelling lists: `dictee: [{k, t, en, img, from, words: [{fr, img|emoji}], sentences: [{fr, img|emoji}]}]`.
-  A list shows its words and sentences (tap to hear) and four games: build the words / the sentences from letters, or hear them and type them.
+  A list opens a menu like the English dictation: Apprends (picture cards, one at a time), Relie (words ↔ pictures, rounds of ≤5, never two words with the same picture in a round),
+  Écoute et écris (hear and type) and Construis (build from letters); the last two ask Les mots / Les phrases / Les deux. ← in its games comes back to this menu.
   Typing (`{type:"spell", fr}`): letters and accents must be right, capitals, ’ / ' and the end mark don’t count; buttons for é è ê à â ç ’;
   a wrong first try marks the wrong letters in red, the second shows the right spelling. The typing box and the red / green letters are in `shared/theme.css`.
 - **Exercices** – the school sheets: `exercises: [{k, t, en, img, from, items, keep?}]` (`keep: true` keeps the order)

@@ -200,7 +200,29 @@
               log(`${sub}: ${typeof r === "number" ? r + " steps" : r}`);
             } else {
               rec(d, sub);
-              log(`${sub}: open`);
+              // Dictée: Les mots / Les phrases / Les deux, each played to its score screen
+              const kinds = qa(d, "[data-dk]").map((k) => k.dataset.dk);
+              const cnt2 = q(d, ".count");
+              if (cnt2) {
+                const total = +cnt2.textContent.split("/")[1];
+                for (let k = 1; k < total; k++) {
+                  q(d, "#nextBtn").click();
+                  await wait(70);
+                  rec(d, `${sub} · card ${k + 1}`);
+                }
+                log(`${sub}: ${total} cards`);
+              } else log(`${sub}: open`);
+              for (const kind of kinds) {
+                ({ d } = await open(tab, j));
+                qa(d, subSel)[s].click();
+                await wait(120);
+                q(d, `[data-dk="${kind}"]`).click();
+                await wait(120);
+                const r = await play(d, `${sub} → ${kind}`);
+                log(
+                  `${sub} → ${kind}: ${typeof r === "number" ? r + " steps" : r}`,
+                );
+              }
             }
           }
         }

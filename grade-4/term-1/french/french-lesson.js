@@ -285,6 +285,8 @@
       .querySelectorAll("[data-step]")
       .forEach((b) => (b.onclick = () => sayWords(wordsEl || root)));
   }
+  // where ← and the score screen go back to: null = the lesson home, a function while in a Dictée
+  let back = null;
   const titleBar = (t, sub) =>
     `<div class="hud"><button type="button" class="abtn" id="homeBtn" aria-label="Back to the lesson">←</button><span class="qnum">${esc(t)}</span>${sub || ""}</div>`;
   function bindHome() {
@@ -292,7 +294,7 @@
     if (h)
       h.onclick = () => {
         hush();
-        home();
+        (back || home)();
       };
   }
   const top0 = () => window.scrollTo({ top: 0 });
@@ -344,6 +346,7 @@
   if (!TABS.some((t) => t.k === tab)) tab = TABS[0].k;
   function home() {
     hush();
+    back = null;
     hl = "";
     const sub = trLang === "uk" ? L.uk : trLang === "ar" ? L.ar : L.en;
     const tiles =
@@ -778,69 +781,189 @@
     return t.replace(/^(This is |Це |هذا )/, "").replace(/[.]$/, "");
   }
 
-  /* ================= DICTÉE: a spelling list ================= */
+  /* ================= DICTÉE: a spelling list, played like the English dictation ================= */
   // D = one of L.dictee: {k, t, en, img, from, words: [{fr, img|emoji}], sentences: [{fr, img|emoji}]}
+  // Its menu: Apprends (picture cards) · Relie (words and pictures) · Écoute et écris · Construis;
+  // the last two ask Les mots / Les phrases / Les deux when the list has both. ← in a game comes back here.
+  const DMODES = [
+    ["learn", "📖", "Apprends", "Picture cards: see and hear each word"],
+    ["match", "🔗", "Relie", "Match the words to their pictures"],
+    [
+      "spell",
+      "🎧",
+      "Écoute et écris",
+      "Hear the words or sentences, then type them",
+    ],
+    [
+      "letters",
+      "🔤",
+      "Construis",
+      "Put the letters in order: words or whole sentences",
+    ],
+  ];
   function dicteeView(D) {
     hush();
-    const all = D.words.concat(D.sentences);
-    const modes = [
-      [
-        "lw",
-        "🔤",
-        "Construis les mots",
-        "Build each word from its letters",
-        "letters",
-        D.words,
-      ],
-      [
-        "sw",
-        "🎧",
-        "Écris les mots",
-        "Hear the word, write it",
-        "spell",
-        D.words,
-      ],
-      [
-        "ls",
-        "🔤",
-        "Construis les phrases",
-        "Build each word of the sentence",
-        "letters",
-        D.sentences,
-      ],
-      [
-        "ss",
-        "🎧",
-        "Écris les phrases",
-        "Hear the sentence, write it",
-        "spell",
-        D.sentences,
-      ],
-    ].filter((m) => m[5].length);
-    app.innerHTML = `${titleBar(D.t)}<section class="card pop">
+    back = null;
+    const modes = DMODES.filter((m) => m[0] !== "match" || D.words.length > 1);
+    const count = [
+      D.words.length ? `${D.words.length} mots` : "",
+      D.sentences.length ? `${D.sentences.length} phrases` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    app.innerHTML = `${titleBar("Dictée")}<section class="card pop">
+    <span class="eyebrow">${esc(D.from)}</span>
+    <h1 class="les-title">${esc(D.t)}</h1><div class="les-sub">${esc(D.en)}</div>
+    <p class="howto">${count}. Choisis un jeu. <span class="muted">Pick a mode.</span></p>
     <div class="modes two">${modes.map((m, i) => `<button type="button" class="mode" id="dm-${m[0]}" data-dm="${i}"><span class="mi-ic">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`).join("")}</div>
-    <span class="qtype">📋 La liste <small class="muted">${esc(D.from)}</small></span>
-    <div class="lines tight">${all.map((x, i) => `<div class="line">${pic(x, "pic face")}<div class="said">${wordsHTML(x.fr, "big")}${trHTML(x.fr)}</div><button type="button" class="abtn sm" data-h="${i}" aria-label="Listen">🔊</button></div>`).join("")}</div>
+  </section>`;
+    bindHome();
+    app.querySelectorAll("[data-dm]").forEach((b) => {
+      const k = modes[+b.dataset.dm][0];
+      b.onclick = () =>
+        k === "learn"
+          ? dicteeCards(D, 0, "all")
+          : k === "match"
+            ? dicteeMatch(D)
+            : D.words.length && D.sentences.length
+              ? dicteeKind(D, k)
+              : dicteeRun(D, k, D.words.length ? "words" : "sentences");
+    });
+  }
+  const dName = (k) => DMODES.find((m) => m[0] === k)[2];
+  // Écoute et écris / Construis: the words, the sentences or both
+  function dicteeKind(D, k) {
+    hush();
+    back = () => dicteeView(D);
+    const opts = [
+      ["words", "🔤", "Les mots", `${D.words.length} words`],
+      ["sentences", "📝", "Les phrases", `${D.sentences.length} sentences`],
+      [
+        "both",
+        "⭐",
+        "Les deux",
+        `${D.words.length + D.sentences.length} in total`,
+      ],
+    ];
+    app.innerHTML = `${titleBar(dName(k))}<section class="card pop">
+    <p class="howto">Qu’est-ce que tu veux pratiquer ? <span class="muted">What do you want to practise?</span></p>
+    <div class="modes">${opts.map(([v, ic, t, d]) => `<button type="button" class="mode" id="dk-${v}" data-dk="${v}"><span class="mi-ic">${ic}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div>
+  </section>`;
+    bindHome();
+    app
+      .querySelectorAll("[data-dk]")
+      .forEach((b) => (b.onclick = () => dicteeRun(D, k, b.dataset.dk)));
+  }
+  function dicteeRun(D, k, kind) {
+    const list =
+      kind === "words"
+        ? shuf(D.words)
+        : kind === "sentences"
+          ? shuf(D.sentences)
+          : shuf(D.words).concat(shuf(D.sentences));
+    back = () => dicteeView(D);
+    run(
+      dName(k),
+      list.map((x) => ({ type: k, fr: x.fr, img: x.img, emoji: x.emoji })),
+      D.from,
+    );
+  }
+  // Relie: rounds of at most 5 words, as even as possible; two words with the same picture never in one round
+  function dicteeMatch(D) {
+    const W = shuf(D.words);
+    const key = (x) => x.img || x.emoji;
+    const size = Math.ceil(W.length / Math.ceil(W.length / 5));
+    const rounds = Array.from({ length: Math.ceil(W.length / size) }, () => []);
+    W.forEach((x) => {
+      const r = rounds
+        .filter((r) => r.length < size && !r.some((y) => key(y) === key(x)))
+        .sort((a, b) => a.length - b.length)[0];
+      if (r) r.push(x);
+      else rounds.push([x]);
+    });
+    back = () => dicteeView(D);
+    run(
+      dName("match"),
+      rounds.map((r) => ({
+        type: "match",
+        pairs: r.map((x) => ({ img: x.img, emoji: x.emoji, fr: x.fr })),
+      })),
+      D.from,
+    );
+  }
+  // Apprends: one picture card at a time (Tous / Les mots / Les phrases), like the lesson's word cards
+  function dicteeCards(D, i, set) {
+    hush();
+    back = () => dicteeView(D);
+    const both = D.words.length && D.sentences.length;
+    const list =
+      set === "words"
+        ? D.words
+        : set === "sentences"
+          ? D.sentences
+          : D.words.concat(D.sentences);
+    const n = list.length;
+    i = (i + n) % n;
+    const it = list[i];
+    const word = `<div class="fc-word">${wordsHTML(it.fr)}</div>${trHTML(it.fr, it)}`;
+    app.innerHTML = `${titleBar(dName("learn"), `<span class="count">${i + 1} / ${n}</span>`)}<section class="card pop fc">
+    ${split(
+      pic(it, "pic card"),
+      `<div class="opts-row center">
+      ${
+        both
+          ? `<div class="seg" role="group" aria-label="Cards">${[
+              ["all", "Tous"],
+              ["words", "Les mots"],
+              ["sentences", "Les phrases"],
+            ]
+              .map(
+                ([k, t]) =>
+                  `<button type="button" data-set="${k}" aria-pressed="${set === k}">${t}</button>`,
+              )
+              .join("")}</div>`
+          : ""
+      }
+      <div class="seg" role="group" aria-label="Show the word"><button type="button" data-sw="1" aria-pressed="${showWord}">🖼️ + Aa</button><button type="button" data-sw="0" aria-pressed="${!showWord}">🖼️ only</button></div>
+    </div>
+    <div id="wbox">${showWord ? word : `<button type="button" class="fc-hidden" id="reveal">👁️ Montre le mot</button>`}</div>
+    <div class="audio"><button type="button" class="abtn big" id="s1">🔊 <span>Écoute</span></button><button type="button" class="abtn" id="s2">🐢 <span>Lentement</span></button></div>
+    <div class="nav"><button type="button" class="btn ghost" id="prevBtn">←</button><button type="button" class="btn" id="nextBtn">→</button></div>`,
+    )}
   </section>`;
     bindHome();
     bindWords();
     app
-      .querySelectorAll("[data-h]")
-      .forEach((b) => (b.onclick = () => say(all[+b.dataset.h].fr, true)));
-    app.querySelectorAll("[data-dm]").forEach((b) => {
-      const m = modes[+b.dataset.dm];
-      b.onclick = () =>
-        run(
-          m[2],
-          shuf(m[5]).map((x) => ({
-            type: m[4],
-            fr: x.fr,
-            img: x.img,
-            emoji: x.emoji,
-          })),
-          D.from,
-        );
-    });
+      .querySelectorAll("[data-set]")
+      .forEach((b) => (b.onclick = () => dicteeCards(D, 0, b.dataset.set)));
+    app.querySelectorAll("[data-sw]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          showWord = b.dataset.sw === "1";
+          store.set("fr-show", showWord ? "1" : "0");
+          dicteeCards(D, i, set);
+        }),
+    );
+    const rv = document.getElementById("reveal");
+    if (rv)
+      rv.onclick = () => {
+        document.getElementById("wbox").innerHTML = word;
+        bindWords();
+        say(it.fr);
+      };
+    document.getElementById("s1").onclick = () => {
+      hush();
+      say(it.fr, false);
+    };
+    document.getElementById("s2").onclick = () => {
+      hush();
+      say(it.fr, true);
+    };
+    document.getElementById("prevBtn").onclick = () =>
+      dicteeCards(D, i - 1, set);
+    document.getElementById("nextBtn").onclick = () =>
+      dicteeCards(D, i + 1, set);
+    autoSay(it.fr);
   }
 
   /* ================= PLAY: game builders ================= */
@@ -1781,7 +1904,7 @@
     <div class="big-score">${S.score}<small> / ${S.max}</small></div>
     <div class="stars">${[0, 1, 2].map((i) => star(i < st)).join("")}</div>
     <h2>${msg}</h2>
-    <div class="row"><button class="btn big" id="againBtn" type="button">↺ Encore</button><button class="btn ghost" id="menuBtn" type="button">← Leçon</button></div>
+    <div class="row"><button class="btn big" id="againBtn" type="button">↺ Encore</button><button class="btn ghost" id="menuBtn" type="button">${back ? "← Dictée" : "← Leçon"}</button></div>
   </section>
   ${S.miss.length ? `<section class="card"><h3>On révise <small class="muted">Let’s look again (${S.miss.length})</small></h3><ul class="review">${S.miss.map((m) => `<li>${m.img || m.emoji ? pic(m, "pic rv") : ""}<div>${wordsHTML(m.right)}</div></li>`).join("")}</ul></section>` : ""}`;
     bindWords();
@@ -1793,7 +1916,7 @@
       S.miss = [];
       show();
     };
-    document.getElementById("menuBtn").onclick = home;
+    document.getElementById("menuBtn").onclick = back || home;
     top0();
   }
 
