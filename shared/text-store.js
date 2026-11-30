@@ -1,6 +1,7 @@
 // My texts: reading texts that parents paste on the device (my-texts/), read with the text reader (shared/text-reader.js).
 // A text: {id, title, lang ("en" | "uk" | "ar"), poem (true: the lines stay as they are), text (as pasted), made (time)}.
 // Saved in localStorage ("my-texts"): it stays on this device until the browser's site data is cleared.
+// Shared as a link (my-texts/index.html#add=<code>, Kit.pack) or, when that is too long for a message, as text (MyTexts.message).
 window.MyTexts = (function () {
   const KEY = "my-texts";
   const LANGS = {
@@ -119,8 +120,54 @@ window.MyTexts = (function () {
   }
   const remove = (id) => write(list().filter((d) => d.id !== id));
 
+  // the same name and text as a saved one (a link opened twice)
+  const find = (d) =>
+    list().find((x) => x.title === d.title && x.text === d.text) || null;
+
   // the reader's page for a text
   const readUrl = (d) => "read.html#" + encodeURIComponent(d.id);
+
+  /* ---------- sharing: a link, or the text in a message ---------- */
+  // A link has the whole text in it (Kit.pack: short keys t title, l language, p 1 = poem, x the text); nothing goes to a server.
+  // A Telegram message holds 4096 characters: a longer link (with the line before it) does not fit, so such a text is sent
+  // as a message: a first line the page knows, a line for the parent, then the text. Pasted back here, it is read again.
+  const LINK_MAX = 3500;
+  const encode = (d) =>
+    Kit.pack({ t: d.title, l: d.lang, ...(d.poem ? { p: 1 } : {}), x: d.text });
+  const link = (code, base) =>
+    new URL("index.html#add=" + code, base || location.href).href;
+  const HEAD = /My texts · (.*) · (English|Українська|العربية)( · poem)?\s*$/;
+  const message = (d) =>
+    `📖 My texts · ${d.title} · ${LANGS[d.lang].name}${d.poem ? " · poem" : ""}\n` +
+    `(Study Games → Games → My texts: paste this whole message into “Got a link or a text?”)\n\n${d.text}`;
+  // a link, or a whole message with a link or a shared text in it → a text; null when none can be read
+  async function decode(s) {
+    s = String(s || "");
+    const m = s.match(/add=([A-Za-z0-9_-]+)/);
+    if (m)
+      try {
+        const p = await Kit.unpack(m[1]);
+        return (
+          (p && clean({ title: p.t, lang: p.l, poem: p.p === 1, text: p.x })) ||
+          null
+        );
+      } catch (e) {
+        return null;
+      }
+    const ls = s.replace(/\r\n?/g, "\n").split("\n");
+    const i = ls.findIndex((l) => HEAD.test(l));
+    if (i < 0) return null;
+    const h = ls[i].match(HEAD);
+    const name = Object.keys(LANGS).find((k) => LANGS[k].name === h[2]);
+    let rest = ls.slice(i + 1);
+    if (rest[0] && /^\(Study Games/.test(rest[0].trim())) rest = rest.slice(1);
+    return clean({
+      title: h[1],
+      lang: name,
+      poem: !!h[3],
+      text: rest.join("\n"),
+    });
+  }
 
   return {
     LANGS,
@@ -135,6 +182,12 @@ window.MyTexts = (function () {
     get,
     save,
     remove,
+    find,
     readUrl,
+    LINK_MAX,
+    encode,
+    link,
+    message,
+    decode,
   };
 })();

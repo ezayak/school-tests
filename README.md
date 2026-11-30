@@ -656,7 +656,12 @@ Nothing is built in the repo; the texts live in the browser (`localStorage` "my-
   📄 whole · 🧩 syllables · 👆 words · 📏 sentences, ← → or a tap, ▶ stopwatch, ⏩ by itself, 🔊 the voice. Buttons in Ukrainian for a Ukrainian text, in English otherwise.
   English syllables: `shared/hyph-en.js` + a phonics pass; Arabic: right to left, syllables from the tashkeel (no 🧩 without it),
   Google's online voice (`Kit.voice("ar", {online: true})`, the page has `<meta name="referrer" content="no-referrer" />`). One set of reader settings for all texts ("my-texts-reader").
-- `shared/text-store.js` (`MyTexts`): saving, checking what is read from storage (`MyTexts.clean`), the language, the text → paragraphs or verses.
+- 📤 Share: a link `my-texts/index.html#add=<code>` with the whole text in it (`Kit.pack`, the same packing as My dictations; nothing goes to a server)
+  while the link fits a Telegram message (`MyTexts.LINK_MAX` 3500 characters: about 2000 letters of Ukrainian, 2900 of Arabic, more of English).
+  A longer text is sent as a message (`MyTexts.message`): `📖 My texts · <name> · <language>[ · poem]`, a line telling the other parent what to do, then the text.
+  The other parent opens the link, or pastes the link or the whole message into **Got a link or a text?**; the page offers to save it ("You already have this text" for the same one).
+  Telegram cuts a message over 4096 characters into several: copied together they bring Telegram's name-and-time lines into the text, so a very long text is better sent by WhatsApp or email.
+- `shared/text-store.js` (`MyTexts`): saving, checking what is read from storage or a link (`MyTexts.clean`), the language, the text → paragraphs or verses, the share link and message.
   Styles: the list uses `shared/dictation-maker.css` (the look of My dictations); the reader `lesson.css`, `math-uk.css`, `text-reader.css` (`<body data-page="my-texts">`: blue).
 
 ## Arabic lessons (Grade 3)
