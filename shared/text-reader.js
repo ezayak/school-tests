@@ -41,6 +41,11 @@
       pause: "⏸ Пауза",
       page: (a, b) => `Сторінка ${a} з ${b}`,
       time: "⏱ Час читання",
+      spd: "⚡ Швидкість читання",
+      spdPage: (n) => `Стор. ${n}`,
+      spdText: "Текст",
+      wpm: (n) => `${n} слів/хв`,
+      wpmLong: "слів за хвилину",
     },
     en: {
       modes: [
@@ -64,6 +69,11 @@
       pause: "⏸ Pause",
       page: (a, b) => `Page ${a} of ${b}`,
       time: "⏱ Reading time",
+      spd: "⚡ Reading speed",
+      spdPage: (n) => `Page ${n}`,
+      spdText: "Text",
+      wpm: (n) => `${n} words/min`,
+      wpmLong: "words a minute",
     },
   };
   // the end of a sentence (a token ending so), and where a long paragraph may be cut (before the next sentence's start)
@@ -394,6 +404,44 @@
     let since = 0; // when ▶ was pressed (0: not running)
     let clock = 0; // the interval that shows the time
     const elapsed = () => took + (since ? Date.now() - since : 0);
+    // The speed of each page: the stopwatch's time on the page on show is counted while it runs; a page read to its end
+    // (the colour goes on to the next page, the end of the text; 📄 whole text: ▶ to the next page or ⏹) gets its words a
+    // minute, under the picture (🏆 the fastest). A page read again gets its new speed.
+    const pageWords = pages.map(
+      (_, p) => words.filter((t) => toks[t].p === p).length,
+    );
+    let pageMs = pages.map(() => 0);
+    let markAt = 0; // when the time of the page on show was last counted (0: the stopwatch is not running)
+    let markPage = 0; // the page that time goes to
+    const speeds = []; // page → {ms, wpm}
+    let lastDone = -1;
+    function count() {
+      if (!markAt) return;
+      const now = Date.now();
+      pageMs[markPage] += now - markAt;
+      markAt = now;
+    }
+    function finish(p) {
+      count();
+      const ms = pageMs[p];
+      pageMs[p] = 0;
+      if (ms < 3000 || !pageWords[p]) return; // a page only turned, not read
+      speeds[p] = { ms, wpm: Math.round((pageWords[p] * 60000) / ms) };
+      lastDone = p;
+      showSpeeds();
+    }
+    function showSpeeds() {
+      const el = document.getElementById("spd");
+      const done = speeds.map((x, p) => x && { ...x, p }).filter(Boolean);
+      el.hidden = !done.length;
+      const best = Math.max(...done.map((x) => x.wpm));
+      el.innerHTML = `<b class="ur-spd-t">${T.spd}</b><ol>${done
+        .map(
+          (x) =>
+            `<li class="${x.p === lastDone ? "pop now" : ""}"><span>${many ? T.spdPage(x.p + 1) : T.spdText}</span><span class="ur-spd-tm">${mmss(x.ms)}</span><b title="${T.wpmLong}">${T.wpm(x.wpm)}${done.length > 1 && x.wpm === best ? " 🏆" : ""}</b></li>`,
+        )
+        .join("")}</ol>`;
+    }
     const mmss = (ms) => {
       const s = Math.floor(ms / 1000);
       return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -478,7 +526,7 @@
           ${textHTML}
         </div>
       </div>
-      ${o.img ? `<img class="mu-pic ur-pic" src="${esc(o.img)}" alt="">` : `<span class="ur-pic ur-emo" aria-hidden="true">${esc(X.ic || "📖")}</span>`}
+      <div class="ur-side">${o.img ? `<img class="mu-pic ur-pic" src="${esc(o.img)}" alt="">` : `<span class="ur-pic ur-emo" aria-hidden="true">${esc(X.ic || "📖")}</span>`}<div class="ur-spd" id="spd" aria-live="polite" hidden></div></div>
     </div>
     <div class="ur-bar">
       ${many ? `<div class="ur-pnav">${pair(`<button type="button" class="abtn" id="pgPrev" aria-label="${T.prevPg}">${rtl ? "▶" : "◀"}</button>`, '<span id="pgN"></span>', `<button type="button" class="abtn" id="pgNext" aria-label="${T.nextPg}">${rtl ? "◀" : "▶"}</button>`)}</div>` : ""}
@@ -550,6 +598,12 @@
           ? null
           : ofUnit(Math.min(pos, units().length - 1));
       if (cur) page = toks[+cur[0].dataset.t].p;
+      // a new page: the one before, read to its end, gets its speed
+      if (page !== markPage) {
+        if (page > markPage) finish(markPage);
+        else count();
+        markPage = page;
+      }
       pageEls.forEach((el) => (el.hidden = +el.dataset.p !== page));
       if (many) {
         document.getElementById("pgN").textContent = T.page(
@@ -584,6 +638,7 @@
       return t >= 1000 ? `${T.time}: ${mmss(t)}` : "";
     }
     function end() {
+      finish(page);
       o.end(stopClock(), fb);
       paint();
     }
@@ -643,8 +698,10 @@
       if (pos < units().length) auto();
     }
     function play(on) {
-      if (on && !since) since = Date.now();
+      if (on && !since) since = markAt = Date.now();
       if (!on && since) {
+        count();
+        markAt = 0;
         took += Date.now() - since;
         since = 0;
       }
@@ -685,7 +742,9 @@
     playBtn.onclick = () => play(!playing);
     // ⏹: the stopwatch stops (its time in the box under the text), the text goes back to its start
     document.getElementById("stopBtn").onclick = () => {
+      if (mode === "all") finish(page); // the whole text: ⏹ ends the page on show
       const t = stopClock();
+      pageMs = pages.map(() => 0); // reading again from the start
       pos = -1;
       page = 0;
       paint();

@@ -99,9 +99,61 @@
   gap: 10px;
   font-weight: 800;
 }
-.ur-pic {
+.ur-side {
   position: sticky;
   top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* ⚡ the speed of each page read, under the picture */
+.ur-spd {
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 8px 12px;
+  background: var(--card);
+}
+.ur-spd[hidden] {
+  display: none;
+}
+.ur-spd-t {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.1rem;
+}
+.ur-spd ol {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.ur-spd li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 1.05rem;
+}
+.ur-spd li b {
+  justify-self: end;
+  color: var(--accent);
+}
+.ur-spd-tm {
+  color: var(--muted);
+}
+/* the page just read */
+.ur-spd li.now {
+  background: var(--hl);
+  color: #1b2440;
+  border-radius: 8px;
+  padding: 0 6px;
+  margin: 0 -6px;
+}
+.ur-spd li.now b,
+.ur-spd li.now .ur-spd-tm {
+  color: #1b2440;
 }
 /* a text without a picture in the book: its emoji, big */
 .ur-emo {
@@ -249,10 +301,12 @@
   .ur-body {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ur-pic {
+  .ur-side {
     position: static;
-    max-height: 180px;
     order: -1;
+  }
+  .ur-pic {
+    max-height: 180px;
   }
   /* following the words on a phone: the text gets the room */
   .ur-card.follow .ur-pic {
