@@ -681,6 +681,20 @@ window.GAMES = [
     grade: 4,
     term: 2,
     period: "Mid-term exam",
+    subject: "Social Studies",
+    title: "Land Quest",
+    lesson: "Ch. 1 L4 · People and the Land",
+    topics:
+      "Adapt to or change the land, Florida and Wisconsin, stilts and steep roofs, skyways, irrigation, the Ogallala Aquifer, scrubbers, treatment plants, wind and sun · Graded Homework 1",
+    path: "grade-4/term-2/social-studies/revision-1.html",
+    questions: 57,
+    year: "2026–2027",
+    // the page is offline through the Grade 4 Social Studies entry's "also" (pictures: the lesson's)
+  },
+  {
+    grade: 4,
+    term: 2,
+    period: "Mid-term exam",
     subject: "Religion",
     title: "Religion Revision",
     lesson:
@@ -2944,7 +2958,7 @@ window.GAMES = [
     topics:
       "Land and regions of the USA · Weather and climate · Regions and resources · People and the land · Chapter 1 review · America and Europe · A new nation · Growth and Civil War",
     path: "grade-4/social-studies/index.html",
-    countLabel: "7 lessons · Chapter 1 review · Chapters 1–2",
+    countLabel: "7 lessons · Chapter 1 review · Chapters 1–2 · 1 revision",
     year: "2026–2027",
     also: [
       "grade-4/social-studies/lessons.js",
@@ -3122,6 +3136,8 @@ window.GAMES = [
       "grade-4/social-studies/chapter-2/img/lesson-3/tubman.jpg",
       "grade-4/social-studies/chapter-2/story-civil-war.html",
       "grade-4/social-studies/chapter-2/story-civil-war.js",
+      "grade-4/term-2/social-studies/revision-1.html",
+      "grade-4/term-2/social-studies/revision-1.js",
     ],
   },
   {
