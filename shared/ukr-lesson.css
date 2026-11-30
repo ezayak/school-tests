@@ -198,6 +198,7 @@
 }
 .follow .ur-t.past {
   color: var(--muted);
+  opacity: 0.45; /* read: faint, so the eye goes on to the next one */
 }
 .ur-t.on,
 .ur-sy.on {
@@ -219,6 +220,7 @@
 }
 .follow .ur-sy.past {
   color: var(--muted);
+  opacity: 0.45; /* read: faint, so the eye goes on to the next one */
 }
 /* the word only, not the space after it (that is inside .ur-t, outside .ur-nb) */
 .ur-t.cur > .ur-nb {
