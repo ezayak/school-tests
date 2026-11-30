@@ -35,6 +35,14 @@ const BOOK = [
     cover: "img/unite-3/p4.jpg",
     note: "Livre p. 26–33 · 1 video · 50 words · 7 games · 9 exercises",
   },
+  {
+    n: 4,
+    title: "Anniversaire tropical !",
+    en: "Tropical birthday! · Janvier, Février…, les saisons, les nombres de 13 à 31, le gâteau, les bougies…, le son [ɛ]",
+    path: "unite-4.html",
+    cover: "img/unite-4/carte.jpg",
+    note: "Livre p. 34–43 · 3 videos · 41 words · 7 games · 10 exercises",
+  },
 ];
 const TEACHER = [
   {
