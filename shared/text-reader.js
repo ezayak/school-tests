@@ -441,6 +441,11 @@
             `<li class="${x.p === lastDone ? "pop now" : ""}"><span>${many ? T.spdPage(x.p + 1) : T.spdText}</span><span class="ur-spd-tm">${mmss(x.ms)}</span><b title="${T.wpmLong}">${T.wpm(x.wpm)}${done.length > 1 && x.wpm === best ? " 🏆" : ""}</b></li>`,
         )
         .join("")}</ol>`;
+      // the page just read in sight inside the list (it scrolls when there are many pages)
+      const ol = el.querySelector("ol");
+      const now = el.querySelector(".now");
+      if (ol && now)
+        ol.scrollTop = now.offsetTop - (ol.clientHeight - now.offsetHeight) / 2;
     }
     const mmss = (ms) => {
       const s = Math.floor(ms / 1000);
