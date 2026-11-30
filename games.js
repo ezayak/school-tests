@@ -868,6 +868,20 @@ window.GAMES = [
     // the page, the week files it loads and the pictures are offline through the English entry's "also"
   },
   {
+    grade: 4,
+    term: 2,
+    period: "Mid-term exam",
+    subject: "English",
+    title: "Mid-term 2 Revision",
+    lesson: "Unit 2 Week 5 · Unit 3 Week 2 · the Mid-term 2 memo",
+    topics:
+      "The 4 words, poetry terms (simile, metaphor, rhyme, meter), suffixes -ly -ful -ness -less -fully -est, lyric poetry and haiku (unseen poems, speaker's perspective), similes and metaphors, combining sentences, interjections, appositives, introductory phrases, silent letters, context clues",
+    path: "grade-4/term-2/english/revision-1.html",
+    countLabel: "32 exercises · 6 texts",
+    year: "2026–2027",
+    // the page, the week files it loads and the pictures are offline through the English entry's "also"
+  },
+  {
     grade: 3,
     period: "Subjects",
     subject: "English",
@@ -1027,6 +1041,8 @@ window.GAMES = [
       "grade-4/term-2/english/img/bedtime/bed.jpg",
       "grade-4/term-2/english/story-dessert.html",
       "grade-4/term-2/english/story-dessert.js",
+      "grade-4/term-2/english/revision-1.html",
+      "grade-4/term-2/english/revision-1.js",
       "grade-4/term-2/english/img/dessert/desserts.jpg",
     ],
   },
