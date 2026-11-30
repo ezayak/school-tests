@@ -43,6 +43,14 @@ const BOOK = [
     cover: "img/unite-4/carte.jpg",
     note: "Livre p. 34–43 · 3 videos · 41 words · 7 games · 10 exercises",
   },
+  {
+    n: 5,
+    title: "Après-midi au parc",
+    en: "An afternoon in the park · Quelle heure est-il ?, matin, midi, soir…, lundi, mardi…, l’emploi du temps, la routine, les sons [ø] et [œ]",
+    path: "unite-5.html",
+    cover: "img/unite-5/p4.jpg",
+    note: "Livre p. 44–51 · 3 videos · 31 words · 7 games · 11 exercises",
+  },
 ];
 const TEACHER = [
   {
