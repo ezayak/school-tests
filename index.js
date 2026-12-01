@@ -63,6 +63,7 @@
     Verbs: "var(--speech)",
     Body: "var(--speech)",
     Grammar: "var(--speech)",
+    Patterns: "var(--speech)",
     Dictations: "var(--blue)",
     Reading: "var(--blue)",
   };

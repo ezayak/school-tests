@@ -5468,6 +5468,28 @@ window.GAMES = [
   },
   {
     school: "speech",
+    lang: "uk",
+    period: "Subjects",
+    subject: "Patterns",
+    title: "Візерунки",
+    hub: true,
+    lesson: "Візерунки · намистинки, башточки",
+    topics:
+      "Що буде далі? Намисто з кольорів і форм (AB, AAB, ABB, ABC, AABB), башточки з кубиків (+1, +2, −1)",
+    path: "speech/uk/patterns/index.html",
+    countLabel: "2 гри",
+    year: "2026–2027",
+    also: [
+      "speech/uk/patterns/patterns.js",
+      "speech/uk/patterns/list.js",
+      "speech/uk/patterns/beads.html",
+      "speech/uk/patterns/towers.html",
+      "speech/uk/patterns/img/beads.svg",
+      "speech/uk/patterns/img/towers.svg",
+    ],
+  },
+  {
+    school: "speech",
     lang: "en",
     period: "Subjects",
     subject: "Grammar",

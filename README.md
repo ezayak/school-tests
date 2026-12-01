@@ -371,6 +371,16 @@ Games:
   «🔊 Слухати» says the word, «🔤 Читати» shows it and says it only with 🔊 (`deck.read`); pictures that look alike share a family `f`
   and never come together); Склади слово (`data-deck="bodyWords"`: the one-word parts, no ’); Речення, Склади речення, Вгадай речення
   (the phrases pages with `../body-phrases.js`: «У мене болить…», «Мені треба помити…», «Я чищу зуби»; its own `key` and `group`).
+- **Візерунки** (topic Patterns, the parent's design «Візерунки — pattern games»): its own engine `shared/patterns.js` (the puzzles are made up,
+  not taken from a deck), styles in the `.pt-` part of `speech.css`, the hub from `speech.js` (`list.js`, covers `img/*.svg` from the design's cards).
+  Pages `<body data-view="beads|towers" data-game="patterns">` load `shared/common.js`, `patterns.js` (the group's data: `window.PATTERNS`
+  = `{lang, group, texts, colors: [{fill, m, f, n}], shapes: [{id, t, g}], beads: {title, hint, n, levels: ["AB", …]}, towers: {…, levels: [{t, step}]}}`),
+  then `shared/patterns.js`. The start screen picks the level (saved); a round is `n` items (6), shown as dots; everything is said
+  («помаранчеве коло, синій квадрат, … Що далі?», «1, 2, 3. Що далі?»; 🔊 again). Right: the piece pops into the gap with a green ring and is said.
+  Wrong: the tile wiggles, «Спробуй ще», no red; after 2 misses (or ✋) the right tile glows and bounces, the others fade (✋ adds a tapping hand).
+  ⭐ = right at the first tap with no help; the end screen has a star per item, Ще раз, Далі (the next level), Рівні.
+  **Намистинки**: the beads differ in shape and colour, 2–3 repeats then the gap, 3 tiles (the pattern's beads and one more).
+  **Башточки**: 3 towers of cubes (1–8) with their numbers and the step on arcs, the 4th asked; tiles: the answer and its neighbours.
 - The guessing, building and placing games share `round()` in `speech.js`: the mode switch, the choice of set (or of several groups), the round, the counter and the end screen.
 
 `letters.js` format (`window.SPEECH_LETTERS = {lang, items}`), one item per letter:

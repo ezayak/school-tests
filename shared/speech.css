@@ -1125,3 +1125,335 @@ body[data-lang="ar"]
     gap: 4px;
   }
 }
+
+/* Візерунки (shared/patterns.js): the parent's design «Візерунки — pattern games». On top: the name, the level, the dots
+   (one per item, yellow when done), ✋ (show how) and 🔊; then «Що далі?», the picture with its dashed gap, the tray of tiles.
+   No red: a wrong tile wiggles and stays; after 2 misses (or ✋) the right tile glows and the others fade. */
+[data-game="patterns"] .wrap {
+  max-width: 1100px;
+}
+.pt-game {
+  min-height: min(70dvh, 600px);
+}
+@media (orientation: landscape) {
+  body[data-game="patterns"] {
+    padding-block: 12px;
+  }
+  .pt-game {
+    min-height: max(300px, min(calc(100dvh - 30px), 680px));
+  }
+}
+.pt-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.pt-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pt-lv {
+  color: var(--muted);
+  font-weight: 700;
+}
+.pt-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pt-dots {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+}
+.pt-dots span {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+}
+.pt-dots span.on {
+  background: var(--hl);
+}
+.pt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.pt-btn[hidden],
+.pt-dots[hidden] {
+  display: none;
+}
+.pt-btn svg {
+  width: 32px;
+  height: 32px;
+}
+.pt-btn.pt-say {
+  background: var(--hl);
+  color: #1b2440; /* dark on yellow in both themes */
+}
+.pt-btn:active,
+.pt-choice:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.pt-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 2.5dvh, 22px);
+}
+.pt-stage:not(:has(.pt-scene)) {
+  justify-content: center;
+}
+.pt-ask {
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.pt-scene {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.pt-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(34dvh, 300px);
+}
+.pt-scene.pt-wide svg {
+  max-height: min(40dvh, 360px);
+}
+/* the picture's parts: outlines in the ink colour, the gap dashed, the answer pops in with a green ring */
+.pt-o {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.pt-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.pt-cube {
+  fill: #ff8a3d;
+}
+.pt-ground {
+  fill: var(--ground);
+  stroke-width: 3;
+}
+.pt-lab {
+  fill: var(--card);
+  stroke-width: 3;
+}
+.pt-lab.pt-q {
+  fill: var(--hl);
+}
+.pt-lab.pt-okc {
+  fill: color-mix(in srgb, var(--good) 30%, var(--card));
+}
+.pt-t {
+  fill: var(--ink);
+  font-family: "Nunito", var(--body);
+  font-weight: 800;
+  font-size: 30px;
+  text-anchor: middle;
+}
+.pt-q + .pt-t {
+  fill: #1b2440;
+}
+.pt-arc {
+  fill: none;
+  stroke: var(--speech);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pt-st {
+  fill: var(--speech);
+  font-family: "Nunito", var(--body);
+  font-weight: 800;
+  font-size: 22px;
+  text-anchor: middle;
+}
+.pt-gap {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-dasharray: 9 7;
+}
+.pt-gap.pt-gapt {
+  fill: color-mix(in srgb, var(--hl) 25%, var(--card));
+}
+.pt-glowc {
+  fill: var(--hl);
+  opacity: 0.55;
+}
+.pt-ring {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 7;
+}
+.pt-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pt-pop 0.35s ease-out;
+}
+@keyframes pt-pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+/* the tray of tiles */
+.pt-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 32px);
+  padding: clamp(10px, 2.2dvh, 20px) clamp(16px, 3vw, 36px);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--sky);
+}
+.pt-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: clamp(96px, 19dvh, 150px);
+  height: clamp(96px, 19dvh, 150px);
+  padding: 10px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: opacity 0.2s;
+}
+.pt-choice .pt-o {
+  stroke-width: 3;
+}
+.pt-choice > svg:first-child {
+  width: 62%;
+  height: auto;
+}
+.pt-choice.tall {
+  height: clamp(130px, 27dvh, 200px);
+  justify-content: flex-end;
+}
+.pt-choice.tall > svg:first-child {
+  width: auto;
+  height: 72%;
+}
+.pt-num {
+  font-family: "Nunito", var(--body);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 4dvh, 1.8rem);
+  line-height: 1;
+}
+.pt-choice:disabled {
+  cursor: default;
+}
+.pt-choice.ok {
+  border-color: var(--good);
+  box-shadow: 0 0 0 6px var(--good);
+}
+.pt-done .pt-choice:not(.ok) {
+  opacity: 0.35;
+}
+.pt-wiggle {
+  animation: pt-wiggle 0.5s;
+}
+@keyframes pt-wiggle {
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(7deg);
+  }
+  60% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+.pt-hint .pt-choice:not(.pt-glow) {
+  opacity: 0.35;
+}
+.pt-choice.pt-glow {
+  box-shadow:
+    0 0 0 8px var(--hl),
+    4px 4px 0 8px var(--ink);
+  animation: pt-bounce 1s ease-in-out infinite;
+}
+.pt-choice.pt-glow.ok {
+  animation: none;
+}
+@keyframes pt-bounce {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.pt-hand {
+  position: absolute;
+  right: -14px;
+  bottom: -22px;
+  width: 52px;
+  fill: #ffffff;
+  stroke: #1b2440;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  pointer-events: none;
+  animation: pt-tap 1s ease-in-out infinite;
+}
+@keyframes pt-tap {
+  50% {
+    transform: translate(-6px, -10px) rotate(-12deg);
+  }
+}
+.pt-stars {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .pt-btn {
+    width: 48px;
+    height: 48px;
+  }
+  .pt-game .les-title {
+    font-size: 1.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-pop,
+  .pt-wiggle,
+  .pt-choice.pt-glow,
+  .pt-hand {
+    animation: none;
+  }
+}
