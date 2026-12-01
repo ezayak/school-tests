@@ -37,11 +37,11 @@
   document.title = `${d.title} · My texts`;
   const R = TextReader.open({
     host: app,
-    text: { t: d.title, poem: d.poem, paras: M.paras(d), ic: "📖" },
+    text: { t: d.title, poem: d.poem, paras: M.paras(d), ic: d.ic },
     voice: V,
     lang: d.lang,
     ui: uk ? "uk" : "en",
-    hud: `<div class="hud"><button type="button" class="abtn" id="homeBtn" aria-label="${uk ? "Мої тексти" : "My texts"}">←</button><span class="qnum" dir="auto">📖 ${esc(d.title)}</span></div>`,
+    hud: `<div class="hud"><button type="button" class="abtn" id="homeBtn" aria-label="${uk ? "Мої тексти" : "My texts"}">←</button><span class="qnum" dir="auto">${esc(d.ic)} ${esc(d.title)}</span></div>`,
     set: store.get({}),
     save: store.set,
     end(t, fb) {

@@ -1,5 +1,6 @@
 // My texts: reading texts that parents paste on the device (my-texts/), read with the text reader (shared/text-reader.js).
-// A text: {id, title, lang ("en" | "uk" | "ar"), poem (true: the lines stay as they are), text (as pasted), made (time)}.
+// A text: {id, title, lang ("en" | "uk" | "ar"), ic (its picture: one emoji, 📖 by default), poem (true: the lines stay as they are),
+// text (as pasted), made (time)}.
 // Saved in localStorage ("my-texts"): it stays on this device until the browser's site data is cleared.
 // Shared as a link (my-texts/index.html#add=<code>, Kit.pack) or, when that is too long for a message, as text (MyTexts.message).
 window.MyTexts = (function () {
@@ -74,6 +75,22 @@ window.MyTexts = (function () {
 
   /* ---------- checking data that comes from storage (or, later, from a link) ---------- */
   const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  // the picture of a text: the first emoji in s, or 📖
+  const IC = "📖";
+  const PIC = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
+  function icon(s) {
+    s = str(s, 40);
+    if (!PIC.test(s)) return IC;
+    const gs =
+      typeof Intl !== "undefined" && Intl.Segmenter
+        ? [
+            ...new Intl.Segmenter(undefined, {
+              granularity: "grapheme",
+            }).segment(s),
+          ].map((x) => x.segment)
+        : Array.from(s);
+    return gs.find((g) => PIC.test(g)) || IC;
+  }
   function clean(d) {
     if (!d || typeof d !== "object") return null;
     const text = str(d.text, MAX.text);
@@ -82,6 +99,7 @@ window.MyTexts = (function () {
       id: typeof d.id === "string" && /^[a-z0-9]{1,20}$/.test(d.id) ? d.id : "",
       title: str(d.title, MAX.title).replace(/\s+/g, " ") || "My text",
       lang: LANGS[d.lang] ? d.lang : langOf(text) || "en",
+      ic: icon(d.ic),
       poem: !!d.poem,
       text,
       made: Number.isFinite(d.made) ? d.made : Date.now(),
@@ -128,17 +146,26 @@ window.MyTexts = (function () {
   const readUrl = (d) => "read.html#" + encodeURIComponent(d.id);
 
   /* ---------- sharing: a link, or the text in a message ---------- */
-  // A link has the whole text in it (Kit.pack: short keys t title, l language, p 1 = poem, x the text); nothing goes to a server.
+  // A link has the whole text in it (Kit.pack: short keys t title, l language, i the picture (none: 📖), p 1 = poem, x the text);
+  // nothing goes to a server.
   // A Telegram message holds 4096 characters: a longer link (with the line before it) does not fit, so such a text is sent
   // as a message: a first line the page knows, a line for the parent, then the text. Pasted back here, it is read again.
   const LINK_MAX = 3500;
   const encode = (d) =>
-    Kit.pack({ t: d.title, l: d.lang, ...(d.poem ? { p: 1 } : {}), x: d.text });
+    Kit.pack({
+      t: d.title,
+      l: d.lang,
+      ...(d.ic && d.ic !== IC ? { i: d.ic } : {}),
+      ...(d.poem ? { p: 1 } : {}),
+      x: d.text,
+    });
   const link = (code, base) =>
     new URL("index.html#add=" + code, base || location.href).href;
-  const HEAD = /My texts · (.*) · (English|Українська|العربية)( · poem)?\s*$/;
+  // the first line starts with the text's picture
+  const HEAD =
+    /^(.*)My texts · (.*) · (English|Українська|العربية)( · poem)?\s*$/;
   const message = (d) =>
-    `📖 My texts · ${d.title} · ${LANGS[d.lang].name}${d.poem ? " · poem" : ""}\n` +
+    `${d.ic || IC} My texts · ${d.title} · ${LANGS[d.lang].name}${d.poem ? " · poem" : ""}\n` +
     `(Study Games → Games → My texts: paste this whole message into “Got a link or a text?”)\n\n${d.text}`;
   // a link, or a whole message with a link or a shared text in it → a text; null when none can be read
   async function decode(s) {
@@ -148,7 +175,14 @@ window.MyTexts = (function () {
       try {
         const p = await Kit.unpack(m[1]);
         return (
-          (p && clean({ title: p.t, lang: p.l, poem: p.p === 1, text: p.x })) ||
+          (p &&
+            clean({
+              title: p.t,
+              lang: p.l,
+              ic: p.i,
+              poem: p.p === 1,
+              text: p.x,
+            })) ||
           null
         );
       } catch (e) {
@@ -158,13 +192,14 @@ window.MyTexts = (function () {
     const i = ls.findIndex((l) => HEAD.test(l));
     if (i < 0) return null;
     const h = ls[i].match(HEAD);
-    const name = Object.keys(LANGS).find((k) => LANGS[k].name === h[2]);
+    const name = Object.keys(LANGS).find((k) => LANGS[k].name === h[3]);
     let rest = ls.slice(i + 1);
     if (rest[0] && /^\(Study Games/.test(rest[0].trim())) rest = rest.slice(1);
     return clean({
-      title: h[1],
+      title: h[2],
       lang: name,
-      poem: !!h[3],
+      ic: h[1],
+      poem: !!h[4],
       text: rest.join("\n"),
     });
   }
@@ -172,6 +207,8 @@ window.MyTexts = (function () {
   return {
     LANGS,
     MAX,
+    IC,
+    icon,
     langOf,
     paras,
     looksLikePoem,

@@ -232,6 +232,7 @@ a.btn {
   background: color-mix(in srgb, var(--sky) 70%, var(--card));
 }
 .md-pic {
+  flex: none; /* My texts: beside the name, it keeps its size */
   width: 64px;
   height: 64px;
   border: 2.5px solid var(--ink);

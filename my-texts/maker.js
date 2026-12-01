@@ -1,8 +1,10 @@
 // My texts (my-texts/index.html): the list of the reading texts made on this device (▶ Read · ✏️ Edit · 🗑)
-// and the editor: a name, the language (from the letters, or chosen), prose or poem, the text pasted in one box.
+// and the editor: a name, its picture (an emoji: 📖, or one chosen from suggestions or a search), the language
+// (from the letters, or chosen), prose or poem, the text pasted in one box.
 // 📤 Share: a link with the whole text in it, or (too long for a message) the text as a message (MyTexts.message);
 // a link opened here (#add=…) or a link / message pasted into "Got a link or a text?" offers to save it.
 // Storage and the text → paragraphs: shared/text-store.js. The reader: read.html (shared/text-reader.js).
+// The emoji for a word: shared/dictation-store.js (MyDict, the picture search of My dictations).
 // Styles: shared/dictation-maker.css (the look of My dictations).
 (function () {
   const { esc } = Kit;
@@ -71,7 +73,7 @@
   }
   function itemHTML(d) {
     return `<article class="md-item${flash === d.id ? " md-new" : ""}">
-  <div class="md-head"><span class="md-thumbs" aria-hidden="true"><span>📖</span></span><div><h3 dir="auto">${esc(d.title)}</h3><span class="note">${esc(info(d))}</span></div></div>
+  <div class="md-head"><span class="md-thumbs" aria-hidden="true"><span>${esc(d.ic)}</span></span><div><h3 dir="auto">${esc(d.title)}</h3><span class="note">${esc(info(d))}</span></div></div>
   <p class="hint" dir="auto">${esc(preview(d))}</p>
   <div class="md-acts"><a class="btn" href="${esc(M.readUrl(d))}">▶ Read</a><button class="abtn" type="button" data-act="share" data-id="${esc(d.id)}">📤 Share</button><button class="abtn" type="button" data-act="edit" data-id="${esc(d.id)}">✏️ Edit</button><button class="abtn md-del" type="button" data-act="del" data-id="${esc(d.id)}" aria-label="Delete">🗑</button></div>
   ${shareHTML(d)}</article>`;
@@ -194,7 +196,8 @@ ${all.length ? `<section class="md-list">${all.map(itemHTML).join("")}</section>
     app.innerHTML = `<section class="card pop">
   ${top('<button class="back md-link" type="button" data-act="cancel">← My texts</button>', draft.id ? "Edit the text" : "New text")}
   <h1 class="hero-title"><span class="p">Paste</span> <span class="k">the text</span></h1>
-  <label class="md-lab">Name of the text<input class="md-in" id="title" dir="auto" autocomplete="off" maxlength="${M.MAX.title}" placeholder="For example: The Little Red Hen" value="${esc(draft.title)}"></label>
+  <div class="md-lab">Name and picture<div class="md-line"><button type="button" class="md-pic" id="icBtn" data-act="icon" aria-label="Change the picture" aria-expanded="false">${esc(draft.ic)}</button><input class="md-in" id="title" dir="auto" autocomplete="off" maxlength="${M.MAX.title}" placeholder="For example: The Little Red Hen" value="${esc(draft.title)}" aria-label="Name of the text"></div></div>
+  <div id="icPick"></div>
   <div class="md-opts"><div class="md-lab">Language (for the syllables and the voice)<span id="langSeg">${langSeg()}</span></div>
   <div class="md-lab">Kind of text<span id="poemSeg">${poemSeg()}</span></div></div>
   <label class="md-lab">The text<textarea class="md-text" id="text" dir="auto" rows="14" spellcheck="false" maxlength="${M.MAX.text}" placeholder="Once upon a time, a little red hen found some grains of wheat.&#10;&#10;“Who will help me plant the wheat?” she asked.">${esc(draft.text)}</textarea></label>
@@ -221,6 +224,73 @@ ${all.length ? `<section class="md-list">${all.map(itemHTML).join("")}</section>
       ],
       draft.poem ? "poem" : "prose",
     );
+  /* ---------- the picture: suggestions from the name and the text, a search, or any emoji typed ---------- */
+  // the emoji lists of My dictations, by the language of the text
+  const EMO_LANG = { en: "en-US", uk: "uk-UA", ar: "ar" };
+  const COMMON = [
+    ..."📖📚📝📜✏️🌳🌸🌞🌙⭐🌈❄️🌊🍂🍎🏠🏰🚀🚂⚽🎈🎁🎵👑🧚🐉🦄🐻🐱🐶🐰🦊🐸🐦🐟🐝🦋",
+  ].reduce(
+    // the list as emoji (✏️ ❄️ keep their variation selector)
+    (a, c) => (c === "\uFE0F" ? (a[a.length - 1] += c) : a.push(c), a),
+    [],
+  );
+  const EMO = /\p{Extended_Pictographic}/u;
+  function icChoices(q) {
+    const D = window.MyDict;
+    const lang = EMO_LANG[draft.lang];
+    q = q.trim();
+    if (q) {
+      if (EMO.test(q)) return [M.icon(q)];
+      return D ? D.choices(q, lang, { search: true }) : [];
+    }
+    const name = document.getElementById("title").value;
+    const words = (name + " " + draft.text.slice(0, 300)).trim();
+    const out = [M.IC];
+    if (D && words) out.push(...D.choices(words, lang, { max: 16 }));
+    COMMON.forEach((e) => out.includes(e) || out.push(e));
+    return out;
+  }
+  const icGrid = (es) =>
+    es.length
+      ? es
+          .map(
+            (e) =>
+              `<button type="button" class="md-e" data-act="seticon" data-e="${esc(e)}">${esc(e)}</button>`,
+          )
+          .join("")
+      : '<p class="hint">No pictures for this word. Search for another word, or type an emoji.</p>';
+  async function openIcon() {
+    const box = document.getElementById("icPick");
+    const btn = document.getElementById("icBtn");
+    if (box.innerHTML) {
+      box.innerHTML = "";
+      btn.setAttribute("aria-expanded", "false");
+      return;
+    }
+    btn.setAttribute("aria-expanded", "true");
+    box.innerHTML = `<div class="md-pick">
+  <p class="hint">Tap a picture for this text.</p>
+  <div class="md-grid" id="grid">${icGrid(icChoices(""))}</div>
+  <input class="md-in md-q" id="q" dir="auto" autocomplete="off" placeholder="Search: cat, ball, rain… or type an emoji" aria-label="Search a picture">
+  <div class="row"><button class="abtn" type="button" data-act="icon">Done</button></div>
+</div>`;
+    // the word lists are loaded the first time: then the suggestions are drawn again
+    if (window.MyDict) {
+      await Promise.all([
+        MyDict.loadEmoji(EMO_LANG[draft.lang]),
+        MyDict.loadEmoji("en-US"),
+      ]);
+      const g = document.getElementById("grid");
+      const q = document.getElementById("q");
+      if (g && q) g.innerHTML = icGrid(icChoices(q.value));
+    }
+  }
+  function setIcon(e) {
+    draft.ic = M.icon(e);
+    document.getElementById("icBtn").textContent = draft.ic;
+    openIcon(); // closes it
+  }
+
   // while the text is typed or pasted: the language from its letters, prose or poem from its lines (until chosen by hand)
   function guess() {
     const t = document.getElementById("text").value;
@@ -261,7 +331,14 @@ ${all.length ? `<section class="md-list">${all.map(itemHTML).join("")}</section>
     const id = b.dataset.id;
     switch (b.dataset.act) {
       case "new":
-        draft = { id: "", title: "", lang: "en", poem: false, text: "" };
+        draft = {
+          id: "",
+          title: "",
+          ic: M.IC,
+          lang: "en",
+          poem: false,
+          text: "",
+        };
         return edit();
       case "edit": {
         const d = M.get(id);
@@ -287,6 +364,10 @@ ${all.length ? `<section class="md-list">${all.map(itemHTML).join("")}</section>
         draft.poemSet = true;
         document.getElementById("poemSeg").innerHTML = poemSeg();
         return;
+      case "icon":
+        return openIcon();
+      case "seticon":
+        return setIcon(b.dataset.e);
       case "save":
         return save();
       case "cancel":
@@ -306,6 +387,10 @@ ${all.length ? `<section class="md-list">${all.map(itemHTML).join("")}</section>
   });
   app.addEventListener("input", (ev) => {
     if (ev.target.id === "text") guess();
+    if (ev.target.id === "q") {
+      const g = document.getElementById("grid");
+      if (g) g.innerHTML = icGrid(icChoices(ev.target.value));
+    }
   });
 
   /* ---------- start: a shared link (#add=…) or the list ---------- */
