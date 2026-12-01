@@ -4,6 +4,7 @@
 // <body data-view="frog" data-game="patterns">   → Жабка: the frog hops on numbered stones (1–20, with dots), where next?
 // <body data-view="odd" data-game="patterns">    → Зайве: a row of shapes, colours or numbers; tap the one that breaks the rule.
 // <body data-view="beds" data-game="patterns">   → Грядки: beds with a row of carrots more each time (×2, ×3, ×5, ×10), how many next?
+// <body data-view="tree" data-game="patterns">   → Дерево: rows of leaves, each k times the one below (×2, ×3, ×5, ×10), how many next?
 // Data: window.PATTERNS (patterns.js in the group's folder): lang, group, texts, colours, shapes, and each game's title, hint and levels.
 // A round is n items (6); the dots on top fill as he goes. No voice: the parent found it does not help in these games.
 // Right: the piece goes into the gap, the next item. Wrong: the tile wiggles and stays (no red, nothing lost).
@@ -402,7 +403,80 @@
     },
   };
 
-  const GAME = { beads, towers, frog, odd, beds }[view];
+  // tree: rows of leaves from the bottom up, each row k times the one below (a, a·k, a·k²), each leaf joined to the k
+  // above it; how many leaves in the next row? A row of more than 32 leaves is a green crown with its number.
+  const TREE_MAX = 32;
+  let lastT = "";
+  const tree = {
+    cls: "pt-numtile",
+    wide: true,
+    make(lv) {
+      const k = lv.ks ? Kit.pick(lv.ks) : lv.k;
+      let a = rnd(1, k === 2 ? 3 : 2);
+      if (k + "/" + a === lastT) a = a === 1 ? 2 : 1;
+      lastT = k + "/" + a;
+      const seq = [a, a * k, a * k * k];
+      const answer = a * k * k * k;
+      // wrong: adding instead of multiplying (1, 2, 4 → 6), and one row of the last too many
+      const opts = Kit.shuf([answer, 2 * seq[2] - seq[1], answer + seq[2]]);
+      return { seq, answer, opts, k, ask: seq.join(", ") + ". " + T.ask };
+    },
+    name: (v) => String(v),
+    tile: (v) => `<span class="pt-num">${v}</span>`,
+    scene(it, done) {
+      const L = 140,
+        R = 980,
+        Y = [370, 280, 190, 95];
+      const vals = [...it.seq, it.answer];
+      const xs = (v) =>
+        Array.from({ length: v }, (_, j) => L + ((j + 0.5) * (R - L)) / v);
+      const rad = (v) => Math.min(22, ((R - L) / v) * 0.38);
+      const crown = (i, v, c) =>
+        `<rect class="pt-o pt-crown${c ? " " + c : ""}" x="${L}" y="${Y[i] - 32}" width="${R - L}" height="64" rx="32"/><text class="pt-t" x="${(L + R) / 2}" y="${Y[i] + 11}">${v}</text>`;
+      const row = (i, c) => {
+        const v = vals[i];
+        if (v > TREE_MAX) return crown(i, v, c);
+        const r = rad(v);
+        return `<g${c ? ` class="${c}"` : ""}>${xs(v)
+          .map(
+            (x) =>
+              `<circle class="pt-o pt-leafc" cx="${x}" cy="${Y[i]}" r="${r}"/>`,
+          )
+          .join("")}</g>`;
+      };
+      // the branches from row i up to row i + 1 (to the crown's bottom when it is one)
+      const branches = (i) => {
+        const up = vals[i + 1],
+          px = vals[i] > TREE_MAX ? [] : xs(vals[i]);
+        if (up > TREE_MAX)
+          return px
+            .map(
+              (x) =>
+                `<path class="pt-branch" d="M${x} ${Y[i]} L${x} ${Y[i + 1] + 32}"/>`,
+            )
+            .join("");
+        const cx = xs(up);
+        return cx
+          .map(
+            (x, j) =>
+              `<path class="pt-branch" d="M${px[Math.floor(j / it.k)]} ${Y[i]} L${x} ${Y[i + 1]}"/>`,
+          )
+          .join("");
+      };
+      const label = (i, t, c) =>
+        `<circle class="pt-o pt-lab${c ? " " + c : ""}" cx="62" cy="${Y[i]}" r="30"/><text class="pt-t${t === "?" ? " pt-qt" : ""}" x="62" y="${Y[i] + 11}">${t}</text>`;
+      const top = done
+        ? `${branches(2)}${row(3, "pt-pop")}${label(3, it.answer, "pt-okc")}`
+        : `<rect class="pt-gap pt-gapt" x="${L}" y="${Y[3] - 36}" width="${R - L}" height="72" rx="36"/>${label(3, "?", "pt-q")}`;
+      const trunk = vals[0] > TREE_MAX ? [] : xs(vals[0]);
+      return `<svg viewBox="0 0 1000 420" role="img" aria-label="${esc(it.ask)}">
+        <rect class="pt-o pt-ground" x="${L - 20}" y="404" width="${R - L + 40}" height="12" rx="6"/>
+        ${trunk.map((x) => `<path class="pt-branch pt-trunk" d="M${x} 404 L${x} ${Y[0]}"/>`).join("")}
+        ${branches(0)}${branches(1)}${top}${[0, 1, 2].map((i) => row(i) + label(i, vals[i])).join("")}</svg>`;
+    },
+  };
+
+  const GAME = { beads, towers, frog, odd, beds, tree }[view];
   const LV = G.levels.map((l) => (typeof l === "string" ? { t: l, p: l } : l));
 
   /* ================= the round ================= */

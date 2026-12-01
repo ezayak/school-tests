@@ -5473,11 +5473,11 @@ window.GAMES = [
     subject: "Patterns",
     title: "Візерунки",
     hub: true,
-    lesson: "Візерунки · намистинки, башточки, жабка, зайве, грядки",
+    lesson: "Візерунки · намистинки, башточки, жабка, зайве, грядки, дерево",
     topics:
-      "Що буде далі? Намисто з кольорів і форм (AB, AAB, ABB, ABC, AABB і без підказки), башточки з кубиків (+1, +2, +3, −1, −2 і без підказки), жабка на числах 1–20 з крапками, зайве в ряду форм, кольорів, чисел, грядки: множення на 2, 3, 5, 10",
+      "Що буде далі? Намисто з кольорів і форм (AB, AAB, ABB, ABC, AABB і без підказки), башточки з кубиків (+1, +2, +3, −1, −2 і без підказки), жабка на числах 1–20 з крапками, зайве в ряду форм, кольорів, чисел, грядки: множення на 2, 3, 5, 10, дерево: кожен ряд ×2, ×3, ×5, ×10",
     path: "speech/uk/patterns/index.html",
-    countLabel: "5 ігор",
+    countLabel: "6 ігор",
     year: "2026–2027",
     also: [
       "speech/uk/patterns/patterns.js",
@@ -5487,11 +5487,13 @@ window.GAMES = [
       "speech/uk/patterns/frog.html",
       "speech/uk/patterns/odd.html",
       "speech/uk/patterns/beds.html",
+      "speech/uk/patterns/tree.html",
       "speech/uk/patterns/img/beads.svg",
       "speech/uk/patterns/img/towers.svg",
       "speech/uk/patterns/img/frog.svg",
       "speech/uk/patterns/img/odd.svg",
       "speech/uk/patterns/img/beds.svg",
+      "speech/uk/patterns/img/tree.svg",
     ],
   },
   {

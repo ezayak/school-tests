@@ -373,7 +373,7 @@ Games:
   (the phrases pages with `../body-phrases.js`: «У мене болить…», «Мені треба помити…», «Я чищу зуби»; its own `key` and `group`).
 - **Візерунки** (topic Patterns, the parent's design «Візерунки — pattern games»): its own engine `shared/patterns.js` (the puzzles are made up,
   not taken from a deck), styles in the `.pt-` part of `speech.css`, the hub from `speech.js` (`list.js`, covers `img/*.svg` from the design's cards).
-  Pages `<body data-view="beads|towers|frog|odd|beds" data-game="patterns">` load `shared/common.js`, `patterns.js` (the group's data: `window.PATTERNS`
+  Pages `<body data-view="beads|towers|frog|odd|beds|tree" data-game="patterns">` load `shared/common.js`, `patterns.js` (the group's data: `window.PATTERNS`
   = `{lang, group, texts, colors: [{fill, m, f, n}], shapes: [{id, t, g}], beads: {title, hint, n, levels: ["AB", …, {t: "?", p: ["AB", …]}]}, towers: {…, levels: [{t, step}, {t, steps: [1, 2, 3], hide: true}]}}`),
   then `shared/patterns.js`. The start screen picks the level (saved); a round is `n` items (6), shown as dots. No voice (it did not help him in these games).
   Right: the piece pops into the gap with a green ring. Wrong: the tile wiggles, no red; after 2 misses (or ✋) the right tile glows
@@ -391,6 +391,10 @@ Games:
   **Грядки** (the times tables): 3 beds of carrots in rows of k, with r, r + 1, r + 2 rows (r 1–7) and their numbers; how many in the 4th bed?
   Tiles (carrots in rows and the number): the answer, the last bed + 1 carrot (one carrot more instead of one row) and the answer + k.
   Levels ×2, ×3, ×5, ×10 (the design's switch, moved to the start screen) and «?» (each item one of them). Small cells show the carrots as dots.
+  **Дерево** (multiplying: each number is the one before ×k): rows of green leaves from the bottom up, a, a·k, a·k² (a 1–3 for ×2, 1–2 else),
+  each leaf joined by branches to the k above it, the row's number on the left; how many in the next row? A row of more than 32 leaves is
+  a green crown with its number. Tiles (numbers): the answer, adding instead of multiplying (1, 2, 4 → 6) and the answer + the last row.
+  Levels ×2, ×3, ×5, ×10, «?».
 - The guessing, building and placing games share `round()` in `speech.js`: the mode switch, the choice of set (or of several groups), the round, the counter and the end screen.
 
 `letters.js` format (`window.SPEECH_LETTERS = {lang, items}`), one item per letter:

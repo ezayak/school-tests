@@ -1534,3 +1534,21 @@ body[data-lang="ar"]
 .pt-choice .pt-carrot {
   stroke-width: 2;
 }
+/* Дерево: the branches, the leaves, a crown for a row too big to draw */
+.pt-branch {
+  fill: none;
+  stroke: #8a5a2b;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.pt-trunk {
+  stroke-width: 10;
+}
+.pt-leafc {
+  fill: var(--green);
+  stroke-width: 3;
+}
+.pt-crown {
+  fill: color-mix(in srgb, var(--green) 35%, var(--card));
+  stroke-width: 3;
+}

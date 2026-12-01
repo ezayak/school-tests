@@ -3,7 +3,7 @@
 // beads.levels: the repeating part, a letter per bead (AAB = two of one bead, then one of another), or {t, p: [several]};
 // towers.levels: {t, step} (the step shown on arcs) or {t, steps: [several], hide: true} (not shown). t = the level's name on screen.
 // frog.levels: {t, step} or {t, steps} (the frog's hop; never shown); odd.levels: {t, kind} or {t, kinds}, steps for numbers;
-// beds.levels: {t, k} (carrots in a row) or {t, ks}.
+// beds.levels: {t, k} (carrots in a row) or {t, ks}; tree.levels: {t, k} (each row k times the one below) or {t, ks}.
 window.PATTERNS = {
   lang: "uk-UA",
   group: "Візерунки",
@@ -104,6 +104,19 @@ window.PATTERNS = {
     hint: "На кожній грядці на один ряд морквин більше. Скільки морквин буде на наступній грядці?",
     n: 6,
     // k: carrots in a row (the times table); ks: each item one of them (the table is not named)
+    levels: [
+      { t: "×2", k: 2 },
+      { t: "×3", k: 3 },
+      { t: "×5", k: 5 },
+      { t: "×10", k: 10 },
+      { t: "?", ks: [2, 3, 5, 10] },
+    ],
+  },
+  tree: {
+    title: "Дерево",
+    hint: "З кожного листочка виростає кілька нових. Скільки листочків буде в наступному ряду?",
+    n: 6,
+    // k: each row is k times the one below; ks: each item one of them (not named)
     levels: [
       { t: "×2", k: 2 },
       { t: "×3", k: 3 },
