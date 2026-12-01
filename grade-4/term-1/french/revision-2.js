@@ -87,15 +87,8 @@
         en: "Spelling: j’ai, tu as, il a… elles ont",
         img: P3("verbe"),
         from: "Leçon 3 · Le verbe avoir (by spelling)",
-        words: [
-          { fr: "avoir", img: P3("verbe") },
-          { fr: "ai", img: P3("noura") },
-          { fr: "as", img: P3("alice") },
-          { fr: "a", img: P3("mounir") },
-          { fr: "avons", emoji: "👫" },
-          { fr: "avez", emoji: "🧑‍🤝‍🧑" },
-          { fr: "ont", emoji: "👬" },
-        ],
+        // no bare forms (ai, as, ont…) without a pronoun: the parent's review note 2026-12-01
+        words: [],
         sentences: [
           { fr: "J’ai", img: P3("noura") },
           { fr: "Tu as", img: P3("alice") },
