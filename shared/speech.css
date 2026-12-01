@@ -1127,7 +1127,7 @@ body[data-lang="ar"]
 }
 
 /* Візерунки (shared/patterns.js): the parent's design «Візерунки — pattern games». On top: the name, the level, the dots
-   (one per item, yellow when done), ✋ (show how) and 🔊; then «Що далі?», the picture with its dashed gap, the tray of tiles.
+   (one per item, yellow when done), ✋ (show how), no sound; then «Що далі?», the picture with its dashed gap, the tray of tiles.
    No red: a wrong tile wiggles and stays; after 2 misses (or ✋) the right tile glows and the others fade. */
 [data-game="patterns"] .wrap {
   max-width: 1100px;
@@ -1203,10 +1203,6 @@ body[data-lang="ar"]
 .pt-btn svg {
   width: 32px;
   height: 32px;
-}
-.pt-btn.pt-say {
-  background: var(--hl);
-  color: #1b2440; /* dark on yellow in both themes */
 }
 .pt-btn:active,
 .pt-choice:active {

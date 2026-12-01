@@ -2,8 +2,8 @@
 // <body data-view="beads" data-game="patterns">  → Намистинки: a string of beads (colour and shape), which bead comes next?
 // <body data-view="towers" data-game="patterns"> → Башточки: towers of cubes that grow by a step, which tower comes next?
 // Data: window.PATTERNS (patterns.js in the group's folder): lang, group, texts, colours, shapes, and each game's title, hint and levels.
-// A round is n items (6); the dots on top fill as he goes. Everything on the screen is said aloud (🔊 says it again).
-// Right: the piece goes into the gap, it is said, the next item. Wrong: the tile wiggles and stays, «Спробуй ще» (no red, nothing lost).
+// A round is n items (6); the dots on top fill as he goes. No voice: the parent found it does not help in these games.
+// Right: the piece goes into the gap, the next item. Wrong: the tile wiggles and stays (no red, nothing lost).
 // After 2 misses the right tile glows and the others fade; ✋ shows it at once (a hand taps it). A star = right at the first tap, no help.
 // The start screen picks the level (saved); the end screen: the stars, Ще раз (the same level), Далі (the next level).
 (function () {
@@ -14,7 +14,6 @@
   const D = window.PATTERNS;
   const T = D.texts;
   const G = D[view];
-  const V = Kit.voice(D.lang);
   const KEY = "pt-" + D.lang + "-" + view + "-level";
   const store = {
     get(k, d) {
@@ -35,9 +34,6 @@
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const icon = (d) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const SPEAKER = icon(
-    '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>',
-  );
   const HANDI = icon(
     '<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.5-1.6L9 16"/>',
   );
@@ -45,8 +41,8 @@
   const HAND = `<svg class="pt-hand" viewBox="-4 -4 58 72" aria-hidden="true"><path d="M12 26V6a6 6 0 0 1 12 0v18"/><path d="M24 22a6 6 0 0 1 12 0v4a6 6 0 0 1 12 0v12c0 14-10 24-22 24h-2C14 62 6 54 2 44l-1-3a6 6 0 0 1 10-6l1 2"/></svg>`;
 
   /* ================= the games ================= */
-  // make(level) → {seq: what the scene shows, answer, opts: the tiles (one is answer), ask: what is said};
-  // scene(item, done): the picture (done = the gap filled); tile(o): a tile's inside; name(o): what a tile says.
+  // make(level) → {seq: what the scene shows, answer, opts: the tiles (one is answer), ask: the picture described (its aria-label)};
+  // scene(item, done): the picture (done = the gap filled); tile(o): a tile's inside; name(o): a tile's aria-label.
 
   // a bead's shape, drawn round (0, 0), about 80 across
   function star5() {
@@ -73,7 +69,9 @@
 
   const beads = {
     make(lv) {
-      const pat = [...lv.p].map((ch) => ch.charCodeAt(0) - 65);
+      // lv.p: one rule ("AAB"), or several (a level that doesn't say its rule: each item takes one of them)
+      const rule = Array.isArray(lv.p) ? Kit.pick(lv.p) : lv.p;
+      const pat = [...rule].map((ch) => ch.charCodeAt(0) - 65);
       const p = pat.length,
         k = Math.max(...pat) + 1;
       // k different beads (shape and colour both differ), and one more as a wrong answer
@@ -115,8 +113,9 @@
     },
   };
 
-  // towers: 3 towers of h0, h0 + step, h0 + 2·step cubes, the 4th is asked (1 to 8 cubes, a tile up to 9)
-  const CUBE = 34;
+  // towers: 3 towers of h0, h0 + step, h0 + 2·step cubes, the 4th is asked (1 to 10 cubes, a tile up to 11).
+  // lv.step: one step, shown on arcs between the towers; lv.steps: each item takes one of them, and lv.hide: no arcs.
+  const MAXH = 10;
   const cubes = (h, x, s) =>
     Array.from(
       { length: h },
@@ -126,9 +125,9 @@
   let lastH = 0;
   const towers = {
     make(lv) {
-      const s = lv.step;
+      const s = lv.steps ? Kit.pick(lv.steps) : lv.step;
       const lo = s > 0 ? 1 : 1 - 3 * s,
-        hi = s > 0 ? 8 - 3 * s : 8;
+        hi = s > 0 ? MAXH - 3 * s : MAXH;
       let h0 = rnd(lo, hi);
       if (h0 === lastH && hi > lo) h0 = h0 === hi ? lo : h0 + 1;
       lastH = h0;
@@ -144,18 +143,22 @@
         answer,
         opts,
         ask: seq.join(", ") + ". " + T.ask,
-        step: lv.t,
+        step: (s > 0 ? "+" : "−") + Math.abs(s),
+        hide: !!lv.hide,
+        // a tower of more than 8 cubes: smaller cubes, so 10 still fit
+        cube: Math.max(...seq, answer) > 8 ? 27 : 34,
       };
     },
     name: (h) => String(h),
-    tile: (h) =>
-      `<svg class="pt-tower" viewBox="-22 ${-9 * 24 - 4} 44 ${9 * 24 + 8}" aria-hidden="true">${cubes(h, 0, 24)}</svg><span class="pt-num">${h}</span>`,
+    tile: (h, it) =>
+      `<svg class="pt-tower" viewBox="-22 ${-Math.max(9, ...it.opts) * 24 - 4} 44 ${Math.max(9, ...it.opts) * 24 + 8}" aria-hidden="true">${cubes(h, 0, 24)}</svg><span class="pt-num">${h}</span>`,
     scene(it, done) {
       const X = (i) => 100 + i * 200,
-        GR = 300;
+        GR = 300,
+        CUBE = it.cube;
       const label = (i, t, c) =>
         `<circle class="pt-o pt-lab${c ? " " + c : ""}" cx="${X(i)}" cy="${GR + 40}" r="24"/><text class="pt-t" x="${X(i)}" y="${GR + 51}">${t}</text>`;
-      const arcs = [0, 1]
+      const arcs = (it.hide ? [] : [0, 1])
         .map((i) => {
           const y1 = GR - it.seq[i] * CUBE - 14,
             y2 = GR - it.seq[i + 1] * CUBE - 14,
@@ -165,7 +168,7 @@
         .join("");
       const last = done
         ? `<g class="pt-pop" transform="translate(0 ${GR})">${cubes(it.answer, X(3), CUBE)}</g>${label(3, it.answer, "pt-okc")}`
-        : `<rect class="pt-gap pt-gapt" x="${X(3) - 46}" y="${GR - 8 * CUBE - 12}" width="92" height="${8 * CUBE + 12}" rx="14"/>${label(3, "?", "pt-q")}`;
+        : `<rect class="pt-gap pt-gapt" x="${X(3) - 46}" y="${GR - 272 - 12}" width="92" height="${272 + 12}" rx="14"/>${label(3, "?", "pt-q")}`;
       return `<svg viewBox="0 0 800 380" role="img" aria-label="${esc(it.ask)}">
         <rect class="pt-o pt-ground" x="0" y="${GR}" width="800" height="14" rx="7"/>
         ${it.seq.map((h, i) => `<g transform="translate(0 ${GR})">${cubes(h, X(i), CUBE)}</g>${label(i, h)}`).join("")}
@@ -180,7 +183,6 @@
   let level = Math.min(+store.get(KEY, 0) || 0, LV.length - 1);
   let n = 0,
     score = 0,
-    run = 0,
     item = null;
   app.innerHTML = `<section class="card pt-game">
     <div class="pt-top">
@@ -189,26 +191,15 @@
       <div class="pt-tools">
         <div class="pt-dots" id="dots" role="img"></div>
         <button type="button" class="pt-btn" id="how" aria-label="${esc(T.howto)}" hidden>${HANDI}</button>
-        <button type="button" class="pt-btn pt-say" id="say" aria-label="${esc(T.listen)}" hidden>${SPEAKER}</button>
       </div>
     </div>
     <div class="pt-stage" id="stage"></div>
-    <p class="sp-warn" id="warn" hidden>${esc(T.warn)}</p>
   </section>`;
   document.title = `${G.title} · ${D.group}`;
   const stage = document.getElementById("stage");
   const dots = document.getElementById("dots");
   const how = document.getElementById("how");
-  const sayBtn = document.getElementById("say");
 
-  // says a text; true when it was not cut off by a newer one
-  async function say(text) {
-    const my = ++run;
-    V.hush();
-    document.getElementById("warn").hidden = !V.ok || V.has();
-    await V.say(text);
-    return my === run;
-  }
   function tally(done) {
     dots.innerHTML = Array.from(
       { length: G.n },
@@ -222,8 +213,7 @@
   }
 
   function begin() {
-    how.hidden = sayBtn.hidden = true;
-    dots.hidden = true;
+    how.hidden = dots.hidden = true;
     showLevel();
     stage.className = "pt-stage";
     stage.innerHTML = `<p class="sp-hint">${esc(G.hint)}</p>
@@ -240,11 +230,11 @@
             .forEach((x) => x.setAttribute("aria-pressed", x === b));
         }),
     );
-    document.getElementById("go").onclick = start; // the first tap also lets the browser speak
+    document.getElementById("go").onclick = start;
   }
   function start() {
     n = score = 0;
-    how.hidden = sayBtn.hidden = dots.hidden = false;
+    how.hidden = dots.hidden = false;
     showLevel();
     ask();
   }
@@ -261,7 +251,7 @@
       <div class="pt-tray">${item.opts
         .map(
           (o, k) =>
-            `<button type="button" class="pt-choice${view === "towers" ? " tall" : ""}" data-k="${k}" aria-label="${esc(GAME.name(o))}">${GAME.tile(o)}</button>`,
+            `<button type="button" class="pt-choice${view === "towers" ? " tall" : ""}" data-k="${k}" aria-label="${esc(GAME.name(o))}">${GAME.tile(o, item)}</button>`,
         )
         .join("")}</div>`;
     const tiles = [...stage.querySelectorAll("[data-k]")];
@@ -277,9 +267,7 @@
       if (busy) return;
       helped = true;
       help(true);
-      say(item.ask);
     };
-    sayBtn.onclick = () => say(item.ask);
     tiles.forEach(
       (b) =>
         (b.onclick = async () => {
@@ -290,7 +278,6 @@
             void b.offsetWidth; // starts the wiggle again
             b.classList.add("pt-wiggle");
             if (miss >= 2) help(false);
-            say(T.retry);
             return;
           }
           busy = true;
@@ -301,19 +288,17 @@
           if (!miss && !helped) score++;
           tally(n + 1);
           const mine = item;
-          await say(GAME.name(item.answer));
-          await wait(700);
+          await wait(1200);
           if (item !== mine) return; // the page moved on meanwhile
           n++;
           ask();
         }),
     );
-    say(item.ask);
   }
   function end() {
     tally(G.n);
     item = null;
-    how.hidden = sayBtn.hidden = true;
+    how.hidden = true;
     const more = level + 1 < LV.length;
     stage.className = "pt-stage pt-end";
     stage.innerHTML = `<div class="sp-stars pt-stars">${Array.from({ length: G.n }, (_, k) => Kit.star(k < score)).join("")}</div>
@@ -327,7 +312,6 @@
         store.set(KEY, level);
         start();
       };
-    say(score === G.n ? T.well : T.done);
   }
   begin();
 })();

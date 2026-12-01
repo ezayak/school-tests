@@ -1,6 +1,7 @@
-// Візерунки (Мовлення): the data of the pattern games (shared/patterns.js). Everything here is shown and said in Ukrainian.
+// Візерунки (Мовлення): the data of the pattern games (shared/patterns.js). Everything here is shown in Ukrainian (the games have no voice).
 // colors: a bead's colour, its word for each gender of the shape (m, f, n); shapes: g = the gender of the word.
-// beads.levels: the repeating part, a letter per bead (AAB = two of one bead, then one of another); towers.levels: the step.
+// beads.levels: the repeating part, a letter per bead (AAB = two of one bead, then one of another), or {t, p: [several]};
+// towers.levels: {t, step} (the step shown on arcs) or {t, steps: [several], hide: true} (not shown). t = the level's name on screen.
 window.PATTERNS = {
   lang: "uk-UA",
   group: "Візерунки",
@@ -8,18 +9,14 @@ window.PATTERNS = {
     home: "← Усі ігри",
     ask: "Що далі?",
     howto: "Показати, як грати",
-    listen: "Послухати",
     progress: (d, n) => `Зроблено ${d} з ${n}`,
     level: "Рівень",
     levels: "Рівні",
     start: "▶ Почати",
-    retry: "Спробуй ще.",
     well: "Молодець!",
-    done: "Готово!",
     first: (s, n) => `З першого разу: <b>${s}</b> з ${n}`,
     again: "🔁 Ще раз",
     next: "Далі →",
-    warn: "На цьому пристрої може не бути українського голосу.",
   },
   colors: [
     { fill: "#e8661a", m: "помаранчевий", f: "помаранчева", n: "помаранчеве" },
@@ -37,18 +34,32 @@ window.PATTERNS = {
   ],
   beads: {
     title: "Намистинки",
-    hint: "Подивись на намисто, послухай і вибери, яка намистинка буде далі.",
+    hint: "Подивись на намисто і вибери, яка намистинка буде далі.",
     n: 6,
-    levels: ["AB", "AAB", "ABB", "ABC", "AABB"],
+    levels: [
+      "AB",
+      "AAB",
+      "ABB",
+      "ABC",
+      "AABB",
+      // the rule is not said: each item takes one of these
+      { t: "?", p: ["AB", "AAB", "ABB", "ABC", "AABB"] },
+    ],
   },
   towers: {
     title: "Башточки",
-    hint: "Подивись, як ростуть башточки, послухай числа і вибери наступну башточку.",
+    hint: "Подивись, як змінюються башточки, і вибери наступну башточку.",
     n: 6,
     levels: [
       { t: "+1", step: 1 },
       { t: "+2", step: 2 },
+      { t: "+3", step: 3 },
       { t: "−1", step: -1 },
+      { t: "−2", step: -2 },
+      // the step is not shown or named: no arcs, each item takes one of these steps
+      { t: "↑ ?", steps: [1, 2, 3], hide: true },
+      { t: "↓ ?", steps: [-1, -2, -3], hide: true },
+      { t: "?", steps: [1, 2, 3, -1, -2, -3], hide: true },
     ],
   },
 };

@@ -2,7 +2,7 @@
 window.SPEECH_LIST = {
   title: "Візерунки",
   intro:
-    "Що буде далі? Дивись, слухай, торкайся. Намистинки: яка намистинка далі? Башточки: яка башточка наступна?",
+    "Що буде далі? Дивись і торкайся. Намистинки: яка намистинка далі? Башточки: яка башточка наступна?",
   items: [
     {
       n: 1,
@@ -10,7 +10,7 @@ window.SPEECH_LIST = {
       en: "Колір і форма: що далі?",
       path: "beads.html",
       cover: "img/beads.svg",
-      note: "AB · AAB · ABB · ABC · AABB",
+      note: "AB · AAB · ABB · ABC · AABB · ?",
     },
     {
       n: 2,
@@ -18,7 +18,7 @@ window.SPEECH_LIST = {
       en: "Яка башточка наступна?",
       path: "towers.html",
       cover: "img/towers.svg",
-      note: "+1 · +2 · −1",
+      note: "+1 · +2 · +3 · −1 · −2 · ?",
     },
   ],
 };
