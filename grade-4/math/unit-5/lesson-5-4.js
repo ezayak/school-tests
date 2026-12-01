@@ -48,15 +48,26 @@ const nextQ = (seq, op, n, q) => {
   };
 };
 // a shape pattern from a picture: "What is the pattern unit / rule?"
-// opts: [picture, words] pairs, the right one first; the answer shows the shapes, 🔊 says the words
-const shapeQ = (q, img, opts, x) => ({
-  type: "mc",
-  q,
-  img,
-  opts: opts.map(([pic]) => pic),
-  say: opts.map(([, words]) => words),
-  x,
-});
+// opts: [picture, words] pairs, the right one first; the answer shows the shapes, 🔊 says the words.
+// A picture "@name" is a drawing img/lesson-5-4/name.jpg (coloured shapes as in the book), shown above its words.
+const shapeQ = (q, img, opts, x) =>
+  opts[0][0].startsWith("@")
+    ? {
+        type: "mc",
+        q,
+        img,
+        opts: opts.map(([, words]) => words),
+        pics: opts.map(([pic]) => pic.slice(1)),
+        x,
+      }
+    : {
+        type: "mc",
+        q,
+        img,
+        opts: opts.map(([pic]) => pic),
+        say: opts.map(([, words]) => words),
+        x,
+      };
 
 window.LESSON = {
   n: "5-4",
@@ -200,9 +211,9 @@ window.LESSON = {
           "Necklace A: what will Opa add next?",
           "necklace-a",
           [
-            ["🔵 🔺 🟥", "A blue circle, a yellow triangle, a red square"],
-            ["🟥 🟥", "Two red squares"],
-            ["🔺 🔵", "A yellow triangle, a blue circle"],
+            ["@na-1", "A blue circle, a yellow triangle, a red square"],
+            ["@na-2", "Two red squares"],
+            ["@na-3", "A yellow triangle, a blue circle"],
           ],
           "The [pattern unit] repeats: circle, triangle, square.",
         ),
@@ -210,9 +221,9 @@ window.LESSON = {
           "Necklace B: after the last circle, what will Opa add?",
           "necklace-b",
           [
-            ["🔺 🟥 🟥 🟥 🟥", "A yellow triangle and four red squares"],
-            ["🔺 🟥 🟥 🟥", "A yellow triangle and three red squares"],
-            ["🔵 🟥", "A blue circle and a red square"],
+            ["@nb-1", "A yellow triangle and four red squares"],
+            ["@nb-2", "A yellow triangle and three red squares"],
+            ["@nb-3", "A blue circle and a red square"],
           ],
           "The rule: [one more] red square each time: 1, 2, 3, then 4.",
         ),
@@ -241,9 +252,9 @@ window.LESSON = {
           "What is the pattern unit?",
           "own1",
           [
-            ["🟦 🟦 🟡 🔺", "Square, square, circle, triangle"],
-            ["🟦 🟡 🔺", "Square, circle, triangle"],
-            ["🟦 🟦 🟡", "Square, square, circle"],
+            ["@o1-1", "Square, square, circle, triangle"],
+            ["@o1-2", "Square, circle, triangle"],
+            ["@o1-3", "Square, square, circle"],
           ],
           "Square, square, circle, triangle, then it [repeats].",
         ),
@@ -320,9 +331,9 @@ window.LESSON = {
           "What is the 30th bead on the string?",
           "own11",
           [
-            ["🟥", "A square"],
-            ["🔵", "A circle"],
-            ["🔺", "A triangle"],
+            ["@o11-s", "A square"],
+            ["@o11-c", "A circle"],
+            ["@o11-t", "A triangle"],
           ],
           "The unit has 3 beads. 30 = 10 × 3, so the 30th bead ends a unit: a [square].",
         ),
