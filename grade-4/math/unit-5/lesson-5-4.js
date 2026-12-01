@@ -14,11 +14,21 @@ const R = {
 };
 const ruleName = (op, n) =>
   op === "+" ? `Add ${n}` : op === "−" ? `Subtract ${n}` : `Multiply by ${n}`;
-// "What is the rule?" for a number sequence (the right rule first, then likely mistakes)
+// "What is the rule?" for a number sequence (the right rule first, then likely mistakes).
+// Each answer shows its rule counted from the first number: "Add 6: 6, 6 + 6 = 12, 12 + 6 = 18, …"
+const RULE = { Add: "+", Subtract: "−", "Multiply by": "×" };
+const counted = (start, name) => {
+  const [, word, num] = name.match(/^(Add|Subtract|Multiply by) (\d+)$/);
+  const op = RULE[word];
+  const n = Number(num);
+  const a = R[op](n)(start);
+  const b = R[op](n)(a);
+  return `${name}: ${start}, ${start} ${op} ${n} = ${a}, ${a} ${op} ${n} = ${b}, …`;
+};
 const ruleQ = (seq, op, n, wrong) => ({
   type: "mc",
   q: `${seq.join(", ")}, … What is the rule?`,
-  opts: [ruleName(op, n), ...wrong],
+  opts: [ruleName(op, n), ...wrong].map((w) => counted(seq[0], w)),
   vis: { kind: "lines", rows: [seq.join(", ")] },
   x: `${seq[0]} ${op} ${n} = ${R[op](n)(seq[0])}: [${ruleName(op, n).toLowerCase()}] each time.`,
 });
@@ -38,11 +48,13 @@ const nextQ = (seq, op, n, q) => {
   };
 };
 // a shape pattern from a picture: "What is the pattern unit / rule?"
-const shapeQ = (q, img, right, wrong, x) => ({
+// opts: [picture, words] pairs, the right one first; the answer shows the shapes, 🔊 says the words
+const shapeQ = (q, img, opts, x) => ({
   type: "mc",
   q,
   img,
-  opts: [right, ...wrong],
+  opts: opts.map(([pic]) => pic),
+  say: opts.map(([, words]) => words),
   x,
 });
 
@@ -187,17 +199,20 @@ window.LESSON = {
         shapeQ(
           "Necklace A: what will Opa add next?",
           "necklace-a",
-          "A blue circle, a yellow triangle, a red square",
-          ["Two red squares", "A yellow triangle, a blue circle"],
+          [
+            ["🔵 🔺 🟥", "A blue circle, a yellow triangle, a red square"],
+            ["🟥 🟥", "Two red squares"],
+            ["🔺 🔵", "A yellow triangle, a blue circle"],
+          ],
           "The [pattern unit] repeats: circle, triangle, square.",
         ),
         shapeQ(
           "Necklace B: after the last circle, what will Opa add?",
           "necklace-b",
-          "A yellow triangle and four red squares",
           [
-            "A yellow triangle and three red squares",
-            "A blue circle and a red square",
+            ["🔺 🟥 🟥 🟥 🟥", "A yellow triangle and four red squares"],
+            ["🔺 🟥 🟥 🟥", "A yellow triangle and three red squares"],
+            ["🔵 🟥", "A blue circle and a red square"],
           ],
           "The rule: [one more] red square each time: 1, 2, 3, then 4.",
         ),
@@ -225,8 +240,11 @@ window.LESSON = {
         shapeQ(
           "What is the pattern unit?",
           "own1",
-          "Square, square, circle, triangle",
-          ["Square, circle, triangle", "Square, square, circle"],
+          [
+            ["🟦 🟦 🟡 🔺", "Square, square, circle, triangle"],
+            ["🟦 🟡 🔺", "Square, circle, triangle"],
+            ["🟦 🟦 🟡", "Square, square, circle"],
+          ],
           "Square, square, circle, triangle, then it [repeats].",
         ),
         ruleQ([6, 12, 24, 48, 96], "×", 2, ["Add 6", "Add 12"]),
@@ -240,15 +258,21 @@ window.LESSON = {
         shapeQ(
           "What is the rule?",
           "own4",
-          "Add 2 circles each row",
-          ["Add 1 circle each row", "Add 3 circles each row"],
+          [
+            ["+ ⚪ ⚪", "Add 2 circles each row"],
+            ["+ ⚪", "Add 1 circle each row"],
+            ["+ ⚪ ⚪ ⚪", "Add 3 circles each row"],
+          ],
           "1, 3, 5, 7 circles: [add 2].",
         ),
         shapeQ(
           "What is the rule?",
           "own5",
-          "Add 4 squares each time",
-          ["Add 2 squares each time", "Add 5 squares each time"],
+          [
+            ["+ ⬛ ⬛ ⬛ ⬛", "Add 4 squares each time"],
+            ["+ ⬛ ⬛", "Add 2 squares each time"],
+            ["+ ⬛ ⬛ ⬛ ⬛ ⬛", "Add 5 squares each time"],
+          ],
           "1, 5, 9 squares: [add 4] (one more at the end of each arm).",
         ),
         ruleQ([12, 20, 28, 36, 44], "+", 8, ["Add 12", "Multiply by 2"]),
@@ -267,8 +291,11 @@ window.LESSON = {
         shapeQ(
           "1, 3, 5 squares. How many squares in the next three shapes?",
           "own8",
-          "7, 9, 11",
-          ["6, 7, 8", "8, 11, 14"],
+          [
+            ["7, 9, 11", "7, 9, 11"],
+            ["6, 7, 8", "6, 7, 8"],
+            ["8, 11, 14", "8, 11, 14"],
+          ],
           "[Add 2] squares each time, one on each arm.",
         ),
         {
@@ -281,16 +308,22 @@ window.LESSON = {
         shapeQ(
           "2, 5, 7 dots. How many dots in the next three shapes?",
           "own10",
-          "10, 12, 15",
-          ["9, 11, 13", "8, 10, 12"],
+          [
+            ["10, 12, 15", "10, 12, 15"],
+            ["9, 11, 13", "9, 11, 13"],
+            ["8, 10, 12", "8, 10, 12"],
+          ],
           // unverified: no key; read as rows of 2 and 3 dots added in turn
           "Rows of 2 and 3 dots are added in turn: 2, 2 + 3, 2 + 3 + 2, then [10], 12, 15.",
         ),
         shapeQ(
           "What is the 30th bead on the string?",
           "own11",
-          "A square",
-          ["A circle", "A triangle"],
+          [
+            ["🟥", "A square"],
+            ["🔵", "A circle"],
+            ["🔺", "A triangle"],
+          ],
           "The unit has 3 beads. 30 = 10 × 3, so the 30th bead ends a unit: a [square].",
         ),
         {
@@ -318,16 +351,22 @@ window.LESSON = {
         shapeQ(
           "1, 4, 7, 10 squares. What is the rule?",
           "pb5",
-          "Add 3 squares each row",
-          ["Add 4 squares each row", "Multiply by 2"],
+          [
+            ["+ ⬛ ⬛ ⬛", "Add 3 squares each row"],
+            ["+ ⬛ ⬛ ⬛ ⬛", "Add 4 squares each row"],
+            ["× 2", "Multiply by 2"],
+          ],
           "1, 4, 7, 10: [add 3].",
         ),
         ruleQ([22, 34, 46, 58], "+", 12, ["Add 10", "Add 22"]),
         shapeQ(
           "What is the pattern unit?",
           "pb7",
-          "Circle, star, square, square, triangle",
-          ["Circle, star, square", "Circle, star, square, triangle"],
+          [
+            ["● ★ ■ ■ ▲", "Circle, star, square, square, triangle"],
+            ["● ★ ■", "Circle, star, square"],
+            ["● ★ ■ ▲", "Circle, star, square, triangle"],
+          ],
           "Circle, star, square, square, triangle, then it [repeats].",
         ),
         ruleQ([5, 15, 45, 135], "×", 3, ["Add 10", "Add 30"]),
@@ -335,8 +374,11 @@ window.LESSON = {
         shapeQ(
           "5, 7, 9 squares. How many in the next three shapes?",
           "pb10",
-          "11, 13, 15",
-          ["10, 11, 12", "12, 15, 18"],
+          [
+            ["11, 13, 15", "11, 13, 15"],
+            ["10, 11, 12", "10, 11, 12"],
+            ["12, 15, 18", "12, 15, 18"],
+          ],
           "[Add 2] squares each time: one more on each leg.",
         ),
       ],
