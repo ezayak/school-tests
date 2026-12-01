@@ -1517,3 +1517,20 @@ body[data-lang="ar"]
     animation: none;
   }
 }
+/* Грядки: the beds of soil and the carrots */
+.pt-bed {
+  fill: #ecd6b8;
+}
+.pt-carrot {
+  fill: #ff8a3d;
+  stroke-width: 2;
+}
+.pt-leaf {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pt-choice .pt-carrot {
+  stroke-width: 2;
+}

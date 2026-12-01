@@ -2,7 +2,8 @@
 // colors: a bead's colour, its word for each gender of the shape (m, f, n); shapes: g = the gender of the word.
 // beads.levels: the repeating part, a letter per bead (AAB = two of one bead, then one of another), or {t, p: [several]};
 // towers.levels: {t, step} (the step shown on arcs) or {t, steps: [several], hide: true} (not shown). t = the level's name on screen.
-// frog.levels: {t, step} or {t, steps} (the frog's hop; never shown); odd.levels: {t, kind} or {t, kinds}, steps for numbers.
+// frog.levels: {t, step} or {t, steps} (the frog's hop; never shown); odd.levels: {t, kind} or {t, kinds}, steps for numbers;
+// beds.levels: {t, k} (carrots in a row) or {t, ks}.
 window.PATTERNS = {
   lang: "uk-UA",
   group: "Візерунки",
@@ -96,6 +97,19 @@ window.PATTERNS = {
         kinds: ["shape", "color", "number"],
         steps: [1, 2, 3, -1, -2],
       },
+    ],
+  },
+  beds: {
+    title: "Грядки",
+    hint: "На кожній грядці на один ряд морквин більше. Скільки морквин буде на наступній грядці?",
+    n: 6,
+    // k: carrots in a row (the times table); ks: each item one of them (the table is not named)
+    levels: [
+      { t: "×2", k: 2 },
+      { t: "×3", k: 3 },
+      { t: "×5", k: 5 },
+      { t: "×10", k: 10 },
+      { t: "?", ks: [2, 3, 5, 10] },
     ],
   },
 };

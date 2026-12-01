@@ -3,6 +3,7 @@
 // <body data-view="towers" data-game="patterns"> → Башточки: towers of cubes that grow by a step, which tower comes next?
 // <body data-view="frog" data-game="patterns">   → Жабка: the frog hops on numbered stones (1–20, with dots), where next?
 // <body data-view="odd" data-game="patterns">    → Зайве: a row of shapes, colours or numbers; tap the one that breaks the rule.
+// <body data-view="beds" data-game="patterns">   → Грядки: beds with a row of carrots more each time (×2, ×3, ×5, ×10), how many next?
 // Data: window.PATTERNS (patterns.js in the group's folder): lang, group, texts, colours, shapes, and each game's title, hint and levels.
 // A round is n items (6); the dots on top fill as he goes. No voice: the parent found it does not help in these games.
 // Right: the piece goes into the gap, the next item. Wrong: the tile wiggles and stays (no red, nothing lost).
@@ -338,7 +339,70 @@
     tile: (o) => (o.b ? beads.tile(o.b) : numTile(o.n)),
   };
 
-  const GAME = { beads, towers, frog, odd }[view];
+  // beds: rows of k carrots; the beds have r, r + 1, r + 2 rows (k·r carrots…), how many in the next bed?
+  // A carrot when there is room for one, else an orange dot (×10 in a full bed).
+  const carrot = (x, y, c) =>
+    c >= 26
+      ? `<path class="pt-o pt-carrot" d="M${x - c * 0.26} ${y - c * 0.16} L${x + c * 0.26} ${y - c * 0.16} L${x} ${y + c * 0.4} Z"/><path class="pt-leaf" d="M${x} ${y - c * 0.16} l${-c * 0.14} ${-c * 0.24} M${x} ${y - c * 0.16} l0 ${-c * 0.3} M${x} ${y - c * 0.16} l${c * 0.14} ${-c * 0.24}"/>`
+      : `<circle class="pt-o pt-carrot" cx="${x}" cy="${y}" r="${c * 0.34}"/>`;
+  // v carrots in rows of k, from the bottom up, in a box w × h whose bottom middle is (x, y); cell = the size of one
+  const patch = (v, k, x, y, cell) => {
+    let s = "";
+    for (let i = 0; i < v; i++)
+      s += carrot(
+        x + ((i % k) - (k - 1) / 2) * cell,
+        y - (Math.floor(i / k) + 0.5) * cell,
+        cell,
+      );
+    return s;
+  };
+  let lastR = 0;
+  const beds = {
+    cls: "tall",
+    wide: true,
+    make(lv) {
+      const k = lv.ks ? Kit.pick(lv.ks) : lv.k;
+      let r = rnd(1, 7);
+      if (r === lastR) r = r === 7 ? 1 : r + 1;
+      lastR = r;
+      const seq = [r * k, (r + 1) * k, (r + 2) * k];
+      const answer = (r + 3) * k;
+      // wrong: one more carrot instead of one more row, and one row too many
+      const opts = Kit.shuf([answer, seq[2] + 1, answer + k]);
+      return {
+        seq,
+        answer,
+        opts,
+        k,
+        rows: r + 3,
+        ask: seq.join(", ") + ". " + T.ask,
+      };
+    },
+    name: (v) => String(v),
+    tile(v, it) {
+      const rows = Math.ceil(Math.max(...it.opts) / it.k),
+        c = 24;
+      return `<svg class="pt-tower" viewBox="${(-it.k * c) / 2 - 4} ${-rows * c - 4} ${it.k * c + 8} ${rows * c + 8}" aria-hidden="true">${patch(v, it.k, 0, 0, c)}</svg><span class="pt-num">${v}</span>`;
+    },
+    scene(it, done) {
+      const X = (i) => 125 + i * 250,
+        W = 210,
+        TOP = 20,
+        BOT = 290;
+      const cell = Math.min((W - 20) / it.k, (BOT - TOP - 20) / it.rows, 44);
+      const bed = (i, c) =>
+        `<rect class="${c}" x="${X(i) - W / 2}" y="${TOP}" width="${W}" height="${BOT - TOP}" rx="16"/>`;
+      const label = (i, t, c) =>
+        `<circle class="pt-o pt-lab${c ? " " + c : ""}" cx="${X(i)}" cy="${BOT + 40}" r="26"/><text class="pt-t" x="${X(i)}" y="${BOT + 51}">${t}</text>`;
+      const last = done
+        ? `${bed(3, "pt-o pt-bed")}<g class="pt-pop">${patch(it.answer, it.k, X(3), BOT - 10, cell)}</g>${label(3, it.answer, "pt-okc")}`
+        : `${bed(3, "pt-gap pt-gapt")}${label(3, "?", "pt-q")}`;
+      return `<svg viewBox="0 0 1000 380" role="img" aria-label="${esc(it.ask)}">
+        ${it.seq.map((v, i) => bed(i, "pt-o pt-bed") + patch(v, it.k, X(i), BOT - 10, cell) + label(i, v)).join("")}${last}</svg>`;
+    },
+  };
+
+  const GAME = { beads, towers, frog, odd, beds }[view];
   const LV = G.levels.map((l) => (typeof l === "string" ? { t: l, p: l } : l));
 
   /* ================= the round ================= */
