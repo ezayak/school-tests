@@ -373,7 +373,7 @@ Games:
   (the phrases pages with `../body-phrases.js`: «У мене болить…», «Мені треба помити…», «Я чищу зуби»; its own `key` and `group`).
 - **Візерунки** (topic Patterns, the parent's design «Візерунки — pattern games»): its own engine `shared/patterns.js` (the puzzles are made up,
   not taken from a deck), styles in the `.pt-` part of `speech.css`, the hub from `speech.js` (`list.js`, covers `img/*.svg` from the design's cards).
-  Pages `<body data-view="beads|towers" data-game="patterns">` load `shared/common.js`, `patterns.js` (the group's data: `window.PATTERNS`
+  Pages `<body data-view="beads|towers|frog|odd" data-game="patterns">` load `shared/common.js`, `patterns.js` (the group's data: `window.PATTERNS`
   = `{lang, group, texts, colors: [{fill, m, f, n}], shapes: [{id, t, g}], beads: {title, hint, n, levels: ["AB", …, {t: "?", p: ["AB", …]}]}, towers: {…, levels: [{t, step}, {t, steps: [1, 2, 3], hide: true}]}}`),
   then `shared/patterns.js`. The start screen picks the level (saved); a round is `n` items (6), shown as dots. No voice (it did not help him in these games).
   Right: the piece pops into the gap with a green ring. Wrong: the tile wiggles, no red; after 2 misses (or ✋) the right tile glows
@@ -383,6 +383,11 @@ Games:
   levels AB, AAB, ABB, ABC, AABB, then «?» (each item a rule of those, not named).
   **Башточки**: 3 towers of cubes (1–10; over 8 the cubes get smaller) with their numbers, the 4th asked; tiles: the answer and its neighbours.
   Levels +1, +2, +3, −1, −2 show the step on arcs between the towers; «↑ ?», «↓ ?», «?» (`hide`) take a step of 1–3 up, down or either, not shown.
+  **Жабка**: the frog hops on 4 numbered stones (1–20, each number with its dots in frames of ten), where does it land next? Tiles: the answer,
+  the last stone + 1 (a hop of 1 instead of the step) and the answer's neighbours; levels +1, +2, +3, −1, −2, «↑ ?», «↓ ?», «?» (steps up to 4, never shown).
+  **Зайве** (`ask: "Що зайве?"`, no picture: the tiles are the row): 5–6 cards that follow a rule (shapes AB / ABC in one colour, colours in one shape,
+  or numbers going up or down by a step) and one that breaks it; tap it and it turns into the card that fits. Only rows where exactly that
+  one card can be the odd one are used. Levels Форми, Кольори, Числа 1, Числа 2, «?» (each item a kind).
 - The guessing, building and placing games share `round()` in `speech.js`: the mode switch, the choice of set (or of several groups), the round, the counter and the end screen.
 
 `letters.js` format (`window.SPEECH_LETTERS = {lang, items}`), one item per letter:

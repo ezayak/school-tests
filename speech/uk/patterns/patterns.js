@@ -2,6 +2,7 @@
 // colors: a bead's colour, its word for each gender of the shape (m, f, n); shapes: g = the gender of the word.
 // beads.levels: the repeating part, a letter per bead (AAB = two of one bead, then one of another), or {t, p: [several]};
 // towers.levels: {t, step} (the step shown on arcs) or {t, steps: [several], hide: true} (not shown). t = the level's name on screen.
+// frog.levels: {t, step} or {t, steps} (the frog's hop; never shown); odd.levels: {t, kind} or {t, kinds}, steps for numbers.
 window.PATTERNS = {
   lang: "uk-UA",
   group: "Візерунки",
@@ -60,6 +61,41 @@ window.PATTERNS = {
       { t: "↑ ?", steps: [1, 2, 3], hide: true },
       { t: "↓ ?", steps: [-1, -2, -3], hide: true },
       { t: "?", steps: [1, 2, 3, -1, -2, -3], hide: true },
+    ],
+  },
+  frog: {
+    title: "Жабка",
+    hint: "Подивись, як стрибає жабка, і вибери, на який камінець вона стрибне далі.",
+    n: 6,
+    levels: [
+      { t: "+1", step: 1 },
+      { t: "+2", step: 2 },
+      { t: "+3", step: 3 },
+      { t: "−1", step: -1 },
+      { t: "−2", step: -2 },
+      // the step is not named
+      { t: "↑ ?", steps: [1, 2, 3, 4] },
+      { t: "↓ ?", steps: [-1, -2, -3, -4] },
+      { t: "?", steps: [1, 2, 3, 4, -1, -2, -3, -4] },
+    ],
+  },
+  odd: {
+    title: "Зайве",
+    ask: "Що зайве?",
+    hint: "Подивись на ряд і торкнися того, що не підходить.",
+    n: 6,
+    // kind: shape (the shapes repeat), color (the colours repeat), number (the numbers go up or down by a step);
+    // kinds: each item one of them
+    levels: [
+      { t: "Форми", kind: "shape" },
+      { t: "Кольори", kind: "color" },
+      { t: "Числа 1", kind: "number", steps: [1, 2] },
+      { t: "Числа 2", kind: "number", steps: [3, 4, -1, -2, -3] },
+      {
+        t: "?",
+        kinds: ["shape", "color", "number"],
+        steps: [1, 2, 3, -1, -2],
+      },
     ],
   },
 };

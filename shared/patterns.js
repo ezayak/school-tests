@@ -1,6 +1,8 @@
 // Візерунки (Мовлення): pattern games, the parent's design «Візерунки — pattern games». Styles: the .pt- part of speech.css.
 // <body data-view="beads" data-game="patterns">  → Намистинки: a string of beads (colour and shape), which bead comes next?
 // <body data-view="towers" data-game="patterns"> → Башточки: towers of cubes that grow by a step, which tower comes next?
+// <body data-view="frog" data-game="patterns">   → Жабка: the frog hops on numbered stones (1–20, with dots), where next?
+// <body data-view="odd" data-game="patterns">    → Зайве: a row of shapes, colours or numbers; tap the one that breaks the rule.
 // Data: window.PATTERNS (patterns.js in the group's folder): lang, group, texts, colours, shapes, and each game's title, hint and levels.
 // A round is n items (6); the dots on top fill as he goes. No voice: the parent found it does not help in these games.
 // Right: the piece goes into the gap, the next item. Wrong: the tile wiggles and stays (no red, nothing lost).
@@ -124,6 +126,8 @@
     ).join("");
   let lastH = 0;
   const towers = {
+    cls: "tall",
+    wide: true,
     make(lv) {
       const s = lv.steps ? Kit.pick(lv.steps) : lv.step;
       const lo = s > 0 ? 1 : 1 - 3 * s,
@@ -176,7 +180,165 @@
     },
   };
 
-  const GAME = { beads, towers }[view];
+  // a number as dots in frames of ten (2 rows of 5; 11–20 in two frames side by side), so he can count it
+  function frames(v) {
+    const f = Math.max(1, Math.ceil(v / 10));
+    let s = "";
+    for (let j = 0; j < f; j++) {
+      const x0 = j * 124;
+      s += `<rect class="pt-o pt-frame" x="${x0 + 3}" y="3" width="118" height="50" rx="8"/>`;
+      for (let k = 0; k < 10; k++)
+        s += `<circle class="pt-dot${j * 10 + k < v ? " on" : ""}" cx="${x0 + 16 + (k % 5) * 23}" cy="${16 + Math.floor(k / 5) * 24}" r="8"/>`;
+    }
+    return { w: f * 124 + 2, svg: s };
+  }
+  const numTile = (v) => {
+    const f = frames(v);
+    return `<span class="pt-num">${v}</span><svg class="pt-frames" viewBox="0 0 ${f.w} 56" aria-hidden="true">${f.svg}</svg>`;
+  };
+  // the step of a level: lv.step, or one of lv.steps for each item
+  const stepOf = (lv) => (lv.steps ? Kit.pick(lv.steps) : lv.step);
+
+  // frog: it hops on stones a, a + s, a + 2s, a + 3s (1 to 20); where does it land next?
+  const FROG = (x, y, c) =>
+    `<g class="pt-frog${c ? " " + c : ""}" transform="translate(${x} ${y})"><ellipse class="pt-o" rx="40" ry="28" fill="#2c9b4f"/><circle class="pt-o" cx="-19" cy="-26" r="13" fill="#ffffff"/><circle class="pt-o" cx="19" cy="-26" r="13" fill="#ffffff"/><circle cx="-17" cy="-25" r="5" fill="#1b2440"/><circle cx="21" cy="-25" r="5" fill="#1b2440"/><path d="M-15 6 Q0 15 15 6" fill="none" stroke="#1b2440" stroke-width="3.5" stroke-linecap="round"/></g>`;
+  let lastF = 0;
+  const frog = {
+    cls: "pt-numtile",
+    make(lv) {
+      const s = stepOf(lv);
+      const lo = s > 0 ? 1 : 1 - 4 * s,
+        hi = s > 0 ? 20 - 4 * s : 20;
+      let a = rnd(lo, hi);
+      if (a === lastF && hi > lo) a = a === hi ? lo : a + 1;
+      lastF = a;
+      const seq = [a, a + s, a + 2 * s, a + 3 * s];
+      const answer = a + 4 * s,
+        d = Math.sign(s);
+      // wrong: one hop of 1 instead of s (the usual slip), then the answer's neighbours
+      const wrong = [seq[3] + d, answer + 1, answer - 1, answer + 2, answer - 2]
+        .filter(
+          (v, k, all) =>
+            v >= 1 && v <= 20 && v !== answer && all.indexOf(v) === k,
+        )
+        .slice(0, 2);
+      return {
+        seq,
+        answer,
+        opts: Kit.shuf([answer, ...wrong]),
+        ask: seq.join(", ") + ". " + T.ask,
+      };
+    },
+    name: (v) => String(v),
+    tile: numTile,
+    scene(it, done) {
+      const X = (i) => 100 + i * 200,
+        SY = 300;
+      const num = (v, i) => {
+        const f = frames(v),
+          sc = Math.min(1, 170 / f.w);
+        return `<text class="pt-t pt-big" x="${X(i)}" y="58">${v}</text><g transform="translate(${X(i) - (f.w * sc) / 2} 78) scale(${sc})">${f.svg}</g>`;
+      };
+      const hop = (i) =>
+        `<path class="pt-hop" d="M${X(i) + 34} ${SY - 18} Q${X(i) + 100} 175 ${X(i + 1) - 34} ${SY - 18}"/>`;
+      const stones = [0, 1, 2, 3]
+        .map(
+          (i) =>
+            `<ellipse class="pt-o pt-stone" cx="${X(i)}" cy="${SY}" rx="62" ry="22"/>`,
+        )
+        .join("");
+      const last = done
+        ? `<ellipse class="pt-o pt-stone" cx="${X(4)}" cy="${SY}" rx="62" ry="22"/>${hop(3)}${num(it.answer, 4)}${FROG(X(4), SY - 30, "pt-pop")}`
+        : `<ellipse class="pt-gap pt-gapt" cx="${X(4)}" cy="${SY}" rx="62" ry="22"/><circle class="pt-o pt-lab pt-q" cx="${X(4)}" cy="44" r="30"/><text class="pt-t pt-qt" x="${X(4)}" y="56">?</text>${FROG(X(3), SY - 30)}`;
+      return `<svg viewBox="0 0 1000 340" role="img" aria-label="${esc(it.ask)}">
+        ${stones}${[0, 1, 2].map(hop).join("")}${it.seq.map(num).join("")}${last}</svg>`;
+    },
+  };
+
+  // odd one out: a row that follows a rule, and one card that breaks it. lv.kind (or one of lv.kinds per item):
+  // "shape" (one colour, the shapes repeat AB or ABC, one card a new shape), "color" (one shape, the colours repeat,
+  // one a new colour), "number" (a row of numbers that go up or down by lv.steps, one number wrong).
+  // Only rows where exactly one card can be the odd one are kept.
+  function fits(vals, i, num) {
+    const rest = vals.map((v, k) => [k, num ? +v : v]).filter(([k]) => k !== i);
+    if (num) {
+      const [[k0, v0], [k1, v1]] = rest;
+      const s = (v1 - v0) / (k1 - k0);
+      return s !== 0 && rest.every(([k, v]) => v === v0 + (k - k0) * s);
+    }
+    return [2, 3].some((p) => {
+      const seen = {};
+      for (const [k, v] of rest) {
+        if (seen[k % p] !== undefined && seen[k % p] !== v) return false;
+        seen[k % p] = v;
+      }
+      return new Set(Object.values(seen)).size > 1;
+    });
+  }
+  const odd = {
+    cls: "pt-card",
+    tray: "pt-cards",
+    make(lv) {
+      for (;;) {
+        const it = odd.row(lv.kinds ? Kit.pick(lv.kinds) : lv.kind, lv);
+        if (!it) continue;
+        const vals = it.opts.map((o) => o.key);
+        const can = vals.map((v, i) => fits(vals, i, it.num));
+        // only one card can be the odd one, and it is the one put in
+        if (can.filter(Boolean).length === 1 && can[it.opts.indexOf(it.answer)])
+          return it;
+      }
+    },
+    row(kind, lv) {
+      if (kind === "number") {
+        const s = stepOf(lv);
+        const lo = s > 0 ? 1 : 1 - 4 * s,
+          hi = s > 0 ? 20 - 4 * s : 20;
+        const a = rnd(lo, hi);
+        const vals = [0, 1, 2, 3, 4].map((k) => a + k * s);
+        const j = rnd(0, 4);
+        const w = Kit.shuf([1, -1, 2, -2, 3, -3])
+          .map((x) => vals[j] + x)
+          .find((v) => v >= 1 && v <= 20 && !vals.includes(v));
+        if (w === undefined) return null; // no near number is free: another row
+        const opts = vals.map((v, k) => ({
+          n: k === j ? w : v,
+          key: String(k === j ? w : v),
+        }));
+        return {
+          num: true,
+          opts,
+          answer: opts[j],
+          fixed: { n: vals[j] },
+          ask: opts.map((o) => o.n).join(", "),
+        };
+      }
+      const rule = Kit.pick(["AB", "ABC"]),
+        len = rule.length === 2 ? 5 : 6;
+      const S = Kit.shuf(D.shapes),
+        C = Kit.shuf(D.colors);
+      // the part that changes (shapes or colours) and the part that stays
+      const b = (k) =>
+        kind === "shape" ? { s: S[k], c: C[0] } : { s: S[0], c: C[k] };
+      const B = [...rule].map((x, k) => b(k));
+      const extra = b(rule.length);
+      const j = rnd(0, len - 1);
+      const opts = Array.from({ length: len }, (_, k) => {
+        const x = k === j ? extra : B[k % rule.length];
+        return { b: x, key: x.s.id + x.c.fill };
+      });
+      return {
+        opts,
+        answer: opts[j],
+        fixed: { b: B[j % rule.length] },
+        ask: opts.map((o) => beads.name(o.b)).join(", "),
+      };
+    },
+    name: (o) => (o.b ? beads.name(o.b) : String(o.n)),
+    tile: (o) => (o.b ? beads.tile(o.b) : numTile(o.n)),
+  };
+
+  const GAME = { beads, towers, frog, odd }[view];
   const LV = G.levels.map((l) => (typeof l === "string" ? { t: l, p: l } : l));
 
   /* ================= the round ================= */
@@ -246,12 +408,13 @@
       helped = false,
       busy = false;
     stage.className = "pt-stage";
-    stage.innerHTML = `<span class="pt-ask">${esc(T.ask)}</span>
-      <div class="pt-scene${view === "towers" ? " pt-wide" : ""}" id="scene">${GAME.scene(item, false)}</div>
-      <div class="pt-tray">${item.opts
+    // GAME.scene: the picture with its gap (none in Зайве: the tiles are the row); GAME.cls / tray: classes of the tiles and the tray
+    stage.innerHTML = `<span class="pt-ask">${esc(G.ask || T.ask)}</span>
+      ${GAME.scene ? `<div class="pt-scene${GAME.wide ? " pt-wide" : ""}" id="scene">${GAME.scene(item, false)}</div>` : ""}
+      <div class="pt-tray${GAME.tray ? " " + GAME.tray : ""}">${item.opts
         .map(
           (o, k) =>
-            `<button type="button" class="pt-choice${view === "towers" ? " tall" : ""}" data-k="${k}" aria-label="${esc(GAME.name(o))}">${GAME.tile(o, item)}</button>`,
+            `<button type="button" class="pt-choice${GAME.cls ? " " + GAME.cls : ""}" data-k="${k}" aria-label="${esc(GAME.name(o))}">${GAME.tile(o, item)}</button>`,
         )
         .join("")}</div>`;
     const tiles = [...stage.querySelectorAll("[data-k]")];
@@ -283,8 +446,14 @@
           busy = true;
           tiles.forEach((x) => (x.disabled = true));
           b.classList.add("ok");
-          stage.classList.add("pt-done");
-          document.getElementById("scene").innerHTML = GAME.scene(item, true);
+          if (GAME.scene) {
+            stage.classList.add("pt-done");
+            document.getElementById("scene").innerHTML = GAME.scene(item, true);
+          } else {
+            // Зайве: the odd card turns into the one that fits
+            b.innerHTML = GAME.tile(item.fixed, item);
+            b.classList.add("pt-fixed");
+          }
           if (!miss && !helped) score++;
           tally(n + 1);
           const mine = item;
