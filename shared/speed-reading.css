@@ -23,10 +23,6 @@ body {
   text-align: center;
   gap: 14px;
 }
-.sr-start .toprow,
-.sr-end .toprow {
-  align-self: stretch;
-}
 .sr-hero {
   font-family: var(--emoji);
   font-size: 3.6rem;
@@ -1035,4 +1031,14 @@ body {
     transparent 0 0.72em,
     #000 0.72em 1.7em
   );
+}
+
+/* the top row above a start or end card, and a text page (the top row and switch rules are in theme.css) */
+.sr-top {
+  margin-bottom: -4px;
+}
+.sr-tstart .sr-pane {
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
 }

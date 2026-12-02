@@ -114,7 +114,8 @@
     return V.say(t);
   };
   const ROUND = 10; // items in one round
-  const links = `<div class="toprow"><div class="toplinks"><a class="back" href="${HOME}">← Усі ігри</a><a class="back" href="${HUB}">${SUBJ}</a></div></div>`;
+  // the top row of every screen with a way out (like the lessons): "← Швидкочитання" as a small button above the card
+  const links = `<div class="les-start sr-top"><div class="les-bar"><a class="back" href="${HUB}">← ${SUBJ}</a></div></div>`;
   let timers = [];
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   function stopAll() {
@@ -140,8 +141,7 @@
         v: o.vals.some(([x]) => String(x) === v) ? v : String(o.def),
       };
     });
-    app.innerHTML = `<section class="card pop sr-start">
-      ${links}
+    app.innerHTML = `${links}<section class="card pop sr-start">
       <div class="sr-hero" aria-hidden="true">${esc(g.ic)}</div>
       <h1 class="hero-title">${esc(g.title)}</h1>
       <p class="howto">${esc(g.howto)}</p>
@@ -208,8 +208,7 @@
     stopAll();
     const all = right === n;
     const stars = right >= n ? 3 : right >= n * 0.7 ? 2 : right > 0 ? 1 : 0;
-    app.innerHTML = `<section class="card pop sr-end">
-      ${links}
+    app.innerHTML = `${links}<section class="card pop sr-end">
       <div class="sr-stars">${[1, 2, 3].map((i) => Kit.star(i <= stars)).join("")}</div>
       <h1 class="hero-title">${all ? "Чудово!" : "Молодець!"}</h1>
       <p class="sr-score"><b>${right}</b> з ${n}</p>
@@ -735,8 +734,7 @@
       b = +store.get(K, 0),
       rec = best && (!b || ms < b);
     if (rec) store.set(K, ms);
-    app.innerHTML = `<section class="card pop sr-end">
-      ${links}
+    app.innerHTML = `${links}<section class="card pop sr-end">
       <div class="sr-hero" aria-hidden="true">${rec ? "🏆" : "🎉"}</div>
       <h1 class="hero-title">Молодець!</h1>
       <p class="sr-score">⏱ <b>${mmss(ms)}</b></p>
@@ -1894,11 +1892,12 @@
     ].filter(Boolean);
     let tab = store.get(K + "-tab", "read");
     if (!TABS.some((t) => t.k === tab)) tab = "read";
-    app.innerHTML = `<section class="card sr-textcard">
-      ${links}
+    // a text (like the lessons): no frame; "← Швидкочитання" on top, the parts as one big switch, the text in one round card
+    app.innerHTML = `<section class="les-start sr-tstart">
+      <div class="les-bar"><a class="back" href="${HUB}">← ${SUBJ}</a></div>
       <div class="sr-thead">${T.cover ? `<img class="sr-tcover" src="${esc(T.cover)}" alt="">` : `<span class="sr-tic" aria-hidden="true">${esc(T.ic || "📖")}</span>`}<h1 class="les-title">${esc(T.title)}</h1><span class="sr-count">${T.page ? `с. ${esc(T.page)} · ` : ""}${words} слів${T.author ? `<br><i>${esc(T.author)}</i>` : ""}</span></div>
-      <div class="tabbox">${TABS.length > 1 ? `<div class="ftabs sr-n${TABS.length}" role="group" aria-label="Що робимо">${TABS.map((t) => `<button type="button" data-tab="${t.k}" aria-pressed="${t.k === tab}"><span class="ti">${t.ic} </span>${esc(t.t)}</button>`).join("")}</div>` : ""}
-      <div class="panel sr-pane" id="pane"></div></div>
+      ${TABS.length > 1 ? `<div class="les-parts" role="group" aria-label="Що робимо">${TABS.map((t) => `<button type="button" data-tab="${t.k}" aria-pressed="${t.k === tab}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${esc(t.t)}</b></span></button>`).join("")}</div>` : ""}
+      <div class="panel sr-pane" id="pane"></div>
     </section>`;
     document.title = `${T.title} · ${SUBJ}`;
     const pane = app.querySelector("#pane");
