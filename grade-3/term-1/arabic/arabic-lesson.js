@@ -54,6 +54,7 @@
   };
   const KEY = "ar3-l" + (L.n || 0) + "-";
   let tr = store.get("ar3-tr", "en");
+  let trOpen = false; // the translation choice under the 🌐 button is open
   if (!["off", "en", "uk"].includes(tr)) tr = "en";
   const HARAKAT = /[ً-ٰٟـ]/g; // tashkeel + tatweel
   const bare = (s) => String(s).replace(HARAKAT, "");
@@ -448,12 +449,16 @@
     ];
     const [hubHref, hubName] = links[links.length - 1];
     app.innerHTML = `<section class="les-start">
-    <div class="les-bar"><a class="back" href="${esc(hubHref)}">← ${esc(hubName.replace(/^← /, ""))}</a><div class="les-snd">${trSeg()}</div></div>
+    <div class="les-bar"><a class="back" href="${esc(hubHref)}">← ${esc(hubName.replace(/^← /, ""))}</a><div class="les-snd"><button type="button" class="back" id="trBtn" aria-expanded="${trOpen}" aria-label="Translation">🌐 ${{ off: "Off", en: "EN", uk: "UA" }[tr] || "EN"}</button>${trOpen ? `<div class="snd-pop">${trSeg()}</div>` : ""}</div></div>
     <div class="les-head">${L.cover ? `<img src="${esc(L.cover)}" alt="">` : `<span class="les-ic" aria-hidden="true">${esc(L.ic || "📖")}</span>`}<div><span class="eyebrow ar" dir="rtl">${esc(L.unit || "")}</span><h1 class="les-title ar" dir="rtl">${esc(L.title)}</h1><div class="les-sub">${esc(tr === "uk" ? L.uk : L.en)}</div></div></div>
     <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b><span class="tl">${esc(t.t)}</span><span class="ts">${esc(t.short || t.t)}</span></b><small class="ar">${t.ar}</small></span></button>`).join("")}</div>
     <div class="les-panel" id="panel"></div>
   </section>`;
     bindTr(lessonView);
+    document.getElementById("trBtn").onclick = () => {
+      trOpen = !trOpen;
+      lessonView();
+    };
     app
       .querySelectorAll("[data-tab]")
       .forEach((b) => (b.onclick = () => goTab(b.dataset.tab)));
