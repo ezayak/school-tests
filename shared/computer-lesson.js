@@ -113,6 +113,7 @@
   };
   const HOW = L.howto || []; // the Mini Windows how-to's (Grade 3 has none)
   let slow = store.get("cs-slow", "0") === "1";
+  let sndOpen = false; // the sound settings under the 🔊 button are open
   let auto = store.get("cs-auto", "1") === "1";
   const TOUCH = matchMedia("(hover: none)").matches;
 
@@ -720,19 +721,29 @@
         (x) => done("x-" + x.k),
       );
     }
-    app.innerHTML = `<section class="card pop">
-    <div class="toprow"><div class="toplinks"><a class="back" href="../../../index.html">← All games</a><a class="back" href="${esc(L.hub || "../index.html")}">${esc(SUBJ)}</a></div></div>
+    // the start of the lesson: no frame; back to the subject, the lesson's place, and the sound settings behind one 🔊 button
+    app.innerHTML = `<section class="les-start">
+    <div class="les-bar"><a class="back" href="${esc(L.hub || "../index.html")}">← ${esc(SUBJ)}</a><span class="les-where">Grade ${esc(L.grade)} · ${esc(L.unit)} · ${esc(L.book)}</span>
+      <div class="les-snd"><button type="button" class="back" id="sndBtn" aria-expanded="${sndOpen}" aria-label="Sound settings">🔊</button>${
+        sndOpen
+          ? `<div class="snd-pop">
+        <div class="og"><span class="lab">Voice</span><div class="seg" role="group" aria-label="Voice speed"><button type="button" id="sp-0" data-sp="0" aria-pressed="${!slow}">Normal</button><button type="button" id="sp-1" data-sp="1" aria-pressed="${slow}">🐢 Slow</button></div></div>
+        <div class="og"><span class="lab">Read aloud by itself</span><div class="seg" role="group" aria-label="Play sound automatically"><button type="button" id="au-1" data-au="1" aria-pressed="${auto}">On</button><button type="button" id="au-0" data-au="0" aria-pressed="${!auto}">Off</button></div></div>
+      </div>`
+          : ""
+      }</div></div>
     <div class="les-head"><button type="button" class="les-cov" id="coverBtn" aria-label="The lesson question"><img src="${IMG(L.cover)}" alt=""></button>
-      <div><span class="eyebrow">Grade ${esc(L.grade)} · ${esc(L.unit)} · ${esc(L.book)}</span><h1 class="les-title">${esc(L.title)}</h1><div class="les-sub">${kw(L.question.q)}</div></div></div>
-    <div class="opts-row">
-      <div class="og"><span class="lab">Voice</span><div class="seg" role="group" aria-label="Voice speed"><button type="button" id="sp-0" data-sp="0" aria-pressed="${!slow}">Normal</button><button type="button" id="sp-1" data-sp="1" aria-pressed="${slow}">🐢 Slow</button></div></div>
-      <div class="og"><span class="lab">Auto sound</span><div class="seg" role="group" aria-label="Play sound automatically"><button type="button" id="au-1" data-au="1" aria-pressed="${auto}">On</button><button type="button" id="au-0" data-au="0" aria-pressed="${!auto}">Off</button></div></div>
-    </div>
+      <div><h1 class="les-title">${esc(L.title)}</h1><p class="les-q">${kw(L.question.q)} <button type="button" class="back" id="answerBtn">🔊 Answer</button></p></div></div>
     ${TTS ? "" : '<p class="note">This browser cannot speak. Open the lesson in Chrome or Safari to hear the words.</p>'}
     <div class="tabbox"><div class="ftabs" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="ti">${t.ic} </span>${esc(t.t)}<span class="sub">${esc(t.en)}</span></button>`).join("")}</div>
       <div class="panel" id="panel">${items ? sections(items) : `<div class="modes">${tiles}</div>`}</div></div>
   </section>`;
     document.getElementById("coverBtn").onclick = () => questionView();
+    document.getElementById("answerBtn").onclick = () => questionView();
+    document.getElementById("sndBtn").onclick = () => {
+      sndOpen = !sndOpen;
+      home();
+    };
     app.querySelectorAll("[data-sec]").forEach(
       (b) =>
         (b.onclick = () => {
