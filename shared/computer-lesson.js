@@ -212,6 +212,13 @@
   function autoSay(text) {
     if (auto && text) setTimeout(() => say(text), 350);
   }
+  // the sim's steps and their feedback: spoken only when "Read aloud by itself" is On (🔊 still reads them);
+  // Off: silent, but the promise lasts about as long as reading takes, so ▶ Show me keeps its pace
+  function stepSay(text) {
+    if (auto) return say(text);
+    const n = text ? plain(text).length : 0;
+    return new Promise((r) => setTimeout(r, Math.min(4500, 1200 + n * 50)));
+  }
 
   /* ---------- read along (English): every word is a span, the one being said lights up ---------- */
   // "[key] words" → word spans (key words keep their colour); other subjects keep kw()
@@ -1036,7 +1043,7 @@
         onStep: (k, s) => {
           cur = k;
           caption(k);
-          return say(s.say);
+          return stepSay(s.say);
         },
         onWrong: (s, why) => {
           const msg =
@@ -1052,7 +1059,7 @@
                 ? `Check what you typed. Type ${s.text}.`
                 : "Not there. Look for the yellow light.";
           caption(cur, `<div class="fb no"><b>💡 ${esc(msg)}</b></div>`);
-          say(msg + " " + plain(s.say));
+          stepSay(msg + " " + plain(s.say));
         },
         onDone: (m2) => {
           document.getElementById("stepsBox").innerHTML = stepsHTML(
@@ -1061,14 +1068,14 @@
           );
           if (m === "demo") {
             cap.innerHTML = `<div class="capt"><span class="sbig">👏 Now <b class="kw">you</b> try!</span></div>`;
-            say("Now you try!");
+            stepSay("Now you try!");
             document.getElementById("tryBtn").classList.remove("ghost");
             document.getElementById("showBtn").classList.add("ghost");
           } else {
             setDone("h-" + H.k);
             const perfect = !m2.wrongs;
             cap.innerHTML = `<div class="fb ok"><b>🎉 ${perfect ? "Perfect!" : "Well done!"}</b><span>${esc(H.t)} ✓</span></div><div class="row center">${hIdx + 1 < HOW.length ? `<button type="button" class="btn" id="nextH">Next: ${esc(HOW[hIdx + 1].t)} →</button>` : ""}</div>`;
-            say(perfect ? "Perfect!" : "Well done!");
+            stepSay(perfect ? "Perfect!" : "Well done!");
             const nb = document.getElementById("nextH");
             if (nb) nb.onclick = () => howto(hIdx + 1, null, backTo);
           }
@@ -1829,7 +1836,7 @@
       onStep: (k, s) => {
         cur = k;
         caption(k);
-        return say(s.say);
+        return stepSay(s.say);
       },
       onWrong: (s, why) => {
         const msg =
@@ -1845,7 +1852,7 @@
               ? `Check what you typed. Type ${s.text}.`
               : "Not there. Try again!";
         caption(cur, `<div class="fb no"><b>💡 ${esc(msg)}</b></div>`);
-        say(msg);
+        stepSay(msg);
       },
       onDone: (m) => {
         document.getElementById("helpBtn").remove();
