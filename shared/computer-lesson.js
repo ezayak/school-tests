@@ -546,8 +546,9 @@
     },
     { k: "ex", ic: "✏️", t: "Exercises", en: "School exercises" },
   ];
+  // m.start = {lab, go}: one wide tile across the row ("Start here" Big ideas, "Free play" Mini Windows), its label above the name and a button word
   const tileHTML = (m, data) =>
-    `<button type="button" class="mode${m.done ? " done" : ""}" ${data}>${m.pic ? pic(m.pic, "thumb" + (m.pic.vis ? " vis" : "")) : m.img ? pic({ img: m.img }, "thumb") : `<span class="mi-ic">${m.ic || "💻"}</span>`}<b>${esc(m.t)}</b><small>${esc(m.en || "")}</small>${m.done ? '<span class="tick" aria-label="done">✓</span>' : ""}</button>`;
+    `<button type="button" class="mode${m.done ? " done" : ""}${m.start ? " start" : ""}" ${data}>${m.pic ? pic(m.pic, "thumb" + (m.pic.vis ? " vis" : "")) : m.img ? pic({ img: m.img }, "thumb") : `<span class="mi-ic">${m.ic || "💻"}</span>`}${m.start ? `<span class="st-in"><span class="st-lab">${esc(m.start.lab)}</span>` : ""}<b>${esc(m.t)}</b><small>${esc(m.en || "")}</small>${m.start ? `<span class="st-go">${esc(m.start.go)}</span></span>` : ""}${m.done ? '<span class="tick" aria-label="done">✓</span>' : ""}</button>`;
   // tiles with a group name (g): {g, done, html}; a tile without g is shown in every section
   const grouped = (list, one, isDone) =>
     list.map((x, i) => ({
@@ -615,7 +616,12 @@
         // a lesson with how-to's keeps "Big ideas" too, its cards have no tiles of their own
         (L.words
           ? tileHTML(
-              { t: "Key words", en: `${L.words.length} words`, ic: "🔤" },
+              {
+                t: "Key words",
+                en: `${L.words.length} words`,
+                ic: "🔤",
+                start: { lab: "Start here", go: "Start" },
+              },
               'data-m="words" id="m-words"',
             )
           : "") +
@@ -625,6 +631,7 @@
                 t: "Big ideas",
                 en: `${L.ideas.length} picture cards`,
                 ic: "💡",
+                start: L.words ? null : { lab: "Start here", go: "Start" },
               },
               'data-m="ideas" id="m-ideas"',
             )
@@ -691,7 +698,12 @@
           ? [
               {
                 html: tileHTML(
-                  { t: SIM.name, en: SIM.about, ic: SIM.ic },
+                  {
+                    t: SIM.name,
+                    en: SIM.about,
+                    ic: SIM.ic,
+                    start: { lab: "Free play", go: "Open" },
+                  },
                   'data-m="mini" id="m-mini"',
                 ),
               },
@@ -735,8 +747,8 @@
     <div class="les-head"><button type="button" class="les-cov" id="coverBtn" aria-label="The lesson question"><img src="${IMG(L.cover)}" alt=""></button>
       <div><h1 class="les-title">${esc(L.title)}</h1><p class="les-q">${kw(L.question.q)} <button type="button" class="back" id="answerBtn">🔊 Answer</button></p></div></div>
     ${TTS ? "" : '<p class="note">This browser cannot speak. Open the lesson in Chrome or Safari to hear the words.</p>'}
-    <div class="tabbox"><div class="ftabs" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="ti">${t.ic} </span>${esc(t.t)}<span class="sub">${esc(t.en)}</span></button>`).join("")}</div>
-      <div class="panel" id="panel">${items ? sections(items) : `<div class="modes">${tiles}</div>`}</div></div>
+    <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${esc(t.t)}</b><small>${esc(t.en)}</small></span></button>`).join("")}</div>
+    <div class="les-panel" id="panel">${items ? sections(items) : `<div class="modes">${tiles}</div>`}</div>
   </section>`;
     document.getElementById("coverBtn").onclick = () => questionView();
     document.getElementById("answerBtn").onclick = () => questionView();

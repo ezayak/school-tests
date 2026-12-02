@@ -1742,3 +1742,117 @@ body.popopen {
     display: none;
   }
 }
+
+/* Learn / Play / Exercises: one big switch on the grey track, the chosen part in white; the tiles sit on the page below it */
+.les-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 5px;
+  background: var(--track);
+  border-radius: 16px;
+}
+.les-parts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+}
+.les-parts .pi {
+  font-family: var(--emoji);
+  font-size: 1.6rem;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.les-parts .pt {
+  display: flex;
+  flex-direction: column;
+}
+.les-parts b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.les-parts small {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.les-parts button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(27, 36, 64, 0.14);
+}
+.les-parts button[aria-pressed="true"] .pi {
+  filter: none;
+  opacity: 1;
+}
+.les-parts button[aria-pressed="true"] small {
+  color: var(--muted);
+}
+.les-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* the wide first tile: "Start here" Big ideas (Key words in Science), "Free play" Mini Windows */
+.mode.start {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 22px;
+  text-align: left;
+  border-top: 10px solid var(--accent);
+}
+.mode.start .mi-ic {
+  font-size: 3.2rem;
+}
+.st-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.st-lab {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.mode.start b {
+  font-size: 1.7rem;
+}
+.mode.start small {
+  font-size: 1rem;
+}
+.st-go {
+  margin-top: 6px;
+  padding: 6px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--hl);
+  color: #1b2440;
+  font-family: var(--display);
+  font-size: 1.1rem;
+}
+@media (max-width: 600px) {
+  .les-parts button {
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+    min-height: 70px;
+  }
+  .les-parts .pt {
+    align-items: center;
+  }
+  .les-parts small {
+    display: none;
+  }
+}
