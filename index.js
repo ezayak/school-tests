@@ -1,4 +1,4 @@
-// Main screen: school switch, grade filter, a side bar (Subjects · Revision T1 · Revision T2 …), game cards, install button.
+// Main screen: school switch (top right), grade tabs, a side list (Subjects · Games · Revision T1 …), game cards, install button.
 (function () {
   // One button per school in the switch. A game belongs to the school in its school: field (no field = SJAS).
   // logo: a picture in icons/ (wide: true for a logo with the name in it), or ic: an emoji shown with the name.
@@ -141,30 +141,31 @@
     sec = store.get(key("st-sec")) || "subjects"; // Kit.sideNav opens Subjects when that part is gone
     document.body.dataset.school = school; // its own paper colour (shared/theme.css)
   }
+  // the side list's line drawings (24×24, drawn in the text colour by theme.css)
+  const ICON = {
+    subjects:
+      '<rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="8.5" y="4" width="4.5" height="16" rx="1"/><path d="M4 8h4.5M8.5 16H13"/><path d="M14.2 5.2l2.6-.7a1 1 0 0 1 1.2.7l3.4 12.9a1 1 0 0 1-.7 1.2l-2.6.7a1 1 0 0 1-1.2-.7L13.5 6.4a1 1 0 0 1 .7-1.2z"/>',
+    games:
+      '<path d="M7 7h10a4.5 4.5 0 0 1 4.5 4.5V14a3 3 0 0 1-5.4 1.8L14.6 14H9.4l-1.5 1.8A3 3 0 0 1 2.5 14v-2.5A4.5 4.5 0 0 1 7 7z"/><path d="M7.5 9.5v4M5.5 11.5h4"/><path d="M15.5 10.5h.01M17.5 12.5h.01"/>',
+    revision:
+      '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>',
+  };
   const pIdx = (p) => {
     const i = PERIODS.indexOf(p);
     return i < 0 ? 99 : i;
   };
-  // School switch, built once: a thumb slides under the chosen logo, and the page slides in from that school's side
+  // School switch, built once (top right): logo (and name when the logo has none), the chosen one a white pill;
+  // the page slides in from that school's side
   const sw = document.getElementById("school");
-  sw.innerHTML =
-    '<span class="thumb" aria-hidden="true"></span>' +
-    SCHOOLS.map(
-      (s) =>
-        `<button type="button" id="sc-${s.k}" data-sc="${s.k}" title="${esc(s.name)}">${s.logo ? `<img${s.wide ? ' class="wide"' : ""} src="${esc(s.logo)}" alt="${esc(s.name)}">` : `<span aria-hidden="true">${s.ic || ""}</span>${esc(s.name)}`}</button>`,
-    ).join("");
-  const thumb = sw.querySelector(".thumb");
-  function moveThumb() {
-    sw.querySelectorAll("[data-sc]").forEach((b) => {
-      const on = b.dataset.sc === school;
-      b.setAttribute("aria-pressed", on);
-      if (on) {
-        thumb.style.left = b.offsetLeft + "px";
-        thumb.style.width = b.offsetWidth + "px";
-      }
-    });
+  sw.innerHTML = SCHOOLS.map(
+    (s) =>
+      `<button type="button" id="sc-${s.k}" data-sc="${s.k}" title="${esc(s.name)}">${s.logo ? `<img${s.wide ? ' class="wide"' : ""} src="${esc(s.logo)}" alt="${s.wide ? esc(s.name) : ""}">` : `<span class="ic" aria-hidden="true">${s.ic || ""}</span>`}${s.wide ? "" : esc(s.name)}</button>`,
+  ).join("");
+  function markSchool() {
+    sw.querySelectorAll("[data-sc]").forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.sc === school),
+    );
   }
-  new ResizeObserver(moveThumb).observe(sw); // again when the logos have loaded
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   // the same slide for every change on this page: els slide in from the right (dir 1) or the left (dir -1), one after the other
   function slide(els, dir) {
@@ -192,9 +193,8 @@
         const dir = place(b.dataset.sc) > place(school) ? 1 : -1;
         school = b.dataset.sc;
         store.set("st-school", school);
-        sw.classList.add("anim"); // no slide on the first drawing, only when a school is tapped
         useSchool();
-        moveThumb();
+        markSchool();
         draw();
         slide(
           [document.querySelector(".tools"), document.getElementById("list")],
@@ -203,14 +203,13 @@
       }),
   );
   function draw() {
-    document.getElementById("filters").innerHTML = ["all", ...grades]
-      .map((v) => {
-        const n =
-          v === "all"
-            ? games.length
-            : games.filter((g) => forAll(g) || lv(g) === v).length;
-        return `<button type="button" id="f-${v}" data-g="${v}" aria-pressed="${String(v) === String(grade)}"><b>${v === "all" ? (SCH.by ? SCH.by.all : "All grades") : esc(lvName(v))}</b><small>${n} game${n === 1 ? "" : "s"}</small></button>`;
-      })
+    const filters = document.getElementById("filters");
+    filters.hidden = grades.length < 2;
+    filters.innerHTML = ["all", ...grades]
+      .map(
+        (v) =>
+          `<button type="button" id="f-${v}" data-g="${v}" aria-pressed="${String(v) === String(grade)}">${v === "all" ? (SCH.by ? SCH.by.all : "All grades") : esc(lvName(v))}</button>`,
+      )
       .join("");
     document.querySelectorAll("[data-g]").forEach(
       (b) =>
@@ -233,14 +232,14 @@
     const parts = [
       {
         k: "subjects",
-        ic: "📚",
+        svg: ICON.subjects,
         t: SCH.subjectsTitle || "Subjects",
         f: (g) => g.period === "Subjects",
         html: subjectCards,
       },
       {
         k: "games",
-        ic: "🎮",
+        svg: ICON.games,
         t: "Games",
         f: forAll,
         once: true,
@@ -248,7 +247,7 @@
       },
       ...terms.map((t) => ({
         k: "t" + t,
-        ic: "📝",
+        svg: ICON.revision,
         t: "Revision T" + t,
         f: (g) => g.period !== "Subjects" && !forAll(g) && g.term === t,
         html: (gs, gr) => revisions(gs, gr, t),
@@ -265,7 +264,7 @@
         );
         return {
           k: p.k,
-          ic: p.ic,
+          svg: p.svg,
           t: p.t,
           n: gs.length,
           // Games: the same cards for every grade, shown once
@@ -274,9 +273,7 @@
             : shown.length
               ? shown
                   .map((gr) => {
-                    const n = gs.filter((g) => lv(g) === gr).length;
-                    // no side bar (only Subjects): the heading names the part
-                    return `<section class="grade"><h2>${esc(lvName(gr))}<small>${n} game${n === 1 ? "" : "s"}</small></h2>${terms.length ? "" : `<h3>${esc(p.t)}</h3>`}${p.html(
+                    return `<section class="grade"><h2>${esc(lvName(gr))}</h2>${p.html(
                       gs.filter((g) => lv(g) === gr),
                       gr,
                     )}</section>`;
@@ -373,12 +370,12 @@
   }
   fromHash();
   useSchool();
-  moveThumb();
+  markSchool();
   draw();
   addEventListener("hashchange", () => {
     if (!fromHash()) return;
     useSchool();
-    moveThumb();
+    markSchool();
     draw();
   });
 })();

@@ -329,10 +329,9 @@
       howto:
         "Pick a lesson. Each lesson has the story to read and listen to, the new words, opposites and plurals, and the exercises from the book.",
     };
-    app.innerHTML = `<section class="card pop">
-    <div class="toprow"><a class="back" href="../../../index.html">← All games</a><span class="eyebrow">${esc(LH.eyebrow)}</span></div>
+    app.innerHTML = `<section class="hub-head">
+    <div class="topbar"><a class="back" href="../../../index.html">← All games</a><span class="eyebrow">${esc(LH.eyebrow)}</span></div>
     <h1 class="hero-title"><span class="p">${esc(LH.p)}</span> <span class="k">${esc(LH.k)}</span></h1>
-    <p class="howto">${esc(LH.howto)}</p>
   </section>
   <div id="secs"></div>`;
     // a card of arabic-reading/: its path from this hub, with ?g=<grade> so its back link comes back here
@@ -351,7 +350,6 @@
         n: list.length,
         html: `<div class="lessons">${html}</div>`,
       };
-    const soon = `<div class="soon">More lessons will be added here, one by one.</div>`;
     // LIST_HEAD.units (SS Arabic): one section per unit instead of "Lessons", [{u, ic, t, ar}];
     // a lesson goes in the section whose u is its unit; "More lessons…" under the last unit only;
     // an entry's optional label [en, ar] replaces "Lesson" / "الدرس" on its card (a unit review)
@@ -364,7 +362,7 @@
         LS.filter((l) => l.unit === x.u),
         LS.filter((l) => l.unit === x.u)
           .map((l) => card(l, ...(l.label || ["Lesson", "الدرس"])))
-          .join("") + (i === a.length - 1 ? soon : ""),
+          .join(""),
       ),
     );
     Kit.sideNav(document.getElementById("secs"), [
@@ -377,7 +375,7 @@
               LH.k,
               LH.ar || "الدُّرُوسُ",
               LS,
-              LS.map((l) => card(l, "Lesson", "الدرس")).join("") + soon,
+              LS.map((l) => card(l, "Lesson", "الدرس")).join(""),
             ),
           ]),
       sec(

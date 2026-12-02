@@ -365,7 +365,7 @@ window.Kit = (function () {
       });
   });
   // A hub page in sections with a side bar to move between them (Arabic: Lessons · Tests · Homework · Reading).
-  // host: the element to fill; secs: [{k, ic, t, ar, n, html}]: key, emoji, name, Arabic name (optional),
+  // host: the element to fill; secs: [{k, ic, svg, t, ar, n, html}]: key, emoji (or svg: the inside of a line drawing, the page's own markup), name, Arabic name (optional),
   // count on the button (optional), the section's content. The open section is remembered on this device for this page
   // and is in the URL (#tests), so a link to "index.html#tests" opens it and "index.html" opens the last one.
   // Landscape tablet: a bar on the left; phone or portrait: a row of tabs on top. Only one section: no bar.
@@ -404,7 +404,7 @@ window.Kit = (function () {
     host.innerHTML = `<div class="snav-wrap"><nav class="snav" aria-label="Sections">${secs
       .map(
         (s) =>
-          `<a href="${esc(opt && opt.href ? opt.href(s.k) : "#" + s.k)}" data-sec="${esc(s.k)}"><span class="si" aria-hidden="true">${esc(s.ic || "")}</span><span class="st">${esc(s.t)}${s.ar ? `<span class="sa ar" dir="rtl">${esc(s.ar)}</span>` : ""}</span>${s.n != null ? `<span class="sn">${esc(s.n)}</span>` : ""}</a>`,
+          `<a href="${esc(opt && opt.href ? opt.href(s.k) : "#" + s.k)}" data-sec="${esc(s.k)}"><span class="si" aria-hidden="true">${s.svg ? `<svg viewBox="0 0 24 24">${s.svg}</svg>` : esc(s.ic || "")}</span><span class="st">${esc(s.t)}${s.ar ? `<span class="sa ar" dir="rtl">${esc(s.ar)}</span>` : ""}</span>${s.n != null ? `<span class="sn">${esc(s.n)}</span>` : ""}</a>`,
       )
       .join("")}</nav><div class="snav-panel"></div></div>`;
     const panel = host.querySelector(".snav-panel");

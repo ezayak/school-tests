@@ -1,4 +1,6 @@
-/* Home page: school switch, graph-paper page, grade tiles, a side bar (Kit.sideNav: Subjects · Games · Revision T1 · …) and one section per grade with the subject cards or the Mid-term / Final folding sections. Load after shared/theme.css. */
+/* Home page: title with the school switch on the right, the grade tabs, a side list (Kit.sideNav: Subjects · Games · Revision T1 · …)
+   and one section per grade with the subject cards or the Mid-term / Final folding sections. Load after shared/theme.css.
+   Each school has its own page colour, track and side-list colour (theme.css, <body data-school>). */
 html,
 body {
   margin: 0;
@@ -10,28 +12,26 @@ body {
     types: back;
   }
 }
-/* the graph paper fades to the other school's colour (theme.css sets them per school) */
+/* the page fades to the other school's colours */
 @property --paper {
   syntax: "<color>";
   inherits: true;
   initial-value: #f2f6fc;
 }
-@property --grid {
+@property --track {
   syntax: "<color>";
   inherits: true;
-  initial-value: #dce6f3;
+  initial-value: #e3e9f3;
 }
 body {
   transition:
     --paper 0.5s,
-    --grid 0.5s;
-}
-body {
+    --track 0.5s;
   padding-block: 28px 48px;
 }
 .wrap {
   max-width: 860px;
-  gap: 28px;
+  gap: 24px;
 }
 @media (orientation: landscape) and (min-width: 760px) {
   .wrap {
@@ -41,14 +41,20 @@ body {
 header {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 h1 {
   font-size: clamp(2.2rem, 7vw, 3.2rem);
   line-height: 0.95;
 }
+/* "Games" in the school's colour */
 h1 span {
   color: var(--fr);
+  transition: color 0.5s;
+}
+[data-school="optima"] h1 span,
+[data-school="speech"] h1 span {
+  color: var(--school);
 }
 .hero {
   display: flex;
@@ -61,145 +67,101 @@ h1 span {
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-left: auto;
 }
-/* school switch: one small pill with a logo per school (SCHOOLS in index.js). The logos are pictures, so the pill stays white in dark mode. */
-.school {
-  position: relative;
+
+/* a switch: every choice on one grey track, the chosen one is a white pill (school switch, grade tabs) */
+.switch {
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
-  background: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  box-shadow: 2px 2px 0 var(--ink);
+  padding: 4px;
+  background: var(--track);
+  border-radius: 14px;
+  max-width: 100%;
+  overflow-x: auto;
 }
-.school .thumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 0;
-  width: 0;
-  border-radius: 999px;
-  background: #fff3b0;
-  box-shadow: inset 0 0 0 2px #1b2440;
-  pointer-events: none;
+.switch[hidden] {
+  display: none;
 }
-.school.anim .thumb {
-  transition:
-    left 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
-    width 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
-} /* a little bounce at the end */
-.school button {
-  position: relative;
+.switch button {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 10px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 10px;
   background: transparent;
-  color: #1b2440;
-  font-family: var(--display);
-  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+.switch button small {
+  font-weight: 400;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+.switch button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(27, 36, 64, 0.12);
+}
+.switch button:active {
+  transform: scale(0.96);
+}
+/* the school switch: smaller, at the top right (most children use one school) */
+.switch.small {
+  padding: 3px;
+  border-radius: 12px;
+}
+.switch.small button {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  border-radius: 9px;
+}
+/* the logos are pictures: grey until chosen */
+.school img {
+  display: block;
+  height: 24px;
+  width: auto;
   filter: grayscale(1);
-  opacity: 0.45;
+  opacity: 0.55;
   transition:
     filter 0.35s,
-    opacity 0.35s,
-    transform 0.35s;
+    opacity 0.35s;
 }
-.school button[aria-pressed="true"] {
+.school .wide {
+  height: 18px;
+} /* a wide logo with its name in it (Optima) */
+.school .ic {
+  font-family: var(--emoji);
+  font-size: 1.15rem;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.school button[aria-pressed="true"] img,
+.school button[aria-pressed="true"] .ic {
   filter: none;
   opacity: 1;
 }
-.school button:active {
-  transform: scale(0.92);
-}
-.school img {
-  display: block;
-  height: 28px;
-  width: auto;
-}
-.school .wide {
-  height: 24px;
-} /* a wide logo with its name in it (Optima) */
 .tools {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 14px;
   min-width: 0;
 }
-a:focus-visible {
-  outline: 3px solid var(--fr);
-  outline-offset: 3px;
-}
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.filters button {
-  font: inherit;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  padding: 6px 14px;
-  cursor: pointer;
-}
-.filters button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--card);
-}
-/* grade tiles */
-.filters.grades {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 12px;
-}
-.filters.grades button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  text-align: left;
-  min-width: 0;
-  border-width: 2.5px;
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 12px 14px;
-}
-.filters.grades button b {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1;
-}
-.filters.grades button small {
-  font-weight: 700;
-  font-size: 0.85rem;
-  opacity: 0.75;
-}
-.filters.grades button[aria-pressed="true"] {
-  background: var(--hl);
-  color: #1b2440;
-}
-.filters.grades button:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
+a:focus-visible,
+.switch button:focus-visible {
+  outline: 3px solid var(--cool);
+  outline-offset: 2px;
 }
 @media (max-width: 520px) {
-  .filters.grades {
-    gap: 8px;
-  }
-  .filters.grades button {
-    padding: 10px;
-  }
-  .filters.grades button b {
-    font-size: 1.15rem;
+  .switch button {
+    padding: 0 12px;
   }
   .install {
     font-size: 0.95rem;
@@ -215,10 +177,10 @@ a:focus-visible {
 .grade {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 .grade > h2 {
-  font-size: 2rem;
+  font-size: 1.8rem;
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -234,24 +196,17 @@ a:focus-visible {
   flex-direction: column;
   gap: 14px;
 }
-/* Subjects / Topics heading when there is no side bar (Optima, Мовлення) */
-.grade > h3 {
-  font-size: 1.5rem;
-  padding-bottom: 6px;
-  border-bottom: 2.5px solid var(--ink);
-}
-/* Mid-term / Final: a yellow pill that folds its cards */
+/* Mid-term / Final: a pill on the track colour that folds its cards */
 .period summary {
   font-family: var(--display);
   font-size: 1.2rem;
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  padding: 2px 12px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--hl);
-  color: #1b2440;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--track);
+  color: var(--ink);
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -268,12 +223,12 @@ a:focus-visible {
 }
 .period summary small {
   font-family: var(--body);
-  font-weight: 700;
-  font-size: 0.8rem;
-  opacity: 0.75;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 .period summary:focus-visible {
-  outline: 3px solid var(--fr);
+  outline: 3px solid var(--cool);
   outline-offset: 3px;
 }
 .period[open] summary {
@@ -369,14 +324,14 @@ a:focus-visible {
   color: var(--muted);
 }
 .install {
-  font-family: var(--display);
-  font-size: 1.05rem;
-  border: 2.5px solid var(--ink);
-  border-radius: 12px;
-  padding: 8px 16px;
-  background: var(--hl);
-  color: #1b2440;
-  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: var(--track);
+  color: var(--ink);
   cursor: pointer;
 }
 .ios-tip {
@@ -384,16 +339,13 @@ a:focus-visible {
   font-size: 0.92rem;
   margin: 0;
 }
-footer {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
 @media (prefers-reduced-motion: reduce) {
   body,
+  h1 span,
   .game,
   .period summary::before,
-  .school.anim .thumb,
-  .school button {
+  .school img,
+  .switch button {
     transition: none;
   }
 }

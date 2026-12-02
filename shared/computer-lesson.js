@@ -72,17 +72,16 @@
           ),
         )
         .join("");
-    // a chapter's own part ("" = only its title, e.g. Math's "Multiplication games")
-    const chapter = (ch) =>
-      `<h2 class="chapter">${ch.part === "" ? "" : `${esc(ch.part || LS.part || "Chapter")} ${esc(ch.n)}${ch.title ? " · " : ""}`}${esc(ch.title || "")}</h2>
+    // a chapter's own part ("" = only its title, e.g. Math's "Multiplication games").
+    // In the side bar (nav) the button already names the chapter: a heading only when the chapter has a title of its own.
+    const chapter = (ch, nav) =>
+      `${nav && !ch.title ? "" : `<h2 class="chapter">${ch.part === "" ? "" : `${esc(ch.part || LS.part || "Chapter")} ${esc(ch.n)}${ch.title ? " · " : ""}`}${esc(ch.title || "")}</h2>`}
   <div class="items">${cards(ch)}</div>`;
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="../../index.html">← All games</a><span class="eyebrow">Grade ${esc(LS.grade)} · ${esc(SUBJ)}</span></div>
     <h1 class="hero-title"><span class="p">${esc(SUBJ)}</span> <span class="k">Lessons</span></h1>
-    <p class="howto">${esc(LS.intro || "Pick a lesson. Each lesson has big pictures, a pretend Windows computer to practise on, games, and the school exercises. Everything can be read aloud.")}</p>
   </section>
-  ${LS.nav ? `<div id="secs"></div>` : LS.flat ? `<div class="items">${LS.chapters.map(cards).join("")}</div>` : LS.chapters.map(chapter).join("")}
-  <div class="soon">New lessons will be added here.</div>`;
+  ${LS.nav ? `<div id="secs"></div>` : LS.flat ? `<div class="items">${LS.chapters.map(cards).join("")}</div>` : LS.chapters.map((ch) => chapter(ch)).join("")}`;
     // nav: one section per chapter in the side bar (Kit.sideNav), named by its part and number ("Unit 2") or its own tab name
     if (LS.nav)
       Kit.sideNav(
@@ -92,7 +91,7 @@
           ic: ch.ic,
           t: ch.tab || `${ch.part ?? LS.part ?? "Chapter"} ${ch.n}`,
           n: ch.items.length,
-          html: chapter(ch),
+          html: chapter(ch, true),
         })),
       );
     document.title = `${SUBJ} · Grade ${LS.grade}`;

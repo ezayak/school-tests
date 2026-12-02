@@ -42,13 +42,11 @@
   if (view === "list") {
     const M = window.MATH_LESSONS || { grade: 3, parts: [] };
     const complete = store.get(COMPLETE, {});
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="${HOME}">← Усі ігри</a><span class="eyebrow">${esc(M.grade)} клас · ${SUBJ}</span></div>
     <h1 class="hero-title"><span class="p">Мате</span><span class="k">матика</span></h1>
-    <p class="howto">${esc(M.intro || "")}</p>
   </section>
-  <div id="secs"></div>
-  <div class="soon">Нові уроки з’являться тут.</div>`;
+  <div id="secs"></div>`;
     // one section of the book per part of the side bar (Kit.sideNav), as on the home page
     Kit.sideNav(
       document.getElementById("secs"),

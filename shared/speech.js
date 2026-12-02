@@ -21,7 +21,6 @@
       home: "← Усі ігри",
       school: "Мовлення",
       game: "Гра",
-      soon: "Нові ігри з’являться тут.",
       warn: "На цьому пристрої може не бути українського голосу.",
       again: "Послухати ще раз",
       cards: "Картки",
@@ -116,7 +115,6 @@
       home: "← All games",
       school: "Speech",
       game: "Game",
-      soon: "New games will appear here.",
       warn: "This device may not have an English voice.",
       warnAr:
         "No Arabic voice on this device and no internet, so listening is not available right now.",
@@ -231,13 +229,11 @@
   /* ================= list of games ================= */
   if (view === "list") {
     const L = window.SPEECH_LIST;
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="${HOME}">${T.home}</a><span class="eyebrow">${T.school}</span></div>
     <h1 class="hero-title"><span class="p">${esc(L.title)}</span></h1>
-    <p class="howto">${esc(L.intro || "")}</p>
   </section>
-  <div class="items">${L.items.map((it) => Kit.lessonCard(it, T.game)).join("")}</div>
-  <div class="soon">${T.soon}</div>`;
+  <div class="items">${L.items.map((it) => Kit.lessonCard(it, T.game)).join("")}</div>`;
     document.title = `${L.title} · ${T.school}`;
     return;
   }

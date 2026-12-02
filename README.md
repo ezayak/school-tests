@@ -141,11 +141,13 @@ The schools are listed in `SCHOOLS` at the top of `index.js`:
 
 - `k`: the name used in `games.js` (`school: "optima"`) and on `<body data-school="optima">`. A game without `school:` belongs to SJAS.
 - `logo`: a picture in `icons/` (`wide: true` for a logo with the name in it), or `ic: "🧠"` to show an emoji with the `name` instead.
-- `revisions: false`: only the **Subjects** cards (with a "Subjects" / `subjectsTitle` heading), no side bar.
+- `revisions: false`: only the **Subjects** cards, no side list.
 - Each school keeps its own grade filter and open side bar part.
 
-Each school has its own graph-paper colour: `[data-school="optima"]` in `shared/theme.css` (light and dark). Optima pages set `data-school="optima"` on `<body>` too.
-New school: add it to `SCHOOLS`, put its logo in `icons/` (and in `CORE` in `sw.js`), give its games `school: "<k>"`, and add its paper colour to `theme.css` if it needs one.
+Each school looks like its own app: `[data-school="optima"]` / `[data-school="speech"]` in `shared/theme.css` (light and dark) set
+`--paper` (the page), `--track` (the bar under the switches and tabs, "← All games") and `--school` (the open side-list item).
+Their pages set `data-school` on `<body>` too. Every page has plain paper in its school's colour (no grid).
+New school: add it to `SCHOOLS`, put its logo in `icons/` (and in `CORE` in `sw.js`), give its games `school: "<k>"`, and add its colours to `theme.css`.
 
 Ukrainian text: Lilita One and Atkinson Hyperlegible have no Cyrillic letters, so the font stacks in `theme.css` fall back to **Nunito** for them.
 Pages with Ukrainian text load Nunito with the other Google fonts (the home page and the Optima pages do).

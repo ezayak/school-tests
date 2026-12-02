@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="shared/theme.css" />
     <link rel="stylesheet" href="index.css" />
   </head>
-  <body>
+  <body data-view="home">
     <main class="wrap">
       <header>
         <div class="hero">
@@ -47,7 +47,7 @@
               ⬇ Install app
             </button>
             <div
-              class="school"
+              class="switch small school"
               id="school"
               role="group"
               aria-label="School"
@@ -56,7 +56,7 @@
         </div>
         <div class="tools">
           <div
-            class="filters grades"
+            class="switch grades"
             id="filters"
             role="group"
             aria-label="Show grade"
@@ -64,11 +64,6 @@
         </div>
       </header>
       <div id="list"></div>
-      <footer>
-        To add a game, put its file in
-        <code>grade-N/term-N/&lt;period&gt;/</code> and add one line to
-        <code>games.js</code>.
-      </footer>
     </main>
     <script src="shared/common.js"></script>
     <script src="games.js"></script>

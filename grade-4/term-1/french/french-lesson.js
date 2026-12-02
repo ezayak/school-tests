@@ -39,16 +39,14 @@
   /* ================= list of lessons ================= */
   if (view === "list") {
     const LS = window.FR_LESSONS || { grade: 4, term: 1, items: [] };
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="../../../index.html">← All games</a><span class="eyebrow">Grade ${esc(LS.grade)} · French</span></div>
     <h1 class="hero-title"><span class="p">Français</span> <span class="k">Leçons</span></h1>
-    <p class="howto">Pick a lesson. Each lesson has the story with pictures and sound, the words, games (listen, match, build the word, build the sentence) and the school exercises.</p>
   </section>
   ${
     LS.groups
       ? `<div id="secs"></div>`
-      : `<div class="items">${LS.items.map((it) => Kit.lessonCard(it, "Leçon")).join("")}</div>
-  <div class="soon">New lessons will be added here.</div>`
+      : `<div class="items">${LS.items.map((it) => Kit.lessonCard(it, "Leçon")).join("")}</div>`
   }`;
     // groups: one section per group in the side bar (Grade 3: the book's units · the teacher's lessons);
     // a group's label is its cards' word ("Unité 1"), an empty group says what is coming

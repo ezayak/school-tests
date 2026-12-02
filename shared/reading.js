@@ -36,13 +36,11 @@
   /* ================= list of texts ================= */
   if (view === "list") {
     const R = window.READINGS || { grade: 3, items: [] };
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="${HOME}">← Усі ігри</a><span class="eyebrow">${esc(R.grade)} клас · ${SUBJ}</span></div>
     <h1 class="hero-title"><span class="p">Українська</span> <span class="k">література</span></h1>
-    <p class="howto">${esc(R.intro || "Обери текст. Спершу читаємо по складах, потім слова, а тоді весь текст на швидкість.")}</p>
   </section>
-  <div class="items">${R.items.map((it) => Kit.lessonCard(it, "Текст")).join("")}</div>
-  <div class="soon">Нові тексти з’являться тут.</div>`;
+  <div class="items">${R.items.map((it) => Kit.lessonCard(it, "Текст")).join("")}</div>`;
     document.title = `${SUBJ} · ${R.grade} клас`;
     return;
   }

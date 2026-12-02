@@ -156,20 +156,57 @@
   color-scheme: dark;
 }
 
-/* Each school has its own graph paper: <body data-school="optima"> (home page when Optima is chosen, Optima pages). SJAS keeps the blue paper above. */
+/* Each school feels like its own app: <body data-school="optima"> / "speech" (home page when that school is chosen, its own pages).
+   --paper: the page (--grid: light lines and borders inside cards); --track: the grey bar under the switches and tabs; --school: the chosen side-list item. SJAS uses the values here. */
+:root {
+  --track: #e3e9f3;
+  --school: #1b2440;
+}
 [data-school="optima"] {
-  --paper: #fff8dc;
-  --grid: #f1e2a6;
+  --paper: #f7f8e8;
+  --grid: #e6e9c9;
+  --track: #e9ebce;
+  --school: #0057b7;
+}
+[data-school="speech"] {
+  --paper: #dcf0ec;
+  --grid: #c3e3dd;
+  --track: #bfe2dc;
+  --school: #0b6e70;
 }
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --track: #222c47;
+    --school: #3a4a78;
+  }
   :root:not([data-theme="light"]) [data-school="optima"] {
-    --paper: #1a170b;
-    --grid: #2d2814;
+    --paper: #17180d;
+    --grid: #282a16;
+    --track: #2b2d18;
+    --school: #2f6fd0;
+  }
+  :root:not([data-theme="light"]) [data-school="speech"] {
+    --paper: #0d1d1c;
+    --grid: #16302e;
+    --track: #1a3533;
+    --school: #12807f;
   }
 }
+:root[data-theme="dark"] {
+  --track: #222c47;
+  --school: #3a4a78;
+}
 :root[data-theme="dark"] [data-school="optima"] {
-  --paper: #1a170b;
-  --grid: #2d2814;
+  --paper: #17180d;
+  --grid: #282a16;
+  --track: #2b2d18;
+  --school: #2f6fd0;
+}
+:root[data-theme="dark"] [data-school="speech"] {
+  --paper: #0d1d1c;
+  --grid: #16302e;
+  --track: #1a3533;
+  --school: #12807f;
 }
 
 /* Opening another page: the new page slides in like the changes on the home page (browsers with cross-page view transitions;
@@ -210,12 +247,9 @@
 * {
   box-sizing: border-box;
 }
+/* every page: plain paper in the school's colour (no grid) */
 body {
   background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--body);
   font-size: 17px;
@@ -380,6 +414,31 @@ button:focus-visible {
   margin-left: auto;
   text-align: right;
 }
+/* the start of a subject page (every hub engine): the title sits on the page, no frame and no instructions */
+.hub-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 6px;
+}
+.hub-head .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+}
+.hub-head .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--track);
+  color: var(--ink);
+}
+.hub-head .back:hover {
+  text-decoration: none;
+  filter: brightness(0.96);
+}
 .toplinks {
   display: flex;
   flex-wrap: wrap;
@@ -531,11 +590,14 @@ button:focus-visible {
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
-/* tabs on top: one row, or more rows when there are many (Science: 8 topics) */
+/* tabs on top: one row, or more rows when there are many (Science: 8 topics), on the grey track of the home page switches */
 .snav {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
-  gap: 14px 10px;
+  gap: 2px;
+  padding: 4px;
+  background: var(--track);
+  border-radius: 14px;
 }
 .snav a {
   position: relative;
@@ -547,22 +609,39 @@ button:focus-visible {
   padding: 8px 6px;
   text-align: center;
   text-decoration: none;
-  color: var(--ink);
-  background: var(--card);
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 3px 3px 0 var(--ink);
-  font-family: var(--display);
-  font-size: 1.1rem;
-  line-height: 1.15;
+  color: var(--muted);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+}
+.snav a:hover {
+  background: var(--track);
 }
 .snav a[aria-current] {
-  background: var(--ink);
-  color: var(--card);
+  background: var(--school);
+  color: #fff;
 }
 .snav .si {
   font-family: var(--emoji);
-  font-size: 1.5rem;
+  font-size: 1.2rem;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.snav a[aria-current] .si {
+  filter: none;
+  opacity: 1;
+}
+/* a line drawing instead of an emoji (home page: Subjects, Games, Revision), in the text colour */
+.snav .si svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .snav .st {
   display: flex;
@@ -575,23 +654,16 @@ button:focus-visible {
   font-weight: 700;
 }
 .snav .sn {
-  position: absolute;
-  top: -10px;
-  right: -6px;
-  min-width: 26px;
-  padding: 1px 7px;
-  font-family: var(--body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--hl);
-  border: 2px solid var(--ink);
-  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+.snav a[aria-current] .sn {
+  color: #fff;
 }
 @media (max-width: 480px) {
-  .snav {
-    gap: 14px 8px;
-  }
   .snav a {
     font-size: 0.95rem;
     padding-inline: 4px;
@@ -604,18 +676,19 @@ button:focus-visible {
   }
   .snav {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 2px;
+    padding: 0;
+    background: none;
     position: sticky;
     top: 16px;
   }
   .snav a {
     flex-direction: row;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 11px 14px;
     text-align: left;
   }
   .snav .sn {
-    position: static;
     margin-left: auto;
   }
 }

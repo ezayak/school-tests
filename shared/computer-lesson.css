@@ -4,12 +4,18 @@
   --accent: var(--comp);
   --accent2: var(--ke);
 }
-/* lessons page (grade-N/computer/index.html): one heading per chapter above its lesson cards */
+/* lessons page (grade-N/computer/index.html): one heading per chapter above its lesson cards
+   (with a side bar: only the chapter's title, no line, the button names the chapter) */
 .chapter {
   font-size: 1.5rem;
   padding-bottom: 4px;
   border-bottom: 2.5px solid var(--ink);
   margin-top: 6px;
+}
+.snav-panel > .chapter {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 0 0 2px;
 }
 
 /* key words in sentences */

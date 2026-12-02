@@ -81,10 +81,9 @@
         soon: "Тексти з книжки з’являться тут.",
       },
     ];
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="${HOME}">← Усі ігри</a><span class="eyebrow">${esc(S.grade)} клас · ${SUBJ}</span></div>
     <h1 class="hero-title"><span class="k">${SUBJ}</span></h1>
-    <p class="howto">${esc(S.intro || "")}</p>
   </section>
   <div id="secs"></div>`;
     Kit.sideNav(

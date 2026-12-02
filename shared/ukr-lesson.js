@@ -60,13 +60,11 @@
     const R = window.READINGS;
     const complete = store.get(COMPLETE, {});
     const [w1, w2] = M.subject.split(" ");
-    app.innerHTML = `<section class="card">
+    app.innerHTML = `<section class="hub-head">
     <div class="topbar"><a class="back" href="${HOME}">← Усі ігри</a><span class="eyebrow">${esc(M.grade)} клас · ${esc(M.subject)}</span></div>
     <h1 class="hero-title"><span class="p">${esc(w1)}</span> <span class="k">${esc(w2 || "")}</span></h1>
-    <p class="howto">${esc(M.intro || "")}</p>
   </section>
-  <div id="secs"></div>
-  <div class="soon">Нові уроки з’являться тут.</div>`;
+  <div id="secs"></div>`;
     const secs = M.parts.map((p, i) => ({
       k: p.k || "part-" + (i + 1),
       ic: p.ic,
