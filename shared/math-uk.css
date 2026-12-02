@@ -468,3 +468,13 @@
   color: #fff;
   font-weight: 800;
 }
+
+/* the start of a lesson (ukr-lesson.js, math-uk.js; the top row, switch and panel rules are in theme.css):
+   the title and the "lesson done" tag on one line */
+.mu-start .mu-head {
+  align-items: center;
+  gap: 8px 16px;
+}
+.mu-start .les-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+}

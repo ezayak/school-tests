@@ -197,11 +197,13 @@
           `data-g="${gi}" id="g-${gi}"`,
         );
       });
-    app.innerHTML = `<section class="card pop mu-card">
-    <div class="toprow"><div class="toplinks"><a class="back" href="${HOME}">← Усі ігри</a><a class="back" href="index.html">${esc(SUBJ)}</a></div></div>
-    <div class="mu-head"><h1 class="les-title">${esc(L.title)}</h1><span class="les-sub">Урок ${esc(L.n)} · ${esc(L.pages)}</span>${saveFinished() ? '<span class="mu-fin">✓ Урок пройдено</span>' : ""}</div>
-    <div class="tabbox"><div class="ftabs two" role="group" aria-label="Розділ">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="ti">${t.ic} </span>${esc(t.t)}<span class="sub">${esc(t.sub)}</span></button>`).join("")}</div>
-      <div class="panel"><div class="modes">${tiles.join("")}</div></div></div>
+    // the start of the lesson (like the other lessons): no frame; "← Subject" and the lesson's place on top,
+    // the two parts as one big switch, the tiles on the page below it
+    app.innerHTML = `<section class="les-start mu-start">
+    <div class="les-bar"><a class="back" href="index.html">← ${esc(SUBJ)}</a><span class="les-where">Урок ${esc(L.n)} · ${esc(L.pages)}</span></div>
+    <div class="mu-head"><h1 class="les-title">${esc(L.title)}</h1>${saveFinished() ? '<span class="mu-fin">✓ Урок пройдено</span>' : ""}</div>
+    <div class="les-parts" role="group" aria-label="Розділ">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${esc(t.t)}</b><small>${esc(t.sub)}</small></span></button>`).join("")}</div>
+    <div class="les-panel"><div class="modes">${tiles.join("")}</div></div>
   </section>`;
     app.querySelectorAll("[data-tab]").forEach(
       (b) =>
