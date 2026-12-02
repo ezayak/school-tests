@@ -349,9 +349,8 @@
   .wrap {
     max-width: 1200px;
   }
-  .rd-card {
-    gap: 10px;
-    padding-block: 14px;
+  .rd-start {
+    gap: 12px;
   }
   .rd-panel {
     min-height: calc(100vh - 250px);
@@ -362,11 +361,8 @@
 }
 /* phone held upright: the sky is a strip above the game, the rocket flies to the right; the game gets the whole width */
 @media (max-width: 560px) {
-  .rd-card {
-    padding: 14px;
-  }
-  .rd-card .ftabs button {
-    font-size: 1rem;
+  .rd-start .les-parts b {
+    font-size: 1.1rem;
     white-space: nowrap;
   }
   .rd-panel {
@@ -424,16 +420,24 @@
 }
 /* phone turned sideways: a small header, so the game fits under it */
 @media (orientation: landscape) and (max-height: 500px) {
-  .rd-card {
+  .rd-start {
     gap: 6px;
-    padding-block: 8px;
+  }
+  .rd-start .les-where {
+    display: none;
+  }
+  .rd-start .les-bar .back {
+    min-height: 32px;
   }
   .rd-head .les-title {
     font-size: 1.6rem;
   }
-  .rd-card .ftabs .ti,
-  .rd-card .ftabs .sub {
+  .rd-start .les-parts .pi,
+  .rd-start .les-parts small {
     display: none;
+  }
+  .rd-start .les-parts button {
+    min-height: 44px;
   }
   .rd-panel {
     min-height: calc(100vh - 150px);
@@ -457,4 +461,11 @@
   .rd-tile {
     transition: none;
   }
+}
+
+/* the start of a text (the top row and switch rules are in theme.css): the game and its sky in one card, all corners round */
+.rd-start .rd-panel {
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
 }

@@ -90,13 +90,15 @@
   ];
   let tab = store.get(K + "-tab", "syl");
   if (!TABS.some((t) => t.k === tab)) tab = "syl";
-  app.innerHTML = `<section class="card rd-card">
-    <div class="toprow"><div class="toplinks"><a class="back" href="${HOME}">← Усі ігри</a><a class="back" href="index.html">${SUBJ}</a></div></div>
-    <div class="rd-head"><h1 class="les-title">${esc(T.title)}</h1><span class="les-sub">${esc(T.sub || "Складова ракета")}</span></div>
-    <div class="tabbox"><div class="ftabs" role="group" aria-label="Крок">${TABS.map((t, i) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="ti">${t.ic} </span>${i + 1}. ${esc(t.t)}<span class="sub">${esc(t.sub)}</span></button>`).join("")}</div>
-      <div class="panel rd-panel"><div class="rd-stage" id="stage"></div>
-        <div class="rd-sky" id="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          <div class="rd-best" id="bestmark" hidden>рекорд</div><div class="rd-rocket" id="rocket">🚀</div></div></div></div>
+  // the start of the text (like the lessons): no frame; "← Subject" on top, the three steps as one big switch,
+  // the game with its sky in one card below it
+  app.innerHTML = `<section class="les-start rd-start">
+    <div class="les-bar"><a class="back" href="index.html">← ${SUBJ}</a><span class="les-where">${esc(T.sub || "Складова ракета")}</span></div>
+    <div class="rd-head"><h1 class="les-title">${esc(T.title)}</h1></div>
+    <div class="les-parts" role="group" aria-label="Крок">${TABS.map((t, i) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${i + 1}. ${esc(t.t)}</b><small>${esc(t.sub)}</small></span></button>`).join("")}</div>
+    <div class="panel rd-panel"><div class="rd-stage" id="stage"></div>
+      <div class="rd-sky" id="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <div class="rd-best" id="bestmark" hidden>рекорд</div><div class="rd-rocket" id="rocket">🚀</div></div></div>
   </section>`;
   document.title = `${T.title} · ${SUBJ}`;
   const stage = document.getElementById("stage");
