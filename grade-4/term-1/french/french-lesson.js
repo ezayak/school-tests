@@ -83,6 +83,7 @@
   if (!["off", "en", "uk", "ar"].includes(trLang)) trLang = "off";
   let slow = store.get("fr-slow", "0") === "1";
   let auto = store.get("fr-auto", "1") === "1";
+  let open = ""; // the panel open under the 🔊 ("snd") or 🌐 ("tr") button on the lesson start
 
   /* ---------- translations ---------- */
   const TRI = { en: 0, uk: 1, ar: 2 };
@@ -364,29 +365,50 @@
                   ),
                 )
                 .join("");
-    app.innerHTML = `<section class="card pop">
-    <div class="toprow"><div class="toplinks"><a class="back" href="../../../index.html">← All games</a><a class="back" href="index.html">Français</a></div>
-      <div class="seg" role="group" aria-label="Translation">${[
-        ["off", "Off"],
-        ["en", "EN"],
-        ["uk", "UA"],
-        ["ar", "AR"],
-      ]
-        .map(
-          ([k, n]) =>
-            `<button type="button" id="tr-${k}" data-tr="${k}" aria-pressed="${trLang === k}" title="Translation">${n}</button>`,
-        )
-        .join("")}</div></div>
+    // the start of the lesson (like the other lessons): no frame; "← Français" on top, the sound settings behind 🔊
+    // and the translation behind 🌐, the parts as one big switch, the tiles on the page below it
+    const pop = (k, btn, html) =>
+      `<div class="les-snd">${btn}${open === k ? `<div class="snd-pop">${html}</div>` : ""}</div>`;
+    app.innerHTML = `<section class="les-start">
+    <div class="les-bar"><a class="back" href="index.html">← Français</a><span class="les-where">Grade ${esc(L.grade)} · ${esc(L.label || "Leçon " + L.n)} · ${esc(L.book)}</span>
+      ${pop(
+        "tr",
+        `<button type="button" class="back" id="trBtn" aria-expanded="${open === "tr"}" aria-label="Translation">🌐 ${{ off: "Off", en: "EN", uk: "UA", ar: "AR" }[trLang] || "EN"}</button>`,
+        `<div class="og"><span class="lab">Translation</span><div class="seg" role="group" aria-label="Translation">${[
+          ["off", "Off"],
+          ["en", "EN"],
+          ["uk", "UA"],
+          ["ar", "AR"],
+        ]
+          .map(
+            ([k, n]) =>
+              `<button type="button" id="tr-${k}" data-tr="${k}" aria-pressed="${trLang === k}" title="Translation">${n}</button>`,
+          )
+          .join("")}</div></div>`,
+      )}
+      ${pop(
+        "snd",
+        `<button type="button" class="back" id="sndBtn" aria-expanded="${open === "snd"}" aria-label="Sound settings">🔊</button>`,
+        `<div class="og"><span class="lab">Voice</span><div class="seg" role="group" aria-label="Voice speed"><button type="button" id="sp-0" data-sp="0" aria-pressed="${!slow}">Normal</button><button type="button" id="sp-1" data-sp="1" aria-pressed="${slow}">🐢 Slow</button></div></div>
+        <div class="og"><span class="lab">Read aloud by itself</span><div class="seg" role="group" aria-label="Play sound automatically"><button type="button" id="au-1" data-au="1" aria-pressed="${auto}">On</button><button type="button" id="au-0" data-au="0" aria-pressed="${!auto}">Off</button></div></div>`,
+      )}</div>
     <div class="les-head"><button type="button" class="les-cov" id="coverBtn" aria-label="Open the story"><img src="${IMG(L.cover)}" alt=""></button>
-      <div><span class="eyebrow">Grade ${esc(L.grade)} · ${esc(L.label || "Leçon " + L.n)} · ${esc(L.book)}</span><h1 class="les-title">${esc(L.title)}</h1>${sub ? `<div class="les-sub" ${trLang === "ar" ? 'dir="rtl"' : ""}>${esc(sub)}</div>` : ""}</div></div>
-    <div class="opts-row">
-      <div class="og"><span class="lab">Voice</span><div class="seg" role="group" aria-label="Voice speed"><button type="button" id="sp-0" data-sp="0" aria-pressed="${!slow}">Normal</button><button type="button" id="sp-1" data-sp="1" aria-pressed="${slow}">🐢 Slow</button></div></div>
-      <div class="og"><span class="lab">Auto sound</span><div class="seg" role="group" aria-label="Play sound automatically"><button type="button" id="au-1" data-au="1" aria-pressed="${auto}">On</button><button type="button" id="au-0" data-au="0" aria-pressed="${!auto}">Off</button></div></div>
-    </div>
+      <div><h1 class="les-title">${esc(L.title)}</h1>${sub ? `<div class="les-sub" ${trLang === "ar" ? 'dir="rtl"' : ""}>${esc(sub)}</div>` : ""}</div></div>
     ${TTS ? "" : '<p class="note">This browser cannot speak. Open the lesson in Chrome or Safari to hear the French words.</p>'}
-    <div class="tabbox"><div class="ftabs${TABS.length > 3 ? " four" : ""}" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="ti">${t.ic} </span>${esc(t.t)}<span class="sub">${esc(t.en)}</span></button>`).join("")}</div>
-      <div class="panel" id="panel"><div class="modes">${tiles}</div>${tab === "learn" ? '<p class="hint">Tap any French word to hear it.</p>' : ""}</div></div>
+    <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${esc(t.t)}</b><small>${esc(t.en)}</small></span></button>`).join("")}</div>
+    <div class="les-panel" id="panel"><div class="modes">${tiles}</div>${tab === "learn" ? '<p class="hint">Tap any French word to hear it.</p>' : ""}</div>
   </section>`;
+    // 🔊 and 🌐: one panel open at a time, a second tap closes it
+    [
+      ["sndBtn", "snd"],
+      ["trBtn", "tr"],
+    ].forEach(
+      ([id, k]) =>
+        (document.getElementById(id).onclick = () => {
+          open = open === k ? "" : k;
+          home();
+        }),
+    );
     document.getElementById("coverBtn").onclick = () => L.story && story(0);
     app.querySelectorAll("[data-tab]").forEach(
       (b) =>
