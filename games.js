@@ -2024,6 +2024,12 @@ window.GAMES = [
       "grade-3/term-1/french/img/unite-6/w4.jpg",
       "grade-3/term-1/french/img/unite-6/w5.jpg",
       "grade-3/term-1/french/img/unite-6/w6.jpg",
+      "grade-3/term-1/french/img/revision-2/count-11.jpg",
+      "grade-3/term-1/french/img/revision-2/count-12.jpg",
+      "grade-3/term-1/french/img/revision-2/count-3.jpg",
+      "grade-3/term-1/french/img/revision-2/count-5.jpg",
+      "grade-3/term-1/french/img/revision-2/count-7.jpg",
+      "grade-3/term-1/french/img/revision-2/count-9.jpg",
     ],
   },
   {

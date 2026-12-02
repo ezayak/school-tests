@@ -83,7 +83,8 @@
     ];
   }
   const NUM = window.FR_DATA.u2.phrases.filter((x) => /^n\d+$/.test(x.img));
-  // [digit, emoji shown that many times]
+  // [digit, emoji]: the picture img/revision-2/count-N.jpg shows the emoji N times in rows
+  // (N emoji as text don't fit the picture box)
   const COUNT = [
     [3, "🐱"],
     [5, "🐟"],
@@ -280,7 +281,8 @@
         from: "Les nombres de 0 à 12",
         items: COUNT.map(([n, e]) => ({
           type: "mc",
-          emoji: e.repeat(n),
+          img: `revision-2/count-${n}`,
+          emoji: e,
           q: "Combien ?",
           opts: [n, ...near(n)].map((i) => NUM[i].fr),
         })),
