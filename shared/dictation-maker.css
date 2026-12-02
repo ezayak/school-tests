@@ -351,3 +351,72 @@ a.btn {
 .md-note .abtn {
   margin-top: 6px;
 }
+
+/* the list page (My dictations, My texts), like the subject pages: the title with "+ New …" beside it,
+   "Got a link?" one quiet line on the track colour that opens, the saved ones as tiles of one height */
+.hub-head .md-intro .hero-title {
+  font-size: clamp(2.4rem, 7vw, 3.4rem);
+  margin: 0;
+}
+details.md-getlink {
+  display: block;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--track);
+  box-shadow: none;
+}
+details.md-getlink summary {
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+details.md-getlink summary::-webkit-details-marker {
+  display: none;
+}
+details.md-getlink summary::after {
+  content: " ▸";
+  color: var(--muted);
+}
+details.md-getlink[open] summary::after {
+  content: " ▾";
+}
+details.md-getlink[open] {
+  padding-bottom: 14px;
+}
+details.md-getlink > :not(summary) {
+  margin: 0 16px 8px;
+}
+/* the actions: ▶ Play across the tile, Share · Edit · 🗑 in one row under it */
+.md-item .md-acts {
+  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.md-item .md-acts .btn {
+  flex: 1 0 100%;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.md-item .md-acts .abtn {
+  flex: 1 1 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+.md-item .md-acts .md-del {
+  flex: 0 0 auto;
+}
+.md-item .md-del {
+  margin-left: 0;
+}
+@media (max-width: 420px) {
+  .md-item .md-acts .abtn {
+    padding: 8px 9px;
+    font-size: 0.92rem;
+  }
+}
