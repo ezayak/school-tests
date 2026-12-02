@@ -489,11 +489,18 @@
     );
     const P = document.getElementById("panel");
     // while a text, a game or an exercise is open, the lesson's picture and title are hidden (only "← Lessons", 🌐 and the big
-    // switch stay on top), so it fits a landscape tablet; back in a list, they show again. Watched on every change of the panel.
+    // switch stay on top), so it fits a landscape tablet; back in a list, they show again. Watched on every change inside the panel
+    // (a test's or revision's exercises are drawn in a box inside it).
     const top = app.querySelector(".les-start");
+    // A tab of a test, homework or revision page (L.tabs) that shows a text counts as open from the start (Religion and
+    // Arabic revisions, tests); a Story tab only once a text is chosen; any tab while a game or an exercise runs.
+    const T0 = TABS.find((t) => t.k === tab);
+    const textTab =
+      L.tabs && !["story", "verse"].includes(tab) && T0.story != null;
     const sync = () => {
       const on = !!(
-        (story !== null && !L.tabs) ||
+        textTab ||
+        (tab === "story" && story !== null) ||
         (wstate && wstate.mode) ||
         ostate ||
         vstate ||
@@ -504,7 +511,7 @@
         if (on) scrollTo(0, 0);
       }
     };
-    new MutationObserver(sync).observe(P, { childList: true });
+    new MutationObserver(sync).observe(P, { childList: true, subtree: true });
     exHost = null;
     const T = TABS.find((t) => t.k === tab);
     // custom tabs named story or verse (a Religion lesson) get those panels; other custom tabs: a text + tasks

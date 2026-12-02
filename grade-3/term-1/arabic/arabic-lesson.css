@@ -1056,5 +1056,27 @@ body.vopen {
   display: none;
 }
 .les-start.les-open {
-  gap: 12px;
+  gap: 10px;
+}
+/* …and a slimmer top: one line per part in the switch, smaller buttons in the top row */
+.les-start.les-open .les-parts button {
+  min-height: 46px;
+}
+.les-start.les-open .les-parts small {
+  display: none;
+}
+.les-start.les-open .les-parts b {
+  font-size: 1.2rem;
+}
+.les-start.les-open .les-bar .back {
+  min-height: 34px;
+}
+/* …and on a landscape tablet a smaller exercise picture, so the last answer and Check fit under it */
+@media (orientation: landscape) and (min-width: 760px) {
+  .les-open .card .scene.photo {
+    height: min(15vh, 120px);
+  }
+  .les-open .card.answered .scene.photo {
+    height: min(12vh, 100px);
+  }
 }
