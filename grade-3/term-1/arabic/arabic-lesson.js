@@ -440,18 +440,18 @@
   function lessonView() {
     hush();
     closePop();
-    app.innerHTML = `<section class="card pop">
-    <div class="toprow"><div class="links">${(
-      L.links || [
-        ["../../../index.html", "← All games"],
-        ["index.html", "Arabic lessons"],
-      ]
-    )
-      .map(([h, t]) => `<a class="back" href="${esc(h)}">${esc(t)}</a>`)
-      .join("")}</div>${trSeg()}</div>
-    <div class="les-head">${L.cover ? `<img src="${esc(L.cover)}" alt="">` : `<span class="les-ic" aria-hidden="true">${esc(L.ic || "📖")}</span>`}<div><span class="eyebrow">${esc(L.unit || "")}</span><h1 class="les-title ar" dir="rtl">${esc(L.title)}</h1><div class="les-sub">${esc(tr === "uk" ? L.uk : L.en)}</div></div></div>
-    <div class="tabbox"><div class="ftabs${TABS.length === 4 ? " four" : ""}" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="ti">${t.ic} </span><span class="tl">${esc(t.t)}</span><span class="ts">${esc(t.short || t.t)}</span><span class="sub ar">${t.ar}</span></button>`).join("")}</div>
-    <div class="panel" id="panel"></div></div>
+    // the start of the lesson: no frame; back to the lesson list and the translation switch on top,
+    // then the parts (Story · Words · … or a test's groups) as one big switch, the panel on the page below it
+    const links = L.links || [
+      ["../../../index.html", "← All games"],
+      ["index.html", "Arabic lessons"],
+    ];
+    const [hubHref, hubName] = links[links.length - 1];
+    app.innerHTML = `<section class="les-start">
+    <div class="les-bar"><a class="back" href="${esc(hubHref)}">← ${esc(hubName.replace(/^← /, ""))}</a><div class="les-snd">${trSeg()}</div></div>
+    <div class="les-head">${L.cover ? `<img src="${esc(L.cover)}" alt="">` : `<span class="les-ic" aria-hidden="true">${esc(L.ic || "📖")}</span>`}<div><span class="eyebrow ar" dir="rtl">${esc(L.unit || "")}</span><h1 class="les-title ar" dir="rtl">${esc(L.title)}</h1><div class="les-sub">${esc(tr === "uk" ? L.uk : L.en)}</div></div></div>
+    <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b><span class="tl">${esc(t.t)}</span><span class="ts">${esc(t.short || t.t)}</span></b><small class="ar">${t.ar}</small></span></button>`).join("")}</div>
+    <div class="les-panel" id="panel"></div>
   </section>`;
     bindTr(lessonView);
     app

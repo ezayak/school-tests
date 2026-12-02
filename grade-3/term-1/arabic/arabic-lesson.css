@@ -920,3 +920,73 @@ body.vopen {
   direction: ltr;
   opacity: 0.8;
 }
+
+/* the start of a lesson (theme.css .les-start, .les-bar, .les-parts): the picture, the Arabic title and the translation switch */
+.les-start .les-head img,
+.les-start .les-head .les-ic {
+  width: 150px;
+  height: 150px;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.les-start .les-head .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+}
+/* the Arabic title and the unit line start on the left, like the English line under them */
+.les-start .les-title,
+.les-start .les-head .eyebrow {
+  display: block;
+  text-align: left;
+}
+/* the translation switch: the grey track of the home page switches */
+.les-snd .og {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.les-snd .seg {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 3px;
+  background: var(--track);
+  border-radius: 12px;
+}
+.les-snd .seg button {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+}
+.les-snd .seg button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(27, 36, 64, 0.12);
+}
+.les-parts small.ar {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.les-parts .ts {
+  display: none;
+}
+.les-panel .hud {
+  margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+  .les-start .les-head img,
+  .les-start .les-head .les-ic {
+    width: 100px;
+    height: 100px;
+  }
+  .les-parts .tl {
+    display: none;
+  }
+  .les-parts .ts {
+    display: inline;
+  }
+}
