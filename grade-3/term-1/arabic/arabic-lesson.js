@@ -488,6 +488,23 @@
         }),
     );
     const P = document.getElementById("panel");
+    // while a text, a game or an exercise is open, the lesson's picture and title are hidden (only "← Lessons", 🌐 and the big
+    // switch stay on top), so it fits a landscape tablet; back in a list, they show again. Watched on every change of the panel.
+    const top = app.querySelector(".les-start");
+    const sync = () => {
+      const on = !!(
+        (story !== null && !L.tabs) ||
+        (wstate && wstate.mode) ||
+        ostate ||
+        vstate ||
+        xs
+      );
+      if (on !== top.classList.contains("les-open")) {
+        top.classList.toggle("les-open", on);
+        if (on) scrollTo(0, 0);
+      }
+    };
+    new MutationObserver(sync).observe(P, { childList: true });
     exHost = null;
     const T = TABS.find((t) => t.k === tab);
     // custom tabs named story or verse (a Religion lesson) get those panels; other custom tabs: a text + tasks
@@ -1783,7 +1800,7 @@
     );
   }
   const exTop = (H) => {
-    const t = exHost && (L.tabs ? exHost : exHost.closest(".tabbox"));
+    const t = exHost && (L.tabs ? exHost : app.querySelector(".les-parts"));
     if (t && t.getBoundingClientRect().top < 0)
       t.scrollIntoView({ block: "start" });
   };

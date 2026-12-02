@@ -1050,3 +1050,11 @@ body.vopen {
     display: inline;
   }
 }
+
+/* a text, a game or an exercise open (arabic-lesson.js adds .les-open): no picture and title, so the work fits a landscape tablet */
+.les-start.les-open .les-head {
+  display: none;
+}
+.les-start.les-open {
+  gap: 12px;
+}
