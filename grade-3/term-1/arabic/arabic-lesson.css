@@ -654,6 +654,63 @@ body {
   font-size: 0.8rem;
   opacity: 0.75;
 }
+/* every text tile the same size, like the English story tiles: the picture on top, the title and the English line
+   cut to 2 lines each, every row as tall as the tallest */
+.les-panel .texts {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+.les-panel .text {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 12px 14px;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.les-panel .text img,
+.les-panel .text .ticon {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+}
+.les-panel .text .in {
+  flex: 1;
+}
+.les-panel .text .t,
+.les-panel .text .e {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.les-panel .text .t {
+  min-height: calc(2 * 1.5em);
+}
+.les-panel .text .e {
+  min-height: calc(2 * 1.35em);
+  line-height: 1.35;
+}
+.les-panel .text .kind {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.les-panel .text .parts {
+  margin-top: auto;
+}
+@media (max-width: 600px) {
+  .les-panel .texts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .les-panel .text .t {
+    font-size: 1.2rem;
+  }
+}
 .sthead {
   display: flex;
   align-items: center;
