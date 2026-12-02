@@ -556,25 +556,27 @@
       done: isDone ? isDone(x) : undefined,
       html: one(x, i),
     }));
-  // English: a row of section buttons (Stories, Vocabulary, Grammar …) and only the tiles of the chosen section.
+  // English: the lesson's sections (Stories, Vocabulary, Grammar …) as a side list on the left, and only the tiles of the chosen section.
   // The chosen section is remembered for each tab; a section gets a ✓ when all its tiles are done.
+  // A section name "🧩 Grammar · Compound sentences": its emoji, then the name, the topic on a second line.
+  // A row with only 1 or 2 tiles: the tiles grow to fill it (.modes.n1 / .n2).
+  const modes = (list) =>
+    `<div class="modes${list.length < 3 ? " n" + list.length : ""}">${list.map((x) => x.html).join("")}</div>`;
   function sections(items) {
     const gs = [...new Set(items.map((x) => x.g).filter(Boolean))];
-    if (!gs.length)
-      return `<div class="modes">${items.map((x) => x.html).join("")}</div>`;
+    if (!gs.length) return modes(items);
     let cur = store.get(`cs-sec-${LK}-${tab}`, gs[0]);
     if (!gs.includes(cur)) cur = gs[0];
     const chip = (g, k) => {
       const of = items.filter((x) => x.g === g);
       const tracked = of.filter((x) => x.done !== undefined);
       const all = tracked.length && tracked.every((x) => x.done);
-      return `<button type="button" class="sec${all ? " done" : ""}" data-sec="${k}" aria-pressed="${g === cur}">${esc(g)}<span class="n">${all ? "✓" : of.length}</span></button>`;
+      const m = String(g).match(/^(\S+)\s+([^·]+?)(?:\s+·\s+(.+))?$/u);
+      const [e, t, sub] = m ? [m[1], m[2], m[3]] : ["", g, ""];
+      return `<button type="button" class="sec${all ? " done" : ""}" data-sec="${k}" aria-pressed="${g === cur}"><span class="se" aria-hidden="true">${esc(e)}</span><span class="tt">${esc(t)}${sub ? `<span class="tp">${esc(sub)}</span>` : ""}</span><span class="n">${all ? "✓" : of.length}</span></button>`;
     };
-    return `<div class="secs" role="group" aria-label="Lesson section">${gs.map(chip).join("")}</div>
-      <div class="modes">${items
-        .filter((x) => !x.g || x.g === cur)
-        .map((x) => x.html)
-        .join("")}</div>`;
+    return `<div class="sec-wrap"><div class="secs side" role="group" aria-label="Lesson section">${gs.map(chip).join("")}</div>
+      ${modes(items.filter((x) => !x.g || x.g === cur))}</div>`;
   }
   function home() {
     leave();
