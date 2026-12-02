@@ -1989,3 +1989,79 @@ body.popopen {
     padding: 0 8px;
   }
 }
+
+/* the tiles: bigger (3 or 4 to a row on a landscape tablet), a tile without a picture shows its emoji on a band like a picture */
+.les-panel .modes {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+.les-panel .mode {
+  padding: 12px 12px 14px;
+  gap: 6px;
+}
+.les-panel .mode:not(.start) .thumb {
+  aspect-ratio: 16 / 9;
+}
+.les-panel .mode:not(.start) .thumb img {
+  object-position: top left;
+}
+.les-panel .mode:not(.start) > .mi-ic {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  font-size: 2.6rem;
+}
+.les-panel .mode:not(.start) b {
+  font-size: 1.3rem;
+  line-height: 1.12;
+}
+.les-panel .mode:not(.start) small {
+  font-size: 0.9rem;
+}
+.les-panel .modes.n1 > .mode:not(.start) > .mi-ic {
+  width: 200px;
+}
+/* "3 of 8 how-to's done" */
+.les-prog {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.les-prog .bar {
+  flex: 0 1 240px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+}
+.les-prog .bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--good);
+}
+@media (max-width: 600px) {
+  .les-panel .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .les-panel .modes.n1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .les-panel .mode:not(.start) b {
+    font-size: 1.1rem;
+  }
+  .les-panel .modes.n1 > .mode:not(.start) > .mi-ic {
+    width: 110px;
+  }
+  .les-prog .bar {
+    flex: 1;
+  }
+}

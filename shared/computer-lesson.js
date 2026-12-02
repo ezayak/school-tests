@@ -578,6 +578,11 @@
     return `<div class="sec-wrap"><div class="secs side" role="group" aria-label="Lesson section">${gs.map(chip).join("")}</div>
       ${modes(items.filter((x) => !x.g || x.g === cur))}</div>`;
   }
+  // "3 of 8 how-to's done": a bar above the Learn tiles of a lesson with how-to's
+  function progress() {
+    const d = HOW.filter((h) => done("h-" + h.k)).length;
+    return `<div class="les-prog"><span class="bar"><span style="width:${Math.round((100 * d) / HOW.length)}%"></span></span>${d} of ${HOW.length} how-to's done</div>`;
+  }
   function home() {
     leave();
     let tiles = "",
@@ -642,8 +647,9 @@
           tileHTML(
             {
               t: h.t,
-              en: `How to · ${h.code}${h.video ? " · 🎬" : ""}`,
+              en: h.video ? "How to · with a video" : "How to",
               ic: h.ic,
+              img: h.img,
               done: done("h-" + h.k),
             },
             `data-h="${i}" id="h-${h.k}"`,
@@ -750,7 +756,7 @@
       <div><h1 class="les-title">${esc(L.title)}</h1><p class="les-q">${kw(L.question.q)} <button type="button" class="back" id="answerBtn">🔊 Answer</button></p></div></div>
     ${TTS ? "" : '<p class="note">This browser cannot speak. Open the lesson in Chrome or Safari to hear the words.</p>'}
     <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${esc(t.t)}</b><small>${esc(t.en)}</small></span></button>`).join("")}</div>
-    <div class="les-panel" id="panel">${items ? sections(items) : `<div class="modes">${tiles}</div>`}</div>
+    <div class="les-panel" id="panel">${tab === "learn" && HOW.length ? progress() : ""}${items ? sections(items) : `<div class="modes">${tiles}</div>`}</div>
   </section>`;
     document.getElementById("coverBtn").onclick = () => questionView();
     document.getElementById("answerBtn").onclick = () => questionView();
