@@ -20,6 +20,41 @@ window.LESSON = {
     ["../../term-1/arabic/index.html", "Arabic lessons"],
   ],
   tapq: true,
+  // the big switch: four groups; Reading and Grammar and Writing list their parts on the left
+  groups: [
+    {
+      k: "listen",
+      ic: "🎧",
+      t: "Listening",
+      short: "Listen",
+      ar: "الِاسْتِمَاعُ",
+      tabs: ["listen"],
+    },
+    {
+      k: "read",
+      ic: "📖",
+      t: "Reading",
+      short: "Reading",
+      ar: "الْقِرَاءَةُ",
+      tabs: ["read1", "read2", "poem"],
+    },
+    {
+      k: "grammar",
+      ic: "🧩",
+      t: "Grammar",
+      short: "Grammar",
+      ar: "الْقَوَاعِدُ",
+      tabs: ["adad", "nafy"],
+    },
+    {
+      k: "writing",
+      ic: "✍️",
+      t: "Writing",
+      short: "Writing",
+      ar: "الْكِتَابَةُ",
+      tabs: ["write", "imla", "naskh"],
+    },
+  ],
   tabs: [
     {
       k: "listen",

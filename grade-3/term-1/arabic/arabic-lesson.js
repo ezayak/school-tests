@@ -436,11 +436,17 @@
   ];
   let tab = store.get(KEY + "tab", TABS[0].k);
   if (!TABS.some((t) => t.k === tab)) tab = TABS[0].k;
+  // L.groups (a page with many parts, e.g. a revision): [{k, ic, t, short, ar, tabs: [part keys]}]. The big switch shows the groups;
+  // a group with more than one part lists its parts on the left, like the English sections. grp = the group of the open part.
+  const GROUPS = L.groups || null;
+  let grp = null;
   let part = 0,
     story = null; // story=null → show the list of texts
   function lessonView() {
     hush();
     closePop();
+    grp = GROUPS && GROUPS.find((g) => g.tabs.includes(tab));
+    if (grp) store.set(KEY + "grp-" + grp.k, tab);
     // the start of the lesson: no frame; back to the lesson list and the translation switch on top,
     // then the parts (Story · Words · … or a test's groups) as one big switch, the panel on the page below it
     const links = L.links || [
@@ -451,8 +457,18 @@
     app.innerHTML = `<section class="les-start">
     <div class="les-bar"><a class="back" href="${esc(hubHref)}">← ${esc(hubName.replace(/^← /, ""))}</a><div class="les-snd"><button type="button" class="back" id="trBtn" aria-expanded="${trOpen}" aria-label="Translation">🌐 ${{ off: "Off", en: "EN", uk: "UA" }[tr] || "EN"}</button>${trOpen ? `<div class="snd-pop">${trSeg()}</div>` : ""}</div></div>
     <div class="les-head">${L.cover ? `<img src="${esc(L.cover)}" alt="">` : `<span class="les-ic" aria-hidden="true">${esc(L.ic || "📖")}</span>`}<div><span class="eyebrow ar" dir="rtl">${esc(L.unit || "")}</span><h1 class="les-title ar" dir="rtl">${esc(L.title)}</h1><div class="les-sub">${esc(tr === "uk" ? L.uk : L.en)}</div></div></div>
-    <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b><span class="tl">${esc(t.t)}</span><span class="ts">${esc(t.short || t.t)}</span></b><small class="ar">${t.ar}</small></span></button>`).join("")}</div>
-    <div class="les-panel" id="panel"></div>
+    <div class="les-parts" role="group" aria-label="Lesson part">${(GROUPS || TABS).map((t) => `<button type="button" id="${GROUPS ? "grp" : "tab"}-${t.k}" ${GROUPS ? `data-grp="${t.k}" aria-pressed="${grp === t}"` : `data-tab="${t.k}" aria-pressed="${tab === t.k}"`}><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b><span class="tl">${esc(t.t)}</span><span class="ts">${esc(t.short || t.t)}</span></b><small class="ar">${t.ar}</small></span></button>`).join("")}</div>
+    ${
+      grp && grp.tabs.length > 1
+        ? `<div class="sec-wrap"><div class="secs side" role="group" aria-label="${esc(grp.t)}">${grp.tabs
+            .map((k) => TABS.find((t) => t.k === k))
+            .map(
+              (t) =>
+                `<button type="button" class="sec" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="se" aria-hidden="true">${t.ic}</span><span class="tt">${esc(t.t)}<span class="tp ar" dir="rtl">${t.ar}</span></span></button>`,
+            )
+            .join("")}</div><div class="les-panel" id="panel"></div></div>`
+        : `<div class="les-panel" id="panel"></div>`
+    }
   </section>`;
     bindTr(lessonView);
     document.getElementById("trBtn").onclick = () => {
@@ -462,6 +478,15 @@
     app
       .querySelectorAll("[data-tab]")
       .forEach((b) => (b.onclick = () => goTab(b.dataset.tab)));
+    // a group: back to the part last open in it (or its first part)
+    app.querySelectorAll("[data-grp]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const g = GROUPS.find((x) => x.k === b.dataset.grp);
+          const last = store.get(KEY + "grp-" + g.k, g.tabs[0]);
+          goTab(g.tabs.includes(last) ? last : g.tabs[0]);
+        }),
+    );
     const P = document.getElementById("panel");
     exHost = null;
     const T = TABS.find((t) => t.k === tab);

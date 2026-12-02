@@ -1043,6 +1043,9 @@ body.vopen {
   .les-parts .tl {
     display: none;
   }
+  .les-parts b {
+    font-size: 1.05rem;
+  }
   .les-parts .ts {
     display: inline;
   }
