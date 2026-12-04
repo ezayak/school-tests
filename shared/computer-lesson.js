@@ -848,6 +848,7 @@
     app
       .querySelectorAll("[data-x]")
       .forEach((b) => (b.onclick = () => startExercise(+b.dataset.x)));
+    linkTo(tab);
     document.title = RA
       ? `${L.title} · ${L.unit}`
       : `${L.title} · ${SUBJ} ${L.label || "Lesson"} ${L.n}`; // label: a revision ("Chapter 1" + n "Review")
@@ -1150,14 +1151,18 @@
     from: "",
     key: "",
   };
+  // the address names what is open (Kit.link, the 🔗 button copies it): "#play", "#ex/handson" …
+  const linkTo = (h) => window.Kit && Kit.link && Kit.link.set(h);
   function startGame(i) {
     const G = L.games[i];
+    linkTo("play/" + G.k);
     S.back = openTab("play");
     // keep: true → the items stay in order (steps of one problem)
     run(G.t, prep(G.items, !G.keep), "", "g-" + G.k);
   }
   function startExercise(i) {
     const X = L.exercises[i];
+    linkTo("ex/" + X.k);
     S.back = openTab("ex");
     // keep: true → the items stay in the book's order (a summary frame)
     run(X.t, prep(X.items, X.k !== "handson" && !X.keep), X.from, "x-" + X.k);
@@ -2716,5 +2721,21 @@
     top0();
   }
 
-  home();
+  // A direct link opens its game or exercise ("#ex/handson", "#play/quiz"; ← then goes to its tab and its section)
+  // or its tab ("#ex"); a link to a game or exercise the lesson no longer has opens the tab.
+  const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
+    "/",
+  );
+  const G0 = t0 === "play" ? (L.games || []).findIndex((g) => g.k === k0) : -1;
+  const X0 =
+    t0 === "ex" ? (L.exercises || []).findIndex((x) => x.k === k0) : -1;
+  if (TABS.some((t) => t.k === t0)) {
+    tab = t0;
+    store.set("cs-tab-" + LK, tab);
+  }
+  const g0 = G0 >= 0 ? L.games[G0].g : X0 >= 0 ? L.exercises[X0].g : null;
+  if (g0) store.set(`cs-sec-${LK}-${tab}`, g0);
+  if (G0 >= 0) startGame(G0);
+  else if (X0 >= 0) startExercise(X0);
+  else home();
 })();

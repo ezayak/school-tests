@@ -468,6 +468,15 @@ window.Kit = (function () {
               : `${n} ${n === "1" ? D[0] : D[1] || D[0] + "s"}`;
       return (w ? w + " and " : "") + f;
     });
+  // A short message at the bottom of the screen for 2.5 s (review mode, the 🔗 link button).
+  function toast(msg) {
+    document.querySelectorAll(".kit-toast").forEach((x) => x.remove());
+    const t = document.createElement("div");
+    t.className = "kit-toast";
+    t.textContent = msg;
+    document.body.append(t);
+    setTimeout(() => t.remove(), 2500);
+  }
   // Review mode (the parent only): tap any page title (or an exercise's "… · 3/10" line) 6 times quickly to turn it on / off on this device.
   // Then a ✎ button writes a note about what is on screen; notes go to the sorting page on the Pi
   // (.claude/scripts/inbox/review.py) and wait on the device while it cannot be reached.
@@ -545,14 +554,6 @@ window.Kit = (function () {
     const api = { item: onScreen };
     let btn = null;
 
-    function toast(msg) {
-      document.querySelectorAll(".kit-rv-toast").forEach((x) => x.remove());
-      const t = document.createElement("div");
-      t.className = "kit-rv-toast";
-      t.textContent = msg;
-      document.body.append(t);
-      setTimeout(() => t.remove(), 2500);
-    }
     function paint() {
       const n = queue().length;
       if (btn) btn.dataset.wait = n ? String(n) : "";
@@ -666,6 +667,53 @@ window.Kit = (function () {
       : start();
     addEventListener("online", flush);
     return api;
+  })();
+
+  // Direct links to a game or exercise of a page (the parent sends one: "lesson-3.html#ex/handson").
+  // The engine says where the child is with Kit.link.set("ex/handson") (or "play", a tab): the address gets "#ex/handson"
+  // without a new step in the history (Back still leaves the page), and a small 🔗 in the bottom-left corner copies it.
+  // Kit.link.get(): what came after # when the page was opened ("" if nothing), for the engine to open that part.
+  const link = (function () {
+    let at0 = "";
+    try {
+      at0 = decodeURIComponent(location.hash.slice(1));
+    } catch (e) {}
+    let btn = null;
+    // http on the home network has no navigator.clipboard: copy from a hidden text box instead
+    function copy(s) {
+      if (navigator.clipboard && window.isSecureContext)
+        return navigator.clipboard.writeText(s);
+      const ta = document.createElement("textarea");
+      ta.value = s;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok ? Promise.resolve() : Promise.reject();
+    }
+    function set(h) {
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search + (h ? "#" + encodeURI(h) : ""),
+      );
+      if (btn) return;
+      btn = document.createElement("button");
+      btn.className = "kit-link-btn";
+      btn.type = "button";
+      btn.title = "Copy the link to this page";
+      btn.setAttribute("aria-label", "Copy the link to this page");
+      btn.textContent = "🔗";
+      btn.onclick = () =>
+        copy(location.href).then(
+          () => toast("Link copied ✓"),
+          () => toast(location.href),
+        );
+      document.body.append(btn);
+    }
+    return { get: () => at0, set };
   })();
 
   /* ---------- the word clipboard: words saved from a lesson's word pop-up for My dictations ---------- */
@@ -814,6 +862,7 @@ window.Kit = (function () {
     frac,
     fracSay,
     review,
+    link,
     saved,
     pack,
     unpack,
