@@ -3364,3 +3364,672 @@
 .ms-bi .cc-savepc.mini {
   border: 1px solid #999;
 }
+
+/* ---- PowerPoint (mediasim-ppt.js) ---- */
+.pp {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f3f3f3;
+  color: #222;
+  font-size: 11.5px;
+}
+.pp svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.pp-sp {
+  flex: 1;
+}
+.pp-qa {
+  height: 26px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  background: #f3f3f3;
+}
+.pp-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #555;
+}
+.pp-tg {
+  width: 22px;
+  height: 11px;
+  border: 1px solid #666;
+  border-radius: 6px;
+}
+.pp-srch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 170px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #fff;
+  color: #777;
+}
+.pp-srch svg {
+  width: 13px;
+  height: 13px;
+}
+.pp-tabs {
+  height: 26px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+}
+.pp-tab {
+  padding: 4px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.pp-tab.on {
+  color: #c43e1c;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #c43e1c;
+}
+.pp-tab.ctx {
+  color: #c43e1c;
+}
+.pp-rec,
+.pp-share {
+  padding: 2px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+}
+.pp-share {
+  border-color: #c43e1c;
+  background: #c43e1c;
+  color: #fff;
+}
+.pp-rib {
+  height: 84px;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  margin: 0 6px;
+  padding: 3px 4px 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.pp-grp {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px;
+  border-right: 1px solid #e3e3e3;
+}
+.pp-gin {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.pp-gl {
+  padding: 1px 0 3px;
+  color: #666;
+  font-size: 9.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+.pp-big {
+  min-width: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  text-align: center;
+}
+.pp-big svg {
+  width: 26px;
+  height: 26px;
+}
+.pp-big small {
+  font-size: 9.5px;
+  line-height: 1.1;
+}
+.pp-big.off,
+.pp-sm.off {
+  color: #aaa;
+}
+.pp-gal {
+  display: flex;
+  padding: 1px;
+  border: 1px solid #e3e3e3;
+  border-radius: 3px;
+}
+.pp-gi {
+  width: 50px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 1px;
+  border-radius: 3px;
+  text-align: center;
+}
+.pp-gi svg {
+  width: 26px;
+  height: 26px;
+}
+.pp-gi small {
+  font-size: 9px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.pp-gi.on {
+  background: #f8dcd3;
+  box-shadow: inset 0 0 0 1px #d27f66;
+}
+.pp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.pp-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.pp-sm svg {
+  width: 15px;
+  height: 15px;
+}
+.pp-sm.h {
+  color: #555;
+}
+.pp-dd {
+  padding: 0 5px;
+  border: 1px solid #bbb;
+  border-radius: 2px;
+  background: #fff;
+}
+.pp-dd.w {
+  width: 140px;
+}
+.pp-cb {
+  width: 12px;
+  height: 12px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #555;
+  border-radius: 2px;
+  background: #fff;
+  font-style: normal;
+}
+.pp-cb.on {
+  border-color: #c43e1c;
+  background: #c43e1c;
+}
+.pp-cb.on::after {
+  content: "✓";
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+}
+.pp-cbw {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pp-spin {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  background: #fff;
+}
+.ms-screen .pp-numin {
+  width: 58px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  font-size: 11px;
+}
+.pp-spin.off {
+  opacity: 0.5;
+}
+.pp-spin > span {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #ccc;
+}
+.pp-spin b {
+  width: 14px;
+  height: 9px;
+  display: grid;
+  place-items: center;
+}
+.pp-spin b svg {
+  width: 10px;
+  height: 10px;
+}
+.pp-tip {
+  align-self: center;
+  padding: 0 14px;
+  color: #555;
+}
+.pp-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.pp-ths {
+  width: 122px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 4px;
+  overflow: auto;
+}
+.pp-th {
+  display: flex;
+  gap: 3px;
+}
+.pp-thn {
+  width: 14px;
+  color: #555;
+  font-size: 10px;
+  text-align: center;
+}
+.pp-th.on .pp-thn {
+  color: #c43e1c;
+}
+.pp-thb {
+  width: 94px;
+  height: 53px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: #fff;
+}
+.pp-th.on .pp-thb {
+  border: 2px solid #c43e1c;
+}
+.pp-thb .pp-scale {
+  transform: scale(0.1808);
+}
+.pp-scale {
+  display: block;
+  width: 520px;
+  height: 292px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.pp-work {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+.pp-stage {
+  width: 484px;
+  height: 272px;
+  flex: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.pp-stage > .pp-sl {
+  transform: scale(0.93);
+  transform-origin: 0 0;
+}
+.pp-notes {
+  width: 484px;
+  margin-top: 4px;
+  color: #888;
+}
+.pp-status {
+  height: 20px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  color: #555;
+  font-size: 10.5px;
+}
+/* a slide */
+.pp-sl {
+  position: relative;
+  width: 520px;
+  height: 292px;
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  font-family: "Century Gothic", "Trebuchet MS", sans-serif;
+}
+.pp-deco {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  background: linear-gradient(160deg, #8bc34a, #3d8b37);
+  clip-path: polygon(70% 0, 100% 0, 100% 100%, 0 100%);
+}
+.pp-deco.b {
+  width: 50px;
+  background: #c5e1a5;
+  clip-path: polygon(100% 0, 100% 100%, 40% 100%);
+  opacity: 0.8;
+}
+.pp-o {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+}
+.pp-o.sel {
+  border: 1px dashed #888;
+  box-shadow: 0 0 0 1px #fff;
+}
+.pp-ttl {
+  color: #5a9d1f;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.pp-ttl.big {
+  font-size: 32px;
+}
+.pp-sub {
+  color: #6bae2b;
+  font-size: 13px;
+}
+.pp-bul p {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.pp-txt {
+  padding: 3px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.pp-pic img,
+.pp-spk img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.pp-anum {
+  position: absolute;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 2px;
+  border: 1px solid #b0563a;
+  background: #f6c5b4;
+  color: #222;
+  font-size: 9.5px;
+  line-height: 13px;
+  text-align: center;
+}
+.pp-abox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pp-spk {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #444;
+}
+.pp-spk svg {
+  width: 32px;
+  height: 32px;
+}
+.pp-bar {
+  width: 120px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgba(240, 240, 240, 0.95);
+  font-size: 8px;
+}
+.pp-bar b {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+}
+.pp-bar b svg {
+  width: 10px;
+  height: 10px;
+}
+.pp-bar span {
+  flex: 1;
+  height: 3px;
+  background: #ccc;
+}
+.pp-vbox {
+  display: flex;
+  flex-direction: column;
+}
+.pp-vbox .pp-bar {
+  width: auto;
+}
+.pp-vid {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #000;
+}
+.pp-vid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.pp-vid img:first-child {
+  opacity: 1;
+}
+.pp-vid.play img {
+  animation: pp-frame 4s linear both;
+}
+.pp-vid.play img:first-child {
+  opacity: 0;
+}
+@keyframes pp-frame {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  2%,
+  30% {
+    opacity: 1;
+  }
+}
+.pp-hide {
+  visibility: hidden;
+}
+/* transitions and animations */
+.pp-sl[class*="pp-tr-"],
+.pp-o[class*="pp-an-"] {
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+}
+.pp-tr-fade,
+.pp-an-fade {
+  animation-name: pp-fade;
+}
+.pp-tr-morph {
+  animation-name: pp-morph;
+}
+.pp-tr-push {
+  animation-name: pp-push;
+}
+.pp-tr-wipe,
+.pp-an-wipe {
+  animation-name: pp-wipe;
+}
+.pp-tr-split {
+  animation-name: pp-split;
+}
+.pp-an-appear {
+  animation-name: pp-appear;
+}
+.pp-an-flyin {
+  animation-name: pp-fly;
+}
+.pp-an-wheel {
+  animation-name: pp-wheel;
+}
+.pp-an-growturn {
+  animation-name: pp-grow;
+}
+.pp-an-zoom {
+  animation-name: pp-zoom;
+}
+@keyframes pp-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pp-morph {
+  from {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+}
+.pp-stage > .pp-tr-morph {
+  animation-name: pp-morph2;
+}
+@keyframes pp-morph2 {
+  from {
+    opacity: 0.2;
+    transform: scale(0.84);
+  }
+  to {
+    transform: scale(0.93);
+  }
+}
+@keyframes pp-push {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes pp-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pp-split {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pp-appear {
+  0%,
+  99% {
+    opacity: 0;
+  }
+}
+@keyframes pp-fly {
+  from {
+    translate: 0 220px;
+  }
+}
+@keyframes pp-wheel {
+  from {
+    clip-path: circle(0 at 50% 50%);
+  }
+  to {
+    clip-path: circle(80% at 50% 50%);
+  }
+}
+@keyframes pp-grow {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -90deg;
+  }
+}
+@keyframes pp-zoom {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+/* the slide show */
+.pp-show {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+.pp-showin {
+  width: 960px;
+  height: 539px;
+  overflow: hidden;
+}
+.pp-showin .pp-scale {
+  transform: scale(1.846);
+}
+.pp-end {
+  color: #ddd;
+  font-size: 18px;
+}
+/* the buttons as pictures on the lesson page */
+.ms-bi .pp-big,
+.ms-bi .pp-gi,
+.ms-bi .pp-sm {
+  color: #222;
+  font-size: 13px;
+}
+.ms-bi .pp-big svg,
+.ms-bi .pp-gi svg {
+  width: 30px;
+  height: 30px;
+}
+.ms-bi .pp-sm svg {
+  width: 20px;
+  height: 20px;
+}
+.ms-bi .pp-num {
+  padding: 0 4px;
+  border: 1px solid #aaa;
+  font-weight: 400;
+}
+.pp-tabpic {
+  color: #c43e1c;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #c43e1c;
+}
+.pp-numpic {
+  padding: 0 5px;
+  border: 1px solid #b0563a;
+  background: #f6c5b4;
+  font-weight: 600;
+}
