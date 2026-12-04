@@ -454,7 +454,15 @@
       t: TOUCH ? "Select · slide your finger over it" : "Select · drag over it",
     },
   };
-  const keyName = (k) => (k === "Enter" ? "Enter ↩️" : k);
+  const KEYNAME = {
+    Enter: "Enter ↩️",
+    CtrlEnter: "Ctrl + Enter ↩️",
+    Up: "↑ Up",
+    Down: "↓ Down",
+    Left: "← Left",
+    Right: "→ Right",
+  };
+  const keyName = (k) => KEYNAME[k] || k;
   const actPill = (a) =>
     `<span class="act a-${a}"><span class="ai">${ACT[a].i}</span>${esc(ACT[a].t)}</span>`;
   let sim = null;

@@ -2,7 +2,8 @@
 // for the Computer lessons, made the same way as Mini Outlook (shared/netsim.js) so the lesson engine (shared/computer-lesson.js) can use it.
 // This file is the computer itself; each program is its own file that adds itself with MediaSim.app(id, def), loaded after this one:
 //   mediasim-sound.js (Windows Fax and Scan, Sound Recorder, Media Player, Audacity), mediasim-photos.js (Photos),
-//   mediasim-clip.js (Clipchamp), mediasim-ppt.js (PowerPoint). A page loads only the programs its lesson needs.
+//   mediasim-clip.js (Clipchamp), mediasim-ppt.js (PowerPoint), and for Unit 5 « Working with numbers » mediasim-excel.js (Excel).
+//   A page loads only the programs its lesson needs.
 // MediaSim.create(box, {start}) draws it inside box. Everything the child can press has data-t="<target>":
 //   taskbar "task:start" "task:search" "task:explorer" "task:<app>"; Start menu "start:<app>"; search box "s:q" (input, then
 //   Enter) and its best match "s:best"; a window's "w:close"; the AutoPlay box of a USB device "ap:import" "ap:onedrive" "ap:sync"
@@ -13,7 +14,8 @@
 // Steps: {act: "click"|"dbl"|"right"|"drag"|"type"|"key"|"look", t, say}; a click can have at: [x, y] (where in the element
 //   Show me clicks, 0–1, e.g. a place on a timeline; the program gets it as info.at.px / py); drag: {act: "drag", t, to} (to = the target it is
 //   dropped on; t === to drags across it, e.g. over a sound wave); type: {act: "type", t: "s:q", text}; key: {act: "key",
-//   t: "key:Enter", key: "Enter"} (keys: Enter, Escape, Space, F5).
+//   t: "key:Enter", key: "Enter"} (keys: Enter, Escape, Space, F5; a program that lists keys: [...] also gets Up Down Left Right
+//   Tab F2 Delete CtrlEnter, also from an input of it marked data-keys).
 // A start: {app: "<app>" (in front), open: "Pictures/Park.jpg" (opens the file in its program), usb: true (the AutoPlay box),
 //   explorer: "<folder>", files: {Pictures: [{name, kind, pic, kb}]} (more files), recording: true (Recording.m4a is there),
 //   movie: true (My movie.mp4 is in Videos), search: "text"} plus the keys of each program (see its file).
@@ -28,6 +30,15 @@
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
     );
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // how Show me writes a key it presses
+  const KEYLAB = {
+    Enter: "Enter ↩",
+    CtrlEnter: "Ctrl + Enter ↩",
+    Up: "↑",
+    Down: "↓",
+    Left: "←",
+    Right: "→",
+  };
   // the book's London photos are next to this file, in shared/media/
   const HERE =
     typeof document !== "undefined" && document.currentScript
@@ -128,6 +139,9 @@
     doc: page(
       '<path d="M8 11h9M8 14h9M8 17h6" stroke="#2b62c9" stroke-width="1.4"/>',
     ),
+    sheet: page(
+      '<rect x="7" y="10" width="11" height="8" fill="#fff" stroke="#107c41" stroke-width="1.2"/><path d="M7 12.7h11M7 15.3h11M10.7 10v8M14.3 10v8" stroke="#107c41" stroke-width="1"/>',
+    ),
     pres: page(
       '<rect x="7.5" y="10" width="10" height="7" rx="1" fill="#d2622a"/><path d="M10 15h5" stroke="#fff" stroke-width="1.3"/>',
     ),
@@ -151,6 +165,8 @@
     wmv: "video",
     docx: "doc",
     doc: "doc",
+    xlsx: "sheet",
+    xls: "sheet",
     pptx: "pres",
     ppt: "pres",
     zip: "zip",
@@ -312,6 +328,7 @@
     pic: ["photos"],
     video: ["photos", "player"],
     sound: ["player"],
+    sheet: ["excel"],
   };
   const TARGETS = [
     /^task:\w+$/,
@@ -1054,6 +1071,24 @@
       if (s && s.act === "type" && s.t === t && typedOk(s, el.value)) advance();
     }
     const KEYS = { Enter: "Enter", Escape: "Escape", " ": "Space", F5: "F5" };
+    // more keys, only for a program that asks for them (keys: [...], e.g. Excel): older programs never get them
+    const XKEYS = {
+      ArrowUp: "Up",
+      ArrowDown: "Down",
+      ArrowLeft: "Left",
+      ArrowRight: "Right",
+      Tab: "Tab",
+      F2: "F2",
+      Delete: "Delete",
+    };
+    const appKey = (e) => {
+      const A = st && st.app && !st.fd && APPS[st.app];
+      const name =
+        e.key === "Enter" && (e.ctrlKey || e.metaKey)
+          ? "CtrlEnter"
+          : XKEYS[e.key];
+      return name && A && A.keys && A.keys.includes(name) ? name : null;
+    };
     const onDocKey = (e) => {
       if (!box.isConnected) return;
       const a = document.activeElement;
@@ -1063,14 +1098,18 @@
       if (!inScr && !mis) return;
       if (inScr && a.tagName === "TEXTAREA") return;
       if (inScr && a.tagName === "INPUT") {
-        if (e.key === "Enter") {
+        // an input that is a program's cell (data-keys) also sends the program's keys and Escape
+        const xk =
+          a.dataset.keys != null &&
+          (appKey(e) || (e.key === "Escape" && "Escape"));
+        if (xk || e.key === "Enter") {
           e.preventDefault();
           st.lastIn = a.dataset.t || st.lastIn;
-          keyFrom("Enter");
+          keyFrom(xk || "Enter");
         }
         return;
       }
-      const name = KEYS[e.key];
+      const name = appKey(e) || KEYS[e.key];
       if (!name) return;
       e.preventDefault();
       keyFrom(name);
@@ -1276,7 +1315,7 @@
       if (s.act === "key") {
         const kd = document.createElement("div");
         kd.className = "ms-key";
-        kd.textContent = s.key === "Enter" ? "Enter ↩" : s.key;
+        kd.textContent = KEYLAB[s.key] || s.key;
         scr.appendChild(kd);
         await wait(1000);
         kd.remove();
