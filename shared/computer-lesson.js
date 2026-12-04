@@ -1,6 +1,7 @@
 // Computer lessons engine (Grade 3 and Grade 4). <body data-view="list"> → grade-N/computer/index.html, lessons by chapter (lessons.js),
 // <body data-view="lesson"> → one lesson in grade-N/computer/chapter-N/ (window.LESSON from lesson-N.js). Mini Windows comes from winsim.js,
-// Mini Word (chapter 2 of Grade 3 and 4) from shared/wordsim.js: the page loads one of them and the lesson uses whichever is there.
+// Mini Word (chapter 2 of Grade 3 and 4) from shared/wordsim.js, Mini Outlook & Edge (Unit 3) from shared/netsim.js, Mini Media (Unit 4) from shared/mediasim.js:
+// the page loads one of them and the lesson uses whichever is there.
 // Made for a child who learns best from pictures and sound: short sentences, key words in colour,
 // every question can be heard (🔊), wrong answers can be tried again, and the computer steps are shown
 // on a pretend Windows screen (▶ Show me) before the child does them (✋ Your turn).
@@ -102,7 +103,7 @@
   const L = window.LESSON;
   const IMG = (n) => `${L.imgDir || "img/lesson-" + L.n}/${n}.jpg`; // English lessons name their picture folder
   const LK = L.key || L.n; // saved ticks and tab; Science lessons set a key so topics don't share lesson numbers
-  const W = window.WinSim || window.WordSim || window.NetSim;
+  const W = window.WinSim || window.WordSim || window.NetSim || window.MediaSim;
   // a subject can add its own question types and drawings (Math: shared/math.js, loaded before this engine)
   const EXT = window.CS_EXT;
   // the pretend program's name for the free-play tile: Mini Windows unless the program says otherwise

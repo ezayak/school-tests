@@ -51,13 +51,13 @@ const html = fs.readFileSync(
   "utf8",
 );
 let TARGETS = null;
-for (const m of html.matchAll(/<script src="([^"]*sim\.js)"/g)) {
+for (const m of html.matchAll(/<script src="([^"]*sim[^"]*\.js)"/g)) {
   try {
     eval(fs.readFileSync(path.join(dir, m[1]), "utf8"));
   } catch (e) {
     notes.push(`could not load ${m[1]} in node: ${e.message}`);
   }
-  const S = window.NetSim || window.WordSim || window.WinSim;
+  const S = window.NetSim || window.WordSim || window.WinSim || window.MediaSim;
   if (S && S.TARGETS) TARGETS = S.TARGETS;
 }
 const stepsOk = (steps, where) => {
