@@ -2,7 +2,7 @@
 // Every game listed in games.js is downloaded automatically, so adding a game
 // only needs games.js to change. Shared styles/scripts live in shared/ and are listed in CORE.
 // Bump VERSION if you want to force a full refresh.
-const VERSION = "v329";
+const VERSION = "v330";
 const CACHE = "study-games-" + VERSION;
 const CORE = [
   "./",
@@ -32,6 +32,18 @@ const CORE = [
   "./shared/wordsim.js",
   "./shared/netsim.css",
   "./shared/netsim.js",
+  "./shared/mediasim.css",
+  "./shared/mediasim.js",
+  "./shared/mediasim-sound.js",
+  "./shared/mediasim-photos.js",
+  "./shared/mediasim-clip.js",
+  "./shared/mediasim-ppt.js",
+  "./shared/media/bigben.jpg",
+  "./shared/media/booths.jpg",
+  "./shared/media/bus.jpg",
+  "./shared/media/cliffs.jpg",
+  "./shared/media/park.jpg",
+  "./shared/media/thames.jpg",
   "./shared/arabic.css",
   "./shared/arabic-revision.css",
   "./shared/ss-arabic-revision.js",
