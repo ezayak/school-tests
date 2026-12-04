@@ -186,6 +186,9 @@
         }),
     );
     document.getElementById("startBtn").onclick = start;
+    // the address names the chosen lesson (Kit.link, the 🔗 button copies it): "#lesson/2"; all lessons: no #
+    if (window.Kit && Kit.link)
+      Kit.link.set(lesIdx ? "lesson/" + LESSONS[lesIdx].n : "");
   }
 
   const nextRow = () =>
@@ -387,6 +390,13 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // a direct link "#lesson/2" chooses that lesson's questions (the child still picks how many and taps Start)
+  const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
+    "/",
+  );
+  const l0 =
+    t0 === "lesson" ? LESSONS.findIndex((l) => String(l.n) === k0) : -1;
+  if (l0 > 0 && LESSONS.length > 2) lesIdx = l0;
   Quiz.watch(app);
   home();
 })();

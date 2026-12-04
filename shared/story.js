@@ -300,11 +300,15 @@
     app
       .querySelectorAll("[data-tab]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === k));
+    linkTo(k);
     ({ read: readTab, sum: sumTab, quiz: quizTab })[k]();
   }
+  // the address names the open tab and, in Read, the page (Kit.link, the 🔗 button copies it): "#read/3", "#quiz"
+  const linkTo = (h) => window.Kit && Kit.link && Kit.link.set(h);
 
   /* ---------- Read: one book page at a time ---------- */
   function readTab(go) {
+    linkTo("read/" + (pg + 1));
     const P = S.pages[pg];
     const last = pg === S.pages.length - 1;
     const paras = (P.text || [])
@@ -528,5 +532,14 @@
     panel.querySelector("[data-story]").onclick = () => show("read");
   }
 
+  // a direct link opens its tab ("#sum", "#quiz") or a page of the story ("#read/3")
+  const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
+    "/",
+  );
+  if (TABS.some((t) => t.k === t0)) tab = t0;
+  if (t0 === "read" && +k0 >= 1 && +k0 <= S.pages.length) {
+    pg = +k0 - 1;
+    store.set(KEY + "-page", pg);
+  }
   show(tab);
 })();

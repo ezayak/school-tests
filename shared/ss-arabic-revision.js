@@ -234,7 +234,10 @@
     app
       .querySelectorAll("[data-m]")
       .forEach((b) => (b.onclick = () => startMode(b.dataset.m)));
+    linkTo(tab);
   }
+  // the address names the open tab and game (Kit.link, the 🔗 button copies it): "#sheet/map", "#terms/fill"
+  const linkTo = (h) => window.Kit && Kit.link && Kit.link.set(h);
 
   /* ---------- shared game state ---------- */
   const S = { mode: null, list: [], i: 0, score: 0, max: 0, miss: [] };
@@ -262,6 +265,7 @@
     S.miss = [];
     tab = TABS.find((t) => t.ms.some((x) => x.k === m)).k;
     store.set(R.key + "-tab", tab); // back to this game's tab afterwards
+    linkTo(tab + "/" + m);
     if (m === "mix") S.list = shuf(ALLQ).slice(0, MIX);
     else if (m === "learn") S.list = terms();
     else if (m === "fill" || m === "build") S.list = shuf(terms());
@@ -541,6 +545,16 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // a direct link opens its game ("#sheet/map", "#terms/build") or its tab ("#terms"); a game the sheet no longer has opens the tab
+  const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
+    "/",
+  );
+  if (TABS.some((t) => t.k === t0)) {
+    tab = t0;
+    store.set(R.key + "-tab", tab);
+  }
   Quiz.watch(app);
-  home();
+  if (k0 && TABS.find((t) => t.k === tab).ms.some((m) => m.k === k0))
+    startMode(k0);
+  else home();
 })();
