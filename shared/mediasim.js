@@ -10,7 +10,8 @@
 //   list "fx:folder:<folder>", a file "fx:file:<name>" (right-click → "fxm:open" "fxm:cut" "fxm:copy" "fxm:delete"), the empty
 //   part "fx:area" (right-click → "fxm:paste"), the command bar "fx:cut" "fx:copy" "fx:paste" "fx:delete";
 //   the Open / Save / Insert window "fd:nav:<folder>" "fd:file:<name>" "fd:name" (input) "fd:ok" "fd:cancel"; a menu item "<menu>:<x>".
-// Steps: {act: "click"|"dbl"|"right"|"drag"|"type"|"key"|"look", t, say}; drag: {act: "drag", t, to} (to = the target it is
+// Steps: {act: "click"|"dbl"|"right"|"drag"|"type"|"key"|"look", t, say}; a click can have at: [x, y] (where in the element
+//   Show me clicks, 0–1, e.g. a place on a timeline; the program gets it as info.at.px / py); drag: {act: "drag", t, to} (to = the target it is
 //   dropped on; t === to drags across it, e.g. over a sound wave); type: {act: "type", t: "s:q", text}; key: {act: "key",
 //   t: "key:Enter", key: "Enter"} (keys: Enter, Escape, Space, F5).
 // A start: {app: "<app>" (in front), open: "Pictures/Park.jpg" (opens the file in its program), usb: true (the AutoPlay box),
@@ -1305,7 +1306,9 @@
         });
         return;
       }
-      const c = center(el);
+      // a click step can say where in its element: at: [0.2, 0.5] (a place on the timeline)
+      const fr = s.at || [0.5, 0.5];
+      const c = center(el, fr[0], fr[1]);
       await moveTo(c.x, c.y);
       if (mis !== m) return;
       if (s.act === "type") {
@@ -1331,7 +1334,7 @@
       perform(
         s.act === "dbl" ? "dbl" : s.act === "right" ? "right" : "click",
         s.t,
-        { at: c, demo: true },
+        { at: { ...c, px: fr[0], py: fr[1] }, demo: true },
       );
     }
     function run(steps, cb) {
