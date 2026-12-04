@@ -678,7 +678,8 @@ window.Kit = (function () {
     try {
       at0 = decodeURIComponent(location.hash.slice(1));
     } catch (e) {}
-    let btn = null;
+    let btn = null,
+      cur = null;
     // http on the home network has no navigator.clipboard: copy from a hidden text box instead
     function copy(s) {
       if (navigator.clipboard && window.isSecureContext)
@@ -693,7 +694,10 @@ window.Kit = (function () {
       ta.remove();
       return ok ? Promise.resolve() : Promise.reject();
     }
+    // only when it changes: an engine may call it on every redraw, and Safari stops a page that changes its address too often
     function set(h) {
+      if (h === cur) return;
+      cur = h;
       history.replaceState(
         history.state,
         "",

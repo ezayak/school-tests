@@ -510,6 +510,13 @@
         top.classList.toggle("les-open", on);
         if (on) scrollTo(0, 0);
       }
+      // the address names the open tab and its exercise or game (Kit.link, the 🔗 button copies it): "#ex/t3", "#words/match"
+      const k = xs
+        ? xs.sec.k
+        : (wstate && wstate.mode) ||
+          (ostate && ostate.k) ||
+          (vstate && vstate.mode);
+      if (window.Kit && Kit.link) Kit.link.set(k ? tab + "/" + k : tab);
     };
     new MutationObserver(sync).observe(P, { childList: true, subtree: true });
     exHost = null;
@@ -2379,7 +2386,22 @@
     store.set(KEY + "tab", "ex");
     location.replace(`lesson-${L.n}.html`);
   } else {
+    // a direct link ("#ex/t3", "#words/match", "#opp/plCards", "#verse/fill") opens that tab and taps that tile,
+    // so it starts as if the child had chosen it; a tile the page no longer has leaves the tab's list
+    const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
+      "/",
+    );
+    if (TABS.some((t) => t.k === t0)) {
+      tab = t0;
+      store.set(KEY + "tab", tab);
+    }
     lessonView();
+    const tile =
+      k0 &&
+      ["sec", "wm", "om", "vm"]
+        .map((p) => document.getElementById(p + "-" + k0))
+        .find((b) => b && b.closest("#panel"));
+    if (tile) tile.click();
     if (window.Quiz) Quiz.watch(app);
   }
   addEventListener("pagehide", hush);
