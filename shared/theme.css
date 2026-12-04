@@ -1013,21 +1013,19 @@ h1,
   background: var(--ink);
   color: var(--card);
 }
-/* Kit.link: a small 🔗 in the bottom-left corner that copies the address of the open game or exercise (the review ✎ is bottom-right) */
+/* Kit.link: a small 🔗 just right of the back button that copies the address of the open game or exercise */
 .kit-link-btn {
-  position: fixed;
-  left: max(10px, env(safe-area-inset-left));
-  bottom: max(10px, env(safe-area-inset-bottom));
-  z-index: 40;
-  width: 34px;
-  height: 34px;
+  flex: none;
+  align-self: center;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: var(--card);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
-  opacity: 0.55;
+  opacity: 0.6;
   cursor: pointer;
 }
 .kit-link-btn:hover,

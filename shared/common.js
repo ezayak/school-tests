@@ -671,7 +671,9 @@ window.Kit = (function () {
 
   // Direct links to a game or exercise of a page (the parent sends one: "lesson-3.html#ex/handson").
   // The engine says where the child is with Kit.link.set("ex/handson") (or "play", a tab): the address gets "#ex/handson"
-  // without a new step in the history (Back still leaves the page), and a small 🔗 in the bottom-left corner copies it.
+  // without a new step in the history (Back still leaves the page), and a small 🔗 just right of the page's back button
+  // (the first "← …" link, or the ← of a game) copies it; not in a corner, where a child's hand could press it by chance.
+  // Engines redraw their bars, so the 🔗 is put back next to the back button after every change; a screen with none has no 🔗.
   // Kit.link.get(): what came after # when the page was opened ("" if nothing), for the engine to open that part.
   const link = (function () {
     let at0 = "";
@@ -715,7 +717,22 @@ window.Kit = (function () {
           () => toast("Link copied ✓"),
           () => toast(location.href),
         );
-      document.body.append(btn);
+      place();
+      new MutationObserver(place).observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+    }
+    // right after the back button; a story's row of links ("← All games", "English", the lesson): after the last one
+    function place() {
+      const back = document.querySelector("#homeBtn, a.back");
+      if (!back) return btn.remove();
+      const row = back.parentElement.classList.contains("toplinks")
+        ? back.parentElement
+        : null;
+      if (row ? row.lastElementChild === btn : back.nextElementSibling === btn)
+        return;
+      row ? row.append(btn) : back.after(btn);
     }
     return { get: () => at0, set };
   })();
