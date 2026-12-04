@@ -75,6 +75,53 @@ Figure PNGs (`unit-3/lu_g4_se_final_pageNN[-k].png`, 1920 wide, transparent back
 | page117 … page119     | 3.3.5 attach, 3.3.6 options, 3.3.7A/B save       | `img/lesson-3/` · `attach.jpg`, `att-options.jpg`, `inbox-att.jpg`, `save-att.jpg`            | built  |
 | page124, page125      | 3.4.1 email etiquette, 3.4.2 spell check         | `img/lesson-4/` · `etiquette.jpg`, `spell.jpg`                                                | built  |
 
+## unit 4/ · Unit 4 « Working with media » (book pages 132–186) → `chapter-4/`
+
+A screen recording of the e-book (`input.mp4`, 6 min, pages 132–186) and its frames `001.png`–`360.png` (1920×1080, one a second, some missing), plus the figure pictures `lu_g4_se_final_pageNN.png` (pages 132–178).
+The pretend programs are Mini Media (`shared/mediasim.js` and one file per lesson); the London photos inside it (`shared/media/`) are cut from the figures of pages 150–158.
+The Hands on dropdowns are closed in the whole recording and "Show Correct Answer" is never pressed: see [TODO.md](TODO.md) and [UNVERIFIED.md](UNVERIFIED.md).
+
+| Frames  | Book pages | Content                                                                                                                                           | Goes to                       | Status  |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------- |
+| 001–009 | 132–133    | Unit opener (Figure 4.1), Learning Objectives, Tools                                                                                              | `lesson-1.js` · cover, idea 1 | built   |
+| 010–131 | 134–149    | Lesson 1 « Use capture devices »: devices, 4.1.1 scan, 4.1.2 store, file sizes and extensions, 4.1.3–4.1.8 Sound Recorder, Audacity; Hands on 1–5 | `lesson-1.js`                 | built   |
+| 132–189 | 150–156    | Lesson 2 « View images and videos »: Photos 4.2.1–4.2.6; Hands on                                                                                 | `lesson-2.js`                 | planned |
+| 190–253 | 157–168    | Lesson 3 « Create a movie »: Clipchamp 4.3.1–4.3.7, Artificial Intelligence; Hands on                                                             | `lesson-3.js`                 | planned |
+| 254–332 | 169–181    | Lesson 4 « Transitions and animations »: PowerPoint 4.4.1–4.4.8; Hands on                                                                         | `lesson-4.js`                 | planned |
+| 333–360 | 182–186    | Unit project « A digital storybook of your favorite hobby », Discover more (photo apps), Check out your new skills, word list                     | `lesson-4.js`                 | planned |
+
+Figures (high-res, on white):
+
+| File                                                          | Figure                                                      | Goes to                                                                                      | Status  |
+| ------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------- |
+| page132                                                       | 4.1 unit opener                                             | `img/lesson-1/cover.jpg`                                                                     | built   |
+| page134-1 … page134-5                                         | camera, scanner, microphone, phone, USB                     | `img/lesson-1/` · `camera.jpg`, `scanner.jpg`, `microphone.jpg`, `smartphone.jpg`, `usb.jpg` | built   |
+| page135, page136 (and the same "page136 (1)")                 | 4.1.1A/B scan                                               | `img/lesson-1/` · `scan-search.jpg`, `scan.jpg`                                              | built   |
+| page137                                                       | 4.1.2 Open device to view files                             | `img/lesson-1/store.jpg`                                                                     | built   |
+| page138-1 … page138-4                                         | file sizes: document, picture, sound, video                 | `img/lesson-1/` · `size-doc.jpg`, `size-pic.jpg`, `size-sound.jpg`, `size-video.jpg`         | built   |
+| page139, page140 (`lu_g4_se_page140`), page141                | 4.1.3A/B/C Sound Recorder, Media Player                     | `img/lesson-1/` · `recorder.jpg`, `stop.jpg`, `media-player.jpg`                             | built   |
+| page142-1, page142-2                                          | 4.1.4 open, 4.1.5 play a part                               | `img/lesson-1/` · `au-open.jpg`, `au-select.jpg`                                             | built   |
+| page143, page144                                              | 4.1.6 pitch, 4.1.7 speed                                    | `img/lesson-1/` · `au-pitch.jpg`, `au-speed.jpg`                                             | built   |
+| page145 (and the same "page145 (1)")                          | 4.1.8 export                                                | `img/lesson-1/au-export.jpg`                                                                 | built   |
+| page150 … page154                                             | 4.2.1–4.2.6 Photos                                          | `img/lesson-2/`; park, Thames, Big Ben, bus, cliffs photos in `shared/media/`                | planned |
+| page157 … page165                                             | 4.3.1–4.3.7 Clipchamp; phone booth photo in `shared/media/` | `img/lesson-3/`                                                                              | planned |
+| page169 … page178 (and the same "page176 (1)", "page178 (1)") | 4.4.1–4.4.9 PowerPoint                                      | `img/lesson-4/`                                                                              | planned |
+
+Book pages, task by task (Lesson 1):
+
+| Page    | Content                                                                              | Goes to                                           | Status                          |
+| ------- | ------------------------------------------------------------------------------------ | ------------------------------------------------- | ------------------------------- |
+| 134–135 | Capture devices: camera, phone, scanner, USB, microphone, microphone port            | `lesson-1.js` · ideas, game `device`              | built                           |
+| 135–136 | 4.1.1 scan a photo; Smart Tip 1.1 video formats                                      | `lesson-1.js` · how-to `scan`, ideas              | built                           |
+| 137     | 4.1.2 store photos and videos; Smart Tip 1.2 memory card                             | `lesson-1.js` · how-to `store`, ideas             | built                           |
+| 138     | File sizes, file extensions (the table), check the size: Properties                  | `lesson-1.js` · ideas, games `ext`, `size`        | built                           |
+| 139–141 | 4.1.3 create a sound clip, Share / Rename / Delete, Media Player; History 1.1        | `lesson-1.js` · how-to `record`, ideas, game `do` | built                           |
+| 142–145 | 4.1.4 open, 4.1.5 play a part, 4.1.6 pitch, Smart Tip 1.3, 4.1.7 speed, 4.1.8 export | `lesson-1.js` · how-to's `open` … `export`, ideas | built                           |
+| 146     | Hands on 1.1–1.5 file extensions (dropdowns)                                         | `lesson-1.js` · exercise `ext`                    | built (likely choices, TODO.md) |
+| 147–148 | Hands on 2.1–2.4 choose the best answer                                              | `lesson-1.js` · exercise `choose`                 | built                           |
+| 148–149 | Hands on 3.1–3.6 complete the sentence (dropdowns)                                   | `lesson-1.js` · exercise `complete`               | built (likely choices, TODO.md) |
+| 149     | Hands on 4 why save in more than one place; 5 audio greeting card                    | `lesson-1.js` · exercises `think`, `card`         | built                           |
+
 ## Other files in the Computer folder
 
 | File                                                   | Content                                                              | Status                                                                                                                |

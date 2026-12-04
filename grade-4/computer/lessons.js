@@ -125,5 +125,21 @@ window.CS_LESSONS = {
         },
       ],
     },
+    {
+      n: 4,
+      dir: "chapter-4",
+      ic: "🎬",
+      title: "Working with media",
+      items: [
+        {
+          n: 1,
+          title: "Use capture devices",
+          en: "Scanner, camera, phone, microphone; file sizes and extensions; Sound Recorder, Audacity: pitch, speed, export",
+          path: "lesson-1.html",
+          cover: "img/lesson-1/cover.jpg",
+          note: "23 picture cards · 8 how-to's in Mini Media · 6 games · 5 exercises",
+        },
+      ],
+    },
   ],
 };
