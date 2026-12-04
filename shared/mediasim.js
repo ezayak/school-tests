@@ -33,6 +33,15 @@
       ? document.currentScript.src.replace(/[^/]*$/, "")
       : "";
   const pic = (k) => `${HERE}media/${k}.jpg`;
+  // width / height of each photo (shared/media/), to draw crops and turns
+  const ASPECT = {
+    bigben: 0.659,
+    booths: 1.347,
+    bus: 0.681,
+    cliffs: 0.904,
+    park: 0.88,
+    thames: 1.62,
+  };
 
   /* ---------- icons (drawn, not real logos) ---------- */
   const sv = (body, vb = "0 0 24 24") =>
@@ -1425,6 +1434,7 @@
     FILEIC,
     TARGETS,
     APPS,
+    ASPECT,
     label: "Mini Media",
     ic: "🎬",
     hint: "A pretend computer with media programs. Record sounds, edit photos, make a movie and a presentation. Hold your finger (or right-click) for more. Nothing can break!",
