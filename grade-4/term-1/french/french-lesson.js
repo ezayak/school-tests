@@ -343,6 +343,8 @@
   ].filter((t) => t.k === "ex" || L[t.k]);
   let tab = store.get("fr-tab-" + KEY, TABS[0].k);
   if (!TABS.some((t) => t.k === tab)) tab = TABS[0].k;
+  // the address names the open tab and tile (Kit.link, the 🔗 button copies it): "#ex/phrase", "#play/game6", "#dictee/d1"
+  const linkTo = (h) => window.Kit && Kit.link && Kit.link.set(h);
   function home() {
     hush();
     back = null;
@@ -466,6 +468,16 @@
     app
       .querySelectorAll("[data-d]")
       .forEach((b) => (b.onclick = () => dicteeView(L.dictee[+b.dataset.d])));
+    // a tile's id without its m- / d- / x- is its key in the link; set before the tile opens
+    app.querySelector("#panel").addEventListener(
+      "click",
+      (e) => {
+        const b = e.target.closest(".mode[id]");
+        if (b) linkTo(tab + "/" + b.id.replace(/^[mdx]-/, ""));
+      },
+      true,
+    );
+    linkTo(tab);
     document.title = `${L.title} · Français ${L.label || "Leçon " + L.n}`;
   }
 
@@ -1068,6 +1080,7 @@
   }
   function startExercise(i) {
     const X = L.exercises[i];
+    linkTo("ex/" + X.k); // also when it opens from the rule or the verb
     let items = X.items;
     if (items === "people-mc")
       items = shuf(people()).map((p) => {
@@ -1940,5 +1953,20 @@
     top0();
   }
 
+  // a direct link ("#ex/phrase", "#learn/ou", "#play/game6", "#dictee/d1") opens that tab and taps that tile,
+  // so it starts as if the child had chosen it; a tile the lesson no longer has leaves the tab open
+  const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
+    "/",
+  );
+  if (TABS.some((t) => t.k === t0)) {
+    tab = t0;
+    store.set("fr-tab-" + KEY, tab);
+  }
   home();
+  const tile0 =
+    k0 &&
+    ["m", "d", "x"]
+      .map((p) => document.getElementById(p + "-" + k0))
+      .find((b) => b && b.closest("#panel"));
+  if (tile0) tile0.click();
 })();
