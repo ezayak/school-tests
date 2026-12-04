@@ -77,6 +77,7 @@ The pretend program is the one the page loads (one per page; the engine takes `w
 | Unit 2 (Word)       | Mini Word                | `shared/wordsim.js` / `.css`                                                                               |
 | Unit 3 (email, web) | Mini Outlook + Mini Edge | `shared/netsim.js` / `.css`                                                                                |
 | Unit 4 (media)      | Mini Media               | `shared/mediasim.js` / `.css` + one program file per lesson (`mediasim-sound`, `-photos`, `-clip`, `-ppt`) |
+| Unit 5 (numbers)    | Mini Excel               | `shared/mediasim.js` / `.css` + `mediasim-excel.js`                                                        |
 
 The targets each program knows are listed at the top of its `.js` (and in `TARGETS` for netsim and mediasim, which `check.js` uses). A how-to the program can't do yet needs a program change first: add it, show it to the user as its own stage, and make sure the older lessons still play (`play.sh` on them).
 

@@ -1086,6 +1086,18 @@ its own (`au`, `sr`, `ph`, `cc`, `pp`). Steps: `click` (with `at: [x, y]`, where
 F5), `look`. Pictures of the buttons for games: `btn:<program>:<name>` (the names are in each program's `BTN`).
 The play harness finishes Mini Media `sim` items itself, like Mini Outlook & Edge.
 
+## Computer lessons (Grade 4, chapter 5): Mini Excel
+
+Folder: `grade-4/computer/chapter-5/` (book Unit 5 « Working with numbers », pages 186–217): 4 lessons on **Mini Excel**
+(`shared/mediasim-excel.js`, one more Mini Media program; its styles are in `mediasim.css`, the ribbon reuses PowerPoint's `pp-…` classes
+in green). It has the Excel start page (Blank workbook, recent workbooks), the grid A–N × 1–20 with the Name Box and the Formula Bar,
+typing in the active cell (typing replaces, F2 or a double-click edits), Enter / Tab / Ctrl+Enter / the arrow keys, row, column and range
+selection, column width (drag the edge of a column letter), Fill Color with Excel's palette, Cell Styles, Bold / Italic / Underline,
+formulas (`+ - * /`, brackets, `SUM`; clicking a cell after `= + - * /` puts its name in the formula) and Save (an `.xlsx` in Documents).
+The book's sheets are presets: `start: {app: "excel", xl: {sheet, cells, fills, widths, act, book}}`; a workbook file is
+`{name: "Library.xlsx", kind: "sheet", sheet: "books"}` in `start.files`. Keys for steps: `Up Down Left Right Tab F2 Delete CtrlEnter`
+(Mini Media sends them only to a program that lists them in `keys`). Button pictures: `btn:excel:fill|styles|save|blank|fx|name`.
+
 ## Science lessons (Grade 4)
 
 Folder: `grade-4/science/`. One card on the home page ("Science", under Subjects) opens `index.html`, which lists the lessons from `lessons.js`,
