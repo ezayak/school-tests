@@ -1,7 +1,8 @@
 // Science · Grade 4 · Topic 3 · Lesson 1 « Properties of Waves » (book pages 106–113).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Learn: the book and the teacher's slides (WAVE PROPERTIES). Exercises: the slides' fill-in blanks, Term 2 booklet practice sheet (pp. 2–3) + Lesson Quiz (pp. 4–6), Term 2 Graded Homework (1),
-// and the book's own questions. The booklet has no answer key: see grade-4/science/UNVERIFIED.md.
+// and the book's own questions. Practice sheet and Lesson Quiz answers checked against the school's keys (20261122-wave practice sheet - answer key.pdf,
+// 20261122-ELS19_NA_04_T3_L1_Quiz_AK.pdf): all as built.
 // Every answer has a picture (Alex has aphasia: the picture explains the word or the sentence).
 // mc(q, [[answer, picture], …], more): the first answer is right; a picture is a file name in img/lesson-1/
 // (the e-*.jpg drawings: .claude/skills/science-lesson/scripts/pictures/topic-3-lesson-1.py) or 1–2 emoji.

@@ -59,3 +59,22 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | ---- | ------------------------------------------------------------------------------ | ------------------------------- | ------ |
 | 1    | T3 L1 choose 1–5 (medium, empty space, trough to trough, frequency, amplitude) | `topic-3/lesson-1` · `hw1` 1–5  | built  |
 | 2    | T3 L1 true or false 1–5                                                        | `topic-3/lesson-1` · `hw1` 6–10 | built  |
+
+## 20261122-wave practice sheet - answer key.pdf (2 pages, the key of the T3 L1 Practice sheet, booklet pp. 2–3, text layer)
+
+| Page | Content                                          | Goes to                                                                                            | Status |
+| ---- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ------ |
+| 1    | Key: 1 label the wave; 2 choose a–d              | `topic-3/lesson-1` · `ps-label`, `ps-choose` (all as built, verified); `term-2/science/revision-1` | built  |
+| 2    | Key: 2 choose e–g; 3 label the longitudinal wave | `topic-3/lesson-1` · `ps-choose`, `ps-label` (all as built, verified); `term-2/science/revision-1` | built  |
+
+## 20261122-ELS19_NA_04_T3_L1_Quiz_AK.pdf (1 page, the key of the T3 L1 Lesson Quiz, booklet pp. 4–6, text layer)
+
+| Page | Content                                                                          | Goes to                                                                           | Status |
+| ---- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------ |
+| 1    | Key 1–6 (labels, perpendicular / longitudinal, C, amplitude / frequency, T S, A) | `topic-3/lesson-1` · `quiz` (all as built, verified); `term-2/science/revision-1` | built  |
+
+## Mid-term 2 exam (the parent's note: Lesson 1, booklet pp. 2–6, book pp. 108–112)
+
+| Source                                   | Goes to                                                                                                        | Status |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------ |
+| Topic 3 Lesson 1 as built + the two keys | `grade-4/term-2/science/revision-1` (Wave Quest: 64 questions + 3 matching rounds; card Mid-term exam, Term 2) | built  |

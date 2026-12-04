@@ -757,6 +757,21 @@ window.GAMES = [
     grade: 4,
     term: 2,
     period: "Mid-term exam",
+    subject: "Science",
+    title: "Wave Quest",
+    lesson:
+      "Topic 3 L1 · Properties of Waves · booklet pp. 2–6, book pp. 108–112",
+    topics:
+      "Crest, trough, amplitude, wavelength, frequency · Transverse and longitudinal waves, compression, rarefaction · Medium, wave speed, vibrations · Waves carry energy · Practice sheet, Lesson Quiz, Graded Homework 1",
+    path: "grade-4/term-2/science/revision-1.html",
+    questions: 67,
+    year: "2026–2027",
+    // the page is offline through the Grade 4 Science entry's "also" (pictures: the lesson's)
+  },
+  {
+    grade: 4,
+    term: 2,
+    period: "Mid-term exam",
     subject: "Religion",
     title: "Religion Revision",
     lesson:
@@ -2889,7 +2904,7 @@ window.GAMES = [
     topics:
       "Energy and motion · Human uses of energy · Waves · Earth's features · Natural hazards · History of Earth · Structures and functions · Human body systems · Term 2: Properties of waves (slides, booklet, quiz) · Waves and the electromagnetic spectrum (the eye, light) · External structures of plants (flower parts, roots, seeds)",
     path: "grade-4/science/index.html",
-    countLabel: "30 lessons · 8 topics",
+    countLabel: "30 lessons · 8 topics · 1 revision",
     year: "2026–2027",
     // the school videos (science/topic-N/video/) are online only, so they are not listed here
     also: [
@@ -3336,6 +3351,8 @@ window.GAMES = [
       "grade-4/science/topic-8/img/lesson-4/villi.jpg",
       "grade-4/science/topic-8/img/lesson-4/virus.jpg",
       "grade-4/science/topic-8/img/lesson-4/white-cell.jpg",
+      "grade-4/term-2/science/revision-1.html",
+      "grade-4/term-2/science/revision-1.js",
     ],
   },
   {
