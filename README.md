@@ -1063,6 +1063,29 @@ step during a look is fine). Pictures of the book's buttons for games: `oi` / `i
 `btn:delete`, `btn:fav`, `btn:newmail`, `btn:forward`, `btn:cc`, `btn:bcc`, `people`, `railmail`, `photo`, `file:docx` (png, mp3, mp4, pptx, zip).
 The play harness (`english-lesson/scripts/play.sh`) finishes Mini Outlook & Edge `sim` items itself (`#simbox.__sim.solve()`).
 
+## Computer lessons (Grade 4, chapter 4): Mini Media
+
+Folder: `grade-4/computer/chapter-4/` (book Unit 4 « Working with media », pages 132–186): 4 lessons, the same page format, with
+**Mini Media** (`shared/mediasim.js` / `shared/mediasim.css`): a pretend Windows 11 computer (taskbar, Start, search, File Explorer,
+AutoPlay of a USB drive, the Open / Save window) with the book's London photos (`shared/media/`). Each lesson's programs are in their own
+file, loaded after `mediasim.js`; a page loads only the ones it needs:
+
+- `mediasim-sound.js` (Lesson 1): Windows Fax and Scan, Sound Recorder (record, share, rename, delete), Media Player, Audacity (open, select a
+  part, play, Change Pitch, Change Speed, Export Audio). A recording speaks through the device voice; traffic.mp3 is a horn.
+- `mediasim-photos.js` (Lesson 2): Photos: gallery, view, next / previous, zoom, rotate, delete, share, save as; videos with play, seek and
+  volume; Edit with Erase (spots of dust on Cliffs.jpg), Crop (drag the corners) and Save options.
+- `mediasim-clip.js` (Lesson 3): Clipchamp: Home, the editor (Import media, the timeline with the white handlebars, music, text with its
+  sliders, play), Export 480p / 720p / 1080p and Save to your computer, Create a video with AI (upload, style, length, music, font, export).
+- `mediasim-ppt.js` (Lesson 4): PowerPoint with a presentation about London: transitions (Preview, Duration, Apply To All, Advance Slide),
+  animations (numbers, Duration, Delay, Move Earlier / Later), Insert Audio / Video, Change Picture of the audio icon, the slide show (F5).
+
+The targets and the start keys are listed at the top of each file (`MediaSim.TARGETS` has them all; the skill's `check.js` tests every
+step against them). Base start keys: `{app, open: "Pictures/Park.jpg", usb, explorer, files, recording, movie, search}`; each program adds
+its own (`au`, `sr`, `ph`, `cc`, `pp`). Steps: `click` (with `at: [x, y]`, where Show me clicks in the element, e.g. a place on a timeline),
+`dbl`, `right`, `drag` (`to`; `t === to` drags across the element), `type` (`loose`: the box holds the text), `key` (Enter, Escape, Space,
+F5), `look`. Pictures of the buttons for games: `btn:<program>:<name>` (the names are in each program's `BTN`).
+The play harness finishes Mini Media `sim` items itself, like Mini Outlook & Edge.
+
 ## Science lessons (Grade 4)
 
 Folder: `grade-4/science/`. One card on the home page ("Science", under Subjects) opens `index.html`, which lists the lessons from `lessons.js`,

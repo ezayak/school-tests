@@ -69,15 +69,16 @@ A new chapter with another program: take a sibling that loads that program, or f
 
 Header comment: `// Computer · Grade 4 · Unit N · Lesson M « Title » (book pages A–B[, CW…, HW…]).` plus any book mistakes fixed. Fields: `n`, `grade: 4`, `title`, `unit: "Unit N · Lesson M"`, `book: "Book pages A–B"`, `cover`, `question {q, a, img}`, `words`, `ideas`, `howto`, `games`, `exercises` (`from: "Book p. 104 · Hands on 1"` or `"School · CW1"`).
 
-The pretend program is the one the page loads (one per page; the engine takes `window.WinSim || window.WordSim || window.NetSim`):
+The pretend program is the one the page loads (one per page; the engine takes `window.WinSim || window.WordSim || window.NetSim || window.MediaSim`):
 
-| Book unit           | Program                  | Files                          |
-| ------------------- | ------------------------ | ------------------------------ |
-| Unit 1 (Windows)    | Mini Windows             | `chapter-1/winsim.js` / `.css` |
-| Unit 2 (Word)       | Mini Word                | `shared/wordsim.js` / `.css`   |
-| Unit 3 (email, web) | Mini Outlook + Mini Edge | `shared/netsim.js` / `.css`    |
+| Book unit           | Program                  | Files                                                                                                      |
+| ------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Unit 1 (Windows)    | Mini Windows             | `chapter-1/winsim.js` / `.css`                                                                             |
+| Unit 2 (Word)       | Mini Word                | `shared/wordsim.js` / `.css`                                                                               |
+| Unit 3 (email, web) | Mini Outlook + Mini Edge | `shared/netsim.js` / `.css`                                                                                |
+| Unit 4 (media)      | Mini Media               | `shared/mediasim.js` / `.css` + one program file per lesson (`mediasim-sound`, `-photos`, `-clip`, `-ppt`) |
 
-The targets each program knows are listed at the top of its `.js` (and in `TARGETS` for netsim, which `check.js` uses). A how-to the program can't do yet needs a program change first: add it, show it to the user as its own stage, and make sure the older lessons still play (`play.sh` on them).
+The targets each program knows are listed at the top of its `.js` (and in `TARGETS` for netsim and mediasim, which `check.js` uses). A how-to the program can't do yet needs a program change first: add it, show it to the user as its own stage, and make sure the older lessons still play (`play.sh` on them).
 
 - Every book box = a `howto` with a `start` that puts the program where the book's figure starts, its `img` = the book's figure, `code` = the box number ("3.2.1").
 - Games: the lesson's buttons (`mc` with button pictures), true / false, put the steps in order (`order` with `howto`), and 2–3 `sim` "Do it" missions.
@@ -105,7 +106,7 @@ npx --no-install prettier --write <changed files>; node --check <each .js>
 
 ## 7. Offline, at the end of a batch
 
-Add every new file and picture (not videos) to `also` (`python3 .claude/scripts/inbox/register.py add <hub> <files / picture folders>`) of the Computer entry in `games.js` (and `shared/netsim.*` to CORE in `sw.js` if it is new), update `countLabel` and `topics`, then:
+Add every new file and picture (not videos) to `also` (`python3 .claude/scripts/inbox/register.py add <hub> <files / picture folders>`) of the Computer entry in `games.js` (and a new shared program file such as `shared/netsim.*` or `shared/mediasim*.js` to CORE in `sw.js`), update `countLabel` and `topics`, then:
 
 ```bash
 python3 .claude/scripts/inbox/register.py check grade-4/computer   # 0 missing, 0 not listed (except video/)
