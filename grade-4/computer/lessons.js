@@ -165,5 +165,21 @@ window.CS_LESSONS = {
         },
       ],
     },
+    {
+      n: 5,
+      dir: "chapter-5",
+      ic: "📊",
+      title: "Working with numbers",
+      items: [
+        {
+          n: 1,
+          title: "What is a spreadsheet?",
+          en: "Microsoft Excel, data, VisiCalc; spreadsheets at work: teacher, engineer, scientist, journalist",
+          path: "lesson-1.html",
+          cover: "img/lesson-1/cover.jpg",
+          note: "13 picture cards · 2 how-to's in Mini Excel · 5 games · 4 exercises",
+        },
+      ],
+    },
   ],
 };

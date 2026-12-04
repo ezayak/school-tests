@@ -170,6 +170,23 @@ Book pages, task by task (Lesson 4):
 | 182–183 | Project « A digital storybook of your favorite hobby »; Reflect 7–9                  | `lesson-4.js` · exercise `project` (open answers)                                                              | built                                                                              |
 | 185     | Wrap up: Check out your new skills; Key Terms                                        | `lesson-4.js` · idea « Check out your new skills », exercise `terms` (8 of the 15 terms)                       | built (the meanings are ours: UNVERIFIED)                                          |
 
+## unit 5/ · Unit 5 « Working with numbers » (book pages 186–217) → `chapter-5/`
+
+A screen recording of the e-book (`input.mp4`) and its scroll screenshots `001.png`–`293.png` (1196×1026), plus the figure pictures `lu_g4_se_final_pageNN.png` (pages 186–216).
+The pretend program is Mini Excel (`shared/mediasim-excel.js` on Mini Media). Pictures without a figure file (the robot's tip, the jobs sheet, Cell Styles tip, the arithmetic operators, the study planner) are cut from the screenshots; the four small sheets of Lesson 2 Hands on 1 are drawn.
+The Hands on dropdowns are closed in the screenshots except 2.2 of Lesson 1, and "Show Correct Answer" is never pressed: see [TODO.md](TODO.md) and [UNVERIFIED.md](UNVERIFIED.md).
+
+| Book pages | Content                                                                                                                      | Goes to                                              | Status                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| 186–187    | Unit opener (Figure 5.1), Learning Objectives, Tools: Microsoft Excel                                                        | `lesson-1.js` · cover, idea « Working with numbers » | built                                                |
+| 188        | The lesson's question; Spreadsheet basics: calculations on paper, calculators (Figure 5.1.1); Microsoft Excel (Figure 5.1.2) | `lesson-1.js` · `question`, ideas, how-to `open`     | built (the book has no « To … » box here)            |
+| 189        | History 1.1 VisiCalc; what a spreadsheet is; data (Figure 5.1.3)                                                             | `lesson-1.js` · ideas, how-to `read`, games          | built                                                |
+| 190        | Spreadsheets in everyday life: teacher, engineer, scientist, journalist (Figures 5.1.4–5.1.7)                                | `lesson-1.js` · ideas, game `who`                    | built                                                |
+| 191–192    | Hands on 1.1–1.5 choose the best answer                                                                                      | `lesson-1.js` · exercise `choose`                    | built (no key: UNVERIFIED)                           |
+| 192        | Hands on 2.1–2.3 complete the sentence (dropdowns)                                                                           | `lesson-1.js` · exercise `complete`                  | built (2.2's choices seen; 2.1, 2.3 likely: TODO.md) |
+| 192–193    | Hands on 3.1–3.4 true or false                                                                                               | `lesson-1.js` · exercise `tf`                        | built (no key: UNVERIFIED)                           |
+| 193        | Hands on 4.1–4.7 Yes / No for each job (dropdowns), 4.8 brainstorm                                                           | `lesson-1.js` · exercise `jobs`                      | built (our answers: UNVERIFIED)                      |
+
 ## Other files in the Computer folder
 
 | File                                                   | Content                                                              | Status                                                                                                                |
