@@ -55,6 +55,11 @@
 .ms-screen [data-t] {
   cursor: pointer;
 }
+.ms-screen h3,
+.ms-screen h4 {
+  font-family: inherit;
+  letter-spacing: normal;
+}
 .ms-desk {
   position: absolute;
   inset: 0;
