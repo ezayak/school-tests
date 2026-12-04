@@ -183,7 +183,7 @@
       P("Thames.jpg", "thames", 640),
       // the dusty photo of the book's « erase spots » (Figure 4.2.3): three spots of dust
       {
-        ...P("Rocks.jpg", "cliffs", 520),
+        ...P("Cliffs.jpg", "cliffs", 520),
         spots: [
           [0.3, 0.22],
           [0.62, 0.35],
