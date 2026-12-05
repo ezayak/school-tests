@@ -470,6 +470,7 @@
         : `<div class="les-panel" id="panel"></div>`
     }
   </section>`;
+    Kit.tabRow(app.querySelector(".secs.side"));
     bindTr(lessonView);
     document.getElementById("trBtn").onclick = () => {
       trOpen = !trOpen;

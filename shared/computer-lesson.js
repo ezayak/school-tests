@@ -774,6 +774,7 @@
     <div class="les-parts" role="group" aria-label="Lesson part">${TABS.map((t) => `<button type="button" id="tab-${t.k}" data-tab="${t.k}" aria-pressed="${tab === t.k}"><span class="pi" aria-hidden="true">${t.ic}</span><span class="pt"><b>${esc(t.t)}</b><small>${esc(t.en)}</small></span></button>`).join("")}</div>
     <div class="les-panel" id="panel">${tab === "learn" && HOW.length ? progress() : ""}${items ? sections(items) : `<div class="modes">${tiles}</div>`}</div>
   </section>`;
+    Kit.tabRow(app.querySelector(".secs.side"));
     document.getElementById("coverBtn").onclick = () => questionView();
     document.getElementById("answerBtn").onclick = () => questionView();
     document.getElementById("sndBtn").onclick = () => {

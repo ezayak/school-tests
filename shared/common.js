@@ -364,6 +364,31 @@ window.Kit = (function () {
         a.play();
       });
   });
+  // A row of tabs that scrolls sideways on a phone (Kit.sideNav, a lesson's sections .secs.side):
+  // the chosen tab (aria-current / aria-pressed) in the middle of the row (only the row moves, never the page),
+  // a faded edge where more tabs are behind it. Call it again after the row is drawn again.
+  function tabRow(row) {
+    if (!row) return;
+    const edges = () => {
+      row.classList.toggle("tr-l", row.scrollLeft > 2);
+      row.classList.toggle(
+        "tr-r",
+        row.scrollLeft + row.clientWidth < row.scrollWidth - 2,
+      );
+    };
+    if (!row.dataset.tr) {
+      row.dataset.tr = "1";
+      row.addEventListener("scroll", edges, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(edges).observe(row);
+    }
+    const cur = row.querySelector('[aria-current], [aria-pressed="true"]');
+    if (cur && row.scrollWidth > row.clientWidth) {
+      const a = cur.getBoundingClientRect();
+      const b = row.getBoundingClientRect();
+      row.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+    }
+    edges();
+  }
   // A hub page in sections with a side bar to move between them (Arabic: Lessons · Tests · Homework · Reading).
   // host: the element to fill; secs: [{k, ic, svg, t, ar, n, html}]: key, emoji (or svg: the inside of a line drawing, the page's own markup), name, Arabic name (optional),
   // count on the button (optional), the section's content. The open section is remembered on this device for this page
@@ -409,16 +434,6 @@ window.Kit = (function () {
       .join("")}</nav><div class="snav-panel"></div></div>`;
     const panel = host.querySelector(".snav-panel");
     const nav = host.querySelector(".snav");
-    // phone: the tabs are one row that scrolls sideways; fade the edge that has more tabs behind it
-    const edges = () => {
-      nav.classList.toggle("fl", nav.scrollLeft > 2);
-      nav.classList.toggle(
-        "fr",
-        nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2,
-      );
-    };
-    nav.addEventListener("scroll", edges, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(edges).observe(nav);
     function show() {
       const k = now();
       if (!opt) mem.set(k);
@@ -429,13 +444,7 @@ window.Kit = (function () {
             ? a.setAttribute("aria-current", "page")
             : a.removeAttribute("aria-current"),
         );
-      // the open tab in the middle of the row (only the row moves, never the page)
-      if (nav.scrollWidth > nav.clientWidth) {
-        const a = nav.querySelector("[aria-current]").getBoundingClientRect();
-        const b = nav.getBoundingClientRect();
-        nav.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
-      }
-      edges();
+      tabRow(nav);
       panel.innerHTML = secs.find((s) => s.k === k).html;
     }
     // a tap replaces the address instead of adding to the history: the back button leaves the hub
@@ -887,6 +896,7 @@ window.Kit = (function () {
 
   return {
     esc,
+    tabRow,
     shuf,
     pick,
     star,

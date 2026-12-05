@@ -606,16 +606,17 @@ button:focus-visible {
 .snav::-webkit-scrollbar {
   display: none;
 }
-/* an edge fades when more tabs are behind it (Kit.sideNav sets fl / fr) */
-.snav.fl {
+/* a row of tabs that scrolls sideways (.snav, .secs.side on a phone): an edge fades when more tabs are behind it
+   (Kit.tabRow sets tr-l / tr-r) */
+.tr-l {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
   mask-image: linear-gradient(to right, transparent, #000 32px);
 }
-.snav.fr {
+.tr-r {
   -webkit-mask-image: linear-gradient(to left, transparent, #000 32px);
   mask-image: linear-gradient(to left, transparent, #000 32px);
 }
-.snav.fl.fr {
+.tr-l.tr-r {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -955,8 +956,36 @@ button:focus-visible {
   }
   .secs.side {
     flex-direction: row;
-    flex-wrap: wrap;
     position: static;
+    padding: 4px;
+    background: var(--track);
+    border-radius: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .secs.side::-webkit-scrollbar {
+    display: none;
+  }
+  .secs.side .sec {
+    flex: 1 0 auto;
+    justify-content: center;
+    min-height: 44px;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .secs.side .tt {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+  /* the topic of an English section ("Compound sentences") only in the side list; the Arabic title stays */
+  .secs.side .tp:not(.ar) {
+    display: none;
+  }
+  .secs.side .sec .n {
+    margin-left: 0;
   }
 }
 
