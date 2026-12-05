@@ -408,6 +408,17 @@ window.Kit = (function () {
       )
       .join("")}</nav><div class="snav-panel"></div></div>`;
     const panel = host.querySelector(".snav-panel");
+    const nav = host.querySelector(".snav");
+    // phone: the tabs are one row that scrolls sideways; fade the edge that has more tabs behind it
+    const edges = () => {
+      nav.classList.toggle("fl", nav.scrollLeft > 2);
+      nav.classList.toggle(
+        "fr",
+        nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2,
+      );
+    };
+    nav.addEventListener("scroll", edges, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(edges).observe(nav);
     function show() {
       const k = now();
       if (!opt) mem.set(k);
@@ -418,6 +429,13 @@ window.Kit = (function () {
             ? a.setAttribute("aria-current", "page")
             : a.removeAttribute("aria-current"),
         );
+      // the open tab in the middle of the row (only the row moves, never the page)
+      if (nav.scrollWidth > nav.clientWidth) {
+        const a = nav.querySelector("[aria-current]").getBoundingClientRect();
+        const b = nav.getBoundingClientRect();
+        nav.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+      }
+      edges();
       panel.innerHTML = secs.find((s) => s.k === k).html;
     }
     // a tap replaces the address instead of adding to the history: the back button leaves the hub
