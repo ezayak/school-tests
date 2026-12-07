@@ -3078,6 +3078,7 @@ window.GAMES = [
       "grade-4/science/topic-3/img/lesson-1/transverse.jpg",
       "grade-4/science/topic-3/img/lesson-1/tuning-fork.jpg",
       "grade-4/science/topic-3/img/lesson-1/wave-table.jpg",
+      "grade-4/science/topic-3/img/lesson-1/how-waves.jpg",
       "grade-4/science/topic-3/lesson-2.html",
       "grade-4/science/topic-3/lesson-2.js",
       "grade-4/science/topic-3/img/lesson-2/circular.jpg",

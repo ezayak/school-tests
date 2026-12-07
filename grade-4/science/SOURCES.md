@@ -78,3 +78,9 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | Source                                   | Goes to                                                                                                        | Status |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------ |
 | Topic 3 Lesson 1 as built + the two keys | `grade-4/term-2/science/revision-1` (Wave Quest: 64 questions + 3 matching rounds; card Mid-term exam, Term 2) | built  |
+
+## How waves work.mp4 (1:50 video: light, transverse and longitudinal waves, parts of a wave, energy, sound, kinds of medium)
+
+| Source      | Goes to                                                                                             | Status |
+| ----------- | --------------------------------------------------------------------------------------------------- | ------ |
+| whole video | `topic-3/lesson-1` · Learn tab video tile `how-waves` (`topic-3/video/how-waves.mp4`, made smaller) | built  |
