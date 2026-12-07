@@ -311,21 +311,6 @@ window.LESSON = {
 
 // written answers: guiding questions (help.qs, one per sentence) and the main words to use (words), matched by the model answer
 const WRITE_HELP = {
-  "مِقْلَمَةً: تَنْوِينُ فَتْحٍ (أَوْ: قَدِيمَةٍ: تَنْوِينُ كَسْرٍ).": {
-    qs: [
-      [
-        "أَيُّ كَلِمَةٍ فِي آخِرِهَا (ـً) أَوْ (ـٍ)؟",
-        "Which word ends with ـً or ـٍ?",
-        "Яке слово закінчується на ـً або ـٍ?",
-      ],
-    ],
-    words: [
-      ["مِقْلَمَةً", "a pencil case", "пенал"],
-      ["قَدِيمَةٍ", "old", "старої"],
-      ["تَنْوِينُ فَتْحٍ", "tanween with fatha", "танвін з фатхою"],
-      ["تَنْوِينُ كَسْرٍ", "tanween with kasra", "танвін з касрою"],
-    ],
-  },
   "أَشْيَاءَ، مُفْرَدُهَا: شَيْءٌ.": {
     qs: [
       [
