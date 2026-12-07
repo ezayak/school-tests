@@ -277,22 +277,6 @@ window.LESSON = {
         {
           type: "open",
           ic: "🌈",
-          help: {
-            qs: [
-              [
-                "مَا الصِّفَاتُ الْحَمِيدَةُ الَّتِي تَعْرِفُهَا؟",
-                "What good qualities do you know?",
-                "Які добрі риси ти знаєш?",
-              ],
-            ],
-          },
-          words: [
-            ["الْأَمَانَةُ", "honesty", "чесність"],
-            ["التَّعَاوُنُ", "working together", "співпраця"],
-            ["الشَّجَاعَةُ", "bravery", "сміливість"],
-            ["الرَّحْمَةُ", "kindness", "милосердя"],
-            ["الصِّدْقُ", "telling the truth", "правдивість"],
-          ],
           q: "اكْتُبْ صِفَاتٍ حَمِيدَةً أُخْرَى غَيْرَ الْوَارِدَةِ فِي النَّشِيدِ.",
           a: "الْأَمَانَةُ، التَّعَاوُنُ، الشَّجَاعَةُ، الرَّحْمَةُ.",
           en: "Write other good qualities that are not in the poem (the poem has honesty, loyalty, love, brotherhood, giving).",
@@ -351,20 +335,6 @@ window.LESSON = {
           a: "هَذِهِ أَزْهَارٌ جَمِيلَةٌ.",
           en: "These are beautiful ___. (Put a plural word: many things.) Your word can be different from the model.",
           uk: "Це гарні ___. (Встав слово в множині.) Твоє слово може відрізнятися від зразка.",
-          help: {
-            qs: [
-              [
-                "مَا الْأَشْيَاءُ الْجَمِيلَةُ الَّتِي تَرَاهَا؟",
-                "What beautiful things do you see?",
-                "Які гарні речі ти бачиш?",
-              ],
-            ],
-          },
-          words: [
-            ["أَزْهَارٌ", "flowers", "квіти"],
-            ["أَشْجَارٌ", "trees", "дерева"],
-            ["صُوَرٌ", "pictures", "малюнки"],
-          ],
         },
         {
           type: "open",
@@ -373,19 +343,6 @@ window.LESSON = {
           a: "النُّجُومُ تُضِيءُ السَّمَاءَ لَيْلًا.",
           en: "The stars light up ___ at night. (Put a singular word: one thing.) Your word can be different from the model.",
           uk: "Зорі освітлюють ___ вночі. (Встав слово в однині.) Твоє слово може відрізнятися від зразка.",
-          help: {
-            qs: [
-              [
-                "أَيْنَ تُضِيءُ النُّجُومُ؟",
-                "Where do the stars shine?",
-                "Де світять зорі?",
-              ],
-            ],
-          },
-          words: [
-            ["السَّمَاءَ", "the sky", "небо"],
-            ["لَيْلًا", "at night", "уночі"],
-          ],
         },
         {
           type: "mc",

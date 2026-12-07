@@ -392,21 +392,6 @@ window.LESSON = {
           type: "open",
           read: [IMAN, 0],
           img: "img/lesson-3/kids.jpg",
-          help: {
-            qs: [
-              [
-                "عَنْ مَنْ تَتَكَلَّمُ الْفِقْرَةُ؟",
-                "Who is the paragraph about?",
-                "Про кого цей абзац?",
-              ],
-            ],
-          },
-          words: [
-            ["إِيمَانُ", "Iman", "Іман"],
-            ["الشُّجَاعَةُ", "brave", "смілива"],
-            ["تُشَجِّعُ", "encourages", "підбадьорює"],
-            ["الْآخَرِينَ", "others", "інших"],
-          ],
           q: "ضَعْ عُنْوَانًا مُنَاسِبًا لِلْفِقْرَةِ السَّابِقَةِ.",
           a: "إِيمَانُ الشُّجَاعَةُ (أَوْ: الشَّجَاعَةُ تُشَجِّعُ الْآخَرِينَ)",
           en: "Write a good title for the paragraph. Your title can be different from the model: “Brave Iman” (or: “Courage encourages others”).",
@@ -557,23 +542,6 @@ window.LESSON = {
         {
           type: "open",
           img: "img/lesson-4/hw-recycle.jpg",
-          help: {
-            qs: [
-              [
-                "مَا الْأَخْلَاقُ الْجَمِيلَةُ الَّتِي تَعْرِفُهَا؟",
-                "What good manners do you know?",
-                "Які гарні риси ти знаєш?",
-              ],
-            ],
-          },
-          words: [
-            ["الصِّدْقُ", "telling the truth", "правдивість"],
-            ["الْوَفَاءُ", "loyalty", "вірність"],
-            ["الْعَطَاءُ", "giving", "щедрість"],
-            ["الْإِخَاءُ", "brotherhood", "братерство"],
-            ["الْحُبُّ", "love", "любов"],
-            ["التَّعَاوُنُ", "working together", "співпраця"],
-          ],
           q: "اذْكُرْ بَعْضَ الْأَخْلَاقِ الْجَمِيلَةِ الَّتِي يَجِبُ أَنْ نَتَّصِفَ بِهَا.",
           a: "الصِّدْقُ، وَالْوَفَاءُ، وَالْعَطَاءُ، وَالْإِخَاءُ، وَالْحُبُّ، وَالتَّعَاوُنُ.",
           en: "Name some good manners we should have: honesty, loyalty, giving, brotherhood, love, helping each other.",
