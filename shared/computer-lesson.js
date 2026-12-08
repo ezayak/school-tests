@@ -562,7 +562,10 @@
   const done = (k) => store.get(`cs-done-${LK}-${k}`, "") === "1";
   const setDone = (k) => store.set(`cs-done-${LK}-${k}`, "1");
   let tab = store.get("cs-tab-" + LK, "learn");
-  if (!["learn", "play", "ex"].includes(tab)) tab = "learn";
+  // a lesson with stories that is not English (Social Studies): the stories have a tab of their own, after Learn
+  const STORY_TAB = !!(L.stories && L.stories.length && !L.decks);
+  if (!["learn", "play", "ex", ...(STORY_TAB ? ["stories"] : [])].includes(tab))
+    tab = "learn";
   const TABS = [
     {
       k: "learn",
@@ -570,6 +573,9 @@
       t: "Learn",
       en: HOW.length ? "Pictures & how to" : "Pictures & videos",
     },
+    ...(STORY_TAB
+      ? [{ k: "stories", ic: "📚", t: "Stories", en: "Read along" }]
+      : []),
     {
       k: "play",
       ic: "🎲",
@@ -724,21 +730,22 @@
                 ),
               )
               .join("")) +
-        // a story to know (Social Studies): its own page (shared/story.js)
-        (L.stories || [])
-          .map((st, i) =>
-            tileHTML(
-              {
-                t: st.t,
-                en: st.en || "Story · read along",
-                pic: st.cover,
-                ic: "📖",
-              },
-              `data-st="${i}" id="st-${i}"`,
-            ),
-          )
-          .join("") +
         vidTiles(false);
+    } else if (tab === "stories") {
+      // the stories to know (Social Studies): each opens its own page (shared/story.js)
+      tiles = L.stories
+        .map((st, i) =>
+          tileHTML(
+            {
+              t: st.t,
+              en: st.en || "Story · read along",
+              pic: st.cover,
+              ic: "📖",
+            },
+            `data-st="${i}" id="st-${i}"`,
+          ),
+        )
+        .join("");
     } else if (tab === "play") {
       items = [
         ...(W && HOW.length

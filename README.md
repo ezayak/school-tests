@@ -1152,7 +1152,7 @@ A picture card can show a row of pictures with `vis: {kind: "strip", items: [{im
 
 **Stories** (a Citizenship page, a history story to know): `chapter-N/story-<name>.html/.js`, the English story engine (`shared/story.js`, format in "English stories")
 with `subject: "Social Studies"` (the back link and the tab title), `hub: "../index.html"`, `lesson: {path, label}`, and `<body data-view="story" data-subject="Social Studies">` (the colour).
-Without `questions` the story page has only Read and Summary. The lesson shows it as a tile after its picture cards: `stories: [{t, en, path, cover: {src}}]`.
+Without `questions` the story page has only Read and Summary. The lesson shows its stories on a tab of their own, 📚 Stories (after Learn), in book order: `stories: [{t, en, path, cover: {src}}]`.
 
 After adding a lesson: add it to its chapter in `lessons.js`, add its files to the `also: [...]` list of the Social Studies entry in `games.js`,
 and bump `VERSION` in `sw.js`.

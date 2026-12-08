@@ -60,7 +60,7 @@ Add the helpers of `lesson-4.js` you need at the top (`mc`, `two` for the bookle
 - `n`, `key: "ss4-c<chapter>-l<lesson>"`, `unit: "Chapter N · Lesson M"`, `book: "Book pp. X–Y"`, `cover`, `question` (the book's "Unlock the Big Question" sentence turned into a question, with an easy answer).
 - `words`: the book's Vocabulary and Academic Vocabulary (opener page), plus the words the booklet asks about; short easy meanings.
 - `ideas`: the book's text in order, one card per idea, in easy words (short sentences, simple verbs, numbers as digits, no idioms). Keep the facts and names the booklet asks about (dates, people, places). A comment with the book page above each group.
-- `stories: [{t, en, path, cover: {src}}]`: the lesson's story pages (a tile after the picture cards). A story may use the lesson's pictures (`img/lesson-M/…`); its own pictures go in `img/<name>/`.
+- `stories: [{t, en, path, cover: {src}}]`: the lesson's story pages (tiles on the lesson's 📚 Stories tab, in book order). A story may use the lesson's pictures (`img/lesson-M/…`); its own pictures go in `img/<name>/`.
 - `games`: 3–4 games on the lesson's main points (two-way sorts as `mc` with `two: true`, "what does the job" with picture answers, word ↔ picture `match`).
 - `exercises`, in this order, each with `from` and `keep: true` when the booklet order matters:
   - `bk-choose`, `bk-fill`, `bk-tf`, `bk-match`, `bk-answer` …: one per lettered part of the booklet sheet, items as printed (keep the booklet's wording; fix nothing but plain typos, and list them).
