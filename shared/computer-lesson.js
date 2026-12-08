@@ -566,6 +566,18 @@
   // m.start = {lab, go}: one wide tile across the row ("Start here" Big ideas, "Free play" Mini Windows), its label above the name and a button word
   const tileHTML = (m, data) =>
     `<button type="button" class="mode${m.done ? " done" : ""}${m.start ? " start" : ""}" ${data}>${m.pic ? pic(m.pic, "thumb" + (m.pic.vis ? " vis" : "")) : m.img ? pic({ img: m.img }, "thumb") : `<span class="mi-ic">${m.ic || "💻"}</span>`}${m.start ? `<span class="st-in"><span class="st-lab">${esc(m.start.lab)}</span>` : ""}<b>${esc(m.t)}</b><small>${esc(m.en || "")}</small>${m.start ? `<span class="st-go">${esc(m.start.go)}</span></span>` : ""}${m.done ? '<span class="tick" aria-label="done">✓</span>' : ""}</button>`;
+  // the school videos' tiles: those with first: true, or the others; v.en replaces the line under the name
+  const vidTiles = (first) =>
+    (L.videos || [])
+      .map((v, i) =>
+        !v.first === !first
+          ? tileHTML(
+              { t: v.t, en: v.en || "🎬 Video from school", img: v.img },
+              `data-v="${i}" id="v-${v.k}"`,
+            )
+          : "",
+      )
+      .join("");
   // tiles with a group name (g): {g, done, html}; a tile without g is shown in every section
   const grouped = (list, one, isDone) =>
     list.map((x, i) => ({
@@ -672,6 +684,8 @@
             `data-h="${i}" id="h-${h.k}"`,
           ),
         ).join("") +
+        // a school video with first: true comes before the picture cards, the others after the stories
+        vidTiles(true) +
         // no how-to's (Grade 3): one tile per picture card, so a card can be found by its picture
         (HOW.length
           ? ""
@@ -709,14 +723,7 @@
             ),
           )
           .join("") +
-        (L.videos || [])
-          .map((v, i) =>
-            tileHTML(
-              { t: v.t, en: "🎬 Video from school", img: v.img },
-              `data-v="${i}" id="v-${v.k}"`,
-            ),
-          )
-          .join("");
+        vidTiles(false);
     } else if (tab === "play") {
       items = [
         ...(W && HOW.length

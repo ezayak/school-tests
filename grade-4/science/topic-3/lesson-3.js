@@ -1,7 +1,7 @@
 // Science · Grade 4 · Topic 3 · Lesson 3 « Waves and the Electromagnetic Spectrum » (book pages 124–133).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Exercises: Term 2 booklet practice sheet (pp. 7–11) + Lesson Quiz (pp. 12–15), and the book's own questions.
-// Video: the school's «How We See - Waves and Light» (first picture card, Learn tab).
+// Video: the school's «How We See - Waves and Light» (first tile after Key words, Learn tab).
 // The booklet has no answer key: see grade-4/science/UNVERIFIED.md.
 
 // Every answer has a picture (Alex has aphasia: the picture explains the word or the sentence).
@@ -127,18 +127,6 @@ window.LESSON = {
 
   ideas: [
     {
-      t: "How we see",
-      lines: [
-        "Watch the [video] from school.",
-        "Light can [reflect]: it bounces.",
-        "Light can [refract]: it bends.",
-        "Matter can [absorb] light: it takes it in.",
-        "We [see] when light goes into our [eyes].",
-      ],
-      img: "how-we-see",
-      video: "how-we-see",
-    },
-    {
       t: "Light is a wave",
       lines: [
         "Light is a [transverse] wave.",
@@ -230,6 +218,17 @@ window.LESSON = {
         "It tells them what the planet is made of, like [Mars].",
       ],
       img: "mars",
+    },
+  ],
+
+  videos: [
+    {
+      k: "how-we-see",
+      t: "How we see",
+      en: "🎬 Video from Alex",
+      video: "how-we-see",
+      img: "how-we-see",
+      first: true,
     },
   ],
 
