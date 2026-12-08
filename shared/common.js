@@ -723,6 +723,12 @@ window.Kit = (function () {
       ta.remove();
       return ok ? Promise.resolve() : Promise.reject();
     }
+    // copies the address (also a 🔗 of the engine's own, e.g. in a video pop-up)
+    const copyHere = () =>
+      copy(location.href).then(
+        () => toast("Link copied ✓"),
+        () => toast(location.href),
+      );
     // only when it changes: an engine may call it on every redraw, and Safari stops a page that changes its address too often
     function set(h) {
       if (h === cur) return;
@@ -739,11 +745,7 @@ window.Kit = (function () {
       btn.title = "Copy the link to this page";
       btn.setAttribute("aria-label", "Copy the link to this page");
       btn.textContent = "🔗";
-      btn.onclick = () =>
-        copy(location.href).then(
-          () => toast("Link copied ✓"),
-          () => toast(location.href),
-        );
+      btn.onclick = copyHere;
       place();
       new MutationObserver(place).observe(document.body, {
         childList: true,
@@ -761,7 +763,7 @@ window.Kit = (function () {
         return;
       row ? row.append(btn) : back.after(btn);
     }
-    return { get: () => at0, set };
+    return { get: () => at0, set, copy: copyHere };
   })();
 
   /* ---------- the word clipboard: words saved from a lesson's word pop-up for My dictations ---------- */

@@ -491,6 +491,8 @@
       });
       p.remove();
       document.body.classList.remove("popopen");
+      // a video tile's pop-up had its own address (#learn/<video>): back to the tab's
+      if (p.dataset.link) linkTo(tab);
     }
   }
   function openPop(title, inner) {
@@ -536,8 +538,21 @@
     });
   }
 
+  // a video tile (v.k) has a direct link "#learn/<k>", copied by a 🔗 in the pop-up's bar
   function playVideo(v) {
     const p = openPop("🎬 " + v.t, videoHTML(v.video));
+    if (v.k && window.Kit && Kit.link) {
+      linkTo("learn/" + v.k);
+      p.dataset.link = "1";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "kit-link-btn";
+      b.title = "Copy the link to this video";
+      b.setAttribute("aria-label", "Copy the link to this video");
+      b.textContent = "🔗";
+      b.onclick = Kit.link.copy;
+      p.querySelector("#popX").before(b);
+    }
     bindVideos(p);
     const el = p.querySelector("video");
     if (el) el.play().catch(() => {});
@@ -2759,7 +2774,8 @@
     top0();
   }
 
-  // A direct link opens its game or exercise ("#ex/handson", "#play/quiz"; ← then goes to its tab and its section)
+  // A direct link opens its game or exercise ("#ex/handson", "#play/quiz"; ← then goes to its tab and its section),
+  // a school video of the Learn tab ("#learn/how-we-see")
   // or its tab ("#ex"); a link to a game or exercise the lesson no longer has opens the tab.
   const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
     "/",
@@ -2773,7 +2789,11 @@
   }
   const g0 = G0 >= 0 ? L.games[G0].g : X0 >= 0 ? L.exercises[X0].g : null;
   if (g0) store.set(`cs-sec-${LK}-${tab}`, g0);
+  const V0 =
+    t0 === "learn" ? (L.videos || []).findIndex((v) => v.k === k0) : -1;
   if (G0 >= 0) startGame(G0);
   else if (X0 >= 0) startExercise(X0);
   else home();
+  // "#learn/<video>": the Learn tab with the video's pop-up open
+  if (V0 >= 0) playVideo(L.videos[V0]);
 })();
