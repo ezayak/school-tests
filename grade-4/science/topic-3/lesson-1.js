@@ -1,7 +1,7 @@
 // Science · Grade 4 · Topic 3 · Lesson 1 « Properties of Waves » (book pages 106–113).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Learn: the book and the teacher's slides (WAVE PROPERTIES). Exercises: the slides' fill-in blanks, Term 2 booklet practice sheet (pp. 2–3) + Lesson Quiz (pp. 4–6), Term 2 Graded Homework (1),
-// and the book's own questions. Video: the school's «How waves work» (Learn tab). Practice sheet and Lesson Quiz answers checked against the school's keys (20261122-wave practice sheet - answer key.pdf,
+// and the book's own questions. Video: «Properties of Waves - Scientist Alex» (first tile after Key words, Learn tab). Practice sheet and Lesson Quiz answers checked against the school's keys (20261122-wave practice sheet - answer key.pdf,
 // 20261122-ELS19_NA_04_T3_L1_Quiz_AK.pdf): all as built.
 // Every answer has a picture (Alex has aphasia: the picture explains the word or the sentence).
 // mc(q, [[answer, picture], …], more): the first answer is right; a picture is a file name in img/lesson-1/
@@ -254,10 +254,12 @@ window.LESSON = {
 
   videos: [
     {
-      k: "how-waves",
-      t: "How waves work",
-      video: "how-waves",
-      img: "how-waves",
+      k: "properties-of-waves",
+      t: "Properties of waves",
+      en: "🎬 Video from Alex",
+      video: "properties-of-waves",
+      img: "properties-of-waves",
+      first: true,
     },
   ],
 
