@@ -1,0 +1,180 @@
+// A New Constitution (myWorld Interactive 4, Chapter 2 Lesson 2, book pp. 58–59). Engine: shared/story.js.
+// Text exactly as printed: the e-book pages « A New Constitution » and « A New Constitution continued » the teacher sent
+// (S.S.English/textbook-html-1/), cut into short pages; the captions (James Madison) and the side box « The First Amendment » are boxes.
+// Left out: Reading Checks 1–2 (in lesson-2.html, Exercises). No Questions tab.
+// Pictures: the lesson's (.claude/skills/social-studies-lesson/scripts/pictures/chapter-2-lesson-2.py)
+window.STORY = {
+  key: "ss4-constitution",
+  subject: "Social Studies",
+  title: "A New Constitution",
+  kind: "A New Nation · Book pp. 58–59",
+  cover: "img/lesson-2/madison.jpg",
+  lesson: { path: "lesson-2.html", label: "Lesson 2" },
+  hub: "../index.html",
+  question: "How did the leaders make a new plan of government?",
+  gloss: {
+    discuss: "to talk about something",
+    future: "the time that will come",
+    revise: "to change and make better",
+    articles: "the Articles of Confederation: the first plan of government",
+    confederation: "a union of states that agree to cooperate",
+    entirely: "completely",
+    government: "the people who lead a country and make its laws",
+    planners: "people who make a plan",
+    constitutional: "about the Constitution",
+    convention: "a big meeting",
+    constitution: "a plan of government",
+    delegates: "people who represent a group of people",
+    delegate: "someone who represents a group of people",
+    represents: "speaks and acts for",
+    represented: "spoke and acted for",
+    philadelphia: "a city in Pennsylvania",
+    role: "a part, a job",
+    smooth: "easy, without problems",
+    populations: "the numbers of people who live there",
+    population: "the number of people who live there",
+    argued: "said angry things because they did not agree",
+    eventually: "in the end, after a long time",
+    compromise: "an agreement where each side gives up a little",
+    senate: "one part of Congress: 2 members from every state",
+    representatives: "people chosen to speak for others",
+    central: "in the middle, for the whole country",
+    worried: "were afraid that something bad would happen",
+    national: "for the whole nation",
+    balance: "to make two sides equal",
+    concerns: "worries",
+    challenge: "something hard to do",
+    convince: "to make people believe",
+    ratified: "approved",
+    ratify: "to approve",
+    approve: "to say yes to",
+    protect: "to keep safe",
+    rights: "freedoms that every person has",
+    amendments: "changes or additions",
+    amendment: "a change or addition",
+    addition: "something added",
+    urged: "asked strongly",
+    adopt: "to take and use",
+    president: "the leader of the country",
+    oath: "a serious promise",
+    preserve: "to keep safe",
+    defend: "to fight for",
+    religion: "what people believe about God",
+    speech: "saying what you think",
+    press: "newspapers and news",
+    guarantees: "promises for sure",
+    assemble: "to gather, to meet in a group",
+    peacefully: "without fighting",
+    petition: "to ask the government",
+  },
+  pages: [
+    {
+      ch: "A New Constitution",
+      emoji: "🏛️📜",
+      text: [
+        "Once again, leaders felt the need to meet and discuss the country's future. They planned to revise the Articles of Confederation. Instead, they created an entirely new government. The plan they created is still the plan of government for our nation today.",
+      ],
+      easy: "The leaders met again. They made a new plan of government. The USA still uses it today.",
+    },
+    {
+      ch: "A New Constitution",
+      img: "img/lesson-2/madison.jpg",
+      text: [
+        "The planners held a Constitutional Convention. A constitution is a plan of government. In May 1787, 55 delegates met in Philadelphia. A delegate is someone who represents a group of people. These delegates represented their states.",
+        {
+          box: "James Madison",
+          p: "James Madison played an important role at the Constitutional Convention. Sometimes he is called the Father of the Constitution.",
+        },
+      ],
+      easy: "In May 1787, 55 delegates met in Philadelphia. James Madison is the Father of the Constitution.",
+    },
+    {
+      ch: "A New Constitution",
+      emoji: "🏙️🏘️",
+      text: [
+        "The road to a new government was not smooth. The first problem was size. Some states had large populations. Other states were smaller. But every state wanted the same amount of power.",
+      ],
+      easy: "Big states and small states all wanted the same power.",
+    },
+    {
+      ch: "A New Constitution",
+      img: "img/lesson-2/e-senate-house.jpg",
+      text: [
+        "The delegates argued for weeks. Eventually, they made a compromise. There would be a Senate, where each state would have two members. There would also be a House of Representatives. There, each state would send representatives based on the state's population.",
+      ],
+      easy: "The compromise: in the Senate every state has 2 members. In the House, big states have more members.",
+    },
+    {
+      ch: "A New Constitution",
+      emoji: "👑❌",
+      text: [
+        "The second argument was over how much power the government should have. Many people wanted a central government that was strong enough to solve the country's problems. Others wanted states to have more power.",
+        "They worried that the leader of a strong national government might act like another king. The new constitution had to balance these concerns.",
+      ],
+      easy: "Some people wanted a strong government. Others were afraid of a new king. The Constitution had to balance both.",
+    },
+    {
+      ch: "A New Constitution",
+      emoji: "✍️📜",
+      text: [
+        "Finally, in September, the delegates were ready to sign the new Constitution. Then they faced a new challenge. They had to convince the people that the new Constitution could help save the nation.",
+      ],
+      easy: "In September 1787 they signed the Constitution. Now the people had to say yes to it.",
+    },
+    {
+      ch: "A New Constitution continued",
+      emoji: "✅📜",
+      text: [
+        "One by one, each state ratified the new Constitution. To ratify means to approve. Some people said the new Constitution did not protect the rights of the people. So amendments were written. An amendment is a change or addition.",
+      ],
+      easy: "The states said yes: they ratified the Constitution. Then they added amendments to protect people's rights.",
+    },
+    {
+      ch: "A New Constitution continued",
+      img: "img/lesson-2/first-amendment.jpg",
+      text: [
+        "These first ten amendments are called the Bill of Rights. The Senate and the House of Representatives urged the states to ratify, or adopt, these amendments.",
+        {
+          box: "The First Amendment",
+          p: "The First Amendment protects freedom of religion, speech, and the press. It guarantees that people can assemble, or gather, peacefully. It guarantees that people can petition, or ask, the government to make changes.",
+        },
+      ],
+      easy: "The first 10 amendments are the Bill of Rights. The First Amendment protects freedom of religion, speech and the press.",
+    },
+    {
+      ch: "A New Constitution continued",
+      img: "img/lesson-2/e-timeline-nation.jpg",
+      text: [
+        "The new nation needed a president. On April 30, 1789, George Washington took an oath. He promised to “preserve, protect and defend the Constitution.”",
+      ],
+      easy: "On April 30, 1789, George Washington became the first president.",
+    },
+  ],
+  summary: [
+    {
+      t: "Who",
+      img: "img/lesson-2/madison.jpg",
+      text: "55 delegates from the states. James Madison: the Father of the Constitution.",
+    },
+    {
+      t: "Where",
+      emoji: "🏛️",
+      text: "Philadelphia, in May 1787: the Constitutional Convention.",
+    },
+    {
+      t: "The plan",
+      img: "img/lesson-2/e-senate-house.jpg",
+      text: "A compromise: the Senate (2 members for every state) and the House of Representatives (more people, more members).",
+    },
+    {
+      t: "After",
+      img: "img/lesson-2/first-amendment.jpg",
+      text: "The states ratified the Constitution. The first 10 amendments are the Bill of Rights. In 1789 George Washington became president.",
+    },
+    {
+      t: "Message",
+      emoji: "📜🇺🇸",
+      text: "The Constitution is still the plan of government of the USA today.",
+    },
+  ],
+};

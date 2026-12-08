@@ -1,6 +1,7 @@
 // Social Studies · Grade 4 · Chapter 1 · Lesson 4 « People and the Land » (myWorld Interactive 4, book pp. 28–33).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
-// Learn: the teacher's slides « People and the Land » (20261118, slides 2–16, their pictures t-*.jpg) with the book's facts the booklet asks about (picture cards), the book's vocabulary + the booklet's words, the story « Marjory Stoneman Douglas » (p. 36, story-douglas.html).
+// Learn: the teacher's slides « People and the Land » (20261118, slides 2–16, their pictures t-*.jpg) with the book's facts the booklet asks about (picture cards), the book's vocabulary + the booklet's words.
+// Stories: « Marjory Stoneman Douglas » (p. 36, story-douglas.html).
 // Exercises: Term 2 booklet, Lesson 4 exercise sheet (pp. 3–5), Graded Homework (1) of Term 2 (with 💡 Help), the teacher's Quiz Time (slide 15), and the book's Reading Checks and Lesson 4 Check (pp. 29–33).
 // The booklet has no answer key: the answers follow the book (grade-4/social-studies/UNVERIFIED.md).
 // Pictures: .claude/skills/social-studies-lesson/scripts/pictures/chapter-1-lesson-4.py (book crops, the booklet's irrigation drawing, e-*.jpg drawings);

@@ -1,6 +1,7 @@
 // Social Studies · Grade 4 · Chapter 2 · Lesson 3 « Growth and Civil War » (myWorld Interactive 4, book pp. 64–69).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
-// Learn: the book's text in easy words (picture cards), the book's vocabulary, the story « The Civil War » (pp. 66–67, story-civil-war.html).
+// Learn: the book's text in easy words (picture cards), the book's vocabulary.
+// Stories: « The Civil War » (pp. 66–67, story-civil-war.html).
 // Exercises: Term 2 booklet, Lesson 3 exercise sheet (pp. 14–16: A choose, B fill in, E ✓/✗, F answer; the sheet has no C or D),
 // the Civil War word search (p. 18, the lesson's words), and the book's Reading Checks and Lesson 3 Check.
 // No answer key: answers from the book (grade-4/social-studies/UNVERIFIED.md).

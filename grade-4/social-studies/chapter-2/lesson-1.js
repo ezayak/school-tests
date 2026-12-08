@@ -1,7 +1,8 @@
 // Social Studies · Grade 4 · Chapter 2 · Lesson 1 « America and Europe » (myWorld Interactive 4, book pp. 48–53).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Not in the Term 2 booklet (it starts at Lesson 2): built from the book only, so Lesson 2 has its start. "Term 2*" on its card (lessons.js).
-// Learn: the book's text in easy words (picture cards), the book's vocabulary, the story « Columbus Reaches the Americas » (p. 50, story-columbus.html).
+// Learn: the book's text in easy words (picture cards), the book's vocabulary.
+// Stories: « Columbus Reaches the Americas » (p. 50, story-columbus.html).
 // Exercises: the book's Reading Checks 1–4 and Lesson 1 Check 5–7. No answer key: model answers from the book (grade-4/social-studies/UNVERIFIED.md).
 // Pictures: .claude/skills/social-studies-lesson/scripts/pictures/chapter-2-lesson-1.py (book crops, e-timeline.jpg).
 

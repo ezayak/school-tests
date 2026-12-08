@@ -82,7 +82,7 @@ window.CS_LESSONS = {
           en: "The American Revolution, the Declaration of Independence, the Constitution, the first president, the Louisiana Purchase, Lewis and Clark",
           path: "lesson-2.html",
           cover: "img/lesson-2/washington-army.jpg",
-          note: "21 picture cards · 2 stories · 4 games · 6 exercises",
+          note: "21 picture cards · 5 stories · 5 games · 6 exercises",
           term: 2,
         },
         {

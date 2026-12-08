@@ -1,7 +1,9 @@
 // Social Studies · Grade 4 · Chapter 2 · Lesson 2 « A New Nation » (myWorld Interactive 4, book pp. 56–61).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
-// Learn: the book's text in easy words (picture cards), the book's vocabulary, the stories « The American Revolution » (p. 57)
-// and « Lewis and Clark Explore the West » (p. 61), the American flag (booklet p. 13).
+// Learn: the book's text in easy words (picture cards), the book's vocabulary, the American flag (booklet p. 13).
+// Stories: the book's text as printed (the e-book pages the teacher sent, S.S.English/textbook-html-1/): « The American Revolution » (pp. 56–57),
+// « A Hard Job » (p. 58), « A New Constitution » (pp. 58–59), « The New Nation Grows » (p. 60), « Lewis and Clark Explore the West » (p. 61).
+// Play: + the e-book's Lesson Review the teacher sent (game `review`).
 // Exercises: Term 2 booklet, Lesson 2 exercise sheet (pp. 8–10: A fill in, B ✓/✗, C choose, D answer), the flag worksheet (p. 13),
 // and the book's Reading Checks and Lesson 2 Check. No answer key: answers from the book (grade-4/social-studies/UNVERIFIED.md).
 // Left out: the book's Map and Graph Skills (pp. 62–63, Spanish claims timeline), the colouring of booklet pp. 12–13.
@@ -298,6 +300,24 @@ window.LESSON = {
       cover: { src: "img/lesson-2/washington-army.jpg" },
     },
     {
+      t: "A Hard Job",
+      en: "Story · 1781–1786",
+      path: "story-hard-job.html",
+      cover: { src: "img/lesson-2/shays.jpg" },
+    },
+    {
+      t: "A New Constitution",
+      en: "Story · 1787–1789",
+      path: "story-constitution.html",
+      cover: { src: "img/lesson-2/madison.jpg" },
+    },
+    {
+      t: "The New Nation Grows",
+      en: "Story · territories, 1803",
+      path: "story-nation-grows.html",
+      cover: { src: "img/lesson-2/e-timeline-nation.jpg" },
+    },
+    {
       t: "Lewis and Clark Explore the West",
       en: "Story · the expedition",
       path: "story-lewis-clark.html",
@@ -503,6 +523,71 @@ window.LESSON = {
             ["10", "🔟"],
           ],
           { img: "e-flag", x: "[50] stars: one for each state." },
+        ),
+      ],
+    },
+    // the e-book's Lesson Review the teacher sent (S.S.English/textbook-html-1/California_National_Social_Studies.html):
+    // the 7 events and the hint as printed, then its 3 vocabulary words
+    {
+      k: "review",
+      t: "Lesson Review",
+      en: "Put the events in order · the words",
+      ic: "📅",
+      items: [
+        {
+          type: "order",
+          t: "Lesson Review",
+          ask: "Put the events in correct order.",
+          hint: "France supported the American colonies after realizing they could win the war against Great Britain.",
+          img: "e-timeline-war",
+          steps: [
+            { say: "Colonies declare independence from Britain.", e: "📜" },
+            { say: "Continental Army wins battle at Saratoga, NY.", e: "🎖️" },
+            { say: "France agrees to support the colonies.", e: "🇫🇷" },
+            {
+              say: "George Washington wins battle at Yorktown, VA.",
+              img: "washington-army",
+            },
+            { say: "States sign the Articles of Confederation.", e: "🤝" },
+            { say: "Each state ratifies the U.S. Constitution.", e: "✅" },
+            { say: "George Washington becomes first president.", e: "🇺🇸" },
+          ],
+        },
+        mc(
+          "A plan of government.",
+          [
+            ["constitution", "📜"],
+            ["redcoat", "💂"],
+            ["ratify", "✅"],
+          ],
+          {
+            emoji: "🏛️📜",
+            x: "A [constitution] is a plan of government.",
+          },
+        ),
+        mc(
+          "When you approve something, you …",
+          [
+            ["ratify", "✅"],
+            ["constitution", "📜"],
+            ["redcoat", "💂"],
+          ],
+          {
+            emoji: "✅📜",
+            x: "When you [ratify] something, you approve it. The states ratified the U.S. Constitution.",
+          },
+        ),
+        mc(
+          "A British soldier during the American Revolution.",
+          [
+            ["redcoat", "💂"],
+            ["ratify", "✅"],
+            ["constitution", "📜"],
+          ],
+          {
+            emoji: "💂🇬🇧",
+            x: "A [redcoat] is a British soldier during the American Revolution.",
+          },
         ),
       ],
     },

@@ -1,16 +1,23 @@
-// The American Revolution (myWorld Interactive 4, Chapter 2 Lesson 2, book p. 57). Engine: shared/story.js.
-// Text exactly as printed, cut into short pages. No Questions tab (the booklet's questions are in lesson-2.html).
+// The American Revolution (myWorld Interactive 4, Chapter 2 Lesson 2, book pp. 56–57). Engine: shared/story.js.
+// Text exactly as printed (the e-book page the teacher sent, S.S.English/textbook-html-1/The_American_Revolution.html), cut into short pages;
+// the caption of the Washington picture is a box. No Questions tab (the booklet's questions are in lesson-2.html).
 // Pictures: .claude/skills/social-studies-lesson/scripts/pictures/chapter-2-lesson-2.py
 window.STORY = {
   key: "ss4-revolution",
   subject: "Social Studies",
   title: "The American Revolution",
-  kind: "A New Nation · Book p. 57",
+  kind: "A New Nation · Book pp. 56–57",
   cover: "img/lesson-2/washington-army.jpg",
   lesson: { path: "lesson-2.html", label: "Lesson 2" },
   hub: "../index.html",
   question: "How did the 13 English colonies become a new, independent nation?",
   gloss: {
+    philadelphia: "a city in Pennsylvania",
+    declare: "to say officially",
+    colonies: "lands ruled by another country",
+    governed: "ruled",
+    subjects: "people ruled by a king or queen",
+    declaring: "saying officially",
     expensive: "costing a lot of money",
     tax: "money people must pay to the government",
     colonists: "people who live in a colony",
@@ -44,6 +51,22 @@ window.STORY = {
     victory: "a win",
   },
   pages: [
+    {
+      ch: "A New Nation",
+      emoji: "📜🇺🇸",
+      text: [
+        "It was July 1776. In Philadelphia, Pennsylvania, more than 50 men came together and said, “We . . . declare that these united colonies are . . . free and independent states.”",
+      ],
+      easy: "In July 1776, in Philadelphia, more than 50 men said: the colonies are free now.",
+    },
+    {
+      ch: "A New Nation",
+      emoji: "👑🇬🇧",
+      text: [
+        "Each of the 13 colonies was governed by Britain. This made the colonists British subjects. Why were they declaring independence? Independence is freedom from rule by others.",
+      ],
+      easy: "The king of Britain ruled the 13 colonies. Independence means: nobody else rules you.",
+    },
     {
       ch: "The American Revolution",
       emoji: "💷📜",
@@ -89,6 +112,10 @@ window.STORY = {
       img: "img/lesson-2/washington-army.jpg",
       text: [
         "The colonists began organizing and planning to fight for independence. When the war started in 1775, they formed the Continental Army. Its leader was General George Washington of Virginia. King George III was furious. He sent soldiers to the colonies. Their job was to stop the independence movement.",
+        {
+          box: "George Washington",
+          p: "George Washington was a strong leader. He led the Americans to victory against the British army.",
+        },
       ],
       easy: "The war started in 1775. George Washington led the Continental Army. The king sent soldiers to stop them.",
     },
