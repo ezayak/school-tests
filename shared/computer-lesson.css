@@ -1448,6 +1448,11 @@ body.popopen {
   background: var(--accent);
   font-size: 0.85rem;
 }
+.tw.pick {
+  background: color-mix(in srgb, var(--accent) 18%, var(--card));
+  border-color: var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
 .tw.no {
   background: color-mix(in srgb, var(--bad) 18%, var(--card));
   border-color: var(--bad);

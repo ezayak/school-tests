@@ -115,6 +115,7 @@
   const HOW = L.howto || []; // the Mini Windows how-to's (Grade 3 has none)
   let slow = store.get("cs-slow", "0") === "1";
   let sndOpen = false; // the sound settings under the 🔊 button are open
+  let tapSay = false; // « Read taps » of the tap-the-word game (like the Quest's): off every time the page opens
   let auto = store.get("cs-auto", "1") === "1";
   const TOUCH = matchMedia("(hover: none)").matches;
 
@@ -2452,7 +2453,9 @@
 
   /* --- tap the right words in a sentence or a paragraph (English) ---
      {type: "tapw", q, s: "the text", ans: {word: "label shown under it"}};  fix: true → the words are spelling mistakes,
-     the label is the right spelling. A word counts once even if it is in the text twice. */
+     the label is the right spelling. A word counts once even if it is in the text twice.
+     « Read taps » (off when the page opens): while it is on, the first tap on a word only reads it aloud
+     (for a child who can't read it yet) and a second tap on the same word chooses it. */
   function itTap(it) {
     const key = (w) =>
       w
@@ -2465,7 +2468,8 @@
     const found = new Set();
     let wrong = 0,
       helped = 0,
-      fin = false;
+      fin = false,
+      picked = null; // the word tapped once: heard, not chosen yet
     const paras = String(it.s).split(/\n/);
     const words = paras
       .map(
@@ -2486,12 +2490,30 @@
     const main = `${qHTML(it.q)}
     <div class="tapbox${it.fix ? " fix" : ""}${long ? " long" : ""}">${words}</div>
     <p class="hint" id="tcount">Found <b>0</b> / ${need}</p>
+    <div class="row center"><button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}"></button><span class="hint" id="tapHint"></span></div>
     <div id="fbx" class="fbx"><div class="row center"><button class="btn ghost" id="helpBtn" type="button">💡 Help</button></div></div>`;
     app.innerHTML = `${hud()}<section class="card pop fc">${hasPic(it) && !long ? split(side, main) : `<div class="row center">${fromTag()}${hasPic(it) ? pic(it, "pic mini") : ""}</div>${main}`}</section>`;
     bindHome();
     const qs = plain(it.q);
     document.getElementById("sq").onclick = () => sayQ(qs);
     const btns = [...app.querySelectorAll(".tw")];
+    const tsBtn = document.getElementById("tapSay");
+    const tapLabel = () => {
+      tsBtn.textContent = "👆 Read taps: " + (tapSay ? "On" : "Off");
+      tsBtn.setAttribute("aria-pressed", tapSay);
+      document.getElementById("tapHint").textContent = tapSay
+        ? "Tap a word to hear it. Tap it again to choose it."
+        : "";
+    };
+    tapLabel();
+    tsBtn.onclick = () => {
+      tapSay = !tapSay;
+      if (!tapSay && picked) {
+        picked.classList.remove("pick");
+        picked = null;
+      }
+      tapLabel();
+    };
     const mark = (b) => {
       const k = b.dataset.k;
       btns
@@ -2534,27 +2556,35 @@
         (b.onclick = () => {
           if (fin) return;
           const k = b.dataset.k;
-          if (ans[k] !== undefined && !found.has(k)) {
+          if (found.has(k)) return;
+          const word = b.textContent.replace(/[.,!?;:”“"]/g, "");
+          if (tapSay && picked !== b) {
+            if (picked) picked.classList.remove("pick");
+            picked = b;
+            b.classList.add("pick");
+            say(word, true);
+            return;
+          }
+          const heard = picked === b; // read aloud by the first tap
+          b.classList.remove("pick");
+          picked = null;
+          if (ans[k] !== undefined) {
             found.add(k);
             mark(b);
             document.querySelector("#tcount b").textContent = found.size;
-            say(
-              it.fix ? ans[k] : b.textContent.replace(/[.,!?;:”“"]/g, ""),
-              true,
-            );
+            say(it.fix ? ans[k] : heard ? pick(PRAISE) : word, true);
             if (found.size === need) setTimeout(finish, 700);
             return;
           }
-          if (found.has(k)) return;
           wrong++;
           b.classList.remove("no");
           void b.offsetWidth;
           b.classList.add("no");
-          say(b.textContent.replace(/[.,!?;:”“"]/g, ""), true).then(() =>
-            say(
-              it.fix ? "This word is spelled right. Try again!" : "Try again!",
-            ),
-          );
+          const again = it.fix
+            ? "This word is spelled right. Try again!"
+            : "Try again!";
+          if (heard) say(again, true);
+          else say(word, true).then(() => say(again));
         }),
     );
     document.getElementById("helpBtn").onclick = () => {
