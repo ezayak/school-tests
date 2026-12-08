@@ -1,5 +1,6 @@
-// Computer · Grade 4 · Chapter 2 · Unit 2 · Lesson 4 « Views and print » (book pages 86–94).
+// Computer · Grade 4 · Chapter 2 · Unit 2 · Lesson 4 « Views and print » (book pages 86–94, HW2).
 // All the content of the lesson. The how-to's are done in Mini Word (shared/wordsim.js). Same format as lesson-1.js.
+// School: HW2 for Term 2 (U2 L4), exercise hw2.
 // Hands on 4.1 is left out: it did not load in the book.
 (function () {
   const R = { doc: "report" };
@@ -657,6 +658,96 @@
               },
               { act: "click", t: "print:go", say: "Click [Print]." },
             ],
+          },
+        ],
+      },
+      {
+        k: "hw2",
+        t: "Homework 2",
+        en: "School · HW2 for Term 2 · U2 L4",
+        ic: "🏠",
+        from: "School · HW2 for Term 2 (U2 L4)",
+        items: [
+          {
+            type: "mc",
+            q: "___ prints only the page you preview on the right side.",
+            opts: [
+              "Print Current Page",
+              "Print Selection",
+              "Custom Print",
+              "Copies",
+            ],
+            img: "print-settings",
+          },
+          {
+            type: "mc",
+            q: "___ prints only a selected part of a document.",
+            opts: [
+              "Print Selection",
+              "Print Current Page",
+              "Custom Print",
+              "Copies",
+            ],
+            img: "print-settings",
+          },
+          {
+            type: "mc",
+            q: "___ prints specific pages in a document.",
+            opts: [
+              "Custom Print",
+              "Print Current Page",
+              "Print Selection",
+              "Copies",
+            ],
+            img: "print-settings",
+          },
+          {
+            type: "mc",
+            q: "You need to change the ___ value to print a document 3 times.",
+            opts: [
+              "Copies",
+              "Print Current Page",
+              "Print Selection",
+              "Custom Print",
+            ],
+            img: "print",
+          },
+          {
+            type: "mc",
+            q: 'You can find "Read Mode" in the ___ tab.',
+            opts: ["View", "Home"],
+            img: "views",
+          },
+          {
+            type: "mc",
+            q: "It shows how the document will look when printed.",
+            opts: ["Print Layout", "Web Layout"],
+            icon: "printlayout",
+          },
+          {
+            type: "mc",
+            q: 'The command "Print All Pages" prints the ___ document.',
+            opts: ["whole", "current"],
+            img: "print-settings",
+          },
+          {
+            type: "mc",
+            q: "It shows how the document looks on a web page.",
+            opts: ["Web Layout", "Read Mode"],
+            icon: "weblayout",
+          },
+          {
+            type: "tf",
+            q: 'You need to press "Shift + P" to print a document quickly.',
+            a: false,
+            x: "Press [Ctrl] + [P].",
+            icon: "key:Ctrl+P",
+          },
+          {
+            type: "tf",
+            q: "You should make sure that the printer has enough paper before printing.",
+            a: true,
+            img: "print",
           },
         ],
       },

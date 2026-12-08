@@ -81,7 +81,7 @@ window.CS_LESSONS = {
           en: "Print Layout, Web Layout, Read Mode, Print: copies, pages, orientation",
           path: "lesson-4.html",
           cover: "img/lesson-4/views.jpg",
-          note: "11 picture cards · 7 how-to's in Mini Word · 5 games · 4 exercises",
+          note: "11 picture cards · 7 how-to's in Mini Word · 5 games · 5 exercises",
         },
       ],
     },
