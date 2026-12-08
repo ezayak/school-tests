@@ -84,3 +84,9 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | Source      | Goes to                                                                                             | Status |
 | ----------- | --------------------------------------------------------------------------------------------------- | ------ |
 | whole video | `topic-3/lesson-1` · Learn tab video tile `how-waves` (`topic-3/video/how-waves.mp4`, made smaller) | built  |
+
+## How We See - Waves and Light - Scientist Alex.mp4 (6:37 video: light rays, reflect, refract, absorb, dark, the eye and the optic nerve, colors, transparent, the electromagnetic spectrum, X-rays, light tells us things)
+
+| Source      | Goes to                                                                                                            | Status |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ | ------ |
+| whole video | `topic-3/lesson-3` · first picture card «How we see» with the video (`topic-3/video/how-we-see.mp4`, made smaller) | built  |

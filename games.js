@@ -3123,6 +3123,7 @@ window.GAMES = [
       "grade-4/science/topic-3/img/lesson-3/prism.jpg",
       "grade-4/science/topic-3/img/lesson-3/spectrum.jpg",
       "grade-4/science/topic-3/img/lesson-3/xray.jpg",
+      "grade-4/science/topic-3/img/lesson-3/how-we-see.jpg",
       "grade-4/science/topic-3/lesson-4.html",
       "grade-4/science/topic-3/lesson-4.js",
       "grade-4/science/topic-3/img/lesson-4/antennas.jpg",
