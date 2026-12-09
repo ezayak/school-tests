@@ -973,6 +973,7 @@ the lessons have no `howto`, so the Play tab has only the games. Instead, the Le
 Extra things a lesson can have (both grades can use them):
 
 - `videos: [{k, t, video: "l2-thermal", img: "thermal"}]` – school videos as tiles on the Learn tab; a big idea card can also have `video: "l2-thermal"`.
+  `tab: "stories"`: the tile is first on the 📚 Stories tab instead (a lesson with `stories`, not English), its link `#stories/<k>`.
 - Item `place`: drag a thing to the right place, or tap the place. `{type: "place", q, thing: {img | emoji, label}, spots: [{t, img | emoji}, …], x}` – the first spot is right.
 - Item `multi`: choose all the right ones. `{type: "multi", q, opts: [{t, img | emoji, ok: true}, …]}`.
 - Item `touch`: practise on a pretend tablet. `g: "tap"` (tap a star 3 times), `"swipe"` (`pics: [...]`), `"pinch"` (`img`; zoom with two fingers, ctrl + wheel, or ＋), `"draw"` (follow a line like a stylus).

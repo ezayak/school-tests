@@ -538,11 +538,11 @@
     });
   }
 
-  // a video tile (v.k) has a direct link "#learn/<k>", copied by a 🔗 in the pop-up's bar
+  // a video tile (v.k) has a direct link "#learn/<k>" ("#stories/<k>" on the Stories tab), copied by a 🔗 in the pop-up's bar
   function playVideo(v) {
     const p = openPop("🎬 " + v.t, videoHTML(v.video));
     if (v.k && window.Kit && Kit.link) {
-      linkTo("learn/" + v.k);
+      linkTo(vidTab(v) + "/" + v.k);
       p.dataset.link = "1";
       const b = document.createElement("button");
       b.type = "button";
@@ -587,11 +587,14 @@
   // m.start = {lab, go}: one wide tile across the row ("Start here" Big ideas, "Free play" Mini Windows), its label above the name and a button word
   const tileHTML = (m, data) =>
     `<button type="button" class="mode${m.done ? " done" : ""}${m.start ? " start" : ""}" ${data}>${m.pic ? pic(m.pic, "thumb" + (m.pic.vis ? " vis" : "")) : m.img ? pic({ img: m.img }, "thumb") : `<span class="mi-ic">${m.ic || "💻"}</span>`}${m.start ? `<span class="st-in"><span class="st-lab">${esc(m.start.lab)}</span>` : ""}<b>${esc(m.t)}</b><small>${esc(m.en || "")}</small>${m.start ? `<span class="st-go">${esc(m.start.go)}</span></span>` : ""}${m.done ? '<span class="tick" aria-label="done">✓</span>' : ""}</button>`;
-  // the school videos' tiles: those with first: true, or the others; v.en replaces the line under the name
-  const vidTiles = (first) =>
+  // the school videos' tiles of a tab (v.tab, "learn" if none; "stories" only with a Stories tab):
+  // on Learn those with first: true, or the others; v.en replaces the line under the name
+  const vidTab = (v) =>
+    STORY_TAB && v.tab === "stories" ? "stories" : "learn";
+  const vidTiles = (first, where = "learn") =>
     (L.videos || [])
       .map((v, i) =>
-        !v.first === !first
+        vidTab(v) === where && (where !== "learn" || !v.first === !first)
           ? tileHTML(
               { t: v.t, en: v.en || "🎬 Video from school", img: v.img },
               `data-v="${i}" id="v-${v.k}"`,
@@ -732,20 +735,22 @@
               .join("")) +
         vidTiles(false);
     } else if (tab === "stories") {
-      // the stories to know (Social Studies): each opens its own page (shared/story.js)
-      tiles = L.stories
-        .map((st, i) =>
-          tileHTML(
-            {
-              t: st.t,
-              en: st.en || "Story · read along",
-              pic: st.cover,
-              ic: "📖",
-            },
-            `data-st="${i}" id="st-${i}"`,
-          ),
-        )
-        .join("");
+      // the stories to know (Social Studies): each opens its own page (shared/story.js); the tab's videos come first
+      tiles =
+        vidTiles(true, "stories") +
+        L.stories
+          .map((st, i) =>
+            tileHTML(
+              {
+                t: st.t,
+                en: st.en || "Story · read along",
+                pic: st.cover,
+                ic: "📖",
+              },
+              `data-st="${i}" id="st-${i}"`,
+            ),
+          )
+          .join("");
     } else if (tab === "play") {
       items = [
         ...(W && HOW.length
@@ -2782,7 +2787,7 @@
   }
 
   // A direct link opens its game or exercise ("#ex/handson", "#play/quiz"; ← then goes to its tab and its section),
-  // a school video of the Learn tab ("#learn/how-we-see")
+  // a school video of the Learn or Stories tab ("#learn/how-we-see")
   // or its tab ("#ex"); a link to a game or exercise the lesson no longer has opens the tab.
   const [t0, k0] = ((window.Kit && Kit.link && Kit.link.get()) || "").split(
     "/",
@@ -2796,11 +2801,10 @@
   }
   const g0 = G0 >= 0 ? L.games[G0].g : X0 >= 0 ? L.exercises[X0].g : null;
   if (g0) store.set(`cs-sec-${LK}-${tab}`, g0);
-  const V0 =
-    t0 === "learn" ? (L.videos || []).findIndex((v) => v.k === k0) : -1;
+  const V0 = (L.videos || []).findIndex((v) => v.k === k0 && vidTab(v) === t0);
   if (G0 >= 0) startGame(G0);
   else if (X0 >= 0) startExercise(X0);
   else home();
-  // "#learn/<video>": the Learn tab with the video's pop-up open
+  // "#learn/<video>", "#stories/<video>": the tab with the video's pop-up open
   if (V0 >= 0) playVideo(L.videos[V0]);
 })();
