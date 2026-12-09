@@ -3527,6 +3527,7 @@ window.GAMES = [
       "grade-4/social-studies/chapter-2/img/lesson-2/map-1804.jpg",
       "grade-4/social-studies/chapter-2/img/lesson-2/shays.jpg",
       "grade-4/social-studies/chapter-2/img/lesson-2/washington-army.jpg",
+      "grade-4/social-studies/chapter-2/img/lesson-2/new-nation-video.jpg",
       "grade-4/social-studies/chapter-2/story-revolution.html",
       "grade-4/social-studies/chapter-2/story-revolution.js",
       "grade-4/social-studies/chapter-2/story-lewis-clark.html",

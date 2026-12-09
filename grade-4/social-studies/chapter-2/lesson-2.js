@@ -1,6 +1,7 @@
 // Social Studies · Grade 4 · Chapter 2 · Lesson 2 « A New Nation » (myWorld Interactive 4, book pp. 56–61).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Learn: the book's text in easy words (picture cards), the book's vocabulary, the American flag (booklet p. 13).
+// Video: «A New Nation - Quill cartoon» (6:17, first tile after Key words, Learn tab; online only).
 // Stories: the book's text as printed (the e-book pages the teacher sent, S.S.English/textbook-html-1/): « The American Revolution » (pp. 56–57),
 // « A Hard Job » (p. 58), « A New Constitution » (pp. 58–59), « The New Nation Grows » (p. 60), « Lewis and Clark Explore the West » (p. 61).
 // Play: + the e-book's Lesson Review the teacher sent (game `review`).
@@ -94,6 +95,18 @@ window.LESSON = {
     { w: "Expedition", m: "a journey made for a special purpose" },
     { w: "Organize", m: "to form a group" },
     { w: "Compromise", m: "an agreement" },
+  ],
+
+  // the cartoon video Alex was sent (S.S.English/A New Nation - Quill cartoon.mp4): first tile after Key words, online only
+  videos: [
+    {
+      k: "new-nation",
+      t: "A New Nation · cartoon",
+      en: "🎬 Video from Alex",
+      video: "new-nation",
+      img: "new-nation-video",
+      first: true,
+    },
   ],
 
   ideas: [

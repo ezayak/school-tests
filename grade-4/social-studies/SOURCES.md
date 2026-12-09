@@ -101,3 +101,9 @@ The text of book pp. 56–61, one HTML page per section (their pictures and audi
 | `Lewis_and_Clark_Explore_the_West.html`                                  | p. 61 text                                           | `chapter-2/story-lewis-clark` (already built)                             | built                                                                    |
 | `Lesson_2_Check.html`                                                    | Lesson 2 Check 4–6                                   | `chapter-2/lesson-2` · `check` 4–6 (already built)                        | built                                                                    |
 | `California_National_Social_Studies.html`                                | Lesson Review: put 8 events in order, 3 words        | `chapter-2/lesson-2` · game `review` (order of the 7 events, the 3 words) | built (the events, hint and words as printed; order as the e-book's key) |
+
+## A New Nation - Quill cartoon.mp4 (6:17 cartoon video, 2026-12-09: Quill the owl tells Chapter 2 Lesson 2: Stamp Act, Townshend Acts, redcoats, winning independence 1776–1783, Shays' Rebellion, the Northwest Territory)
+
+| Source      | Goes to                                                                                                                                       | Status |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| whole video | `chapter-2/lesson-2` · Learn tab video tile `new-nation`, first after Key words (`chapter-2/video/new-nation.mp4`, made smaller, online only) | built  |
