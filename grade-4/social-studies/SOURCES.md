@@ -104,6 +104,12 @@ The text of book pp. 56–61, one HTML page per section (their pictures and audi
 
 ## A New Nation - Quill cartoon.mp4 (6:17 cartoon video, 2026-12-09: Quill the owl tells Chapter 2 Lesson 2: Stamp Act, Townshend Acts, redcoats, winning independence 1776–1783, Shays' Rebellion, the Northwest Territory)
 
-| Source      | Goes to                                                                                                                                       | Status |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| whole video | `chapter-2/lesson-2` · Learn tab video tile `new-nation`, first after Key words (`chapter-2/video/new-nation.mp4`, made smaller, online only) | built  |
+| Source      | Goes to                                                                                                                                       | Status                                  |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| whole video | `chapter-2/lesson-2` · Learn tab video tile `new-nation`, first after Key words (`chapter-2/video/new-nation.mp4`, made smaller, online only) | replaced by the Quill storybook (below) |
+
+## A New Nation - Quill storybook.mp4 (8:52 storybook video, 2026-12-09: Quill the owl reads Chapter 2 Lesson 2 as a book, Part 1 The Revolution 1763–1783 …; replaces the Quill cartoon)
+
+| Source      | Goes to                                                                                                                                                                                                                  | Status                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| whole video | `chapter-2/lesson-2` · Learn tab video tile `new-nation` (`chapter-2/video/new-nation.mp4`, made smaller, online only), replacing the cartoon, and its posters; the parent wants it as the first tile of the Stories tab | built on Learn; Stories tab waits for an engine change (the Stories tab shows only stories) |
