@@ -538,8 +538,9 @@
     });
   }
 
-  // a video tile (v.k) has a direct link "#learn/<k>" ("#stories/<k>" on the Stories tab), copied by a 🔗 in the pop-up's bar
-  function playVideo(v) {
+  // a video tile (v.k) has a direct link "#learn/<k>" ("#stories/<k>" on the Stories tab), copied by a 🔗 in the pop-up's bar.
+  // tap = false: opened by a link, not by a tap
+  function playVideo(v, tap = true) {
     const p = openPop("🎬 " + v.t, videoHTML(v.video));
     if (v.k && window.Kit && Kit.link) {
       linkTo(vidTab(v) + "/" + v.k);
@@ -555,7 +556,25 @@
     }
     bindVideos(p);
     const el = p.querySelector("video");
-    if (el) el.play().catch(() => {});
+    if (!el) return;
+    // a phone does not start a video with sound without a tap, and some then show only the picture, without ▶:
+    // a big ▶ of our own, when the video was opened by a link or the phone refused to start it
+    const big = () => {
+      if (el.parentNode.querySelector(".vplay")) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "vplay";
+      b.setAttribute("aria-label", "Play the video");
+      b.textContent = "▶";
+      b.onclick = () => {
+        b.remove();
+        el.play().catch(() => {});
+      };
+      el.addEventListener("play", () => b.remove());
+      el.after(b);
+    };
+    if (tap) el.play().catch(big);
+    else big();
   }
 
   /* ================= HOME ================= */
@@ -2806,5 +2825,5 @@
   else if (X0 >= 0) startExercise(X0);
   else home();
   // "#learn/<video>", "#stories/<video>": the tab with the video's pop-up open
-  if (V0 >= 0) playVideo(L.videos[V0]);
+  if (V0 >= 0) playVideo(L.videos[V0], false);
 })();

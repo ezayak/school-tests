@@ -331,6 +331,23 @@ body.popopen {
 }
 .pop-body .vbox {
   width: 100%;
+  position: relative;
+}
+/* the big ▶ over a video that did not start by itself (opened by a link) */
+.vplay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: rgba(10, 16, 32, 0.65);
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  padding: 0 0 0 8px;
+  cursor: pointer;
 }
 .pop-body .voff {
   margin: 20px;
