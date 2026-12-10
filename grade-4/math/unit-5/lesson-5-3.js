@@ -1,5 +1,6 @@
 // Math · Grade 4 · Lesson 5-3 « Understand Multiples » (Reveal Math, Unit 5).
-// Sources: Student Edition Vol. 1 p. 141–144, Student Practice Book p. 39–40. No teacher's key for this lesson. Log: grade-4/math/SOURCES.md.
+// Sources: Student Edition Vol. 1 p. 141–144, Student Practice Book p. 39–40. Checked with the teacher's key 20261209-L_5-3.pdf (On My Own p. 143–144).
+// School: Extra Practice 5-3 (20261209-Extra_Practice_-_L5-3.pdf, homework, no key: worked out). Video from Alex: video/l5-3-multiples.mp4 (Episode 1 - Multiples, online only). Log: grade-4/math/SOURCES.md.
 // The lists of multiples and the "choose all" answers are worked out here (seq, mult); factors from shared/math-kit.js.
 const { factors, step } = MathKit;
 const seq = (n, from, count) =>
@@ -106,6 +107,18 @@ window.LESSON = {
         "So 135 is a multiple of 5, 136 is not.",
       ],
       vis: { kind: "lines", rows: ["5, 10, 15, 20, 25, 30"] },
+    },
+  ],
+
+  // the video Alex was sent (Math/Episode 1 - Multiples.mp4): a tile on the Learn tab, online only
+  videos: [
+    {
+      k: "multiples",
+      t: "Multiples · Kangaroo jumps",
+      en: "🎬 Video from Alex",
+      video: "l5-3-multiples",
+      img: "multiples-video",
+      first: true,
     },
   ],
 
@@ -253,7 +266,7 @@ window.LESSON = {
             "They end in 5 only",
           ],
           vis: { kind: "lines", rows: ["5, 10, 15, 20, 25, 30"] },
-          x: "A number that ends in [0 or 5] is a multiple of 5.",
+          x: "The products of 5 have 5 or 0 in the ones place. A number that ends in [0 or 5] is a multiple of 5.",
         },
         {
           type: "multi",
@@ -280,7 +293,7 @@ window.LESSON = {
             kind: "lines",
             rows: ["5, 10, 15, 20 → 0 or 5", "2, 4, 6, 8, 10 → even"],
           },
-          // unverified: a model answer, the book gives none
+          // unverified: the key says "Answers may vary"
           a: "Count by the number, or look at the pattern of the last digit: multiples of 2 are even, multiples of 5 end in 0 or 5, multiples of 10 end in 0.",
         },
       ],
@@ -329,6 +342,44 @@ window.LESSON = {
         ),
         step("For 5 bags?", "5 × 3", "items"),
         step("For 7 bags?", "7 × 3", "items"),
+      ],
+    },
+    {
+      k: "school",
+      g: "🏫 School",
+      t: "Extra Practice 5-3",
+      en: "Homework 2026-12-09",
+      ic: "🏫",
+      from: "Extra Practice 5-3 (homework)",
+      keep: true,
+      items: [
+        ...[4, 9, 7, 12].map((n) =>
+          nextMC(n, 5, `Find five multiples of ${n}: ${n}, …?`),
+        ),
+        {
+          type: "mc",
+          q: "Which number is not a multiple of 6?",
+          opts: ["35", "36", "54", "30"],
+          keep: ["35", "36", "54", "30"],
+          vis: { kind: "lines", rows: ["6, 12, 18, 24, 30, 36 … 54"] },
+          x: "36 = 6 × 6, 54 = 9 × 6, 30 = 5 × 6. [35] is not: 6 × 5 = 30, 6 × 6 = 36.",
+        },
+        {
+          type: "mc",
+          q: "Which number is not a multiple of 10?",
+          opts: ["45", "20", "50", "40"],
+          keep: ["20", "50", "45", "40"],
+          vis: { kind: "lines", rows: ["10, 20, 30, 40, 50 → end in 0"] },
+          x: "Multiples of 10 end in 0. [45] ends in 5.",
+        },
+        multQ(7, [49, 41, 32, 35]),
+        multQ(8, [55, 48, 32, 64]),
+        step(
+          "Fady buys 7 boxes of chocolates. 9 chocolates in each box. How many chocolates?",
+          "7 × 9",
+          "chocolates",
+          { vis: { kind: "groups", n: 7, of: 9, e: "🍫", cap: "" } },
+        ),
       ],
     },
   ],
