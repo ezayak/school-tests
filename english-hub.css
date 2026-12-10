@@ -70,6 +70,9 @@ body {
   text-overflow: ellipsis;
 }
 .item .date {
+  /* "15 Dec" stays on one line: the title shrinks (…) instead */
+  flex-shrink: 0;
+  white-space: nowrap;
   font-weight: 700;
   font-size: 0.85rem;
   border: 2px solid var(--ink);
