@@ -79,7 +79,7 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------ |
 | Topic 3 Lesson 1 as built + the two keys | `grade-4/term-2/science/revision-1` (Wave Quest: 64 questions + 3 matching rounds; card Mid-term exam, Term 2) | built  |
 
-## Properties of Waves - Scientist Alex v2.mp4 (6:32 video, 2026-12-08, replacing «How waves work»: a wave carries energy, crest, trough, amplitude, wavelength, frequency, wave speed)
+## Properties of Waves - Alex and Lucas.mp4 (5:02 video, 2026-12-10, new version replacing «Properties of Waves - Scientist Alex v2» (6:32, 2026-12-08), which replaced «How waves work»: a wave carries energy, medium, crest, trough, amplitude, wavelength, frequency, wave speed, transverse)
 
 | Source      | Goes to                                                                                                                                        | Status |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
