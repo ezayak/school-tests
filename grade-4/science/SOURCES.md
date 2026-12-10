@@ -85,7 +85,7 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | whole video | `topic-3/lesson-1` · Learn tab video tile `properties-of-waves`, first after Key words (`topic-3/video/properties-of-waves.mp4`, made smaller) | built  |
 
-## How We See - Waves and Light - Scientist Alex.mp4 (6:37 video: light rays, reflect, refract, absorb, dark, the eye and the optic nerve, colors, transparent, the electromagnetic spectrum, X-rays, light tells us things)
+## Light - How We See - Alex and Lucas.mp4 (4:37 video, 2026-12-10, new version replacing «How We See - Waves and Light - Scientist Alex» (6:37): how we see things, light is a wave that travels through empty space, refract = bend, the pupil = the door of the eye)
 
 | Source      | Goes to                                                                                                                      | Status |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------- | ------ |

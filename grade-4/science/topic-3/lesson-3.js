@@ -1,7 +1,7 @@
 // Science · Grade 4 · Topic 3 · Lesson 3 « Waves and the Electromagnetic Spectrum » (book pages 124–133).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Exercises: Term 2 booklet practice sheet (pp. 7–11) + Lesson Quiz (pp. 12–15), and the book's own questions.
-// Video: the school's «How We See - Waves and Light» (first tile after Key words, Learn tab).
+// Video: «Light - How We See - Alex and Lucas» (first tile after Key words, Learn tab).
 // The booklet has no answer key: see grade-4/science/UNVERIFIED.md.
 
 // Every answer has a picture (Alex has aphasia: the picture explains the word or the sentence).
