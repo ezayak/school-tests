@@ -3544,6 +3544,7 @@ window.GAMES = [
       "grade-4/social-studies/chapter-2/img/lesson-3/pony-express.jpg",
       "grade-4/social-studies/chapter-2/img/lesson-3/san-francisco.jpg",
       "grade-4/social-studies/chapter-2/img/lesson-3/tubman.jpg",
+      "grade-4/social-studies/chapter-2/img/lesson-3/civil-war-video.jpg",
       "grade-4/social-studies/chapter-2/story-civil-war.html",
       "grade-4/social-studies/chapter-2/story-civil-war.js",
       "grade-4/social-studies/chapter-2/story-hard-job.html",

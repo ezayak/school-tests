@@ -1,6 +1,7 @@
 // Social Studies · Grade 4 · Chapter 2 · Lesson 3 « Growth and Civil War » (myWorld Interactive 4, book pp. 64–69).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
 // Learn: the book's text in easy words (picture cards), the book's vocabulary.
+// Video: «The Civil War - Quill storybook» (6:16, first tile of the Stories tab; online only).
 // Stories: « The Civil War » (pp. 66–67, story-civil-war.html).
 // Exercises: Term 2 booklet, Lesson 3 exercise sheet (pp. 14–16: A choose, B fill in, E ✓/✗, F answer; the sheet has no C or D),
 // the Civil War word search (p. 18, the lesson's words), and the book's Reading Checks and Lesson 3 Check.
@@ -99,6 +100,18 @@ window.LESSON = {
     { w: "Reservation", m: "land set aside for American Indians" },
     { w: "Productive", m: "able to make a lot of goods" },
     { w: "Pursue", m: "to chase" },
+  ],
+
+  // the storybook video Alex was sent (S.S.English/The Civil War - Quill storybook.mp4): first tile of the Stories tab, online only
+  videos: [
+    {
+      k: "civil-war",
+      t: "The Civil War · storybook",
+      en: "🎬 Video from Alex",
+      video: "civil-war",
+      img: "civil-war-video",
+      tab: "stories",
+    },
   ],
 
   ideas: [

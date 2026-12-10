@@ -113,3 +113,9 @@ The text of book pp. 56–61, one HTML page per section (their pictures and audi
 | Source      | Goes to                                                                                                                                                                 | Status |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | whole video | `chapter-2/lesson-2` · Stories tab video tile `new-nation`, first (`chapter-2/video/new-nation.mp4`, made smaller, online only), replacing the cartoon, and its posters | built  |
+
+## The Civil War - Quill storybook.mp4 (6:16 storybook video, 2026-12-10: Quill the owl reads Chapter 2 Lesson 3 as a book, Part 1 The North and the South, mid-1800s …)
+
+| Source      | Goes to                                                                                                                                        | Status |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| whole video | `chapter-2/lesson-3` · Stories tab video tile `civil-war`, first (`chapter-2/video/civil-war.mp4`, made smaller, online only), and its posters | built  |
