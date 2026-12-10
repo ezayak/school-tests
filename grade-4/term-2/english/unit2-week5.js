@@ -132,6 +132,12 @@
         path: "story-magic-rain.html",
         cover: { src: "img/magic-rain/raindrops.jpg" },
       },
+      {
+        t: "Putting On an Act",
+        en: "Leveled Reader · realistic fiction and three haiku · Graded Homework 1",
+        path: "story-putting-act.html",
+        cover: { src: "img/putting-act/cover.jpg" },
+      },
     ].map((s) => ({ ...s, g: "📖 Reading · Poetry" })),
 
     decks: [

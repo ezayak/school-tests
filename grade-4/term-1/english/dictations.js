@@ -131,7 +131,7 @@ window.ENGLISH = {
       title: "Unit 2 · Week 5",
       sound: "Combining sentences",
       words:
-        "Phrases, appositives, interjections · suffixes · similes & metaphors · 4 words · Deer, The Nautilus, The Beauty of Nature, The Magic of Rain",
+        "Phrases, appositives, interjections · suffixes · similes & metaphors · 4 words · Deer, The Nautilus, The Beauty of Nature, The Magic of Rain, Putting On an Act",
       note: "4 poems · 19 exercise sets",
       path: "../../term-2/english/unit2-week5.html",
       term: 2,
@@ -177,6 +177,12 @@ window.ENGLISH = {
         "Homework booklet · Unit 2 Week 5",
         "story-magic-rain.html",
         "3 stanzas · 7 questions",
+      ],
+      [
+        "Putting On an Act",
+        "Leveled Reader · Unit 2 Week 5 · Graded Homework 1 (due 16 Dec)",
+        "story-putting-act.html",
+        "4 chapters, 3 haiku · 26 questions",
       ],
     ].map(([title, words, path, note]) => ({
       kind: "Story",
