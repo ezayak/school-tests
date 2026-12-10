@@ -1,5 +1,6 @@
 // Math · Grade 4 · Lesson 5-4 « Number or Shape Patterns » (Reveal Math, Unit 5).
-// Sources: Student Edition Vol. 1 p. 145–148, Student Practice Book p. 41–42. No teacher's key for this lesson. Log: grade-4/math/SOURCES.md.
+// Sources: Student Edition Vol. 1 p. 145–148, Student Practice Book p. 41–42. Checked with the teacher's key 20261209-L_5-4.pdf (On My Own p. 147–148).
+// School: Extra Practice 5-4 (20261209-Extra_Practice_-_L5-4.pdf, homework, no key: worked out). Video from Alex: video/l5-4-patterns.mp4 (Episode 2 - Patterns, online only). Log: grade-4/math/SOURCES.md.
 // Number sequences are extended by their rule here (extend); shape patterns are pictures cropped from the book.
 const extend = (seq, rule, count = 3) => {
   const out = [];
@@ -151,6 +152,18 @@ window.LESSON = {
     },
   ],
 
+  // the video Alex was sent (Math/Episode 2 - Patterns.mp4): a tile on the Learn tab, online only
+  videos: [
+    {
+      k: "patterns",
+      t: "Patterns · What comes next?",
+      en: "🎬 Video from Alex",
+      video: "l5-4-patterns",
+      img: "patterns-video",
+      first: true,
+    },
+  ],
+
   games: [
     {
       k: "rule",
@@ -193,7 +206,7 @@ window.LESSON = {
           type: "open",
           q: "What do you notice? What do you wonder?",
           img: "curious",
-          // unverified: no key for this lesson
+          // unverified: p. 145 is not in the key
           a: "The top blocks repeat: two blocks stacked, then a row, again and again. The towers at the bottom grow: each one is 1 block taller than the one before. I wonder how tall the next tower would be.",
         },
       ],
@@ -284,7 +297,7 @@ window.LESSON = {
             ["+ ⬛ ⬛", "Add 2 squares each time"],
             ["+ ⬛ ⬛ ⬛ ⬛ ⬛", "Add 5 squares each time"],
           ],
-          "1, 5, 9 squares: [add 4] (one more at the end of each arm).",
+          "1, 5, 9 squares: [add 4]: add a square to each end of the figure.",
         ),
         ruleQ([12, 20, 28, 36, 44], "+", 8, ["Add 12", "Multiply by 2"]),
       ],
@@ -307,14 +320,14 @@ window.LESSON = {
             ["6, 7, 8", "6, 7, 8"],
             ["8, 11, 14", "8, 11, 14"],
           ],
-          "[Add 2] squares each time, one on each arm.",
+          "[Add 2] squares each time: one to the right and one to the bottom side.",
         ),
         {
           type: "mc",
           q: "_, 4, 8, _, 32, _, 128: what are the missing numbers?",
           opts: ["2 … 16 … 64", "0 … 20 … 100", "2 … 12 … 80"],
           vis: { kind: "lines", rows: ["_, 4, 8, _, 32, _, 128"] },
-          x: "Multiply by [2]: 2, 4, 8, 16, 32, 64, 128.",
+          x: "Multiply by [2] (doubling): 2, 4, 8, 16, 32, 64, 128.",
         },
         shapeQ(
           "2, 5, 7 dots. How many dots in the next three shapes?",
@@ -324,8 +337,7 @@ window.LESSON = {
             ["9, 11, 13", "9, 11, 13"],
             ["8, 10, 12", "8, 10, 12"],
           ],
-          // unverified: no key; read as rows of 2 and 3 dots added in turn
-          "Rows of 2 and 3 dots are added in turn: 2, 2 + 3, 2 + 3 + 2, then [10], 12, 15.",
+          "The pattern repeats 2 dots then 3 dots: 2, 2 + 3, 2 + 3 + 2, then [10], 12, 15.",
         ),
         shapeQ(
           "What is the 30th bead on the string?",
@@ -335,13 +347,13 @@ window.LESSON = {
             ["@o11-c", "A circle"],
             ["@o11-t", "A triangle"],
           ],
-          "The unit has 3 beads. 30 = 10 × 3, so the 30th bead ends a unit: a [square].",
+          "Every third bead is a red square, and 30 is a multiple of 3 (30 = 10 × 3): a [square].",
         ),
         {
           type: "open",
           q: "Reflect: How can you tell whether a sequence of shapes or numbers follows a pattern?",
           img: "necklace-a",
-          // unverified: a model answer, the book gives none
+          // unverified: the key says "Answers may vary"
           a: "I look for a part that repeats (the pattern unit), or I check what changes from one to the next: if it is the same every time (add 4, multiply by 2), that is the pattern rule.",
         },
       ],
@@ -392,6 +404,43 @@ window.LESSON = {
           ],
           "[Add 2] squares each time: one more on each leg.",
         ),
+      ],
+    },
+    {
+      k: "school",
+      g: "🏫 School",
+      t: "Extra Practice 5-4",
+      en: "Homework 2026-12-09",
+      ic: "🏫",
+      from: "Extra Practice 5-4 (homework)",
+      keep: true,
+      items: [
+        shapeQ(
+          "What is the pattern unit?",
+          "ep1",
+          [
+            ["⚫⚫ · ⚫⚫⚫⚫", "2 dots, then 4 dots, again and again"],
+            ["+ ⚫⚫", "Add 2 dots each time"],
+            ["⚫⚫ · ⚫⚫⚫⚫ · ⚫⚫⚫⚫⚫⚫", "2 dots, 4 dots, 6 dots"],
+          ],
+          "2 dots, 4 dots, 2 dots, 4 dots: the unit [2 dots, 4 dots] repeats.",
+        ),
+        shapeQ(
+          "What is the pattern unit?",
+          "ep2",
+          [
+            ["● ▲ ■ ■", "Circle, triangle, square, square"],
+            ["● ▲ ■", "Circle, triangle, square"],
+            ["● ▲", "Circle, triangle"],
+          ],
+          "Circle, triangle, square, square, then it [repeats].",
+        ),
+        ruleQ([28, 35, 42, 49], "+", 7, ["Add 5", "Multiply by 2"]),
+        ruleQ([98, 86, 74, 62], "−", 12, ["Subtract 10", "Add 12"]),
+        nextQ([45, 40, 35, 30], "−", 5),
+        ruleQ([45, 40, 35, 30], "−", 5, ["Subtract 4", "Add 5"]),
+        nextQ([2, 4, 8], "×", 2),
+        ruleQ([2, 4, 8], "×", 2, ["Add 2", "Add 4"]),
       ],
     },
   ],

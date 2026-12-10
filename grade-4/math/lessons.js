@@ -234,7 +234,7 @@ window.CS_LESSONS = {
           en: "Repeating patterns (a pattern unit) and growing patterns (a pattern rule)",
           path: "lesson-5-4.html",
           cover: "img/lesson-5-4/curious.jpg",
-          note: "5 picture cards · 2 games · 6 exercises",
+          note: "5 picture cards · 2 games · 7 exercises",
         },
         {
           n: "5-5",
