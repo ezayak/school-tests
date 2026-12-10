@@ -1,6 +1,6 @@
 // Math · Grade 4 · Lesson 5-4 « Number or Shape Patterns » (Reveal Math, Unit 5).
 // Sources: Student Edition Vol. 1 p. 145–148, Student Practice Book p. 41–42. Checked with the teacher's key 20261209-L_5-4.pdf (On My Own p. 147–148).
-// School: Extra Practice 5-4 (20261209-Extra_Practice_-_L5-4.pdf, homework, no key: worked out). Video from Alex: video/l5-4-patterns.mp4 (Episode 2 - Patterns, online only). Log: grade-4/math/SOURCES.md.
+// School: Extra Practice 5-4 (20261209-Extra_Practice_-_L5-4.pdf, homework, no key: worked out), Homework 2 Term 2 (20261210-HW_2_T2_G4.pdf, no key: worked out). Video from Alex: video/l5-4-patterns.mp4 (Episode 2 - Patterns, online only). Log: grade-4/math/SOURCES.md.
 // Number sequences are extended by their rule here (extend); shape patterns are pictures cropped from the book.
 const extend = (seq, rule, count = 3) => {
   const out = [];
@@ -441,6 +441,67 @@ window.LESSON = {
         ruleQ([45, 40, 35, 30], "−", 5, ["Subtract 4", "Add 5"]),
         nextQ([2, 4, 8], "×", 2),
         ruleQ([2, 4, 8], "×", 2, ["Add 2", "Add 4"]),
+      ],
+    },
+    // Homework 2, Term 2 (20261210-HW_2_T2_G4.pdf, due 15 Dec, no key: worked out).
+    // 1 and 4 go back to Unit 4 (times tens / hundreds), 2 to Lesson 5-3 (multiples).
+    {
+      k: "hw2",
+      g: "🏫 School",
+      t: "Homework 2",
+      en: "Homework 2 · due 2026-12-15",
+      ic: "🏫",
+      from: "Homework 2, Term 2 (due 15 Dec)",
+      keep: true,
+      items: [
+        {
+          type: "mc",
+          q: "7 × 50 = 7 × ? [tens]",
+          opts: ["5", "2", "30", "7"],
+          vis: { kind: "lines", rows: ["50 = ? tens", "7 × 50 = 7 × ? tens"] },
+          x: "50 = [5] tens, so 7 × 50 = 7 × 5 tens = 35 tens = 350.",
+        },
+        {
+          type: "mc",
+          q: "Which number is a [multiple] of 7?",
+          opts: ["49", "8", "17", "54"],
+          vis: { kind: "lines", rows: ["7, 14, 21, 28, 35, 42, …"] },
+          x: "7 × 7 = [49]. 8, 17 and 54 are not in the 7 times table.",
+        },
+        {
+          type: "mc",
+          q: "3, 9, 27, 81, … What is the [rule]?",
+          opts: ["Multiply by 3", "Add 5", "Add 10", "Subtract 5"],
+          vis: { kind: "lines", rows: ["3, 9, 27, 81"] },
+          x: "3 × 3 = 9, 9 × 3 = 27, 27 × 3 = 81: [multiply by 3].",
+        },
+        {
+          type: "mc",
+          q: "600 × 5 is the same as …",
+          opts: [
+            "(6 × 5) × 100",
+            "(6 × 50) × 100",
+            "(8 × 3) × 100",
+            "(60 × 5) × 100",
+          ],
+          vis: { kind: "lines", rows: ["600 = 6 × 100", "600 × 5 = ?"] },
+          x: "600 × 5 = (6 × 5) × 100 = 30 × 100 = [3000].",
+        },
+        {
+          type: "num",
+          q: "54, 49, 44, ? What is the [next] number?",
+          a: 39,
+          vis: { kind: "lines", rows: ["54, 49, 44, ?, ?"] },
+          x: "44 − 5 = [39]",
+        },
+        {
+          type: "num",
+          q: "54, 49, 44, 39, ? What is the next number?",
+          a: 34,
+          vis: { kind: "lines", rows: ["54, 49, 44, 39, ?"] },
+          x: "39 − 5 = [34]",
+        },
+        ruleQ([54, 49, 44], "−", 5, ["Subtract 4", "Add 5"]),
       ],
     },
   ],
