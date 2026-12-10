@@ -198,6 +198,17 @@ window.ENGLISH = {
       term: 2,
     },
     {
+      kind: "Dictation",
+      title: "Unit 3 · Week 2",
+      sound: "Silent letters",
+      date: "15 Dec",
+      words:
+        "wrinkle, answer, knives, lambs, honor, resign, doubtful, plumber, known, hour",
+      note: "10 words & 10 sentences",
+      path: "../../term-2/english/english-dictation-unit3-week2.html",
+      term: 2,
+    },
+    {
       kind: "Story",
       title: "How Vera Helped",
       sound: "Realistic fiction",
