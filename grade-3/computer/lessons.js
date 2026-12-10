@@ -75,7 +75,7 @@ window.CS_LESSONS = {
           en: "Paragraphs, line breaks, alignment, bullets and numbers, symbols",
           path: "lesson-3.html",
           cover: "img/lesson-3/volcano.jpg",
-          note: "10 picture cards · 7 how-to's in Mini Word · 5 games · 5 exercises",
+          note: "10 picture cards · 7 how-to's in Mini Word · 5 games · 6 exercises",
         },
         {
           n: 4,

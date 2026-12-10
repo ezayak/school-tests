@@ -698,6 +698,77 @@
           },
         ],
       },
+      {
+        k: "hw2",
+        t: "Graded Homework 2",
+        en: "Paragraph formatting · due 14 Dec",
+        ic: "🏠",
+        from: "Practical Graded Homework (2)",
+        keep: true,
+        items: [
+          {
+            type: "mc",
+            q: "1. Where do you find the [Symbols] group?",
+            opts: ["Insert tab", "Home tab"],
+            img: "symbol",
+          },
+          {
+            type: "mc",
+            q: "2. Where do you find the [Paragraph] group?",
+            opts: ["Home tab", "Insert tab"],
+            img: "paragraph",
+          },
+          {
+            type: "mc",
+            q: "3. To insert a [line break], use:",
+            opts: ["Shift+Enter", "Enter+Shift"],
+            oi: ["key:Shift+Enter", "key:Enter"],
+          },
+          {
+            type: "mc",
+            q: "4. Can you use Justify [Ctrl+J] to [center] the text in a document?",
+            opts: ["No", "Yes"],
+            img: "justify",
+            x: "Justify makes [straight edges] on both sides. To center: [Ctrl+E].",
+          },
+          {
+            type: "mc",
+            q: "5. Can [Bullets] and [Numbering] be added from the Paragraph group on the Home tab?",
+            opts: ["Yes", "No"],
+            img: "bullets",
+          },
+          {
+            type: "tf",
+            q: "6. Pressing [Enter] after typing a bullet point automatically inserts a new bullet in the list.",
+            a: true,
+            img: "bullets",
+          },
+          {
+            type: "mc",
+            q: "7. What is the purpose of pressing [Shift + Enter] in a document?",
+            opts: ["to create a line break", "to insert a symbol"],
+            img: "enter",
+          },
+          {
+            type: "mc",
+            q: "8. What happens if you press [Enter twice] in a bulleted list?",
+            opts: ["it finishes the list", "it changes the list"],
+            img: "bullets",
+          },
+          {
+            type: "mc",
+            q: "9. Complete: to move the text to the [center]: …",
+            opts: ["Ctrl+E", "Ctrl+J", "Ctrl+L"],
+            img: "align-center",
+          },
+          {
+            type: "mc",
+            q: "10. Complete: to make a [line break]: …",
+            opts: ["Shift+Enter", "Enter", "Ctrl+Enter"],
+            img: "enter",
+          },
+        ],
+      },
     ],
   };
 })();
