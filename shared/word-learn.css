@@ -101,7 +101,7 @@
 
 /* Tap on the picture: grey marks over a picture, the right one turns red */
 .wl-spot {
-  width: min(720px, 100%, 95vh);
+  width: min(600px, 100%, 64vh);
   margin: 8px auto 0;
   border: 3px solid var(--ink);
   border-radius: 16px;
@@ -158,4 +158,32 @@
   .wl-word {
     font-size: 1.9rem;
   }
+}
+
+/* the → of Meet the word / Say it: on the right (in landscape .fbx is a row, so it needs pushing) */
+.fbx .row.end.wl-next {
+  margin-left: auto;
+}
+
+/* Finish the meaning: the gap, and the switch "Tap reads the word" (its look: .snd-pop .seg in lesson.css) */
+.wl-gap {
+  display: inline-block;
+  min-width: 4em;
+  border-bottom: 4px solid var(--ink);
+  text-align: center;
+}
+.wl-gap.on {
+  color: var(--accent, #3474cf);
+}
+.wl-sw {
+  gap: 10px;
+  margin-top: 6px;
+}
+.wl-sw .lab {
+  font-weight: 700;
+  color: var(--muted);
+}
+.opt.sel {
+  background: var(--hl);
+  color: #1b2440;
 }

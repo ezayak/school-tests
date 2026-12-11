@@ -9,6 +9,7 @@
 //                                              Nothing to get wrong, no points.
 //   {type: "find", w, img, opts: [img, …]}   – "Tap crest": pictures only, the first is right. A wrong tap: the right one lights up.
 //   {type: "sayit", w, img}                  – Say it: the picture alone; 💡 the first letter, 👀 the word. No points.
+//   {type: "gap", w, img, q, opts: [right, wrong]} – Finish the meaning: tap a word (it goes in the ___ and is said: a switch), ✔ Check.
 //   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked.
 //      marks: {k, w, dot: [x, y]} | {k, w, line: [x1, y1, x2, y2]} (an arrow to x2 y2; both: true → two heads); guide: [[x1, y1, x2, y2], …]
 //      thin dashed lines that can't be tapped. A right tap turns the mark red and writes its word under the picture.
@@ -28,7 +29,7 @@
 
   function nextBtn(A, label) {
     const box = document.getElementById("fbx");
-    box.innerHTML = `<div class="row end"><button class="btn big" id="nextBtn" type="button">${label || "→"}</button></div>`;
+    box.innerHTML = `<div class="row end wl-next"><button class="btn big" id="nextBtn" type="button">${label || "→"}</button></div>`;
     const nb = document.getElementById("nextBtn");
     nb.onclick = A.next;
     return nb;
@@ -172,10 +173,88 @@
     A.autoSayQ("Tap the " + ask.w);
   }
 
+  // Finish the meaning: {type: "gap", w, img, q: "the ___ of a wave", opts: [right, wrong]}. A tap puts the word in the gap
+  // (and says it: the switch "Tap reads the word", On at first, remembered); ✔ Check checks it. A wrong one: try again.
+  const TAPSAY = "wl-tapsay";
+  const tapSays = () => {
+    try {
+      return localStorage.getItem(TAPSAY) !== "0";
+    } catch (e) {
+      return true;
+    }
+  };
+  function gap(it, A) {
+    let tries = 0,
+      sel = null;
+    const order = A.shuf(it.opts.map((t, k) => ({ t, k })));
+    const sentence = (fill) =>
+      `${A.esc(it.w)}: ${A.esc(it.q).replace("___", `<span class="wl-gap${fill ? " on" : ""}">${fill ? A.esc(fill) : "&nbsp;"}</span>`)}`;
+    const on = tapSays();
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc">${A.split(
+      A.pic(it),
+      `<div class="q"><span class="say big" id="wlQ">${sentence()}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
+    <div class="opts two">${order.map((o, j) => `<div class="optrow"><button type="button" class="opt" data-j="${j}"><span class="ot">${A.esc(o.t)}</span></button></div>`).join("")}</div>
+    <div class="row center wl-sw"><span class="lab">🔊 Tap reads the word</span><div class="seg wl-seg" role="group" aria-label="Tap reads the word"><button type="button" data-ts="1" aria-pressed="${on}">On</button><button type="button" data-ts="0" aria-pressed="${!on}">Off</button></div></div>
+    <div id="fbx" class="fbx"><div class="row center"><button class="btn" id="checkBtn" type="button" disabled>✔ Check</button></div></div>`,
+    )}</section>`;
+    A.bindHome();
+    const q = document.getElementById("wlQ");
+    const full = () => it.w + ". " + it.q.replace("___", it.opts[0]);
+    document.getElementById("sq").onclick = () =>
+      A.say(it.w + ". " + it.q.replace("___", "…"));
+    A.app.querySelectorAll("[data-ts]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          try {
+            localStorage.setItem(TAPSAY, b.dataset.ts);
+          } catch (e) {}
+          A.app
+            .querySelectorAll("[data-ts]")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+        }),
+    );
+    const opts = [...A.app.querySelectorAll(".opt")];
+    const check = document.getElementById("checkBtn");
+    opts.forEach(
+      (b, j) =>
+        (b.onclick = () => {
+          sel = j;
+          opts.forEach((x) => x.classList.toggle("sel", x === b));
+          q.innerHTML = sentence(order[j].t);
+          check.disabled = false;
+          if (tapSays()) A.say(order[j].t);
+        }),
+    );
+    check.onclick = () => {
+      const b = opts[sel];
+      if (order[sel].k !== 0) {
+        tries++;
+        b.classList.remove("sel");
+        b.classList.add("wrong");
+        b.disabled = true;
+        q.innerHTML = sentence();
+        check.disabled = true;
+        A.say("Try again!");
+        return;
+      }
+      opts.forEach((x) => (x.disabled = true));
+      b.classList.remove("sel");
+      b.classList.add("right");
+      if (!tries) A.addPts(1);
+      else A.S.miss.push({ img: it.img, right: full() });
+      A.feedback(
+        true,
+        `<b class="kw">${A.esc(it.w)}</b>: ${A.esc(it.q).replace("___", `<b class="kw">${A.esc(it.opts[0])}</b>`)}`,
+      );
+      A.say(full());
+    };
+    A.autoSayQ(it.w + ". " + it.q.replace("___", "…"));
+  }
+
   const X = window.CS_EXT || {};
   window.CS_EXT = {
     ...X,
-    items: { ...(X.items || {}), meet, find, sayit, spot },
+    items: { ...(X.items || {}), meet, find, sayit, spot, gap },
     pts: { ...(X.pts || {}), meet: () => 0, sayit: () => 0 },
   };
 })();

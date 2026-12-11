@@ -158,15 +158,14 @@ const find3 = (w) => {
     opts: [V[w][1], V[like][1], V[more][1]],
   };
 };
-const gap = (w) =>
-  mc(
-    `${w}: ${GAP[w][0]}`,
-    [
-      [GAP[w][1], ""],
-      [GAP[w][2], ""],
-    ],
-    { img: V[w][1], two: true },
-  );
+// Finish the meaning: a tap puts the word in the gap (and says it), ✔ Check checks it (shared/word-learn.js gap)
+const gap = (w) => ({
+  type: "gap",
+  w,
+  img: V[w][1],
+  q: GAP[w][0],
+  opts: [GAP[w][1], GAP[w][2]],
+});
 // Tap on the wave: grey marks over v-wave.jpg (720×440; crests at x 180 and 530, trough at 355, middle line y 277)
 const WAVE_MARKS = [
   { k: "crest", w: "crest", dot: [180, 226] },
