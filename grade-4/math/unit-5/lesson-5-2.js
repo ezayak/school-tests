@@ -1,6 +1,6 @@
 // Math · Grade 4 · Lesson 5-2 « Understand Prime and Composite Numbers » (Reveal Math, Unit 5).
 // Sources: Student Edition Vol. 1 p. 137–140, Student Practice Book p. 37–38.
-// Teacher's key 20261125-L_5-2.pdf (On My Own p. 139–140): every answer agrees. Class sheet 20261125-L5-2.pdf (no key): the 🏫 School set. Log: grade-4/math/SOURCES.md.
+// Teacher's key 20261125-L_5-2.pdf (On My Own p. 139–140): every answer agrees. Class sheet 20261125-L5-2.pdf (no key): the 🏫 School set. Video from Alex: video/l5-2-prime.mp4 (Episode 5 - Prime or Composite, online only). Log: grade-4/math/SOURCES.md.
 // Prime or composite is worked out by shared/math-kit.js (primeQ, isPrime, factorPairs).
 const { isPrime, primeQ } = MathKit;
 const pick = (q, right, wrong, x, more = {}) => ({
@@ -120,6 +120,18 @@ window.LESSON = {
         "So 1 is [neither] prime nor composite.",
       ],
       vis: { kind: "lines", rows: ["1 = 1 × 1"] },
+    },
+  ],
+
+  // the video Alex was sent (Math/Episode 5 - Prime or Composite.mp4): a tile on the Learn tab, online only
+  videos: [
+    {
+      k: "prime",
+      t: "Prime or composite?",
+      en: "🎬 Video from Alex",
+      video: "l5-2-prime",
+      img: "prime-video",
+      first: true,
     },
   ],
 
