@@ -97,7 +97,7 @@
   }
 
   function sayit(it, A) {
-    A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet">
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet wl-say">
     <div class="row center"><span class="qtype">🗣️ Say it</span></div>
     ${A.pic(it, "wl-pic")}
     <div class="wl-word wl-hint" id="wlWord">&nbsp;</div>

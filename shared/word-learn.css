@@ -161,8 +161,20 @@
 }
 
 /* the → of Meet the word / Say it: on the right (in landscape .fbx is a row, so it needs pushing) */
+.wl-meet .fbx {
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
 .fbx .row.end.wl-next {
   margin-left: auto;
+}
+/* Say it: a smaller picture, so the 💡 and 👀 buttons and the → fit on a landscape tablet */
+.wl-say .wl-pic {
+  width: min(480px, 100%, 55vh);
+}
+.wl-say .wl-word {
+  margin: 0;
 }
 
 /* Finish the meaning: the gap, and the switch "Tap reads the word" (its look: .snd-pop .seg in lesson.css) */
