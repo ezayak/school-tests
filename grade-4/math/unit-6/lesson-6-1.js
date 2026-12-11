@@ -1,5 +1,5 @@
 // Math · Grade 4 · Lesson 6-1 « Multiply by Multiples of 10, 100, or 1,000 » (Reveal Math, Unit 6).
-// Sources: Student Edition Vol. 1 p. 165–168, Student Practice Book p. 47–48. No teacher's key for this lesson. Video from Alex: video/l6-1-times-10.mp4 (Episode 4 - Times 10 100 1000, online only). Log: grade-4/math/SOURCES.md.
+// Sources: Student Edition Vol. 1 p. 165–168, Student Practice Book p. 47–48. Teacher's key 20261210-L_6-1.pdf (book p. 167–168): every answer agrees; Reflect « answers may vary ». School: Extra Practice 6-1 (homework, 2026-12-10). Video from Alex: video/l6-1-times-10.mp4 (Episode 4 - Times 10 100 1000, online only). Log: grade-4/math/SOURCES.md.
 // Products are worked out by shared/math-kit.js (step: the equation shown, the answer computed).
 const { step, timesBar } = MathKit;
 // "4 × 40 = 4 × ___ tens = ___ tens = ___"
@@ -259,19 +259,28 @@ window.LESSON = {
           "Maya has 6 boxes of 50 glass beakers. How many beakers?",
           "6 × 50",
           "beakers",
-          { vis: timesBar("1 box", 50, "6 boxes", 6) },
+          {
+            vis: timesBar("1 box", 50, "6 boxes", 6),
+            x: "6 × 50 = 6 × 5 × 10 = 30 × 10 = [300] beakers",
+          },
         ),
         step(
           "4 trucks weigh 7,000 pounds each. What is the total weight?",
           "4 × 7,000",
           "pounds",
-          { vis: timesBar("1 truck", 7000, "4 trucks", 4) },
+          {
+            vis: timesBar("1 truck", 7000, "4 trucks", 4),
+            x: "4 × 7 = 28, so 4 × 7 thousands = 28 thousands: 4 × 7,000 = [28,000] pounds",
+          },
         ),
         step(
           "3 boxes of 20,000 salt packets. How many packets?",
           "3 × 20,000",
           "packets",
-          { vis: timesBar("1 box", 20000, "3 boxes", 3) },
+          {
+            vis: timesBar("1 box", 20000, "3 boxes", 3),
+            x: "3 × 20,000 = 3 × 2 × 10,000 = 6 × 10,000 = [60,000] packets",
+          },
         ),
         {
           type: "open",
@@ -280,7 +289,7 @@ window.LESSON = {
             kind: "lines",
             rows: ["4 × 3 = 12", "4 × 30 = 120", "4 × 300 = 1,200"],
           },
-          // unverified: a model answer, the book gives none
+          // unverified: a model answer, the key says « answers may vary »
           a: "The basic fact stays the same; only the zeros change. The product has the same zeros as the multiple of 10, 100 or 1,000 (plus a zero of the fact, as in 5 × 200 = 1,000).",
         },
       ],
@@ -344,6 +353,80 @@ window.LESSON = {
           "An elephant weighs 6 tons. 1 ton = 2,000 pounds. How many pounds?",
           "6 × 2,000",
           "pounds",
+        ),
+      ],
+    },
+    {
+      k: "school",
+      g: "🏫 School",
+      t: "Extra Practice 6-1",
+      en: "Homework 2026-12-10",
+      ic: "🏫",
+      from: "Extra Practice 6-1 (homework)",
+      keep: true,
+      items: [
+        {
+          type: "num",
+          q: "5 × 6,000 = 5 × 6 × ?",
+          pre: "5 × 6,000 = 5 × 6 ×",
+          a: 1000,
+          vis: { kind: "lines", rows: ["6,000 = 6 × ?"] },
+          x: "6,000 = 6 × [1,000]",
+        },
+        step("5 × 6 × 1,000 = ? × 1,000", "5 × 6", "× 1,000", {
+          pre: "5 × 6 × 1,000 =",
+          x: "5 × 6 = [30]",
+        }),
+        step("So 5 × 6,000 = 30 × 1,000 = ?", "30 × 1,000", ""),
+        {
+          type: "num",
+          q: "8 × 300 = ? × 3 × 100",
+          pre: "8 × 300 =",
+          post: "× 3 × 100",
+          a: 8,
+          vis: {
+            kind: "lines",
+            rows: ["300 = 3 × 100", "8 × 300 = ? × 3 × 100"],
+          },
+          x: "8 × 300 = [8] × 3 × 100",
+        },
+        step("8 × 3 × 100 = ? × 100", "8 × 3", "× 100", {
+          pre: "8 × 3 × 100 =",
+          x: "8 × 3 = [24]",
+        }),
+        step("So 8 × 300 = 24 × 100 = ?", "24 × 100", ""),
+        ...viaUnits(3, 2, 100),
+        {
+          type: "mc",
+          q: "Which basic fact helps to find 4 × 6,000?",
+          opts: ["4 × 6 = 24", "5 × 6 = 30", "3 × 6 = 18", "6 × 6 = 36"],
+          keep: ["5 × 6 = 30", "4 × 6 = 24", "3 × 6 = 18", "6 × 6 = 36"],
+          vis: { kind: "lines", rows: ["4 × 6,000 = 4 × 6 thousands"] },
+          x: "4 × 6 = 24, so 4 × 6,000 = [24,000] (B).",
+        },
+        {
+          type: "mc",
+          q: "What is another way to write 7 × 300?",
+          opts: [
+            "(7 × 3) × 100",
+            "(7 × 30) × 100",
+            "(6 × 7) × 100",
+            "(3 × 3) × 100",
+          ],
+          keep: [
+            "(7 × 30) × 100",
+            "(6 × 7) × 100",
+            "(3 × 3) × 100",
+            "(7 × 3) × 100",
+          ],
+          vis: { kind: "lines", rows: ["300 = 3 × 100"] },
+          x: "300 = 3 × 100, so 7 × 300 = [(7 × 3) × 100] (D).",
+        },
+        step(
+          "Judy has 8 bags of marbles. 200 marbles in each bag. How many marbles in all?",
+          "8 × 200",
+          "marbles",
+          { vis: timesBar("1 bag", 200, "8 bags", 8) },
         ),
       ],
     },
