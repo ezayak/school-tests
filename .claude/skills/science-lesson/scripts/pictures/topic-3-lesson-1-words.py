@@ -41,3 +41,37 @@ def fit(im, name, pad=30):
 
 for n, name in NAMES.items():
     fit(src(n), name)
+
+
+# «Learn the words», Meet the word: v-*-hi.jpg is the same picture with everything but the red part made pale.
+# The page fades it in and out over the picture, so the red part (the top, the arrow, the circles) seems to pulse.
+def pale(name):
+    im = Image.open(os.path.join(OUT, f"v-{name}.jpg")).convert("RGB")
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b = px[x, y]
+            if not (r > 150 and r - g > 70 and r - b > 70):
+                px[x, y] = tuple(round(c + (255 - c) * 0.8) for c in (r, g, b))
+    im.save(os.path.join(OUT, f"v-{name}-hi.jpg"), quality=85)
+    print(f"v-{name}-hi")
+
+
+for name in NAMES.values():
+    pale(name)
+
+
+# «Learn the words», Tap on the wave: one clean wave (04 without its red arrow). The page draws the crest, trough,
+# amplitude and wavelength marks over it (their places in lesson-1.js WAVE_MARKS, measured on the 720×440 picture).
+def clean_wave():
+    im = src("04")
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and r > g + 60 and r > b + 60:
+                px[x, y] = (0, 0, 0, 0)
+    fit(im, "wave")
+
+
+clean_wave()

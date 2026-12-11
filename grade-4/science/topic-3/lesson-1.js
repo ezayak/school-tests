@@ -98,6 +98,146 @@ const WAVE_WORDS = (() => {
   );
   return [...boards, ...toMeaning, ...toWord];
 })();
+// «Learn the words» (Play tab, before «Wave words»): errorless learning, 3–4 words at a time (shared/word-learn.js).
+// Meet the word → tap the one I say (2 pictures that look different, then 3 with one that looks alike)
+// → tap it on the wave (parts of a wave only) → finish the meaning (its key word) → say it.
+const LOOK = {
+  line: ["Crest", "Trough", "Amplitude", "Wavelength", "Transverse wave"],
+  spring: ["Longitudinal wave", "Compression", "Rarefaction"],
+  other: ["Frequency", "Vibration", "Medium"],
+};
+const lookOf = (w) => Object.keys(LOOK).find((k) => LOOK[k].includes(w));
+const V = Object.fromEntries(VOCAB.map((x) => [x[0], x]));
+// the meaning with its key word missing: [sentence, the key word, a wrong one]
+const GAP = {
+  Crest: ["the ___ of a wave", "top", "bottom"],
+  Trough: ["the ___ of a wave", "bottom", "top"],
+  Amplitude: ["how ___ a wave goes from the middle", "high", "fast"],
+  Wavelength: ["from one crest to the ___", "next crest", "trough"],
+  Frequency: ["how ___ waves in one second", "many", "high"],
+  "Transverse wave": [
+    "particles go ___, the wave goes sideways",
+    "up and down",
+    "back and forth",
+  ],
+  "Longitudinal wave": [
+    "particles go ___, the same way as the wave",
+    "back and forth",
+    "up and down",
+  ],
+  Compression: ["where the wave is ___", "squeezed together", "spread out"],
+  Rarefaction: ["where the wave is ___", "spread out", "squeezed together"],
+  Vibration: ["a fast move back and forth that ___ a wave", "makes", "stops"],
+  Medium: ["the ___ a wave travels through", "material", "speed"],
+};
+const meet = (w) => ({ type: "meet", w, img: V[w][1], label: V[w][2] });
+const sayit = (w) => ({ type: "sayit", w, img: V[w][1] });
+const pickOne = (list) => mix(list)[0];
+// 2 pictures: the right one and one that looks different
+const find2 = (w) => ({
+  type: "find",
+  w,
+  img: V[w][1],
+  opts: [
+    V[w][1],
+    V[
+      pickOne(VOCAB.map((x) => x[0]).filter((o) => lookOf(o) !== lookOf(w)))
+    ][1],
+  ],
+});
+// 3 pictures: the right one, one that looks alike, one more
+const find3 = (w) => {
+  const like = pickOne(LOOK[lookOf(w)].filter((o) => o !== w));
+  const more = pickOne(
+    VOCAB.map((x) => x[0]).filter((o) => o !== w && o !== like),
+  );
+  return {
+    type: "find",
+    w,
+    img: V[w][1],
+    opts: [V[w][1], V[like][1], V[more][1]],
+  };
+};
+const gap = (w) =>
+  mc(
+    `${w}: ${GAP[w][0]}`,
+    [
+      [GAP[w][1], ""],
+      [GAP[w][2], ""],
+    ],
+    { img: V[w][1], two: true },
+  );
+// Tap on the wave: grey marks over v-wave.jpg (720×440; crests at x 180 and 530, trough at 355, middle line y 277)
+const WAVE_MARKS = [
+  { k: "crest", w: "crest", dot: [180, 226] },
+  { k: "trough", w: "trough", dot: [355, 330] },
+  { k: "amplitude", w: "amplitude", line: [530, 277, 530, 226] },
+  { k: "wavelength", w: "wavelength", line: [180, 150, 530, 150], both: true },
+];
+const spot = (k) => ({
+  type: "spot",
+  img: "v-wave",
+  ask: k,
+  marks: WAVE_MARKS,
+  guide: [
+    [20, 277, 700, 277],
+    [180, 160, 180, 214],
+    [530, 160, 530, 214],
+  ],
+});
+const learn = (words, spots) => [
+  ...words.map(meet),
+  ...mix(words).map(find2),
+  ...mix(words).map(find3),
+  ...mix(spots || []).map(spot),
+  ...mix(words).map(gap),
+  ...mix(words).map(sayit),
+];
+const LEARN = [
+  {
+    k: "learn-1",
+    t: "Learn 1: parts of a wave",
+    en: "Crest, trough, amplitude, wavelength",
+    ic: "🌊",
+    keep: true,
+    items: learn(
+      ["Crest", "Trough", "Amplitude", "Wavelength"],
+      ["crest", "trough", "amplitude", "wavelength"],
+    ),
+  },
+  {
+    k: "learn-2",
+    t: "Learn 2: two kinds of waves",
+    en: "Transverse, longitudinal, compression, rarefaction",
+    ic: "🌀",
+    keep: true,
+    items: learn([
+      "Transverse wave",
+      "Longitudinal wave",
+      "Compression",
+      "Rarefaction",
+    ]),
+  },
+  {
+    k: "learn-3",
+    t: "Learn 3: making waves",
+    en: "Vibration, medium, frequency",
+    ic: "🎸",
+    keep: true,
+    items: learn(["Vibration", "Medium", "Frequency"]),
+  },
+  {
+    k: "learn-all",
+    t: "Learn: all the words",
+    en: "Tap the one I say, finish the meaning: 11 words mixed",
+    ic: "🔁",
+    keep: true,
+    items: mix([
+      ...VOCAB.map((x) => find3(x[0])),
+      ...VOCAB.map((x) => gap(x[0])),
+    ]),
+  },
+];
 // animated emoji pictures (Kit.scene, shared/common.js)
 const SC = (bg, items, cap) => ({ kind: "scene", bg, items, cap });
 const STORM = SC(
@@ -326,6 +466,7 @@ window.LESSON = {
   ],
 
   games: [
+    ...LEARN,
     {
       k: "words",
       t: "Wave words",

@@ -1310,6 +1310,7 @@
     fromTag,
     split,
     pic,
+    IMG,
     hasPic,
     visHTML,
     feedback,

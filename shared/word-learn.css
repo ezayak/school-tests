@@ -1,0 +1,161 @@
+/* Learning new words (shared/word-learn.js): Meet the word, Tap the one I say, Say it, Tap on the picture. */
+
+/* Meet the word / Say it: the picture big, the word under it */
+.wl-meet {
+  text-align: center;
+}
+.wl-tap {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.wl-pic {
+  position: relative;
+  /* the picture is 720×440: at most about half the screen's height, so the word and its meaning fit under it */
+  width: min(640px, 100%, 80vh);
+  margin: 8px auto;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.wl-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* the pale copy (all but the red part) fades in and out: the red part seems to pulse */
+.wl-pic .wl-hi {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.wl-pic.wl-pulse .wl-hi {
+  animation: wl-pulse 1.6s ease-in-out 3;
+}
+@keyframes wl-pulse {
+  50% {
+    opacity: 1;
+  }
+}
+.wl-word {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  min-height: 1.3em;
+  margin: 4px 0;
+}
+.wl-hint {
+  letter-spacing: 0.05em;
+}
+
+/* Tap the one I say: pictures only */
+.wl-find {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.wl-find.n3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.wl-opt {
+  padding: 6px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    opacity 0.2s;
+}
+.wl-opt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.wl-opt.wrong {
+  opacity: 0.3;
+  animation: shake 0.35s;
+}
+.wl-opt.dim {
+  opacity: 0.3;
+}
+.wl-opt.right {
+  border-color: var(--good);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--good) 45%, transparent);
+}
+/* the right one after a wrong tap: it glows until he taps it */
+.wl-opt.wl-show {
+  animation: wl-glow 1s ease-in-out infinite;
+}
+@keyframes wl-glow {
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--hl) 80%, transparent);
+  }
+}
+
+/* Tap on the picture: grey marks over a picture, the right one turns red */
+.wl-spot {
+  width: min(720px, 100%, 95vh);
+  margin: 8px auto 0;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.wl-spot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wl-spot .guide {
+  stroke: #9aa0ad;
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+}
+.wl-spot .mark {
+  cursor: pointer;
+}
+.wl-spot .mark .ink {
+  stroke: #7d8494;
+  fill: #7d8494;
+  stroke-width: 9;
+}
+.wl-spot .mark line.ink {
+  fill: none;
+}
+.wl-spot .mark .hit {
+  stroke: transparent;
+  fill: transparent;
+  stroke-width: 60;
+}
+.wl-spot .mark.wrong .ink {
+  opacity: 0.35;
+}
+.wl-spot .mark.right .ink {
+  stroke: #e53b34;
+  fill: #e53b34;
+}
+.wl-spot .mark.wl-show .ink {
+  stroke: #e6a100;
+  fill: #e6a100;
+  animation: wl-blink 0.8s ease-in-out infinite;
+}
+@keyframes wl-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (max-width: 480px) {
+  .wl-find.n3 {
+    grid-template-columns: 1fr;
+  }
+  .wl-word {
+    font-size: 1.9rem;
+  }
+}

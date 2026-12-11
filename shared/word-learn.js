@@ -1,0 +1,181 @@
+// Learning new words for the lesson engine (shared/computer-lesson.js): question types given to the engine through window.CS_EXT.
+// The page loads this file (and shared/word-learn.css) before the engine; it adds to CS_EXT, so it can sit next to shared/math.js.
+// Made for a child with aphasia: errorless learning. He sees and hears the right answer before he is asked, a wrong tap
+// shows the right one at once, and every screen ends on the right answer.
+//
+// Question types:
+//   {type: "meet", w, img, label}            – Meet the word: the picture big, the word and its meaning, said aloud; the red part
+//                                              of the picture pulses (img + "-hi": the same picture with all but the red part pale).
+//                                              Nothing to get wrong, no points.
+//   {type: "find", w, img, opts: [img, …]}   – "Tap crest": pictures only, the first is right. A wrong tap: the right one lights up.
+//   {type: "sayit", w, img}                  – Say it: the picture alone; 💡 the first letter, 👀 the word. No points.
+//   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked.
+//      marks: {k, w, dot: [x, y]} | {k, w, line: [x1, y1, x2, y2]} (an arrow to x2 y2; both: true → two heads); guide: [[x1, y1, x2, y2], …]
+//      thin dashed lines that can't be tapped. A right tap turns the mark red and writes its word under the picture.
+(function () {
+  "use strict";
+  const kw = (t) =>
+    String(t ?? "")
+      .replace(
+        /[&<>"]/g,
+        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+      )
+      .replace(/\[([^\]]+)\]/g, '<b class="kw">$1</b>');
+
+  // the picture, with its pale copy over it that fades in and out (CSS .wl-pulse)
+  const pulsePic = (A, img) =>
+    `<div class="wl-pic"><img src="${A.IMG(img)}" alt="" draggable="false"><img class="wl-hi" src="${A.IMG(img + "-hi")}" alt="" draggable="false"></div>`;
+
+  function nextBtn(A, label) {
+    const box = document.getElementById("fbx");
+    box.innerHTML = `<div class="row end"><button class="btn big" id="nextBtn" type="button">${label || "→"}</button></div>`;
+    const nb = document.getElementById("nextBtn");
+    nb.onclick = A.next;
+    return nb;
+  }
+
+  function meet(it, A) {
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet">
+    <div class="row center"><span class="qtype">👀 New word</span></div>
+    <button type="button" class="wl-tap" id="wlPic" aria-label="Listen again">${pulsePic(A, it.img)}</button>
+    <div class="wl-word">${A.esc(it.w)}</div>
+    <div class="q"><span class="say big">${kw(it.label)}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
+    <div id="fbx" class="fbx"></div></section>`;
+    A.bindHome();
+    const pic = A.app.querySelector(".wl-pic");
+    const sayAll = () => {
+      pic.classList.remove("wl-pulse");
+      void pic.offsetWidth; // start the pulse again
+      pic.classList.add("wl-pulse");
+      return A.say(it.w).then(() => A.say(A.plain(it.label)));
+    };
+    document.getElementById("wlPic").onclick = sayAll;
+    document.getElementById("sq").onclick = sayAll;
+    nextBtn(A);
+    pic.classList.add("wl-pulse");
+    A.autoSayQ(it.w + ". " + it.label);
+  }
+
+  function find(it, A) {
+    let tries = 0;
+    const order = A.shuf(it.opts.map((img, k) => ({ img, k })));
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc">
+    ${A.qHTML("Tap [" + it.w + "]")}
+    <div class="wl-find n${order.length}">${order.map((o, j) => `<button type="button" class="wl-opt" data-j="${j}"><img src="${A.IMG(o.img)}" alt="" draggable="false"></button>`).join("")}</div>
+    <div id="fbx" class="fbx"></div></section>`;
+    A.bindHome();
+    const ask = () => A.say(it.w);
+    document.getElementById("sq").onclick = ask;
+    const btns = [...A.app.querySelectorAll(".wl-opt")];
+    const right = btns[order.findIndex((o) => o.k === 0)];
+    btns.forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (b !== right) {
+            // errorless: the wrong one goes pale, the right one lights up; he taps it
+            tries++;
+            b.classList.add("wrong");
+            b.disabled = true;
+            right.classList.add("wl-show");
+            A.say("This one is " + it.w + ".");
+            return;
+          }
+          btns.forEach((x) => {
+            x.disabled = true;
+            if (x !== b) x.classList.add("dim");
+          });
+          b.classList.remove("wl-show");
+          b.classList.add("right");
+          if (!tries) A.addPts(1);
+          else A.S.miss.push({ img: it.img, right: it.w });
+          A.feedback(true, `<b class="kw">${A.esc(it.w)}</b>`);
+          A.say(it.w);
+        }),
+    );
+    A.autoSayQ(it.w);
+  }
+
+  function sayit(it, A) {
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet">
+    <div class="row center"><span class="qtype">🗣️ Say it</span></div>
+    ${A.pic(it, "wl-pic")}
+    <div class="wl-word wl-hint" id="wlWord">&nbsp;</div>
+    <div class="row center"><button class="btn ghost" id="letterBtn" type="button">💡 ${A.esc(it.w[0])}…</button><button class="btn ghost" id="wordBtn" type="button">👀 🔊</button></div>
+    <div id="fbx" class="fbx"></div></section>`;
+    A.bindHome();
+    const word = document.getElementById("wlWord");
+    document.getElementById("letterBtn").onclick = () => {
+      word.textContent = it.w[0] + "…";
+    };
+    document.getElementById("wordBtn").onclick = () => {
+      word.textContent = it.w;
+      A.say(it.w);
+    };
+    nextBtn(A);
+  }
+
+  function spot(it, A) {
+    let tries = 0;
+    const ask = it.marks.find((m) => m.k === it.ask);
+    // an arrowhead at (x2, y2), pointing away from (x1, y1): a triangle, so it takes the mark's colour
+    const head = (x1, y1, x2, y2) => {
+      const a = Math.atan2(y2 - y1, x2 - x1),
+        L = 30,
+        s = 0.5;
+      const p = (d) =>
+        `${(x2 - L * Math.cos(a + d)).toFixed(1)},${(y2 - L * Math.sin(a + d)).toFixed(1)}`;
+      return `<polygon class="ink" points="${x2},${y2} ${p(s)} ${p(-s)}"/>`;
+    };
+    const shape = (m, cls) => {
+      if (m.dot)
+        return `<circle class="${cls}" cx="${m.dot[0]}" cy="${m.dot[1]}" r="${cls === "hit" ? 40 : 15}"/>`;
+      const [x1, y1, x2, y2] = m.line;
+      return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${cls === "ink" ? head(x1, y1, x2, y2) + (m.both ? head(x2, y2, x1, y1) : "") : ""}`;
+    };
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc">
+    ${A.qHTML("Tap the [" + ask.w + "]")}
+    <div class="wl-spot"><svg viewBox="0 0 720 440" role="img" aria-label="A wave">
+      <image href="${A.IMG(it.img)}" width="720" height="440"/>
+      ${(it.guide || []).map((g) => `<line class="guide" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}"/>`).join("")}
+      ${it.marks.map((m, j) => `<g class="mark" data-j="${j}">${shape(m, "ink")}${shape(m, "hit")}</g>`).join("")}
+    </svg></div>
+    <div class="wl-word" id="wlWord">&nbsp;</div>
+    <div id="fbx" class="fbx"></div></section>`;
+    A.bindHome();
+    const sayQ = () => A.say("Tap the " + ask.w);
+    document.getElementById("sq").onclick = sayQ;
+    const marks = [...A.app.querySelectorAll(".mark")];
+    const right = marks[it.marks.indexOf(ask)];
+    let done = false;
+    marks.forEach(
+      (g, j) =>
+        (g.onclick = () => {
+          if (done) return;
+          const m = it.marks[j];
+          if (m !== ask) {
+            tries++;
+            g.classList.add("wrong");
+            right.classList.add("wl-show");
+            A.say("This is the " + m.w + ".");
+            return;
+          }
+          done = true;
+          right.classList.remove("wl-show");
+          right.classList.add("right");
+          document.getElementById("wlWord").textContent = ask.w;
+          if (!tries) A.addPts(1);
+          else A.S.miss.push({ img: it.img, right: ask.w });
+          A.feedback(true, `<b class="kw">${A.esc(ask.w)}</b>`);
+          A.say(ask.w);
+        }),
+    );
+    A.autoSayQ("Tap the " + ask.w);
+  }
+
+  const X = window.CS_EXT || {};
+  window.CS_EXT = {
+    ...X,
+    items: { ...(X.items || {}), meet, find, sayit, spot },
+    pts: { ...(X.pts || {}), meet: () => 0, sayit: () => 0 },
+  };
+})();
