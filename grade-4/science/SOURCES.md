@@ -90,3 +90,9 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | Source      | Goes to                                                                                                                      | Status |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------- | ------ |
 | whole video | `topic-3/lesson-3` · Learn tab video tile `how-we-see`, first after Key words (`topic-3/video/how-we-see.mp4`, made smaller) | built  |
+
+## Term 2/wave-words/wave-properties-01…11.png (the parent's Gemini pictures, 2026-12-11: one word-free picture per wave word; 06 longitudinal, 07 transverse)
+
+| Source                | Goes to                                                                                                                                                      | Status |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| wave-properties-01…11 | `topic-3/lesson-1` · Play tab game `words` «Wave words» (3 match boards where a right pair vanishes, word → meaning, meaning → word), `img/lesson-1/v-*.jpg` | built  |

@@ -36,6 +36,68 @@ const LONG_PART = {
 const LONG_NAMES = Object.keys(LONG_PART);
 const TRANS = ["Transverse wave", "e-transverse"];
 const LONG = ["Longitudinal wave", "e-longitudinal"];
+// «Wave words» (Play tab): one picture per word, no text on it (Alex has aphasia), v-*.jpg from the parent's Gemini pictures
+// (.claude/skills/science-lesson/scripts/pictures/topic-3-lesson-1-words.py). The [key] words of a meaning are what the picture shows.
+const VOCAB = [
+  ["Crest", "v-crest", "the [top] of a wave"],
+  ["Trough", "v-trough", "the [bottom] of a wave"],
+  ["Amplitude", "v-amplitude", "how [high] a wave goes from the [middle]"],
+  ["Wavelength", "v-wavelength", "from one [crest] to the [next crest]"],
+  ["Frequency", "v-frequency", "how [many] waves in [one second]"],
+  [
+    "Transverse wave",
+    "v-transverse",
+    "particles go [up and down], the wave goes [sideways]",
+  ],
+  [
+    "Longitudinal wave",
+    "v-longitudinal",
+    "particles go [back and forth], the [same way] as the wave",
+  ],
+  ["Compression", "v-compression", "where the wave is [squeezed] together"],
+  ["Rarefaction", "v-rarefaction", "where the wave is [spread out]"],
+  [
+    "Vibration",
+    "v-vibration",
+    "a fast move [back and forth] that [makes] a wave",
+  ],
+  [
+    "Medium",
+    "v-medium",
+    "the [material] a wave travels [through]: air, water, wood",
+  ],
+];
+const mix = (a) =>
+  a
+    .map((x) => [Math.random(), x])
+    .sort((p, q) => p[0] - q[0])
+    .map((p) => p[1]);
+// two other words of the list, picked anew each time the page opens
+const others = (v) => mix(VOCAB.filter((o) => o !== v)).slice(0, 2);
+const WAVE_WORDS = (() => {
+  const v = mix(VOCAB);
+  const boards = [v.slice(0, 4), v.slice(4, 8), v.slice(8)].map((b) => ({
+    type: "match",
+    vanish: true,
+    pairs: b.map(([w, img, label]) => ({ w, img, label })),
+  }));
+  // the word and its picture → its meaning (no picture on the meanings: the picture would give the answer)
+  const toMeaning = mix(VOCAB).map((x) =>
+    mc(
+      `What does [${x[0]}] mean?`,
+      [x, ...others(x)].map((o) => [o[2], ""]),
+      { img: x[1] },
+    ),
+  );
+  // the meaning → the word with its picture
+  const toWord = mix(VOCAB).map((x) =>
+    mc(
+      x[2],
+      [x, ...others(x)].map((o) => [o[0], o[1]]),
+    ),
+  );
+  return [...boards, ...toMeaning, ...toWord];
+})();
 // animated emoji pictures (Kit.scene, shared/common.js)
 const SC = (bg, items, cap) => ({ kind: "scene", bg, items, cap });
 const STORM = SC(
@@ -264,6 +326,15 @@ window.LESSON = {
   ],
 
   games: [
+    {
+      k: "words",
+      t: "Wave words",
+      en: "Match each word and picture to its meaning",
+      ic: "🧩",
+      // 3 match boards, then word → meaning, then meaning → word: in this order
+      keep: true,
+      items: WAVE_WORDS,
+    },
     {
       k: "parts",
       t: "Parts of a wave",

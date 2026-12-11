@@ -1473,6 +1473,7 @@
     "#8A4FC8",
   ];
   function itMatch(it) {
+    if (it.vanish) return itVanish(it);
     const round = it.pairs;
     const left = shuf(round.map((p, i) => ({ i, p })));
     const right = shuf(round.map((p, i) => ({ i, label: p.label })));
@@ -1555,6 +1556,77 @@
           : `${got} / ${round.length}. The right words are under the red pictures.`,
       );
     };
+  }
+
+  /* --- match, each pair checked at once: {type: "match", vanish: true, pairs: [{img, w, label}]} ---
+     left: the picture with its word (w), right: the meaning (label, "[key] words" coloured).
+     Tap one of each side: a right pair fades away, a wrong one shakes. 1 point a pair matched without a mistake. */
+  function itVanish(it) {
+    const round = it.pairs;
+    const left = shuf(round.map((p, i) => ({ i, p })));
+    const right = shuf(round.map((p, i) => ({ i, p })));
+    const gone = new Set(),
+      slip = new Set();
+    let sel = null; // {side: "l" | "r", i}
+    app.innerHTML = `${hud()}<section class="card pop">
+    <div class="row center"><span class="qtype">🔗 Match</span><span class="hint">Tap a picture, then tap what it means.</span></div>
+    <div class="match vanish n${round.length}"><div class="mcol pics">${left.map((l) => `<button type="button" class="mi" data-l="${l.i}">${pic(l.p, "pic mpic")}<span class="mw">${esc(l.p.w)}</span></button>`).join("")}</div><div class="mcol">${right.map((r) => `<button type="button" class="mi word" data-r="${r.i}"><span class="tx">${tx(r.p.label)}</span></button>`).join("")}</div></div>
+    <div id="fbx" class="fbx"></div></section>`;
+    bindHome();
+    const btn = (side, i) => app.querySelector(`[data-${side}="${i}"]`);
+    function mark() {
+      app
+        .querySelectorAll(".match .mi")
+        .forEach((b) => b.classList.remove("sel"));
+      if (sel) btn(sel.side, sel.i).classList.add("sel");
+    }
+    function tap(side, i) {
+      if (gone.has(i)) return;
+      say(side === "l" ? round[i].w : plain(round[i].label));
+      if (!sel || sel.side === side) {
+        sel = sel && sel.i === i ? null : { side, i };
+        return mark();
+      }
+      const a = sel.i,
+        b = btn(side, i);
+      sel = null;
+      mark();
+      if (a !== i) {
+        // the picture's word is the one that was mixed up
+        slip.add(side === "l" ? i : a);
+        b.classList.remove("no");
+        void b.offsetWidth; // restart the shake
+        b.classList.add("no");
+        setTimeout(() => b.classList.remove("no"), 600);
+        return;
+      }
+      gone.add(i);
+      if (!slip.has(i)) addPts(1);
+      else
+        S.miss.push({
+          img: round[i].img,
+          right: `${round[i].w}: ${plain(round[i].label)}`,
+        });
+      ["l", "r"].forEach((s) => {
+        const g = btn(s, i);
+        g.classList.add("gone");
+        g.disabled = true;
+      });
+      if (gone.size === round.length)
+        feedback(
+          !slip.size,
+          slip.size
+            ? `${round.length - slip.size} / ${round.length} the first time.`
+            : "",
+        );
+    }
+    app
+      .querySelectorAll("[data-l]")
+      .forEach((b) => (b.onclick = () => tap("l", +b.dataset.l)));
+    app
+      .querySelectorAll("[data-r]")
+      .forEach((b) => (b.onclick = () => tap("r", +b.dataset.r)));
+    autoSay("Match the pictures and what they mean.");
   }
 
   /* --- put step cards in order (tap or drag) --- */
