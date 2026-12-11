@@ -1,5 +1,5 @@
 // Math · Grade 4 · Lesson 6-1 « Multiply by Multiples of 10, 100, or 1,000 » (Reveal Math, Unit 6).
-// Sources: Student Edition Vol. 1 p. 165–168, Student Practice Book p. 47–48. No teacher's key for this lesson. Log: grade-4/math/SOURCES.md.
+// Sources: Student Edition Vol. 1 p. 165–168, Student Practice Book p. 47–48. No teacher's key for this lesson. Video from Alex: video/l6-1-times-10.mp4 (Episode 4 - Times 10 100 1000, online only). Log: grade-4/math/SOURCES.md.
 // Products are worked out by shared/math-kit.js (step: the equation shown, the answer computed).
 const { step, timesBar } = MathKit;
 // "4 × 40 = 4 × ___ tens = ___ tens = ___"
@@ -131,6 +131,18 @@ window.LESSON = {
         "Don't lose a zero!",
       ],
       vis: { kind: "lines", rows: ["5 × 2 = 10", "5 × 200 = 1,000"] },
+    },
+  ],
+
+  // the video Alex was sent (Math/Episode 4 - Times 10 100 1000.mp4): a tile on the Learn tab, online only
+  videos: [
+    {
+      k: "times-10",
+      t: "× 10, × 100, × 1,000",
+      en: "🎬 Video from Alex",
+      video: "l6-1-times-10",
+      img: "times-10-video",
+      first: true,
     },
   ],
 
