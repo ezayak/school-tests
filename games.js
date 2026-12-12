@@ -1055,6 +1055,8 @@ window.GAMES = [
       "grade-4/term-2/english/unit2-week5.html",
       "grade-4/term-2/english/unit2-week5.js",
       "grade-4/term-2/english/img/unit2-week5/cover.jpg",
+      "grade-4/term-2/english/img/unit2-week5/video-part1.jpg",
+      "grade-4/term-2/english/img/unit2-week5/video-part2.jpg",
       "grade-4/term-2/english/story-animal-poems.html",
       "grade-4/term-2/english/story-animal-poems.js",
       "grade-4/term-2/english/img/animal-poems/dog.jpg",

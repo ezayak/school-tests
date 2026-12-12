@@ -1,6 +1,7 @@
 // English · Grade 4 · Unit 2 · Week 5 « Combining Sentences », phrases and interjections, suffixes, similes and metaphors, poetry. Engine: shared/computer-lesson.js (data-subject="English").
 // Sources: Classwork Booklet Term 2 (pages 2–14), Homework Booklet Term 2 (pages 3–16); see SOURCES.md. No answer key: answers are unverified (UNVERIFIED.md).
 // Teacher-sheet typos fixed: HW p. 7 "The chips was" → "were"; HW p. 11 "bout" → "about".
+// Videos from Alex (English Revision Part 1 and Part 2, online only): video/u2w5-part1.mp4, video/u2w5-part2.mp4.
 // Every word is read aloud and lights up; the cards have animated pictures (Kit.scene in shared/common.js).
 (function () {
   const SC = (bg, items, cap) => ({ kind: "scene", bg, items, cap });
@@ -248,6 +249,48 @@
               "In “Deer”, the speaker watches the deer and wonders where they go.",
             ],
             src: "img/deer/deer.jpg",
+          },
+        ],
+      },
+      // the two videos with Alex and Lucas (online only): a tile opens a card, its 🎬 button plays the video.
+      // Not the first deck: the big question's "Big ideas" button opens the first one.
+      {
+        k: "video1",
+        g: "🎬 Videos · Alex and Lucas",
+        t: "Part 1: Words and poems",
+        en: "🎬 Video from Alex",
+        cover: { src: "img/unit2-week5/video-part1.jpg" },
+        cards: [
+          {
+            t: "Words and poems",
+            lines: [
+              "Four words: [creative], [brittle], [descriptive], [outstretched].",
+              "[Similes] and [metaphors], [rhyme] and [meter].",
+              "Poems: a [haiku] and a [lyric poem].",
+              "[Context clues]: the words around help us find the meaning.",
+            ],
+            src: "img/unit2-week5/video-part1.jpg",
+            video: "u2w5-part1",
+          },
+        ],
+      },
+      {
+        k: "video2",
+        g: "🎬 Videos · Alex and Lucas",
+        t: "Part 2: Spelling and grammar",
+        en: "🎬 Video from Alex",
+        cover: { src: "img/unit2-week5/video-part2.jpg" },
+        cards: [
+          {
+            t: "Spelling and grammar",
+            lines: [
+              "[Suffixes]: quickly, wonderful, darkness, painless, carefully, fastest.",
+              "[Silent letters]: knee, thumb, write, gnat, hour, autumn.",
+              "Join sentences with [and].",
+              "[Interjection], [appositive], [introductory phrase].",
+            ],
+            src: "img/unit2-week5/video-part2.jpg",
+            video: "u2w5-part2",
           },
         ],
       },
