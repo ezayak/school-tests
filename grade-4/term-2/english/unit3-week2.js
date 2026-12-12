@@ -1,6 +1,7 @@
 // English · Grade 4 · Unit 3 · Week 2 « Verb Tenses », subject-verb agreement, silent letters, context clues. Engine: shared/computer-lesson.js (data-subject="English").
 // Sources: Classwork Booklet Term 2 (pages 16–27, 31), Homework Booklet Term 2 (pages 18–27); see SOURCES.md. No answer key: answers are unverified (UNVERIFIED.md).
 // The booklet has no Talk About It page for this week: the cover is the picture from "How Vera Helped", and the question is not the book's Essential Question.
+// Grammar sheet « Verb Tenses » (p. 133) = Classwork p. 16. Video from Alex (Verb Tenses, online only): video/u3w2-tenses.mp4.
 // Every word is read aloud and lights up; the cards have animated pictures (Kit.scene in shared/common.js).
 (function () {
   const SC = (bg, items, cap) => ({ kind: "scene", bg, items, cap });
@@ -256,6 +257,28 @@
               ],
               "one → starts · two → start",
             ),
+          },
+        ],
+      },
+      // the video with Alex and Lucas (online only): the tile opens a card, its 🎬 button plays the video.
+      // Not the first deck: the big question's "Big ideas" button opens the first one.
+      {
+        k: "video",
+        g: "🎬 Video · Alex and Lucas",
+        t: "Verb tenses: the video",
+        en: "🎬 Video from Alex",
+        cover: { src: "img/unit3-week2/video-tenses.jpg" },
+        cards: [
+          {
+            t: "Verb tenses",
+            lines: [
+              "[Tense] means [when]: yesterday, today, tomorrow.",
+              "Yesterday: I [walked]. · I [was walking].",
+              "Today: He [walks] every day. · He [is walking] right now.",
+              "Tomorrow: We [will walk]. · We [will be walking].",
+            ],
+            src: "img/unit3-week2/video-tenses.jpg",
+            video: "u3w2-tenses",
           },
         ],
       },
