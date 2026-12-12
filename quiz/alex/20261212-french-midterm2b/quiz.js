@@ -1,0 +1,303 @@
+// Sheet quiz: French, Examen de mi-terme, Version (B), Grade 4, Term 2 Mid-Term, École St. John, Lundi 7 décembre 2026 (3 pages):
+// 1) Compréhension (the text about René: choose, vrai ou faux), 2) Grammaire et conjugaison (relie, the verb « avoir »),
+// 3) Vocabulaire et production écrite (school things in the trousse and the cartable, « Quel âge il/elle a ? », sentences in order, the numbers).
+// Lessons: grade-4/term-1/french/lesson-3 « Quel âge tu as ? » and lesson-4 « En classe ».
+// Source: the parent's Telegram photos (job 20261212-084703-quiz-alex, p-1 … p-3 = pages 3, 2, 1).
+// Pictures: crops of the sheet (img/age-5, age-3 = the two birthday cakes of 3B; texte, regle, gomme, stylo, crayon, livre, cahier, trousse
+// copied from the Version A quiz: the same text and the same pictures), lesson 3 pictures, emoji.
+// Changed to fit the quiz: the write-in questions made into choices (the right answer and 2–3 of the same kind); D) Complète asks for the two missing letters.
+// Format: the top of shared/sheet-quiz.js; rules: the `sheet-quiz` skill.
+
+const L3 = (n) => `../../../grade-4/term-1/french/img/lesson-3/${n}.jpg`;
+const C1 = "1 · Choisis la bonne réponse";
+const C2 = "1 · Mets (vrai) ou (faux)";
+const G1 = "2A · Relie";
+const G2 = "2B · Conjugue le verbe « avoir »";
+const V1 =
+  "3A · Choisis la bonne réponse (crayon-livre-gomme-trousse-règle-cahier-stylo)";
+const V2 = "3B · Quel âge il/elle a ?";
+const V3 = "3C · Mets les phrases en ordre";
+const V4 = "3D · Complète";
+const AVOIR =
+  "Avoir : j'ai, tu as, il a, elle a, nous avons, vous avez, ils ont, elles ont.";
+const RELIE = [
+  "a deux sœurs.",
+  "ont des amis français.",
+  "as soif.",
+  "avez mon stylo ?",
+];
+
+window.SHEET = {
+  key: "quiz-alex-20261212-french-midterm2b",
+  lang: "fr",
+  eyebrow: "Français · Examen de mi-terme (B) · Leçons 3 et 4",
+  title: ["Mi-terme", "Français"],
+  imgDir: "img",
+  cover: "texte",
+  qs: [
+    {
+      n: "1.1",
+      part: C1,
+      q: "René a (7 – 8 – 9) ans.",
+      help: "Quel âge a René ? Lis la première phrase du texte. René dit : « J'ai … ans ».",
+      p: "texte",
+      o: ["7", "8", "9"],
+      k: 1,
+    },
+    {
+      n: "1.2",
+      part: C1,
+      q: "La sœur de René s'appelle (Lara – Rose – Rim).",
+      help: "René a une sœur. Comment elle s'appelle ? Lis la deuxième partie du texte : « Ma sœur s'appelle … ».",
+      p: "texte",
+      o: ["Lara", "Rose", "Rim"],
+      k: 1,
+    },
+    {
+      n: "1.3",
+      part: C1,
+      q: "René est en (4ème – 5ème – 3ème) primaire.",
+      help: "En quelle classe est René ? Lis la fin de la première phrase : « je suis en … primaire ».",
+      p: "texte",
+      o: ["4ème", "5ème", "3ème"],
+      k: 1,
+    },
+    {
+      n: "2.1",
+      part: C2,
+      q: "René joue avec Pierre au ballon. (______)",
+      help: "Avec qui René joue au ballon ? Lis la dernière partie du texte. Et avec Pierre, René fait quoi ?",
+      e: "👦 ⚽ 📺",
+      o: ["Vrai", "Faux"],
+      k: 1,
+    },
+    {
+      n: "2.2",
+      part: C2,
+      q: "Rose a 3 ans. (______)",
+      help: "Rose, c'est la sœur de René. Quel âge elle a ? Lis la phrase sur Rose dans le texte.",
+      p: L3("c-bebe"),
+      o: ["Vrai", "Faux"],
+      k: 1,
+    },
+    {
+      n: "A1",
+      part: G1,
+      q: "Vous …",
+      help: "Vous : toi et une autre personne. Avec « vous », le verbe avoir est « avez ». Quelle fin de phrase va avec « vous » ?",
+      e: "👉 🧒 🧒",
+      o: RELIE,
+      k: 1,
+    },
+    {
+      n: "A2",
+      part: G1,
+      q: "Tu …",
+      help: "Tu : une personne, c'est toi. Avec « tu », le verbe avoir est « as ». Quelle fin de phrase commence par « as » ?",
+      e: "👉 🧒",
+      o: RELIE,
+      k: 1,
+    },
+    {
+      n: "A3",
+      part: G1,
+      q: "Elles …",
+      help: "Elles : plusieurs filles. Avec « elles », le verbe avoir est « ont ». Quelle fin de phrase va avec « elles » ?",
+      e: "👧 👧 👧",
+      o: RELIE,
+      k: 1,
+    },
+    {
+      n: "A4",
+      part: G1,
+      q: "Il …",
+      help: "Il : un garçon. Avec « il », le verbe avoir est « a ». Quelle fin de phrase va avec « il » ?",
+      e: "👦",
+      o: RELIE,
+      k: 1,
+    },
+    {
+      n: "B1",
+      part: G2,
+      q: "Vous (avoir) ______ des stylos.",
+      help: "Vous : toi et une autre personne. " + AVOIR,
+      p: "stylo",
+      o: ["avons", "ont", "avez"],
+      k: 1,
+    },
+    {
+      n: "B2",
+      part: G2,
+      q: "Tu (avoir) ______ huit ans.",
+      help: "Tu : une personne, c'est toi. " + AVOIR,
+      p: L3("num-8"),
+      o: ["as", "a", "ai"],
+      k: 1,
+    },
+    {
+      n: "B3",
+      part: G2,
+      q: "Ils (avoir) ______ un copain.",
+      help: "Ils : des garçons, plusieurs personnes. " + AVOIR,
+      e: "👦 👦 🤝 👦",
+      o: ["a", "ont", "avez"],
+      k: 1,
+    },
+    {
+      n: "B4",
+      part: G2,
+      q: "Elle (avoir) ______ une voiture.",
+      help: "Elle : une fille. " + AVOIR,
+      e: "👩 🚗",
+      o: ["ont", "as", "a"],
+      k: 1,
+    },
+    {
+      n: "B5",
+      part: G2,
+      q: "Je (avoir) ______ une trousse ?",
+      help:
+        "Je : c'est moi. Attention : « je » + « ai » s'écrit « j'ai ». " +
+        AVOIR,
+      p: "trousse",
+      o: ["ai", "as", "a"],
+      k: 1,
+    },
+    {
+      n: "B6",
+      part: G2,
+      q: "Nous (avoir) ______ des gommes.",
+      help: "Nous : moi et une autre personne. " + AVOIR,
+      p: "gomme",
+      o: ["avez", "avons", "ont"],
+      k: 1,
+    },
+    {
+      n: "A1a",
+      part: V1,
+      q: "Qu'est-ce qu'il y a dans la trousse ? Dans la trousse, il y a une ______ (1)",
+      help: "Regarde l'image. C'est long et droit. On trace des lignes avec. On dit « une ».",
+      p: "regle",
+      o: ["gomme", "règle", "trousse"],
+      k: 1,
+    },
+    {
+      n: "A1b",
+      part: V1,
+      q: "Dans la trousse, il y a une ______ (2)",
+      help: "Regarde l'image. C'est petit. On efface avec. On dit « une ».",
+      p: "gomme",
+      o: ["gomme", "règle", "trousse"],
+      k: 1,
+    },
+    {
+      n: "A1c",
+      part: V1,
+      q: "Dans la trousse, il y a un ______ (3)",
+      help: "Regarde l'image. On écrit avec. Il a un bouchon. On dit « un ».",
+      p: "stylo",
+      o: ["cahier", "crayon", "stylo"],
+      k: 1,
+    },
+    {
+      n: "A1d",
+      part: V1,
+      q: "… et un ______ (4)",
+      help: "Regarde l'image. On écrit et on dessine avec. Il est en bois, avec une pointe. On dit « un ».",
+      p: "crayon",
+      o: ["crayon", "livre", "stylo"],
+      k: 1,
+    },
+    {
+      n: "A2a",
+      part: V1,
+      q: "Qu'est-ce qu'il y a dans le cartable ? Dans le cartable, il y a un ______ (1)",
+      help: "Regarde l'image. On lit avec. Il a beaucoup de pages. On dit « un ».",
+      p: "livre",
+      o: ["cahier", "livre", "stylo"],
+      k: 1,
+    },
+    {
+      n: "A2b",
+      part: V1,
+      q: "Dans le cartable, il y a un ______ (2)",
+      help: "Regarde l'image. On écrit dedans. On dit « un ».",
+      p: "cahier",
+      o: ["crayon", "livre", "cahier"],
+      k: 1,
+    },
+    {
+      n: "A2c",
+      part: V1,
+      q: "… et une ______ (3)",
+      help: "Regarde l'image. On met les stylos et les crayons dedans. On dit « une ».",
+      p: "trousse",
+      o: ["règle", "trousse", "gomme"],
+      k: 1,
+    },
+    {
+      n: "B-1",
+      part: V2,
+      q: "1- ______",
+      help: "Regarde l'image : un garçon et son gâteau d'anniversaire. Regarde le nombre sur le gâteau. On dit : « Il a … ans ».",
+      p: "age-5",
+      o: ["Il a trois ans.", "Il a cinq ans.", "Il a sept ans."],
+    },
+    {
+      n: "B-2",
+      part: V2,
+      q: "2- ______",
+      help: "Regarde l'image : une fille et son gâteau d'anniversaire. Regarde le nombre sur le gâteau. On dit : « Elle a … ans ».",
+      p: "age-3",
+      o: ["Elle a cinq ans.", "Elle a huit ans.", "Elle a trois ans."],
+    },
+    {
+      n: "C1",
+      part: V3,
+      q: "as – huit – Tu – ans.",
+      help: "Mets les mots en ordre. La phrase commence par une majuscule (Tu). Elle finit par un point (ans.). Exemple : J'ai six ans.",
+      p: L3("num-8"),
+      o: ["Tu ans huit as.", "Tu as huit ans.", "Huit tu as ans."],
+    },
+    {
+      n: "C2",
+      part: V3,
+      q: "neuf – ans. – a – Fouad",
+      help: "Mets les mots en ordre. La phrase commence par le nom de la personne. Elle finit par un point. Exemple : Paul a sept ans.",
+      p: L3("num-9"),
+      o: ["Neuf a Fouad ans.", "Fouad ans a neuf.", "Fouad a neuf ans."],
+    },
+    {
+      n: "D1",
+      part: V4,
+      q: "d - - x",
+      help: "C'est un nombre. Il manque deux lettres. Dis les nombres : un, deux, trois … Quel nombre commence par « d » et finit par « x » ?",
+      e: "✌️ 🔢",
+      o: ["ou", "eu", "ai"],
+    },
+    {
+      n: "D2",
+      part: V4,
+      q: "qu - - tre",
+      help: "C'est un nombre. Il manque deux lettres. Quel nombre commence par « qu » et finit par « tre » ?",
+      e: "🐶 🐾 🔢",
+      o: ["at", "oi", "ai"],
+    },
+    {
+      n: "D3",
+      part: V4,
+      q: "h - - t",
+      help: "C'est un nombre. Il manque deux lettres. Quel nombre commence par « h » et finit par « t » ? Attention : le « h » ne se dit pas.",
+      e: "🕗 🔢",
+      o: ["ai", "ou", "ui"],
+    },
+    {
+      n: "D4",
+      part: V4,
+      q: "n - - f",
+      help: "C'est un nombre. Il manque deux lettres. Quel nombre commence par « n » et finit par « f » ?",
+      e: "✋ 🖐️ 🔢",
+      o: ["eu", "oe", "au"],
+    },
+  ],
+};
