@@ -7,6 +7,73 @@
   const SC = (bg, items, cap) => ({ kind: "scene", bg, items, cap });
   const BL = (rows, more) => ({ kind: "blocks", rows, ...more });
   const cj = (q, opts, emoji, x) => ({ type: "mc", q, opts, emoji, x });
+  // «Learn the words» (shared/word-learn.js, as in Science Topic 3 L1): meet, tap the one I say (2 then 3 pictures), finish the meaning, say it.
+  // [word, picture, meaning, finish the meaning, right, wrong]; only outstretched is outside, so it is the picture that looks different.
+  const WL = [
+    [
+      "creative",
+      "v-creative",
+      "good at making [new] things and new ideas",
+      "good at making ___ things",
+      "new",
+      "old",
+    ],
+    [
+      "brittle",
+      "v-brittle",
+      "hard, but it [breaks] easily",
+      "hard, but it ___ easily",
+      "breaks",
+      "bends",
+    ],
+    [
+      "descriptive",
+      "v-descriptive",
+      "telling clearly how something [looks], sounds or feels",
+      "tells clearly how something ___",
+      "looks",
+      "costs",
+    ],
+    [
+      "outstretched",
+      "v-outstretched",
+      "stretched [out] as far as possible",
+      "stretched ___ as far as possible",
+      "out",
+      "in",
+    ],
+  ];
+  const mix = (a) =>
+    a
+      .map((x) => [Math.random(), x])
+      .sort((p, q) => p[0] - q[0])
+      .map((p) => p[1]);
+  const OUT = "v-outstretched";
+  const others = (img) => mix(WL.filter((x) => x[1] !== img)).map((x) => x[1]);
+  const each = (fn) => mix(WL).map(fn);
+  const LEARN_WORDS = [
+    ...WL.map(([w, img, label]) => ({ type: "meet", w, img, label })),
+    ...each(([w, img]) => ({
+      type: "find",
+      w,
+      img,
+      opts: [img, img === OUT ? others(img)[0] : OUT],
+    })),
+    ...each(([w, img]) => ({
+      type: "find",
+      w,
+      img,
+      opts: [img, ...others(img).slice(0, 2)],
+    })),
+    ...each(([w, img, , q, right, wrong]) => ({
+      type: "gap",
+      w,
+      img,
+      q,
+      opts: [right, wrong],
+    })),
+    ...each(([w, img]) => ({ type: "sayit", w, img })),
+  ];
   // circle the nouns of each sentence (tap them), then choose the combined sentence; o = [right, wrong, wrong]
   const comb = (s, nouns, label, o, emoji, x) => [
     {
@@ -720,6 +787,15 @@
     ideas: [],
 
     games: [
+      {
+        k: "learn",
+        g: "🔤 Vocabulary",
+        t: "Learn the words",
+        en: "creative · brittle · descriptive · outstretched",
+        ic: "🧠",
+        keep: true,
+        items: LEARN_WORDS,
+      },
       {
         k: "vmatch",
         g: "🔤 Vocabulary",
