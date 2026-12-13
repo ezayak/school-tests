@@ -523,12 +523,13 @@ Each grade has one **English** card on the home page (period `"Subjects"`, `hub:
 A dictation (spelling game) is a data file `<name>.js` + a page `<name>.html`; the engine is `shared/spelling.js` (don't copy it).
 Grade 4: `english-dictation-unitN-weekM` in the term's folder (`grade-4/term-2/english/` for Term 2); Grade 3: `english-long-o` …
 
-The engine has four modes:
+The engine has five modes:
 
 - **Learn** – flash cards: picture + word, or picture only (tap to reveal), with 🔊 / 🐢 slow audio
 - **Match** – match pictures to words (words only)
 - **Listen & spell** – the device reads the word or sentence aloud (slow by default); type it. Words, sentences or both.
 - **Build** – drag or tap scrambled letters into order (`Kit.dragTiles`); a sentence is built word by word.
+- **Missing letters** – words only: 1 or 2 letters are gaps (inside `mark` first); tap a letter to fill a gap, tap the gap to empty it.
 
 Optional translations (Українська / العربية) show under the pictures.
 Audio uses the device's built-in voices (Web Speech API), so it works offline on most tablets.

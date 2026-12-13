@@ -178,6 +178,30 @@ body {
   padding: 6px 12px;
   text-align: center;
 }
+/* Missing letters: a gap in the word, filled by tapping a letter */
+.gapw .gap {
+  min-width: 0.8em;
+  margin: 0 2px;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--ke);
+  background: color-mix(in srgb, var(--hl) 30%, var(--card));
+  border: none;
+  border-bottom: 4px solid var(--ink);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+}
+.gapw .gap.ok {
+  color: var(--good);
+  border-color: var(--good);
+}
+.gapw .gap.no {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+.tile.let.used {
+  visibility: hidden;
+} /* keeps the other letters in place */
 .sent-row {
   display: flex;
   flex-wrap: wrap;

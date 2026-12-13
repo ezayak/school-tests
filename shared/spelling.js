@@ -1,4 +1,4 @@
-// Spelling and dictation games (English, Grades 3 and 4): Learn · Match · Listen & spell · Build.
+// Spelling and dictation games (English, Grades 3 and 4): Learn · Match · Listen & spell · Build · Missing letters.
 // A game is only a data file that sets window.SPELLING and is loaded before this engine (see README "English dictations"):
 //   title, heading ("Dictation:", default "Spelling:"), subtitle, lang (voice, "en-US"), pattern, langs ({uk: "Українська", …}),
 //   hub (the "English" link, default "index.html"), hubName (its text, default "English"),
@@ -200,6 +200,12 @@
       t: "Build the word",
       d: "Put the letters in order: words or whole sentences",
     },
+    {
+      k: "gaps",
+      ic: "🕳️",
+      t: "Missing letters",
+      d: "Put the missing letter back in the word",
+    },
   ];
   function home() {
     try {
@@ -248,6 +254,7 @@
     match: "Match",
     listen: "Listen & spell",
     build: "Build the word",
+    gaps: "Missing letters",
   };
   function hud(label) {
     const pct = Math.round((S.i / Math.max(1, S.list.length)) * 100);
@@ -305,16 +312,29 @@
       S.max = S.list.length;
       return build();
     }
+    if (m === "gaps") {
+      if (!opt) return chooseKind("gaps");
+      S.kind = opt;
+      S.list = shuf(WORDS);
+      S.max = S.list.length;
+      return gaps();
+    }
   }
   function chooseKind(m) {
     try {
       speechSynthesis && speechSynthesis.cancel();
     } catch (e) {}
-    const opts = [
-      ["words", "🔤", "Words", `${WORDS.length} words`],
-      ["sentences", "📝", "Sentences", `${SENTS.length} sentences`],
-      ["both", "⭐", "Both", `${WORDS.length + SENTS.length} in total`],
-    ];
+    const opts =
+      m === "gaps"
+        ? [
+            ["1", "1️⃣", "1 missing letter", "Easier"],
+            ["2", "2️⃣", "2 missing letters", "Harder"],
+          ]
+        : [
+            ["words", "🔤", "Words", `${WORDS.length} words`],
+            ["sentences", "📝", "Sentences", `${SENTS.length} sentences`],
+            ["both", "⭐", "Both", `${WORDS.length + SENTS.length} in total`],
+          ];
     app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="homeBtn" aria-label="Back to modes">←</button><span class="qnum">${esc(MODE_NAME[m])}</span></div>
 <section class="card pop">
   <p class="qtext">What do you want to practise?</p>
@@ -328,7 +348,7 @@
   function next() {
     S.i++;
     if (S.i >= S.list.length) return end();
-    ({ match, listen, build })[S.mode]();
+    ({ match, listen, build, gaps })[S.mode]();
   }
   function fb(ok, html) {
     return `<div class="fb ${ok ? "ok" : "no"}"><b>${ok ? pick(["Correct!", "Great job!", "You got it!", "Super!"]) : "Not quite."}</b><span>${html}</span></div><div class="row" style="justify-content:flex-end;margin-top:4px"><button class="btn next" id="nextBtn" type="button">${S.i + 1 < S.list.length ? "Next" : "See my score"}</button></div>`;
@@ -729,6 +749,120 @@
           : `The correct spelling is <strong>${esc(it.w)}</strong>${sent ? "" : "."}`,
       );
       if (ok) say(it.w, false);
+      bindNext();
+    };
+  }
+
+  /* ---------- MISSING LETTERS (words only) ---------- */
+  const VOW = "aeiou",
+    CON = "bcdfghklmnprstwy";
+  // the letters to hide: inside the word's mark (the sound being learnt) first, then any letter
+  function gapsOf(it, n) {
+    const all = [...it.w]
+      .map((c, i) => i)
+      .filter((i) => /[a-z]/i.test(it.w[i]));
+    const parts = !it.mark
+      ? []
+      : Array.isArray(it.mark[0])
+        ? it.mark
+        : [it.mark];
+    const inM = (i) => parts.some(([s, l]) => i >= s && i < s + l);
+    const pool = shuf(all.filter(inM)).concat(shuf(all.filter((i) => !inM(i))));
+    return pool.slice(0, all.length <= 3 ? 1 : n).sort((a, b) => a - b);
+  }
+  function gaps() {
+    const it = S.list[S.i];
+    const G = gapsOf(it, +S.kind);
+    const miss = G.map((i) => it.w[i]);
+    // wrong letters of the same kind (a vowel for a vowel): 3 for one gap, 2 each for two
+    const extra = [];
+    miss.forEach((c) => {
+      const kind = VOW.includes(c.toLowerCase()) ? VOW : CON;
+      const no = (d) =>
+        !miss.some((m) => m.toLowerCase() === d) && !extra.includes(d);
+      extra.push(
+        ...shuf([...kind].filter(no)).slice(0, G.length === 1 ? 3 : 2),
+      );
+    });
+    const bank = shuf([...miss, ...extra]).map((t) => ({ t, used: false }));
+    const fill = G.map(() => null); // the bank letter in each gap
+    let done = false;
+    app.innerHTML = `${hud(`Word ${S.i + 1} of ${S.list.length}`)}<section class="card pop fc">
+  <span class="qtype dr">Missing letters</span>
+  ${drawPic(it, "scene small")}${trHTML(it)}
+  <div class="audio"><button type="button" class="abtn" id="say1"><span class="e">🔊</span> Listen</button><button type="button" class="abtn" id="say2"><span class="e">🐢</span> Slowly</button></div>
+  <div class="fc-word gapw" id="gw" aria-label="The word"></div>
+  <div class="letters" id="bank" aria-label="Letters"></div>
+  <p class="hint">Tap a letter to put it in the gap. Tap the gap to take it out.</p>
+  <div id="fbx" style="width:100%;display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:center"><button class="btn" id="checkBtn" type="button" disabled>Check my word</button></div></div>
+</section>`;
+    bindHome();
+    document.getElementById("say1").onclick = () => say(it.w, false);
+    document.getElementById("say2").onclick = () => say(it.w, true);
+    const GW = document.getElementById("gw"),
+      B = document.getElementById("bank");
+    const right = (g) =>
+      fill[g] !== null &&
+      bank[fill[g]].t.toLowerCase() === it.w[G[g]].toLowerCase();
+    function draw() {
+      GW.innerHTML = [...it.w]
+        .map((c, i) => {
+          const g = G.indexOf(i);
+          if (g < 0) return esc(c);
+          // after Check every gap shows the right letter, green or red
+          const cls = done ? (right(g) ? " ok" : " no") : "";
+          const t = done ? c : fill[g] === null ? "" : bank[fill[g]].t;
+          return `<button type="button" class="gap${cls}" id="gap-${g}" data-g="${g}" aria-label="Missing letter ${g + 1}" ${done ? "disabled" : ""}>${t ? esc(t) : "&nbsp;"}</button>`;
+        })
+        .join("");
+      B.innerHTML = bank
+        .map(
+          (b, k) =>
+            `<button type="button" class="tile let${b.used ? " used" : ""}" id="gl-${k}" data-b="${k}" ${b.used ? "disabled" : ""}>${esc(b.t)}</button>`,
+        )
+        .join("");
+      B.style.display = done ? "none" : "";
+      GW.querySelectorAll("[data-g]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const g = +b.dataset.g;
+            if (fill[g] === null) return;
+            bank[fill[g]].used = false;
+            fill[g] = null;
+            draw();
+          }),
+      );
+      B.querySelectorAll("[data-b]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const g = fill.indexOf(null);
+            if (g < 0) return;
+            fill[g] = +b.dataset.b;
+            bank[fill[g]].used = true;
+            draw();
+          }),
+      );
+      const cb = document.getElementById("checkBtn");
+      if (cb) cb.disabled = fill.includes(null);
+    }
+    draw();
+    document.getElementById("checkBtn").onclick = () => {
+      const mine = [...it.w]
+        .map((c, i) => (G.includes(i) ? bank[fill[G.indexOf(i)]].t : c))
+        .join("");
+      const ok = G.every((_, g) => right(g));
+      done = true;
+      if (ok) S.score++;
+      else S.miss.push({ q: "Missing letters", your: mine, right: it.w });
+      document.getElementById("pts").textContent = S.score;
+      draw();
+      document.getElementById("fbx").innerHTML = fb(
+        ok,
+        ok
+          ? `<strong>${esc(it.w)}</strong>`
+          : `The correct spelling is <strong>${esc(it.w)}</strong>.`,
+      );
+      say(it.w, false);
       bindNext();
     };
   }
