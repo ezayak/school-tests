@@ -1,6 +1,6 @@
 // Science · Grade 4 · Topic 3 · Lesson 3 « Waves and the Electromagnetic Spectrum » (book pages 124–133).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
-// Exercises: Term 2 booklet practice sheet (pp. 7–11) + Lesson Quiz (pp. 12–15), and the book's own questions.
+// Exercises: Term 2 booklet practice sheet (pp. 7–11) + Lesson Quiz (pp. 12–15), Graded Homework (2), and the book's own questions.
 // Video: «Light - How We See - Alex and Lucas» (first tile after Key words, Learn tab).
 // The booklet has no answer key: see grade-4/science/UNVERIFIED.md.
 
@@ -781,6 +781,130 @@ window.LESSON = {
           {
             img: "e-sample-r",
             x: "R is [shiny] and opaque: the light cannot go through, it bounces off (reflects), like on a mirror.",
+          },
+        ),
+      ],
+    },
+    {
+      k: "hw2",
+      t: "Graded Homework 2",
+      en: "Choose: light and the eye",
+      ic: "🏠",
+      from: "Graded Homework (2) · Term 2",
+      keep: true,
+      items: [
+        mc(
+          "What kind of wave is light?",
+          [
+            ["Transverse wave", "../lesson-1/e-transverse"],
+            ["Longitudinal wave", "../lesson-1/e-longitudinal"],
+            ["Water wave", "🌊"],
+          ],
+          {
+            img: "e-rays",
+            x: "Light is a [transverse] wave: it moves up and down while it goes forward.",
+          },
+        ),
+        mc(
+          "What happens to light during [refraction]?",
+          [
+            ["It bends as it enters a different medium.", "e-refract"],
+            ["It always turns into sound.", "🔊"],
+            ["It is completely blocked by every surface.", "🧱"],
+          ],
+          {
+            emoji: "🥄🥛",
+            x: "Refraction = light [bends] when it goes from air into water or glass. The spoon looks broken.",
+          },
+        ),
+        mc(
+          "Which material lets almost all light pass through, so objects can be seen clearly?",
+          [
+            ["Transparent", "🪟"],
+            ["Translucent", "🌫️"],
+            ["Opaque", "🧱"],
+          ],
+          {
+            img: "e-through",
+            x: "[Transparent]: almost all light goes through, like a clean window.",
+          },
+        ),
+        mc(
+          "Which material lets [some] light through, but not all?",
+          [
+            ["Translucent", "🌫️"],
+            ["Transparent", "🪟"],
+            ["Opaque", "🧱"],
+          ],
+          {
+            emoji: "🧻💡",
+            x: "[Translucent]: some light goes through, like tissue paper. You cannot see clearly.",
+          },
+        ),
+        mc(
+          "Which material does [not] let light pass through?",
+          [
+            ["Opaque", "🧱"],
+            ["Transparent", "🪟"],
+            ["Translucent", "🌫️"],
+          ],
+          {
+            img: "e-absorb",
+            x: "[Opaque]: no light goes through, like a wall or a wooden chair.",
+          },
+        ),
+        mc(
+          "Why does the banana look yellow?",
+          [
+            [
+              "It reflects yellow light and absorbs the other colors.",
+              "e-reflect",
+            ],
+            [
+              "It absorbs yellow light and reflects all other colors.",
+              "e-absorb",
+            ],
+            ["It produces yellow light in darkness.", "🌑"],
+          ],
+          {
+            img: "banana-eye",
+            x: "The banana [reflects] yellow into the eye. The other colors are absorbed.",
+          },
+        ),
+        mc(
+          "What does a [prism] do to white light?",
+          [
+            ["It separates it into the colors of the rainbow.", "🌈"],
+            ["It absorbs all of it.", "e-absorb"],
+            ["It changes it into sound.", "🔊"],
+          ],
+          {
+            img: "prism",
+            x: "White light goes into the prism and comes out as [all the colors] of the rainbow.",
+          },
+        ),
+        mc(
+          "Which part of the eye is the [opening] that lets light in?",
+          eye("Pupil", "Retina", "Optic nerve"),
+          {
+            img: "eye",
+            x: "The [pupil] is the black hole in the front of the eye: the door for light.",
+          },
+        ),
+        mc(
+          "Which part bends and [focuses] light?",
+          eye("Lens", "Pupil", "Optic nerve"),
+          {
+            img: "eye",
+            x: "The [lens] bends the light so the picture is sharp on the retina.",
+          },
+        ),
+        mc(
+          "Which part carries electrical messages from the retina to the [brain]?",
+          eye("Optic nerve", "Lens", "Pupil"),
+          {
+            img: "eye",
+            x: "The [optic nerve] is the wire from the eye to the brain. 🧠",
           },
         ),
       ],

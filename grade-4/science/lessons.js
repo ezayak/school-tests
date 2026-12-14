@@ -119,7 +119,7 @@ window.CS_LESSONS = {
           path: "lesson-3.html",
           cover: "img/lesson-3/banana-eye.jpg",
           term: 2,
-          note: "11 picture cards · 1 video · 4 games · 7 exercises",
+          note: "11 picture cards · 1 video · 4 games · 8 exercises",
         },
         {
           n: 4,

@@ -53,6 +53,13 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | 13–14 | Book pages: How does a wave move? (transverse, longitudinal) | `topic-3/lesson-1` · cards (already built), words Compression / Rarefaction             | built                                     |
 | 15    | Wave energy: the spring; transfer = relocate                 | `topic-3/lesson-1` · `slides` 15–16, card "Waves carry energy, not water"               | built                                     |
 
+## 20261213-graded homework 2.pdf (2 pages, Graded Homework (2), «Lesson 2: electromagnetic waves», printed «Term 4» (Term 2), text layer)
+
+| Page | Content                                                                          | Goes to                         | Status |
+| ---- | -------------------------------------------------------------------------------- | ------------------------------- | ------ |
+| 1    | choose 1–5 (light is transverse, refraction, transparent / translucent / opaque) | `topic-3/lesson-3` · `hw2` 1–5  | built  |
+| 2    | choose 6–10 (banana yellow, prism, pupil, lens, optic nerve)                     | `topic-3/lesson-3` · `hw2` 6–10 | built  |
+
 ## 20261121-H.W (1) g4 term 2.pdf (2 pages, Graded Homework (1), Term 2, text layer)
 
 | Page | Content                                                                        | Goes to                         | Status |
