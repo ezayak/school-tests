@@ -42,6 +42,9 @@ pictures in `img/uN-lesson-M/` (render the page with `pdftoppm -scale-to-y 1440`
   Each question with the workbook's picture (crop it). Comparison tables: one `open` per row (both columns in the answer, `·` between them).
 - Item types: صواب / خطأ → `tf` (+ `x`); اختر / أكمل with choices or a picture → `mc` (right answer first); ما المقصود، فسر، دلل، اذكر، قارن → `open` with a model answer
   from the book text; «قدم مقترحًا / توقعًا» (your own idea) → `open` with one example answer starting «مِثَالٌ:». Every question has `read: [0, part]`: the Learn part it comes from.
+- Answers are translated too (shown with the 🌐 translation): every `open` and every `tf` with `x` has `at: {en, uk}` (the model answer / the explanation, in simple words) in its `more`;
+  every `mc` option is in the file's `OT` table (Arabic option → `[en, uk]`, once even when it repeats), which the `mc` helper turns into `ot`.
+  Check that none is missing: every `open` / `tf` with `x` has `at`, every `ot[j]` is set (model `grade-5/term-1/social-studies-arabic/u3-lesson-2.js`).
 - Use the helpers at the top of the model file (`P`, `mc`, `tf`, `open`, `type(i)` for the four service types) inside its `(function () { … })()`.
 
 ## Rules

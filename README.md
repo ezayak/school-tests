@@ -852,6 +852,9 @@ small activity pictures ~300px). Same format as an Arabic lesson (`stories`, `gl
 - `verses: [{ar, ref, re, en, uk, img, gaps: [[right, wrong, wrong], …]}]`: the golden verse (الآية الذهبية). Learn (tap the words), Complete (one round per gap; each right word
   must appear once in `ar`), Build (the words as tiles, `Kit.dragTiles`).
 - `gloss` has every Arabic word of the texts, the verse and its choices, the questions, options, help questions and model answers.
+- Answer translations (optional, shown when the 🌐 translation is on): `at: {en, uk}` on an item translates its answer (`open`: the model answer, `tf`: the explanation `x`,
+  `mc`: shown after the right answer); `ot: [[en, uk], …]` on an `mc` translates its options (in the order of `o`), each under its button.
+  SS Arabic lessons give the options from a table `OT` (Arabic option → `[en, uk]`) read by their `mc` helper (model `grade-5/term-1/social-studies-arabic/u3-lesson-2.js`).
 
 After adding a lesson: add it to `LESSONS` in `lessons.js`, add its files and pictures to `also` of the Religion entry in `games.js` (plus `countLabel` / `topics`), and bump `VERSION` in `sw.js`.
 

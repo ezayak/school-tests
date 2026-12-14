@@ -204,6 +204,9 @@
     );
   }
   const trText = (o) => (tr === "off" || !o ? "" : o[tr] || "");
+  // it.at = {en, uk}: the translation of an exercise's answer (open: the model answer, tf: the explanation x, mc: the right answer)
+  const atHTML = (it) =>
+    trText(it.at) ? `<p class="qhelp">${esc(trText(it.at))}</p>` : "";
   const fbHTML = (ok, html, last) =>
     `<div class="fb ${ok ? "ok" : "no"}"><b>${ok ? pick(["أَحْسَنْتَ! Well done!", "مُمْتَاز! Excellent!", "صَحِيح! Correct!"]) : "Not quite."}</b><span>${html}</span></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn next" id="nextBtn" type="button">${last ? "See my score" : "Next"}</button></div>`;
   function star(on) {
@@ -2010,7 +2013,7 @@
           });
         after(
           ok,
-          `${it.a ? "✓ صَحِيحٌ (true)" : "✗ خَطَأٌ (false)"}${it.x ? `<br><span class="ar" dir="rtl" style="font-size:1.3rem">${esc(it.x)}</span>` : ""}`,
+          `${it.a ? "✓ صَحِيحٌ (true)" : "✗ خَطَأٌ (false)"}${it.x ? `<br><span class="ar" dir="rtl" style="font-size:1.3rem">${esc(it.x)}</span>` : ""}${atHTML(it)}`,
           L.checkq &&
             speakable(
               (it.a ? "صَحِيحٌ" : "خَطَأٌ") + (it.x ? ". " + it.x : ""),
@@ -2020,12 +2023,15 @@
       pickThenCheck("[data-v]", judgeTf);
     } else if (it.type === "mc") {
       // keep: ["ت", "ة", "ه"] → the options always in this order (the same buttons every time), not shuffled
+      // ot: [[en, uk], …] (optional, in the order of o): the translation of each option, under it
+      const ot = (j) =>
+        it.ot && it.ot[j] ? trText({ en: it.ot[j][0], uk: it.ot[j][1] }) : "";
       const opts = it.keep
         ? it.o
-            .map((t, j) => ({ t, ok: j === 0 }))
+            .map((t, j) => ({ t, tr: ot(j), ok: j === 0 }))
             .sort((x, y) => it.keep.indexOf(x.t) - it.keep.indexOf(y.t))
-        : shuf(it.o.map((t, j) => ({ t, ok: j === 0 })));
-      A.innerHTML = `<div class="opts ${opts.some((o) => o.t.length > 18) ? "long" : ""}">${opts.map((o, j) => `<button type="button" class="opt aro" id="opt-${j}" data-j="${j}"><span class="L">${"ABCDEF"[j]}</span><span class="ar">${esc(o.t)}</span></button>`).join("")}</div>`;
+        : shuf(it.o.map((t, j) => ({ t, tr: ot(j), ok: j === 0 })));
+      A.innerHTML = `<div class="opts ${opts.some((o) => o.t.length > 18 || o.tr) ? "long" : ""}">${opts.map((o, j) => `<button type="button" class="opt aro" id="opt-${j}" data-j="${j}"><span class="L">${"ABCDEF"[j]}</span>${o.tr ? `<span class="ow"><span class="ar">${esc(o.t)}</span><small>${esc(o.tr)}</small></span>` : `<span class="ar">${esc(o.t)}</span>`}</button>`).join("")}</div>`;
       const judgeMc = (b) => {
         const o = opts[+b.dataset.j];
         A.querySelectorAll("[data-j]").forEach((x, j) => {
@@ -2042,7 +2048,7 @@
           it.say && !/_{3,}/.test(it.q) ? right : it.q.replace(/_{3,}/, right);
         after(
           o.ok,
-          `<span class="ar" dir="rtl" style="font-size:1.35rem">${esc(full)}</span>`,
+          `<span class="ar" dir="rtl" style="font-size:1.35rem">${esc(full)}</span>${atHTML(it)}`,
           // a question with no gap ("who said it?"): the answer alone is read
           L.checkq && (it.say || speakable(/_{3,}/.test(it.q) ? full : right)),
         );
@@ -2052,7 +2058,7 @@
     } else if (it.type === "open") {
       A.innerHTML = `<p class="note">Say or write your answer, then check it.</p><div class="row"><button type="button" class="btn" id="showA">Show the answer</button></div>`;
       document.getElementById("showA").onclick = () => {
-        A.innerHTML = `<div class="model"><span class="lab">Model answer · الْإِجَابَةُ</span><p class="ar${L.tapq && !it.plain ? " tapw" : ""}" dir="rtl" style="margin:4px 0">${L.tapq && !it.plain ? tapHTML(it.a) : esc(it.a)}</p><button type="button" class="abtn" id="aSay"><span class="e">🔊</span> Listen</button></div>
+        A.innerHTML = `<div class="model"><span class="lab">Model answer · الْإِجَابَةُ</span><p class="ar${L.tapq && !it.plain ? " tapw" : ""}" dir="rtl" style="margin:4px 0">${L.tapq && !it.plain ? tapHTML(it.a) : esc(it.a)}</p>${atHTML(it)}<button type="button" class="abtn" id="aSay"><span class="e">🔊</span> Listen</button></div>
       <div class="tfrow" style="margin-top:12px"><button type="button" class="tfbtn" id="got-1" data-g="1">✓ I got it</button><button type="button" class="tfbtn" id="got-0" data-g="0">✗ Not yet</button></div>`;
         document.getElementById("aSay").onclick = () => say(it.a);
         bindTap(A);
