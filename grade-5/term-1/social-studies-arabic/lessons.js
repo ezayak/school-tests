@@ -38,4 +38,14 @@ window.LESSONS = [
     cover: "img/u3-lesson-2/cover.jpg",
     note: "Book pp. 76–82 · 21 parts with short summaries · 8 games · 14 exercises (book + workbook pp. 53–57)",
   },
+  {
+    n: "3",
+    unit: 3,
+    nAr: "الثَّالِثُ",
+    title: "الْمَشْرُوعَاتُ الْقَوْمِيَّةُ (رُؤْيَةُ مِصْرَ لِلْمُسْتَقْبَلِ)",
+    en: "National projects (Egypt's vision for the future)",
+    path: "u3-lesson-3.html",
+    cover: "img/u3-lesson-3/cover.jpg",
+    note: "Book pp. 83–90 · 27 parts with short summaries · 7 games · 14 exercises (book + workbook pp. 57–60)",
+  },
 ];
