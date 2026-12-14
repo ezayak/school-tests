@@ -18,16 +18,6 @@
    Data for ../../../grade-3/term-1/arabic/arabic-lesson.js (the Arabic and Religion engine, not changed). Format: see README ("Religion lessons"). */
 (function () {
   const P = (n) => "img/u1-lesson-4/" + n + ".jpg";
-  const mc = (q, o, en, uk, more) => ({ type: "mc", q, o, en, uk, ...more });
-  const tf = (q, a, en, uk, more) => ({ type: "tf", q, a, en, uk, ...more });
-  const open = (q, a, en, uk, more) => ({
-    type: "open",
-    q,
-    a,
-    en,
-    uk,
-    ...more,
-  });
   // primary or secondary: ps(0) puts «primary» first
   const KIND = ["مَصْدَرٌ أَوَّلِيٌّ", "مَصْدَرٌ ثَانَوِيٌّ"];
   const ps = (i) => [KIND[i], KIND[1 - i]];
@@ -62,6 +52,214 @@
     "الْمَصَادِرُ الْأَوَّلِيَّةُ سُجِّلَتْ فِي زَمَنِ وُقُوعِ الْحَدَثِ وَتَتَمَيَّزُ بِالدِّقَّةِ، مِثْلُ الْآثَارِ وَالْبَرْدِيَّاتِ · الْمَصَادِرُ الثَّانَوِيَّةُ سُجِّلَتْ بَعْدَ وُقُوعِ الْحَدَثِ بِفَتْرَةٍ طَوِيلَةٍ وَتَعْتَمِدُ عَلَى الْمَصَادِرِ الْأَوَّلِيَّةِ، مِثْلُ الْمَقَالَاتِ وَالْكُتُبِ وَالْمَوْسُوعَاتِ.";
   const LATE =
     "لِأَنَّهَا سُجِّلَتْ بَعْدَ وُقُوعِ الْحَدَثِ بِفَتْرَةٍ زَمَنِيَّةٍ طَوِيلَةٍ، وَتَعْتَمِدُ عَلَى الْمَصَادِرِ الْأَوَّلِيَّةِ.";
+  // the options' translations (ot), by their Arabic text
+  const OT = {
+    "مَصْدَرٌ أَوَّلِيٌّ": ["a primary source", "першоджерело"],
+    "مَصْدَرٌ ثَانَوِيٌّ": ["a secondary source", "вторинне джерело"],
+    رَأْيٌ: ["an opinion", "думка"],
+    حَقِيقَةٌ: ["a fact", "факт"],
+    شَائِعَةٌ: ["a rumour", "чутка"],
+    الْآثَارُ: ["ancient monuments", "пам'ятки старовини"],
+    الْبَرْدِيَّاتُ: ["papyri", "папіруси"],
+    الْمَقَالَاتُ: ["articles", "статті"],
+    "الْكُتُبُ وَالْمَوْسُوعَاتُ": [
+      "books and encyclopaedias",
+      "книжки й енциклопедії",
+    ],
+    "النُّقُوشُ الْأَثَرِيَّةُ": [
+      "ancient carvings",
+      "стародавні написи й різьблення",
+    ],
+    "كِتَابَاتُ الْمُؤَرِّخِينَ": ["historians' writings", "праці істориків"],
+    "الْأَفْلَامُ التَّارِيخِيَّةُ": ["historical films", "історичні фільми"],
+    الْإِنْتَرْنِت: ["the Internet", "інтернет"],
+    "الْمَقَالَاتُ الصَّحَفِيَّةُ": ["newspaper articles", "газетні статті"],
+    الْأَبْحَاثُ: ["research papers", "наукові дослідження"],
+    "(ب) الْمَقَالَاتُ": ["(b) articles", "(б) статті"],
+    "(أ) الْآثَارُ": ["(a) ancient monuments", "(а) пам'ятки старовини"],
+    "(ج) الْبَرْدِيَّاتُ": ["(c) papyri", "(в) папіруси"],
+    "(د) النُّقُوشُ الْأَثَرِيَّةُ": [
+      "(d) ancient carvings",
+      "(г) стародавні написи й різьблення",
+    ],
+    شَائِعَاتٌ: ["rumours", "чутки"],
+    آرَاءٌ: ["opinions", "думки"],
+    حَقَائِقُ: ["facts", "факти"],
+    انْطِبَاعَاتٌ: ["impressions", "враження"],
+    أَوَّلِيَّةً: ["primary", "першими (першоджерелами)"],
+    ثَانَوِيَّةً: ["secondary", "вторинними"],
+    شَائِعَاتٍ: ["rumours", "чутками"],
+    حَقَائِقَ: ["facts", "фактами"],
+    آرَاءً: ["opinions", "думками"],
+  };
+  // the translations (at) of the model answers (open) and of the explanations (tf x), by their Arabic text
+  const AT = {
+    "مِثَالٌ: تَطْبِيقٌ عَلَى الْهَاتِفِ نَكْتُبُ فِيهِ الْخَبَرَ، فَيُخْبِرُنَا هَلْ نَشَرَهُ مَصْدَرٌ مَوْثُوقٌ أَمْ لَا.":
+      {
+        en: "Example: a phone app where we type in a piece of news, and it tells us whether a trustworthy source has published it or not.",
+        uk: "Приклад: застосунок у телефоні, куди ми вписуємо новину, а він каже, чи опублікувало її надійне джерело.",
+      },
+    "مِثَالٌ: لَا تُصَدِّقْ كُلَّ خَبَرٍ تَقْرَؤُهُ عَلَى الْإِنْتَرْنِت، وَتَأَكَّدْ مِنْ صِحَّتِهِ مِنْ مَصَادِرَ مَوْثُوقَةٍ قَبْلَ أَنْ تَنْشُرَهُ.":
+      {
+        en: "Example: don't believe every piece of news you read on the Internet; check that it is true in trustworthy sources before you share it.",
+        uk: "Приклад: не вір кожній новині, яку читаєш в інтернеті; перевір у надійних джерелах, чи вона правдива, перш ніж поширювати її.",
+      },
+    "يَصْعُبُ الْحُصُولُ عَلَى الْمَصَادِرِ الْأَوَّلِيَّةِ أَحْيَانًا، أَمَّا الثَّانَوِيَّةُ فَيَسْهُلُ الْحُصُولُ عَلَيْهَا.":
+      {
+        en: "Primary sources are sometimes hard to get; secondary sources are easy to get.",
+        uk: "Першоджерела іноді важко дістати, а вторинні джерела дістати легко.",
+      },
+    "الْأَفْلَامُ التَّارِيخِيَّةُ مَصْدَرٌ ثَانَوِيٌّ.": {
+      en: "Historical films are a secondary source.",
+      uk: "Історичні фільми — вторинне джерело.",
+    },
+    "يَتَنَاقَلُ النَّاسُ الشَّائِعَاتِ دُونَ مَعْرِفَةِ مَصْدَرِهَا.": {
+      en: "People pass rumours on without knowing where they come from.",
+      uk: "Люди переказують чутки, не знаючи, звідки вони взялися.",
+    },
+    "تُعَدُّ الْبَرْدِيَّاتُ أَحَدَ الْمَصَادِرِ الْأَوَّلِيَّةِ لِجَمْعِ الْمَعْلُومَاتِ.":
+      {
+        en: "Papyri are one of the primary sources of information.",
+        uk: "Папіруси — одне з першоджерел інформації.",
+      },
+    "الْآرَاءُ تُعَبِّرُ عَنْ وِجْهَاتِ نَظَرٍ شَخْصِيَّةٍ، أَمَّا الْحَقَائِقُ فَمَعْلُومَاتٌ صَحِيحَةٌ يُمْكِنُ إِثْبَاتُهَا.":
+      {
+        en: "Opinions show personal points of view; facts are true information that can be proved.",
+        uk: "Думки виражають особисті погляди, а факти — це правдива інформація, яку можна довести.",
+      },
+    [MANY]: {
+      en: "Because they help us get complete and exact information about events and places, compare the information and check that it is true, and avoid leaning on just one source.",
+      uk: "Бо вони допомагають отримати повну й точну інформацію про події та місця, порівняти інформацію й перевірити, чи вона правдива, і не покладатися лише на одне джерело.",
+    },
+    [DIFF]: {
+      en: "Primary sources were recorded at the time of the event and are exact, like ancient monuments and papyri · Secondary sources were recorded a long time after the event and rely on primary sources, like articles, books and encyclopaedias.",
+      uk: "Першоджерела записані під час події й точні, як-от пам'ятки старовини й папіруси · Вторинні джерела записані через довгий час після події й спираються на першоджерела, як-от статті, книжки й енциклопедії.",
+    },
+    "تَنْتَشِرُ الشَّائِعَاتُ وَالْأَخْبَارُ الزَّائِفَةُ، وَقَدْ تُسَبِّبُ الْفَوْضَى أَوِ الْخَوْفَ بَيْنَ النَّاسِ.":
+      {
+        en: "Rumours and fake news spread, and they can cause chaos or fear among people.",
+        uk: "Поширюються чутки й фейкові новини, і вони можуть спричинити безлад або страх серед людей.",
+      },
+    "النُّقُوشُ الْأَثَرِيَّةُ: صُوَرٌ وَكِتَابَاتٌ وَرُمُوزٌ مَحْفُورَةٌ عَلَى الْحَجَرِ، سُجِّلَتْ فِي زَمَنِ وُقُوعِ الْحَدَثِ؛ فَتُعْطِينَا مَعْلُومَاتٍ دَقِيقَةً عَنْ حَيَاةِ الْقُدَمَاءِ.":
+      {
+        en: "Ancient carvings: pictures, writing and symbols carved in stone, recorded at the time of the event, so they give us exact information about the life of the ancient people.",
+        uk: "Стародавні написи: малюнки, письмена й символи, вирізьблені на камені й записані під час події, тож вони дають точну інформацію про життя стародавніх людей.",
+      },
+    "الْمَقَالَاتُ، وَهِيَ مَصْدَرٌ ثَانَوِيٌّ: مُتَوَفِّرَةٌ وَيَسْهُلُ الْحُصُولُ عَلَيْهَا، وَتَعْتَمِدُ عَلَى الْمَصَادِرِ الْأَوَّلِيَّةِ.":
+      {
+        en: "Articles, a secondary source: they are easy to find and get, and they rely on primary sources.",
+        uk: "Статті — вторинне джерело: вони доступні, їх легко дістати, і вони спираються на першоджерела.",
+      },
+    [PRIMARY]: {
+      en: "Sources recorded at the time of the event; they are exact, but sometimes hard to get.",
+      uk: "Джерела, записані під час події; вони точні, але іноді їх важко дістати.",
+    },
+    [SECONDARY]: {
+      en: "Sources recorded a long time after the event that rely on primary sources; they are easy to find and get.",
+      uk: "Джерела, записані через довгий час після події, які спираються на першоджерела; вони доступні, їх легко дістати.",
+    },
+    "الْحَقِيقَةُ: مَعْلُومَاتٌ صَحِيحَةٌ تَمَّ التَّأَكُّدُ مِنْهَا، وَيُمْكِنُ إِثْبَاتُهَا. مِثَالٌ: يَجْرِي نَهْرُ النِّيلِ فِي مِصْرَ.":
+      {
+        en: "A fact: true information that has been checked and can be proved. Example: the Nile flows through Egypt.",
+        uk: "Факт: правдива інформація, яку перевірили й можна довести. Приклад: Ніл тече Єгиптом.",
+      },
+    "الرَّأْيُ: تُعَبِّرُ عَنْ وِجْهَاتِ نَظَرٍ شَخْصِيَّةٍ، قَدْ تَكُونُ صَحِيحَةً أَوْ غَيْرَ صَحِيحَةٍ. مِثَالٌ: مَدِينَةُ الْإِسْكَنْدَرِيَّةِ أَجْمَلُ الْمُدُنِ السَّاحِلِيَّةِ.":
+      {
+        en: "An opinion: it shows a personal point of view, which may be true or not. Example: Alexandria is the most beautiful city on the coast.",
+        uk: "Думка: виражає особистий погляд, який може бути правильним чи ні. Приклад: Александрія — найкрасивіше приморське місто.",
+      },
+    "الشَّائِعَاتُ: الْأَخْبَارُ غَيْرُ الصَّحِيحَةِ الَّتِي يَتَنَاقَلُهَا النَّاسُ دُونَ مَعْرِفَةِ مَصْدَرِهَا. مِثَالٌ: التَّطْعِيمَاتُ تُسَبِّبُ الْأَمْرَاضَ لِلْأَطْفَالِ.":
+      {
+        en: "Rumours: untrue news that people pass on without knowing where it comes from. Example: vaccines make children ill.",
+        uk: "Чутки: неправдиві новини, які люди переказують, не знаючи, звідки вони. Приклад: щеплення спричиняють хвороби в дітей.",
+      },
+    "الْآثَارُ وَالْبَرْدِيَّاتُ (أَوِ النُّقُوشُ الْأَثَرِيَّةُ، كِتَابَاتُ الْمُؤَرِّخِينَ).":
+      {
+        en: "Ancient monuments and papyri (or ancient carvings, historians' writings).",
+        uk: "Пам'ятки старовини й папіруси (або стародавні написи, праці істориків).",
+      },
+    [LATE]: {
+      en: "Because they were recorded a long time after the event, and they rely on primary sources.",
+      uk: "Бо їх записали через довгий час після події, і вони спираються на першоджерела.",
+    },
+    "الْحَقَائِقُ: مَعْلُومَاتٌ صَحِيحَةٌ تَمَّ التَّأَكُّدُ مِنْهَا، وَيُمْكِنُ إِثْبَاتُهَا. · الْآرَاءُ: تُعَبِّرُ عَنْ وِجْهَاتِ نَظَرٍ شَخْصِيَّةٍ، قَدْ تَكُونُ صَحِيحَةً أَوْ غَيْرَ صَحِيحَةٍ.":
+      {
+        en: "Facts: true information that has been checked and can be proved. · Opinions: they show personal points of view, which may be true or not.",
+        uk: "Факти: правдива інформація, яку перевірили й можна довести. · Думки: виражають особисті погляди, які можуть бути правильними чи ні.",
+      },
+    "الْحَقَائِقُ: الشَّمْسُ تُشْرِقُ مِنَ الشَّرْقِ · الْآرَاءُ: مَدِينَةُ الْغَرْدَقَةِ أَجْمَلُ مَدِينَةٍ فِي الْعَالَمِ.":
+      {
+        en: "Facts: the sun rises in the east · Opinions: Hurghada is the most beautiful city in the world.",
+        uk: "Факти: сонце сходить на сході · Думки: Хургада — найкрасивіше місто у світі.",
+      },
+    "الْحَقَائِقُ مَعْلُومَاتٌ صَحِيحَةٌ تَمَّ التَّأَكُّدُ مِنْهَا وَيُمْكِنُ إِثْبَاتُهَا، أَمَّا الْآرَاءُ فَتُعَبِّرُ عَنْ وِجْهَاتِ نَظَرٍ شَخْصِيَّةٍ قَدْ تَكُونُ صَحِيحَةً أَوْ غَيْرَ صَحِيحَةٍ.":
+      {
+        en: "Facts are true information that has been checked and can be proved, while opinions show personal points of view, which may be true or not.",
+        uk: "Факти — це правдива інформація, яку перевірили й можна довести, а думки виражають особисті погляди, які можуть бути правильними чи ні.",
+      },
+    "الْمَقَالَاتُ وَالْكُتُبُ وَالْمَوْسُوعَاتُ (أَوِ الْأَفْلَامُ التَّارِيخِيَّةُ).":
+      {
+        en: "Articles and books and encyclopaedias (or historical films).",
+        uk: "Статті та книжки й енциклопедії (або історичні фільми).",
+      },
+    "الْآرَاءُ: تُعَبِّرُ عَنْ وِجْهَاتِ نَظَرٍ شَخْصِيَّةٍ، قَدْ تَكُونُ صَحِيحَةً أَوْ غَيْرَ صَحِيحَةٍ. · الشَّائِعَاتُ: الْأَخْبَارُ غَيْرُ الصَّحِيحَةِ الَّتِي يَتَنَاقَلُهَا النَّاسُ دُونَ مَعْرِفَةِ مَصْدَرِهَا.":
+      {
+        en: "Opinions: they show personal points of view, which may be true or not. · Rumours: untrue news that people pass on without knowing where it comes from.",
+        uk: "Думки: виражають особисті погляди, які можуть бути правильними чи ні. · Чутки: неправдиві новини, які люди переказують, не знаючи, звідки вони.",
+      },
+    "الْآرَاءُ: الذَّهَابُ إِلَى الْحَدِيقَةِ أَفْضَلُ مِنَ الذَّهَابِ إِلَى النَّادِي · الشَّائِعَاتُ: التَّطْعِيمَاتُ تُسَبِّبُ الْأَمْرَاضَ لِلْأَطْفَالِ.":
+      {
+        en: "Opinions: going to the park is better than going to the club · Rumours: vaccines make children ill.",
+        uk: "Думки: піти в парк краще, ніж піти в клуб · Чутки: щеплення спричиняють хвороби в дітей.",
+      },
+    "لِأَنَّ الْمِصْرِيِّينَ الْقُدَمَاءَ سَجَّلُوا عَلَيْهَا أَخْبَارَهُمْ وَأَحْدَاثَ حَيَاتِهِمْ فِي زَمَنِ وُقُوعِ الْحَدَثِ.":
+      {
+        en: "Because the ancient Egyptians wrote their news and the events of their lives on them at the time the events happened.",
+        uk: "Бо стародавні єгиптяни записували на них свої новини й події свого життя тоді, коли ці події відбувалися.",
+      },
+    "الْمَصَادِرُ الْأَوَّلِيَّةُ: فِي زَمَنِ وُقُوعِ الْحَدَثِ · الْمَصَادِرُ الثَّانَوِيَّةُ: بَعْدَ وُقُوعِ الْحَدَثِ بِفَتْرَةٍ زَمَنِيَّةٍ طَوِيلَةٍ.":
+      {
+        en: "Primary sources: at the time of the event · Secondary sources: a long time after the event.",
+        uk: "Першоджерела: під час події · Вторинні джерела: через довгий час після події.",
+      },
+    "الْمَصَادِرُ الْأَوَّلِيَّةُ: دَقِيقَةٌ، وَيَصْعُبُ الْحُصُولُ عَلَيْهَا أَحْيَانًا · الْمَصَادِرُ الثَّانَوِيَّةُ: مُتَوَفِّرَةٌ وَيَسْهُلُ الْحُصُولُ عَلَيْهَا.":
+      {
+        en: "Primary sources: exact, and sometimes hard to get · Secondary sources: easy to find and get.",
+        uk: "Першоджерела: точні, і їх іноді важко дістати · Вторинні джерела: доступні, їх легко дістати.",
+      },
+    "يُسَاعِدُنَا عَلَى الْحُصُولِ عَلَى مَعْلُومَاتٍ شَامِلَةٍ وَدَقِيقَةٍ عَنِ الْأَحْدَاثِ وَالْأَمَاكِنِ، وَمُقَارَنَةِ الْمَعْلُومَاتِ وَالتَّأَكُّدِ مِنْ صِحَّتِهَا، وَتَجَنُّبِ التَّحَيُّزِ لِمَصْدَرٍ وَاحِدٍ.":
+      {
+        en: "It helps us get complete and exact information about events and places, compare the information and check that it is true, and avoid leaning on just one source.",
+        uk: "Це допомагає отримати повну й точну інформацію про події та місця, порівняти інформацію й перевірити, чи вона правдива, і не покладатися лише на одне джерело.",
+      },
+  };
+  const mc = (q, o, en, uk, more) => ({
+    type: "mc",
+    q,
+    o,
+    en,
+    uk,
+    ot: o.map((x) => OT[x]),
+    ...more,
+  });
+  const tf = (q, a, en, uk, more) => ({
+    type: "tf",
+    q,
+    a,
+    en,
+    uk,
+    at: more && AT[more.x],
+    ...more,
+  });
+  const open = (q, a, en, uk, more) => ({
+    type: "open",
+    q,
+    a,
+    en,
+    uk,
+    at: AT[a],
+    ...more,
+  });
 
   window.LESSON = {
     n: "ssa-u1l4",
