@@ -28,4 +28,14 @@ window.LESSONS = [
     cover: "img/u3-lesson-1/cover.jpg",
     note: "Book pp. 68–75 · 21 parts with short summaries · 8 games · 23 exercises (book + workbook pp. 46–53)",
   },
+  {
+    n: "2",
+    unit: 3,
+    nAr: "الثَّانِي",
+    title: "مَوَارِدُ الْمِيَاهِ",
+    en: "Water resources",
+    path: "u3-lesson-2.html",
+    cover: "img/u3-lesson-2/cover.jpg",
+    note: "Book pp. 76–82 · 21 parts with short summaries · 8 games · 14 exercises (book + workbook pp. 53–57)",
+  },
 ];
