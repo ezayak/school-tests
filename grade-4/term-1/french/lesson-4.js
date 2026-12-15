@@ -948,20 +948,21 @@
       {
         k: "complete",
         t: "Écris. Complète pour avoir une phrase interrogative.",
-        en: "Add the capital letter and the question mark",
+        en: "Add the capital letter and the right end: ? or .",
         ic: "✍️",
         emoji: "❓",
         from: "Cahier p. 15 ex. 8",
         items: [
-          ["", "u’est-ce que tu as ", "Q", "🎒❓"],
-          ["lesson-3/mounir", "omment il s’appelle ", "C"],
-          ["lesson-2/alice", "uel âge elle a ", "Q"],
-          ["lesson-2/minou", "’est un chat ", "C"],
-        ].map(([img, rest, a, emoji]) => ({
+          ["", "u’est-ce que tu as ", "Q", "?", "🎒❓"],
+          ["lesson-3/mounir", "omment il s’appelle ", "C", "?"],
+          ["lesson-2/alice", "uel âge elle a ", "Q", "?"],
+          // the parent's note: this one tells something, so it ends with a point
+          ["lesson-2/minou", "’est un chat ", "C", "."],
+        ].map(([img, rest, a, end, emoji]) => ({
           type: "fill",
           ...(img ? { img } : { emoji }),
           parts: [["Q", "C"], rest, ["?", ".", "!"]],
-          ans: [a, "?"],
+          ans: [a, end],
         })),
       },
     ],

@@ -303,7 +303,7 @@
         "4:complete",
         "✍️",
         "Écris. Complète pour avoir une phrase interrogative.",
-        "Add the capital letter and the question mark",
+        "Add the capital letter and the right end: ? or .",
         "interrogative",
         "Leçon 4 · Cahier p. 15 ex. 8",
       ],
