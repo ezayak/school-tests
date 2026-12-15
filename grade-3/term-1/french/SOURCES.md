@@ -35,6 +35,11 @@ At the parent's request (2026-11-24), the teacher's « V. avoir » slides (`2026
 (« Complète avec verbe avoir », « Exercice 2 : Choisis la bonne réponse », 2 pages) went into `unite-2`: one story slide per pronoun + all together,
 the `verb` tile, exercises `avoir1` / `avoir2` (both multiple choice).
 
+At the parent's request (2026-12-15), the teacher's slides « Tu as… ? Oui, j'ai… ! » (`20261215-avoir-age-non.pdf`, 23 slides: l'âge, le matériel scolaire,
+les animaux, la famille) and the sheet « Devoir noté 2 · Term 2 » (`20261215-exercice-avoir (1).pdf`) went into `unite-3`: the slide 2 table as the `rule` tile,
+slides 3–22 at the end of the story, exercises `av-oui`, `av-non`, `av-age` (multiple choice) and `devoir-2` (put in order, Oui and Non for each question).
+The slides' emoji pictures are not used (parent's request): the book's pictures from `unite-2` / `unite-3`, the sheep is 🐑. Slides 1 and 23 (title, Bravo): skipped.
+
 ## Book pages
 
 | File        | Pages | Content                                                                                         | Built into                                                                                                                                                                              |

@@ -33,7 +33,7 @@ const BOOK = [
     en: "Everyone to school! · le cahier, la gomme…, les couleurs, la salle de classe, dans / sur / sous, le son [u]",
     path: "unite-3.html",
     cover: "img/unite-3/p4.jpg",
-    note: "Livre p. 26–33 · 1 video · 50 words · 7 games · 9 exercises",
+    note: "Livre p. 26–33 · avoir : oui / non · 1 video · 50 words · 7 games · 13 exercises",
   },
   {
     n: 4,

@@ -5,6 +5,10 @@
 // Unverified: p. 30 ex. 11 item 1 correction (the clock is above the board: « au-dessus du tableau » is not in the book), p. 32 ex. 4.
 // The engine is grade-4/term-1/french/french-lesson.js. Pictures: img/unite-3/<name>.jpg (book scan out20–out24, own size).
 // Videos: video/cartoon-3.mp4 (p. 26 ex. 1), video/video-3.mp4 (p. 28 ex. 5: the school things), video/autour-3.mp4 (p. 32 Le monde autour de toi: the five emotions); online only.
+// Added at the parent's request (teacher's material, not the book): « Tu as… ? Oui, j’ai… ! Non, je n’ai pas… » from the slides
+// 20261215-avoir-age-non (23 slides: the table on slide 2 as the rule card, slides 3–22 at the end of the story, exercises av-oui,
+// av-non, av-age) and the sheet « Devoir noté 2 · Term 2 » (devoir-2). The slides' emoji pictures are replaced by the book's
+// (unite-2 number cards, animals, family; unite-3 school things; the sheep is 🐑). « Non, je n’ai pas. » as the teacher wrote it.
 (function () {
   // [French, English, Українська, العربية]
   const T = [
@@ -674,6 +678,289 @@
   // « Un ou une ? »: every object with un / une
   const UN = [...OBJ, ...SALLE].filter((o) => o[5]);
 
+  // Tu as… ? Oui, j’ai… ! Non, je n’ai pas… (the teacher's slides « Le verbe avoir · L’âge · Le matériel scolaire · Les animaux ·
+  // La famille », 23 slides, and the sheet « Devoir noté 2 · Term 2 »). Not the book: added at the parent's request.
+  // The slides' own pictures (emoji faces) are not used (parent's request): the book's pictures from unite-2 / unite-3 instead.
+  // [pronoun, Oui-form, Non-form, question, en: I / have / don’t / am, uk: «у мене», «мені», ar: «عندي», «عمري»]
+  const PR = {
+    je: [
+      "J’ai",
+      "Je n’ai pas",
+      "",
+      "I",
+      "have",
+      "don’t",
+      "am",
+      "у мене",
+      "мені",
+      "عندي",
+      "عمري",
+    ],
+    tu: [
+      "Tu as",
+      "Tu n’as pas",
+      "Tu as",
+      "you",
+      "have",
+      "don’t",
+      "are",
+      "у тебе",
+      "тобі",
+      "عندك",
+      "عمرك",
+    ],
+    il: [
+      "Il a",
+      "Il n’a pas",
+      "Il a",
+      "he",
+      "has",
+      "doesn’t",
+      "is",
+      "у нього",
+      "йому",
+      "عنده",
+      "عمره",
+    ],
+    elle: [
+      "Elle a",
+      "Elle n’a pas",
+      "Elle a",
+      "she",
+      "has",
+      "doesn’t",
+      "is",
+      "у неї",
+      "їй",
+      "عندها",
+      "عمرها",
+    ],
+  };
+  const low = (s) =>
+    /^J’/.test(s) ? s.replace("J’", "j’") : s[0].toLowerCase() + s.slice(1);
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const tr = (fr, en, uk, ar) => (DICT[fr] = [en, uk, ar]);
+  // [French as printed, picture, en, uk, ar]
+  const AVX = {
+    crayon: ["un crayon", "crayon", "a pencil", "олівець", "قلم رصاص"],
+    cahier: ["un cahier", "cahier", "a notebook", "зошит", "دفتر"],
+    livre: ["un livre", "livre", "a book", "книжка", "كتاب"],
+    regle: ["une règle", "regle", "a ruler", "лінійка", "مسطرة"],
+    cartable: [
+      "un cartable",
+      "cartable",
+      "a school bag",
+      "портфель",
+      "حقيبة مدرسية",
+    ],
+    chien: ["un chien", "unite-2/chien", "a dog", "собака", "كلب"],
+    chat: ["un chat", "unite-2/chat", "a cat", "кіт", "قطة"],
+    cheval: ["un cheval", "unite-2/cheval", "a horse", "кінь", "حصان"],
+    mouton: ["un mouton", "🐑", "a sheep", "вівця", "خروف"],
+    tortue: [
+      "une tortue",
+      "unite-2/tortue",
+      "a tortoise",
+      "черепаха",
+      "سلحفاة",
+    ],
+    frere: ["un frère", "unite-2/p4", "a brother", "брат", "أخ"],
+    soeur: ["une sœur", "unite-2/p3", "a sister", "сестра", "أخت"],
+    gp: ["un grand-père", "unite-2/gp", "a grandfather", "дідусь", "جدّ"],
+    gm: ["une grand-mère", "unite-2/gm", "a grandmother", "бабуся", "جدّة"],
+  };
+  // the number words of « Non, je n’ai pas huit ans. »: [fr, en, uk, ar]
+  const NW = {
+    7: ["sept", "seven", "сім", "سبع"],
+    8: ["huit", "eight", "вісім", "ثماني"],
+    9: ["neuf", "nine", "дев’ять", "تسع"],
+  };
+  const ukYears = (n) => (n >= 2 && n <= 4 ? "роки" : "років");
+  const arYears = (n) => (n === 2 ? "سنتان" : `${n} سنوات`);
+  const arWords = (w) => `${w} سنوات`;
+  const qT = (p) => (p === "tu" ? "you" : PR[p][3]);
+  for (const p of Object.keys(PR)) {
+    const [yes, no, q, en, have, dont, am, ukHave, ukAge, arHave, arAge] =
+      PR[p];
+    const En = cap(en);
+    const does = p === "tu" ? "Do" : "Does";
+    // things
+    for (const [x, , xen, xuk, xar] of Object.values(AVX)) {
+      if (q)
+        tr(
+          `${q} ${x} ?`,
+          `${does} ${en} have ${xen}?`,
+          `${cap(ukHave)} є ${xuk}?`,
+          `هل ${arHave} ${xar}؟`,
+        );
+      tr(
+        `Oui, ${low(yes)} ${x}.`,
+        `Yes, ${en} ${have} ${xen}.`,
+        `Так, ${ukHave} є ${xuk}.`,
+        `نعم، ${arHave} ${xar}.`,
+      );
+    }
+    tr(
+      `Non, ${low(no)}.`,
+      `No, ${en} ${dont}.`,
+      `Ні, ${ukHave} немає.`,
+      `لا، ليس ${arHave}.`,
+    );
+    // ages
+    for (const n of [2, 3, 5, 7, 8, 9, 10]) {
+      const ukN = `${n} ${ukYears(n)}`;
+      if (q)
+        tr(
+          `${q} ${n} ans ?`,
+          `${p === "tu" ? "Are" : "Is"} ${en} ${n}?`,
+          `${cap(ukAge)} ${ukN}?`,
+          `هل ${arAge} ${arYears(n)}؟`,
+        );
+      tr(
+        `${yes} ${n} ans.`,
+        `${En} ${am} ${n}.`,
+        `${cap(ukAge)} ${ukN}.`,
+        `${arAge} ${arYears(n)}.`,
+      );
+      tr(
+        `Oui, ${low(yes)} ${n} ans.`,
+        `Yes, ${en} ${am} ${n}.`,
+        `Так, ${ukAge} ${ukN}.`,
+        `نعم، ${arAge} ${arYears(n)}.`,
+      );
+      tr(
+        `Non, ${low(yes)} ${n} ans.`,
+        `No, ${en} ${am} ${n}.`,
+        `Ні, ${ukAge} ${ukN}.`,
+        `لا، ${arAge} ${arYears(n)}.`,
+      );
+    }
+    for (const [w, wen, wuk, war] of Object.values(NW)) {
+      tr(
+        `${no} ${w} ans.`,
+        `${En} ${am} not ${wen}.`,
+        `${cap(ukAge)} не ${wuk} років.`,
+        `ليس ${arAge} ${arWords(war)}.`,
+      );
+      tr(
+        `Non, ${low(no)} ${w} ans.`,
+        `No, ${en} ${am} not ${wen}.`,
+        `Ні, ${ukAge} не ${wuk} років.`,
+        `لا، ليس ${arAge} ${arWords(war)}.`,
+      );
+    }
+  }
+  // the one who answers « Tu as… ? » is « je »
+  const ME = { tu: "je", il: "il", elle: "elle" };
+  const OTHER = { je: ["tu", "il"], il: ["je", "elle"], elle: ["je", "il"] };
+  const ouiOf = (p, rest) => `Oui, ${low(PR[p][0])} ${rest}.`;
+  const nonOf = (p) => `Non, ${low(PR[p][1])}.`;
+  const nonAge = (p, n) => `Non, ${low(PR[p][1])} ${NW[n][0]} ans.`;
+  const picOf = (img) => (/^[a-z]/.test(img) ? { img } : { emoji: img });
+  // the slides in their order: [p, thing] or [p, age asked, the right age (slides 6–8)]
+  const AV_AGE = [
+    ["tu", 8],
+    ["il", 9],
+    ["elle", 7],
+  ];
+  const AV_NOT = [
+    ["tu", 8, 9],
+    ["il", 10, 5],
+    ["elle", 3, 2],
+  ];
+  const AV_THINGS = [
+    [
+      "🐝 Le matériel scolaire",
+      [
+        ["tu", "crayon"],
+        ["il", "cahier"],
+        ["elle", "livre"],
+        ["tu", "regle"],
+        ["il", "cartable"],
+      ],
+    ],
+    [
+      "🐝 Les animaux",
+      [
+        ["tu", "chien"],
+        ["il", "chat"],
+        ["elle", "cheval"],
+        ["tu", "mouton"],
+        ["il", "tortue"],
+      ],
+    ],
+    [
+      "🐝 La famille",
+      [
+        ["tu", "frere"],
+        ["elle", "soeur"],
+        ["il", "gp"],
+        ["tu", "gm"],
+      ],
+    ],
+  ];
+  const AV_ALL = AV_THINGS.flatMap(([, l]) => l);
+  // the Oui / Non choices of one question: the right pronoun first
+  const avMc = (p, q, img, form) => ({
+    type: "mc",
+    ...picOf(img),
+    q,
+    opts: [ME[p], ...OTHER[ME[p]]].map(form),
+  });
+  const AV_SLIDES = [
+    ...AV_AGE.map(([p, n]) => ({
+      title: "🐝 L’âge",
+      img: `unite-2/n${n}`,
+      lines: [
+        `${PR[p][2]} ${n} ans ?`,
+        ouiOf(ME[p], `${n} ans`),
+        nonAge(ME[p], n),
+      ].map((fr) => line("", fr)),
+    })),
+    ...AV_NOT.map(([p, n, m]) => ({
+      title: "🐝 L’âge",
+      img: `unite-2/n${m}`,
+      lines: [
+        `${PR[p][2]} ${n} ans ?`,
+        `Non, ${low(PR[ME[p]][0])} ${m} ans.`,
+      ].map((fr) => line("", fr)),
+    })),
+    ...AV_THINGS.flatMap(([title, l]) =>
+      l.map(([p, x]) => ({
+        title,
+        ...picOf(AVX[x][1]),
+        lines: [
+          `${PR[p][2]} ${AVX[x][0]} ?`,
+          ouiOf(ME[p], AVX[x][0]),
+          nonOf(ME[p]),
+        ].map((fr) => line("", fr)),
+      })),
+    ),
+  ];
+  // Devoir noté 2: [question, picture, Oui…, Non…]
+  const DEVOIR = [
+    ["Tu as une règle ?", "regle", "Oui, j’ai une règle.", "Non, je n’ai pas."],
+    ["Il a un cahier ?", "cahier", "Oui, il a un cahier.", "Non, il n’a pas."],
+    [
+      "Elle a 9 ans ?",
+      "unite-2/n9",
+      "Oui, elle a 9 ans.",
+      "Non, elle n’a pas neuf ans.",
+    ],
+    [
+      "Tu as 8 ans ?",
+      "unite-2/n8",
+      "Oui, j’ai 8 ans.",
+      "Non, je n’ai pas huit ans.",
+    ],
+    [
+      "Elle a une sœur ?",
+      "unite-2/p3",
+      "Oui, elle a une sœur.",
+      "Non, elle n’a pas.",
+    ],
+  ];
+
   window.LESSON = {
     n: 3,
     key: "fr3-u3",
@@ -708,6 +995,7 @@
         img: "objets",
       },
       { k: "sound", s: "ou", img: "ronde" },
+      { k: "rule", img: "unite-2/avoir" },
       {
         k: "video",
         v: "autour-3",
@@ -957,7 +1245,35 @@
           line("", "Je prépare mon cartable le soir avant de me coucher."),
         ],
       },
+      // Tu as… ? Oui, j’ai… ! Non, je n’ai pas… (the teacher’s slides 3–22)
+      ...AV_SLIDES,
     ],
+
+    // the teacher’s slide 2: j’ai · je n’ai pas, tu as · tu n’as pas, il a · il n’a pas, elle a · elle n’a pas
+    rule: {
+      t: "Tu as… ? Oui, j’ai… ! Non, je n’ai pas…",
+      en: "The verb avoir: yes and no",
+      img: "unite-2/avoir",
+      fr: "Tu as un crayon ?",
+      groups: [
+        {
+          t: "Oui ✅",
+          en: "Yes: j’ai, tu as, il a, elle a",
+          lines: ["je", "tu", "il", "elle"].map((p) => `${PR[p][0]} 8 ans.`),
+        },
+        {
+          t: "Non ❌",
+          en: "No: je n’ai pas, tu n’as pas, il n’a pas, elle n’a pas",
+          lines: ["je", "tu", "il", "elle"].map((p) => `${PR[p][1]} huit ans.`),
+        },
+      ],
+      games: [
+        { t: "✅ Oui", x: "av-oui" },
+        { t: "❌ Non", x: "av-non" },
+        { t: "🔢 L’âge", x: "av-age" },
+        { t: "✍️ Devoir noté 2", x: "devoir-2" },
+      ],
+    },
 
     sentences: [
       { fr: "Le feutre est jaune.", img: "feutre" },
@@ -1158,6 +1474,79 @@
             ],
           },
         ],
+      },
+      // the teacher’s slides « Tu as… ? Oui, j’ai… ! » and the sheet Devoir noté 2 (not the book)
+      {
+        k: "av-oui",
+        t: "Réponds par « Oui »",
+        en: "Answer yes: j’ai, il a, elle a",
+        img: "crayon",
+        from: "Diapos « Tu as… ? Oui, j’ai… ! » p. 3–22",
+        items: [
+          ...AV_AGE.map(([p, n]) =>
+            avMc(p, `${PR[p][2]} ${n} ans ?`, `unite-2/n${n}`, (r) =>
+              ouiOf(r, `${n} ans`),
+            ),
+          ),
+          ...AV_ALL.map(([p, x]) =>
+            avMc(p, `${PR[p][2]} ${AVX[x][0]} ?`, AVX[x][1], (r) =>
+              ouiOf(r, AVX[x][0]),
+            ),
+          ),
+        ],
+      },
+      {
+        k: "av-non",
+        t: "Réponds par « Non »",
+        en: "Answer no: je n’ai pas, il n’a pas, elle n’a pas",
+        img: "cahier",
+        from: "Diapos « Tu as… ? Oui, j’ai… ! » p. 3–22",
+        items: [
+          ...AV_AGE.map(([p, n]) =>
+            avMc(p, `${PR[p][2]} ${n} ans ?`, `unite-2/n${n}`, (r) =>
+              nonAge(r, n),
+            ),
+          ),
+          ...AV_ALL.map(([p, x]) =>
+            avMc(p, `${PR[p][2]} ${AVX[x][0]} ?`, AVX[x][1], nonOf),
+          ),
+        ],
+      },
+      {
+        k: "av-age",
+        t: "Regarde le nombre et réponds",
+        en: "Age: look at the number, answer yes or no",
+        img: "unite-2/n9",
+        from: "Diapos « Tu as… ? Oui, j’ai… ! » p. 3–8",
+        items: [
+          ...AV_AGE.map(([p, n]) => ({
+            type: "mc",
+            img: `unite-2/n${n}`,
+            q: `${PR[p][2]} ${n} ans ?`,
+            opts: [ouiOf(ME[p], `${n} ans`), nonAge(ME[p], n)],
+          })),
+          ...AV_NOT.map(([p, n, m]) => ({
+            type: "mc",
+            img: `unite-2/n${m}`,
+            q: `${PR[p][2]} ${n} ans ?`,
+            opts: [
+              `Non, ${low(PR[ME[p]][0])} ${m} ans.`,
+              ouiOf(ME[p], `${n} ans`),
+            ],
+          })),
+        ],
+      },
+      {
+        k: "devoir-2",
+        t: "Réponds par « Oui » et par « Non »",
+        en: "Answer with yes and with no: put the words in order",
+        img: "regle",
+        from: "Devoir noté 2 · Term 2",
+        keep: true,
+        items: DEVOIR.flatMap(([q, img, oui, non]) => [
+          { type: "order", q, img, fr: oui },
+          { type: "order", q, img, fr: non },
+        ]),
       },
     ],
 

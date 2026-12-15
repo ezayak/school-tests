@@ -1249,3 +1249,5 @@ Alex/English/Verb Tenses - Alex and Lucas.mp4
 Alex/Math/Episode 6 - Multiply Two Multiples of 10.mp4
 Alex/Science/20261213-graded homework 2.pdf
 Lucas/Arabic/20261214-DOC-20261214-WA0082.pdf
+Lucas/French/20261215-avoir-age-non.pdf
+Lucas/French/20261215-exercice-avoir (1).pdf
