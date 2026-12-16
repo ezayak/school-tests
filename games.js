@@ -4055,6 +4055,7 @@ window.GAMES = [
       "grade-4/math/unit-14/img/lesson-14-2/curious.jpg",
       "grade-4/math/unit-14/lesson-14-3.html",
       "grade-4/math/unit-14/lesson-14-3.js",
+      "grade-4/math/unit-14/img/lesson-14-3/angles-video.jpg",
       "grade-4/math/unit-14/img/lesson-14-3/curious.jpg",
       "grade-4/math/unit-14/img/lesson-14-3/sam.jpg",
       "grade-4/math/unit-14/lesson-14-4.html",

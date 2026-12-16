@@ -2,7 +2,8 @@
 // Sources: the e-book video (books/Screencast From 2026-11-15 18-24-52.mp4, keep frames k1719–k1767), Practice Book p. 159–160. No teacher's key.
 // The e-book's "Move the protractor" items (Work Together, On My Own 1–4) draw a new angle each time the page loads: the lesson uses its own angles.
 // Practice Book 1–4 and Sam's stretch (9) are measured on the PDF's vector lines (66°, 131°, 33°, 8°, 39°).
-// Drawing tasks (On My Own 5–8 and 11, Practice Book 5–8) are left out. Log: grade-4/math/SOURCES.md.
+// Drawing tasks (On My Own 5–8 and 11, Practice Book 5–8) are left out. Video from Alex: video/l14-3-angles.mp4 (Measure Angles - Alex and Lucas v2, online only).
+// Log: grade-4/math/SOURCES.md.
 // an angle of deg degrees on a protractor: one ray on 0° at the right (from = 0) or at the left (from = 180), the other deg further;
 // base: where the first ray is when it is on neither 0 (Erica's angle); plain: no protractor, an arc instead
 const meas = (deg, from = 0, base, plain = false) => {
@@ -130,6 +131,18 @@ window.LESSON = {
       ic: "➖",
       lines: ["Read both rays and [subtract].", "30° − 10° = [20°]."],
       vis: meas(20, 0, 10),
+    },
+  ],
+
+  // the video Alex was sent (Math/Measure Angles - Alex and Lucas v2.mp4): a tile on the Learn tab, online only
+  videos: [
+    {
+      k: "angles",
+      t: "Measure an angle",
+      en: "🎬 Video from Alex",
+      video: "l14-3-angles",
+      img: "angles-video",
+      first: true,
     },
   ],
 
