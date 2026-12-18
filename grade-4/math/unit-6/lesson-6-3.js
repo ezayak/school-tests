@@ -1,5 +1,5 @@
 // Math · Grade 4 · Lesson 6-3 « Use the Distributive Property to Multiply » (Reveal Math, Unit 6).
-// Sources: Student Edition Vol. 1 p. 173–176, Student Practice Book p. 51–52. No teacher's key for this lesson. Log: grade-4/math/SOURCES.md.
+// Sources: Student Edition Vol. 1 p. 173–176, Student Practice Book p. 51–52. No teacher's key for this lesson. Video from Alex: video/l6-3-break.mp4 (grade_4_math_lesson_6_3, online only). Log: grade-4/math/SOURCES.md.
 // Partial products come from shared/math-kit.js (distrib: a × b = (a × p) + (a × q), each part worked out).
 const { distrib } = MathKit;
 // "Which expressions show a × b?" (choose all): (a × p) + (a × q) is right when p + q = b
@@ -77,6 +77,18 @@ window.LESSON = {
         "(4 × 5) + (4 × 4) = 20 + 16 = [36].",
       ],
       vis: { kind: "lines", rows: ["4 + 4 = 8 ✗", "5 + 4 = 9 ✓"] },
+    },
+  ],
+
+  // the video Alex was sent (Math/grade_4_math_lesson_6_3_aqz73qhr1b.mp4): a tile on the Learn tab, online only
+  videos: [
+    {
+      k: "break",
+      t: "Break apart to multiply",
+      en: "🎬 Video from Alex",
+      video: "l6-3-break",
+      img: "break-video",
+      first: true,
     },
   ],
 
