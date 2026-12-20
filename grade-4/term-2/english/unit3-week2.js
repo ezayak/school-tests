@@ -138,8 +138,8 @@
     },
   ];
 
-  // Play games «I → am, You → are», «Time words» and «Which tense is it?»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
-  // in Science Topic 3 L1). Pictures b-*.jpg, t-*.jpg, w-*.jpg: .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
+  // Play games «I → am, You → are», «I → was, You → were», «I play, He plays», «Time words» and «Which tense is it?»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
+  // in Science Topic 3 L1). Pictures b-*.jpg, y-*.jpg, t-*.jpg, w-*.jpg: .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
   const mix = (a) =>
     a
       .map((x) => [Math.random(), x])
@@ -155,48 +155,128 @@
     ["We", "are", "b-we", "👦🧒"],
     ["They", "are", "b-they", "👨👩"],
   ];
-  const bePair =
-    (show) =>
-    ([w, to, img]) => ({
-      type: "pair",
-      w,
-      to,
-      img,
-      opts: ["am", "is", "are"],
-      show,
-    });
-  const seeBe = (list) => list.map(bePair(true)); // the answer is shown
-  const askBe = (list) => mix(list).map(bePair(false)); // from memory
-  const LEARN_BE = [
-    ...seeBe(BE.slice(0, 2)), // I, you
-    ...askBe(BE.slice(0, 2)),
-    ...seeBe(BE.slice(2, 5)), // he, she, it
-    ...askBe(BE.slice(2, 5)),
-    ...askBe(BE.slice(0, 2)), // I, you again
-    ...seeBe(BE.slice(5)), // we, they
-    ...askBe(BE.slice(5)),
+  // the past: the same people, the pictures with «yesterday» on them (y-*.jpg)
+  const WAS = BE.map(([w, v, img, e]) => [
+    w,
+    v === "are" ? "were" : "was",
+    img.replace("b-", "y-"),
+    e,
+  ]);
+  // list: BE, WAS or PLAY; verbs: the buttons; table: the picture card with all the pairs; last: the questions before «Say it»;
+  // say: (who, verb) → what «Say it» writes at the start and as the 💡 hint
+  const beGame = (list, verbs, table, last, say) => {
+    const see =
+      (show) =>
+      ([w, to, img]) => ({
+        type: "pair",
+        w,
+        to,
+        img,
+        opts: verbs,
+        show,
+      });
+    const seeBe = (part) => part.map(see(true)); // the answer is shown
+    const askBe = (part) => mix(part).map(see(false)); // from memory
+    return [
+      ...seeBe(list.slice(0, 2)), // I, you
+      ...askBe(list.slice(0, 2)),
+      ...seeBe(list.slice(2, 5)), // he, she, it
+      ...askBe(list.slice(2, 5)),
+      ...askBe(list.slice(0, 2)), // I, you again
+      ...seeBe(list.slice(5)), // we, they
+      ...askBe(list.slice(5)),
+      { type: "meet", ...table },
+      {
+        type: "sort",
+        q: `${verbs
+          .map((v) => `[${v}]`)
+          .join(", ")
+          .replace(/, ([^,]+)$/, " or $1")}? Tap a word, then its box.`,
+        cols: verbs.map((v) => ({ k: v, t: v })),
+        words: list.map(([w, k, , e]) => ({ w, k, e })),
+      },
+      ...(last || askBe(list)),
+      ...mix(list).map(([w, to, img]) => ({
+        type: "sayit",
+        w: `${w} → ${to}`,
+        said: `${w} ${to}`,
+        start: `${w} → …`,
+        hint: `${w} → ${to[0]}`,
+        img,
+        ...(say ? say(w, to) : {}),
+      })),
+    ];
+  };
+  const LEARN_BE = beGame(BE, ["am", "is", "are"], {
+    w: "am, is, are",
+    img: "b-all",
+    label: "I [am]. You [are]. He, she, it [is]. We [are]. They [are].",
+  });
+  // now or yesterday? I am / I was: four people, each one both ways
+  const NOW_OR_YESTERDAY = mix(
+    ["I", "You", "She", "They"].flatMap((who) => {
+      const now = BE.find((x) => x[0] === who);
+      const past = WAS.find((x) => x[0] === who);
+      return [
+        ["Now", now],
+        ["Yesterday", past],
+      ].map(([when, [w, to, img]]) => ({
+        type: "pair",
+        w: `${when}: ${w}`,
+        to,
+        img,
+        opts: [now[1], past[1]],
+      }));
+    }),
+  );
+  const LEARN_WAS = beGame(
+    WAS,
+    ["was", "were"],
     {
-      type: "meet",
-      w: "am, is, are",
-      img: "b-all",
-      label: "I [am]. You [are]. He, she, it [is]. We [are]. They [are].",
+      w: "was, were",
+      img: "y-all",
+      label: "I [was]. You [were]. He, she, it [was]. We [were]. They [were].",
     },
+    NOW_OR_YESTERDAY,
+    (w, to) => ({ hint: `${w} → ${to.slice(0, 2)}` }), // «w» alone starts both
+  );
+  // present simple, with or without -s: he, she, it → plays; then one person or thing (the dog runs) and more than one (the dogs run)
+  const PLAY = BE.map(([w, v, img, e]) => [
+    w,
+    v === "is" ? "plays" : "play",
+    img,
+    e,
+  ]);
+  const ONE_OR_MANY = mix([
+    ["Mia", "read", true, "👧📖"],
+    ["The dog", "run", true, "🐕"],
+    ["My mom", "cook", true, "👩🍲"],
+    ["The bird", "sing", true, "🐦🎵"],
+    ["The dogs", "run", false, "🐕🐕"],
+    ["Tom and Sam", "play", false, "👦👦⚽"],
+    ["My friends", "draw", false, "🧒👧🖍️"],
+    ["The birds", "sing", false, "🐦🐦🎵"],
+  ]).map(([w, verb, isOne, emoji]) => ({
+    type: "pair",
+    w,
+    to: isOne ? verb + "s" : verb,
+    emoji,
+    opts: [verb, verb + "s"],
+  }));
+  const LEARN_S = beGame(
+    PLAY,
+    ["play", "plays"],
     {
-      type: "sort",
-      q: "[am], [is] or [are]? Tap a word, then its box.",
-      cols: ["am", "is", "are"].map((v) => ({ k: v, t: v })),
-      words: BE.map(([w, k, , e]) => ({ w, k, e })),
+      w: "He, she, it: + s",
+      img: "s-all",
+      label: "I play. You play. He, she, it play[s]. We play. They play.",
     },
-    ...askBe(BE),
-    ...mix(BE).map(([w, to, img]) => ({
-      type: "sayit",
-      w: `${w} → ${to}`,
-      said: `${w} ${to}`,
-      start: `${w} → …`,
-      hint: `${w} → ${to[0]}`,
-      img,
-    })),
-  ];
+    ONE_OR_MANY,
+    (w, to) => ({
+      start: `${w} → play?`,
+      hint: `${w}: ${to === "plays" ? "+ s" : "no s"}`,
+    }),
+  );
 
   // the six tenses on the line yesterday · now · tomorrow (a dot = simple, a long arrow = progressive):
   // clue = how to know the verb; gap = [sentence, right, wrong]; s = sentences to name, the verb in [ ], and an emoji
@@ -847,6 +927,24 @@
         ic: "🙋",
         keep: true,
         items: LEARN_BE,
+      },
+      {
+        k: "learn-was",
+        g: "🧩 Grammar · Verb tenses",
+        t: "I → was, You → were",
+        en: "Yesterday: he, she, it → was · we, they → were",
+        ic: "⏪",
+        keep: true,
+        items: LEARN_WAS,
+      },
+      {
+        k: "learn-s",
+        g: "🧩 Grammar · Verb tenses",
+        t: "I play, He plays",
+        en: "When do we add s? · he, she, it → + s",
+        ic: "➕",
+        keep: true,
+        items: LEARN_S,
       },
       {
         k: "learn-time",

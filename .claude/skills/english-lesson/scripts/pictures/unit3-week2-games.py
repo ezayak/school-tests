@@ -1,11 +1,13 @@
-# Pictures for the Play games «I → am, You → are», «Time words» and «Which tense is it?» of English Unit 3 Week 2.
+# Pictures for the Play games «I → am, You → are», «I → was, You → were», «I play, He plays», «Time words» and «Which tense is it?» of English Unit 3 Week 2.
 # Run from the repo root: python3 -I .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
 # Writes grade-4/term-2/english/img/unit3-week2/ (720×440, white background):
 #   b-*.jpg  who we talk about: the boy on the left speaks, a red ring (and arrow) shows who the sentence is about
 #   t-*.jpg  when: the line yesterday · now · tomorrow; a dot = simple, a long arrow = progressive
+#   y-*.jpg  the same with «yesterday» (the calendar page before today) in the corner; y-all.jpg the pairs with was / were,
+#            s-all.jpg with play / plays
 #   b-all.jpg all the pairs: I → am, You → are, He She It → is, We → are, They → are
 #   w-*.jpg  time words: calendar pages (yesterday, today, tomorrow, every day) and a clock (now); the red part = the word
-#   t-*-hi.jpg, b-all-hi.jpg the same picture, pale but for the red part (shared/word-learn.js fades it in and out); t-line.jpg the empty line
+#   t-*-hi.jpg, *-all-hi.jpg the same picture, pale but for the red part (shared/word-learn.js fades it in and out); t-line.jpg the empty line
 import math
 from PIL import Image, ImageDraw, ImageFont
 
@@ -54,6 +56,23 @@ def save(name, back, front, his=(False, True)):
 BOY, FRIEND, MAN, WOMAN, DOG = "👦", "🧒", "👨", "👩", "🐶"
 
 
+def page(d, x, y, w, head):
+    """A calendar page with its centre at (x, y)."""
+    r, b = w / 11, max(3, round(w / 30))
+    d.rounded_rectangle([x - w / 2, y - w / 2, x + w / 2, y + w / 2], r, "white", INK, b)
+    d.rounded_rectangle([x - w / 2, y - w / 2, x + w / 2, y - w / 4], r, head, INK, b)
+
+
+def yesterday(im, x=520):
+    """At the bottom: today's page (the sun), an arrow back to the page before it (at x), ringed."""
+    d = ImageDraw.Draw(im)
+    page(d, x, 392, 56, "#D5D9E2")
+    page(d, x + 140, 392, 56, INK)
+    emoji(im, "☀️", x + 140, 399, 30)
+    d.rounded_rectangle([x - 38, 354, x + 38, 430], 16, outline=RED, width=6)
+    arrow(d, x + 106, 392, x + 46, 392, 8, 24)
+
+
 def who(name, people, ring, arr=None):
     """people: [(emoji, x, y, size, in the ring?)]; ring: the box of the red ring."""
 
@@ -73,6 +92,12 @@ def who(name, people, ring, arr=None):
             arrow(d, *arr)
 
     save("b-" + name, back, front, (False,))
+
+    def past(im):
+        front(im)
+        yesterday(im, 280 if name == "you" else 520)  # not under the ring of "you"
+
+    save("y-" + name, back, past, (False,))
 
 
 me, friend = (BOY, 130, 255, 160), (FRIEND, 330, 265, 150)
@@ -97,24 +122,32 @@ BIG = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 PAIRS = (("I", "am"), ("You", "are"), ("He, She, It", "is"), ("We", "are"), ("They", "are"))
 
 
-def all_back(im):
-    d = ImageDraw.Draw(im)
-    for i, (w, _) in enumerate(PAIRS):
-        y = 48 + i * 86
-        d.text((400, y), w, font=BIG, fill=INK, anchor="rm")
-        d.line([430, y, 492, y], fill=GREY, width=8)
-        d.polygon([(512, y), (486, y - 15), (486, y + 15)], fill=GREY)
-        if i:
-            d.line([40, y - 43, 680, y - 43], fill="#E3E6EC", width=3)
+def table(name, pairs, left=0):
+    """pairs: (who, the dark part, the red part); left: how far to move it all to the left."""
+
+    def back(im):
+        d = ImageDraw.Draw(im)
+        for i, (w, dark, _) in enumerate(pairs):
+            y = 48 + i * 86
+            d.text((400 - left, y), w, font=BIG, fill=INK, anchor="rm")
+            d.line([430 - left, y, 492 - left, y], fill=GREY, width=8)
+            d.polygon([(512 - left, y), (486 - left, y - 15), (486 - left, y + 15)], fill=GREY)
+            d.text((545 - left, y), dark, font=BIG, fill=INK, anchor="lm")
+            if i:
+                d.line([40, y - 43, 680, y - 43], fill="#E3E6EC", width=3)
+
+    def front(im):
+        d = ImageDraw.Draw(im)
+        for i, (_, dark, v) in enumerate(pairs):
+            x = 545 - left + d.textlength(dark, font=BIG)
+            d.text((x, 48 + i * 86), v, font=BIG, fill=RED, anchor="lm")
+
+    save(name, back, front)
 
 
-def all_front(im):
-    d = ImageDraw.Draw(im)
-    for i, (_, v) in enumerate(PAIRS):
-        d.text((545, 48 + i * 86), v, font=BIG, fill=RED, anchor="lm")
-
-
-save("b-all", all_back, all_front)
+table("b-all", [(w, "", v) for w, v in PAIRS])
+table("y-all", [(w, "", "were" if v == "are" else "was") for w, v in PAIRS])
+table("s-all", [(w, "play", "s" if v == "is" else "") for w, v in PAIRS], 45)
 
 COL = {"past": 130, "present": 360, "future": 590}
 ROW = {"simple": 190, "progressive": 320}
@@ -152,11 +185,6 @@ for time, x in COL.items():
 
 
 # the time words: calendar pages in a row; today has the sun and a dark head, the red ring and arrow show the word's day
-def page(d, x, y, w, head):
-    d.rounded_rectangle([x - w / 2, y - w / 2, x + w / 2, y + w / 2], 14, "white", INK, 5)
-    d.rounded_rectangle([x - w / 2, y - w / 2, x + w / 2, y - w / 4], 14, head, INK, 5)
-
-
 def days(name, ring):
     def front(im):
         d = ImageDraw.Draw(im)
