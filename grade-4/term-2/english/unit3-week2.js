@@ -1,7 +1,7 @@
 // English · Grade 4 · Unit 3 · Week 2 « Verb Tenses », subject-verb agreement, silent letters, context clues. Engine: shared/computer-lesson.js (data-subject="English").
 // Sources: Classwork Booklet Term 2 (pages 16–27, 31), Homework Booklet Term 2 (pages 18–27); see SOURCES.md. No answer key: answers are unverified (UNVERIFIED.md).
 // The booklet has no Talk About It page for this week: the cover is the picture from "How Vera Helped", and the question is not the book's Essential Question.
-// Grammar sheet « Verb Tenses » (p. 133) = Classwork p. 16. Video from Alex (Verb Tenses, online only): video/u3w2-tenses.mp4.
+// Grammar sheet « Verb Tenses » (p. 133) = Classwork p. 16. Videos from Alex (online only): Verb Tenses video/u3w2-tenses.mp4; Yesterday, today, tomorrow (in the Grammar section) video/u3w2-tenses-dino.mp4.
 // Graded Homework (2), due 23/12 (sheet 20261217-Term2-English-Graded-HW2-Grammar.pdf): exercise hw2, questions in the sheet's order; typo fixed: "everyday" → "every day" (question 1).
 // Every word is read aloud and lights up; the cards have animated pictures (Kit.scene in shared/common.js).
 (function () {
@@ -690,6 +690,28 @@
               ],
               "one → starts · two → start",
             ),
+          },
+        ],
+      },
+      // the second video with Alex and Lucas (online only), in the Grammar section after the tenses deck:
+      // yesterday / today / tomorrow, simple or -ing for "still going".
+      {
+        k: "video-dino",
+        g: "🧩 Grammar · Verb tenses",
+        t: "Yesterday, today, tomorrow: the video",
+        en: "🎬 Video from Alex · simple or -ing",
+        cover: { src: "img/unit3-week2/video-tenses-dino.jpg" },
+        cards: [
+          {
+            t: "Simple, or -ing for still going",
+            lines: [
+              "Yesterday: I [walked]. · I [was walking].",
+              "Today: He [walks] every day. · He [is walking] right now.",
+              "Tomorrow: We [will walk]. · We [will be walking].",
+              "[-ing] means still going.",
+            ],
+            src: "img/unit3-week2/video-tenses-dino.jpg",
+            video: "u3w2-tenses-dino",
           },
         ],
       },

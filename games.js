@@ -1187,6 +1187,7 @@ window.GAMES = [
       "grade-4/term-2/english/img/unit3-week2/y-they.jpg",
       "grade-4/term-2/english/img/unit3-week2/y-we.jpg",
       "grade-4/term-2/english/img/unit3-week2/y-you.jpg",
+      "grade-4/term-2/english/img/unit3-week2/video-tenses-dino.jpg",
       "grade-4/term-2/english/story-vera.html",
       "grade-4/term-2/english/story-vera.js",
       "grade-4/term-2/english/img/vera/door.jpg",
