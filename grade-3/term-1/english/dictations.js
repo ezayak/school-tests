@@ -30,5 +30,14 @@ window.ENGLISH = {
       path: "english-digraphs.html",
       term: 2,
     },
+    {
+      kind: "Story",
+      title: "Problem Solved",
+      sound: "Realistic fiction",
+      words: "Leveled reader · Unit 2 Week 5 · Paired read: Rainy Day",
+      note: "20 pages · 19 questions",
+      path: "../../term-2/english/story-problem-solved.html",
+      term: 2,
+    },
   ],
 };
