@@ -199,3 +199,46 @@
   background: var(--hl);
   color: #1b2440;
 }
+
+/* Learn a pair by heart: "I → am", three buttons in one row, always in the same place */
+.wl-pair .wl-word {
+  font-size: 3rem;
+}
+.wl-arrow {
+  color: var(--muted);
+}
+.wl-pair .wl-gap {
+  min-width: 2.2em;
+}
+.wl-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.wl-three .opt {
+  justify-content: center;
+  min-height: 84px;
+  font-family: var(--display);
+  font-size: 2rem;
+  text-align: center;
+}
+.wl-three .opt.wl-show {
+  animation: wl-glow 1s ease-in-out infinite;
+}
+/* long words ("Yesterday → past", "present progressive") */
+.wl-pair.long .wl-word {
+  font-size: 2.1rem;
+}
+.wl-three.n2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wl-three.long .opt {
+  padding: 6px;
+  font-size: 1.5rem;
+}
+@media (max-width: 480px) {
+  .wl-three.long .opt {
+    font-size: 1.2rem;
+  }
+}

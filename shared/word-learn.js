@@ -9,8 +9,12 @@
 //                                              Nothing to get wrong, no points.
 //   {type: "find", w, img, opts: [img, …]}   – "Tap crest": pictures only, the first is right. A wrong tap: the right one lights up.
 //   {type: "sayit", w, img}                  – Say it: the picture alone; 💡 the first letter, 👀 the word. No points.
+//      start: "I → …" (written from the start), hint: "I → a" (💡 instead of the first letter), said: "I am" (the voice, instead of w).
 //   {type: "gap", w, img, q, opts: [right, wrong]} – Finish the meaning: tap a word (it goes in the ___ and is said: a switch), ✔ Check.
-//   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked.
+//   {type: "pair", w: "I", to: "am", opts: ["am", "is", "are"], img, show} – Learn a pair by heart: "I → ?", tap its partner. The buttons
+//      always stay in this order. show: true → the answer is written and its button glows, he only taps it (no points).
+//      A wrong tap: the right one lights up. Said without the arrow: "I am" (said: "Yesterday: past" = other words for the voice).
+//   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked; alt: what the picture shows (for a screen reader).
 //      marks: {k, w, dot: [x, y]} | {k, w, line: [x1, y1, x2, y2]} (an arrow to x2 y2; both: true → two heads); guide: [[x1, y1, x2, y2], …]
 //      thin dashed lines that can't be tapped. A right tap turns the mark red and writes its word under the picture.
 (function () {
@@ -97,20 +101,21 @@
   }
 
   function sayit(it, A) {
+    const hint = it.hint || it.w[0];
     A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet wl-say">
     <div class="row center"><span class="qtype">🗣️ Say it</span></div>
     ${A.pic(it, "wl-pic")}
-    <div class="wl-word wl-hint" id="wlWord">&nbsp;</div>
-    <div class="row center"><button class="btn ghost" id="letterBtn" type="button">💡 ${A.esc(it.w[0])}…</button><button class="btn ghost" id="wordBtn" type="button">👀 🔊</button></div>
+    <div class="wl-word wl-hint" id="wlWord">${A.esc(it.start || "") || "&nbsp;"}</div>
+    <div class="row center"><button class="btn ghost" id="letterBtn" type="button">💡 ${A.esc(hint)}…</button><button class="btn ghost" id="wordBtn" type="button">👀 🔊</button></div>
     <div id="fbx" class="fbx"></div></section>`;
     A.bindHome();
     const word = document.getElementById("wlWord");
     document.getElementById("letterBtn").onclick = () => {
-      word.textContent = it.w[0] + "…";
+      word.textContent = hint + "…";
     };
     document.getElementById("wordBtn").onclick = () => {
       word.textContent = it.w;
-      A.say(it.w);
+      A.say(it.said || it.w);
     };
     nextBtn(A);
   }
@@ -135,7 +140,7 @@
     };
     A.app.innerHTML = `${A.hud()}<section class="card pop fc">
     ${A.qHTML("Tap the [" + ask.w + "]")}
-    <div class="wl-spot"><svg viewBox="0 0 720 440" role="img" aria-label="A wave">
+    <div class="wl-spot"><svg viewBox="0 0 720 440" role="img" aria-label="${A.esc(it.alt || "A wave")}">
       <image href="${A.IMG(it.img)}" width="720" height="440"/>
       ${(it.guide || []).map((g) => `<line class="guide" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}"/>`).join("")}
       ${it.marks.map((m, j) => `<g class="mark" data-j="${j}">${shape(m, "ink")}${shape(m, "hit")}</g>`).join("")}
@@ -251,10 +256,63 @@
     A.autoSayQ(it.w + ". " + it.q.replace("___", "…"));
   }
 
+  function pair(it, A) {
+    let tries = 0;
+    const said = it.said || it.w + " " + it.to;
+    const long = (it.w + it.to).length > 12 ? " long" : ""; // smaller letters
+    const line = (on) =>
+      `${A.esc(it.w)} <span class="wl-arrow">→</span> <span class="wl-gap on">${on ? A.esc(it.to) : "?"}</span>`;
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc">${A.split(
+      A.pic(it),
+      `<div class="q wl-pair${long}"><span class="wl-word" id="wlWord">${line(it.show)}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
+    <div class="wl-three n${it.opts.length}${long}">${it.opts.map((o, j) => `<button type="button" class="opt" data-j="${j}"><span class="ot">${A.esc(o)}</span></button>`).join("")}</div>
+    <div id="fbx" class="fbx"></div>`,
+    )}</section>`;
+    A.bindHome();
+    const ask = it.show ? said : it.w;
+    document.getElementById("sq").onclick = () => A.say(ask);
+    const btns = [...A.app.querySelectorAll(".wl-three .opt")];
+    const right = btns[it.opts.indexOf(it.to)];
+    if (it.show) right.classList.add("wl-show");
+    btns.forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (b !== right) {
+            // errorless: the right one lights up, he taps it
+            tries++;
+            b.classList.add("wrong");
+            b.disabled = true;
+            right.classList.add("wl-show");
+            A.say(said);
+            return;
+          }
+          btns.forEach((x) => {
+            x.disabled = true;
+            if (x !== b) x.classList.add("dim");
+          });
+          b.classList.remove("wl-show");
+          b.classList.add("right");
+          document.getElementById("wlWord").innerHTML = line(true);
+          if (!it.show) {
+            if (!tries) A.addPts(1);
+            else A.S.miss.push({ img: it.img, right: said });
+          }
+          A.feedback(true, `<b class="kw">${A.esc(said)}</b>`);
+          A.say(said);
+        }),
+    );
+    A.autoSayQ(ask);
+  }
+
   const X = window.CS_EXT || {};
   window.CS_EXT = {
     ...X,
-    items: { ...(X.items || {}), meet, find, sayit, spot, gap },
-    pts: { ...(X.pts || {}), meet: () => 0, sayit: () => 0 },
+    items: { ...(X.items || {}), meet, find, sayit, spot, gap, pair },
+    pts: {
+      ...(X.pts || {}),
+      meet: () => 0,
+      sayit: () => 0,
+      pair: (it) => (it.show ? 0 : 1),
+    },
   };
 })();

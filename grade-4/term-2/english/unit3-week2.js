@@ -138,6 +138,303 @@
     },
   ];
 
+  // Play games «I → am, You → are», «Time words» and «Which tense is it?»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
+  // in Science Topic 3 L1). Pictures b-*.jpg, t-*.jpg, w-*.jpg: .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
+  const mix = (a) =>
+    a
+      .map((x) => [Math.random(), x])
+      .sort((p, q) => p[0] - q[0])
+      .map((p) => p[1]);
+  // «I → am»: the pairs to learn by heart: [who, its verb, the picture (a red ring: who we talk about), an emoji for the boxes]
+  const BE = [
+    ["I", "am", "b-i", "👦"],
+    ["You", "are", "b-you", "🧒"],
+    ["He", "is", "b-he", "👨"],
+    ["She", "is", "b-she", "👩"],
+    ["It", "is", "b-it", "🐶"],
+    ["We", "are", "b-we", "👦🧒"],
+    ["They", "are", "b-they", "👨👩"],
+  ];
+  const bePair =
+    (show) =>
+    ([w, to, img]) => ({
+      type: "pair",
+      w,
+      to,
+      img,
+      opts: ["am", "is", "are"],
+      show,
+    });
+  const seeBe = (list) => list.map(bePair(true)); // the answer is shown
+  const askBe = (list) => mix(list).map(bePair(false)); // from memory
+  const LEARN_BE = [
+    ...seeBe(BE.slice(0, 2)), // I, you
+    ...askBe(BE.slice(0, 2)),
+    ...seeBe(BE.slice(2, 5)), // he, she, it
+    ...askBe(BE.slice(2, 5)),
+    ...askBe(BE.slice(0, 2)), // I, you again
+    ...seeBe(BE.slice(5)), // we, they
+    ...askBe(BE.slice(5)),
+    {
+      type: "meet",
+      w: "am, is, are",
+      img: "b-all",
+      label: "I [am]. You [are]. He, she, it [is]. We [are]. They [are].",
+    },
+    {
+      type: "sort",
+      q: "[am], [is] or [are]? Tap a word, then its box.",
+      cols: ["am", "is", "are"].map((v) => ({ k: v, t: v })),
+      words: BE.map(([w, k, , e]) => ({ w, k, e })),
+    },
+    ...askBe(BE),
+    ...mix(BE).map(([w, to, img]) => ({
+      type: "sayit",
+      w: `${w} → ${to}`,
+      said: `${w} ${to}`,
+      start: `${w} → …`,
+      hint: `${w} → ${to[0]}`,
+      img,
+    })),
+  ];
+
+  // the six tenses on the line yesterday · now · tomorrow (a dot = simple, a long arrow = progressive):
+  // clue = how to know the verb; gap = [sentence, right, wrong]; s = sentences to name, the verb in [ ], and an emoji
+  const SIX = [
+    {
+      w: "Past simple",
+      img: "t-past-simple",
+      clue: "It is finished. I [walked] yesterday.",
+      rule: "verb + [-ed], or a special past form (ate, swam)",
+      gap: ["Yesterday I ___ to school.", "walked", "walk"],
+      s: [
+        ["Mia [visited] her grandmother.", "👵"],
+        ["We [played] football yesterday.", "⚽"],
+        ["I [ate] an apple.", "🍎"],
+        ["The dog [jumped] over the box.", "🐕"],
+      ],
+    },
+    {
+      w: "Past progressive",
+      img: "t-past-progressive",
+      clue: "It was going on. I [was walking].",
+      rule: "[was] / [were] + verb-[ing]",
+      gap: ["Yesterday at 5:00 I ___ walking.", "was", "am"],
+      s: [
+        ["Mia [was reading] a book.", "📖"],
+        ["They [were playing] football.", "⚽"],
+        ["I [was sleeping] when the phone rang.", "😴"],
+        ["The birds [were singing].", "🐦"],
+      ],
+    },
+    {
+      w: "Present simple",
+      img: "t-present-simple",
+      clue: "We do it again and again. I [walk] every day.",
+      rule: "the verb alone, or verb + [-s]: every day",
+      gap: ["Every day I ___ to school.", "walk", "walked"],
+      s: [
+        ["Mia [drinks] milk every morning.", "🥛"],
+        ["We [play] football every Friday.", "⚽"],
+        ["The sun [rises] every day.", "🌅"],
+        ["I [brush] my teeth every night.", "🪥"],
+      ],
+    },
+    {
+      w: "Present progressive",
+      img: "t-present-progressive",
+      clue: "It is going on now. I [am walking].",
+      rule: "[am] / [is] / [are] + verb-[ing]",
+      gap: ["Right now I ___ walking.", "am", "was"],
+      s: [
+        ["Mia [is drawing] a picture now.", "🖍️"],
+        ["They [are playing] football now.", "⚽"],
+        ["I [am eating] a sandwich.", "🥪"],
+        ["The baby [is crying].", "👶"],
+      ],
+    },
+    {
+      w: "Future simple",
+      img: "t-future-simple",
+      clue: "It is not yet. I [will walk] tomorrow.",
+      rule: "[will] + verb",
+      gap: ["Tomorrow I ___ to school.", "will walk", "walked"],
+      s: [
+        ["Mia [will bake] a cake tomorrow.", "🎂"],
+        ["We [will play] football tomorrow.", "⚽"],
+        ["I [will help] you.", "🤝"],
+        ["They [will visit] the zoo next week.", "🦁"],
+      ],
+    },
+    {
+      w: "Future progressive",
+      img: "t-future-progressive",
+      clue: "It will be going on. I [will be walking].",
+      rule: "[will be] + verb-[ing]",
+      gap: ["Tomorrow at 5:00 I ___ walking.", "will be", "was"],
+      s: [
+        ["Mia [will be flying] to Paris tomorrow at 5:00.", "✈️"],
+        ["They [will be playing] football at 4:00 tomorrow.", "⚽"],
+        ["I [will be sleeping] at 10:00 tonight.", "😴"],
+        ["We [will be swimming] tomorrow at noon.", "🏊"],
+      ],
+    },
+  ];
+  // the places of the marks on t-line.jpg (720×440)
+  const LINE_MARKS = SIX.map((t, i) => {
+    const x = [130, 360, 590][Math.floor(i / 2)];
+    return {
+      k: t.img,
+      w: t.w.toLowerCase(),
+      ...(i % 2 ? { line: [x - 85, 310, x + 85, 310] } : { dot: [x, 170] }),
+    };
+  });
+  const tenseStep = (i) => {
+    const two = SIX.slice(i, i + 2);
+    return [
+      ...two.map((t) => ({ type: "meet", w: t.w, img: t.img, label: t.clue })),
+      ...mix(two).map((t) => ({
+        type: "find",
+        w: t.w,
+        img: t.img,
+        opts: [t.img, two.find((o) => o !== t).img],
+      })),
+    ];
+  };
+  // name the tense: the wrong answers are the same time (walked / was walking) and the same form at another time
+  const nameTense = (t, [s, emoji], shown) => {
+    const i = SIX.indexOf(t);
+    const same = SIX[i % 2 ? i - 1 : i + 1];
+    const other = mix(SIX.filter((o, j) => j % 2 === i % 2 && o !== t))[0];
+    const verb = s.match(/\[(.+?)\]/)[1];
+    const opts = [t, same, other];
+    return {
+      type: "mc",
+      q: `${shown ? s : s.replace(/[[\]]/g, "")} Which tense?`,
+      opts: opts.map((o) => o.w),
+      pics: opts.map((o) => o.img),
+      emoji,
+      x: `The verb: [${verb}]. ${t.w}: ${t.rule}.`,
+      help: {
+        t: "Look at the verb",
+        lines: SIX.filter((o) => opts.includes(o)).map(
+          (o) => `${o.w}: ${o.rule}`,
+        ),
+      },
+    };
+  };
+  // two sentences for each tense, picked anew each time the page opens: first with the verb marked, then without
+  const NAME_IT = SIX.map((t) => [t, mix(t.s)]);
+  // the time words, the first clue: [word, time or tense, picture]
+  const TIMES = ["past", "present", "future"];
+  const NOW = ["present simple", "present progressive"];
+  const WHEN = [
+    ["Yesterday", "past", "w-yesterday"],
+    ["Today", "present", "w-today"],
+    ["Tomorrow", "future", "w-tomorrow"],
+  ];
+  const WHEN_NOW = [
+    ["Every day", "present simple", "w-every-day"],
+    ["Right now", "present progressive", "w-now"],
+  ];
+  const whenPair =
+    (opts, show) =>
+    ([w, to, img]) => ({
+      type: "pair",
+      w,
+      to,
+      said: `${w}: ${to}`,
+      img,
+      opts,
+      show,
+    });
+  const TIME_WORDS = [
+    ...WHEN.map(whenPair(TIMES, true)),
+    ...mix(WHEN).map(whenPair(TIMES, false)),
+    ...WHEN_NOW.map(whenPair(NOW, true)),
+    ...mix(WHEN_NOW).map(whenPair(NOW, false)),
+    {
+      type: "sort",
+      q: "[When] is it? Tap the time words, then their box.",
+      cols: [
+        { k: "past", t: "past", e: "⬅️" },
+        { k: "present", t: "present", e: "⏺️" },
+        { k: "future", t: "future", e: "➡️" },
+      ],
+      words: [
+        { w: "yesterday", k: "past", e: "📅" },
+        { w: "last week", k: "past", e: "🗓️" },
+        { w: "two days ago", k: "past", e: "✌️" },
+        { w: "today", k: "present", e: "☀️" },
+        { w: "every day", k: "present", e: "🔁" },
+        { w: "right now", k: "present", e: "⏰" },
+        { w: "tomorrow", k: "future", e: "🌅" },
+        { w: "next week", k: "future", e: "🗓️" },
+        { w: "in five minutes", k: "future", e: "⏱️" },
+      ],
+    },
+    // the verb tells which time word fits
+    ...mix([
+      cj(
+        "I [walked] to school ___.",
+        ["yesterday", "tomorrow", "every day"],
+        "🚶🏫",
+        "[walked] → past simple",
+      ),
+      cj(
+        "I [was walking] at 5:00 ___.",
+        ["yesterday", "tomorrow", "every day"],
+        "🚶🕔",
+        "[was walking] → past progressive",
+      ),
+      cj(
+        "I [walk] to school ___.",
+        ["every day", "yesterday", "right now"],
+        "🚶🏫",
+        "[walk] → present simple",
+      ),
+      cj(
+        "I [am walking] to school ___.",
+        ["right now", "yesterday", "every day"],
+        "🚶🏫",
+        "[am walking] → present progressive",
+      ),
+      cj(
+        "I [will walk] to school ___.",
+        ["tomorrow", "yesterday", "every day"],
+        "🚶🏫",
+        "[will walk] → future simple",
+      ),
+      cj(
+        "I [will be walking] at 5:00 ___.",
+        ["tomorrow", "yesterday", "right now"],
+        "🚶🕔",
+        "[will be walking] → future progressive",
+      ),
+    ]),
+  ];
+  const LEARN_TENSES = [
+    ...tenseStep(0), // past
+    ...tenseStep(2), // present
+    ...tenseStep(4), // future
+    ...mix(SIX).map((t) => ({
+      type: "spot",
+      img: "t-line",
+      alt: "A line: yesterday, now, tomorrow",
+      ask: t.img,
+      marks: LINE_MARKS,
+    })),
+    ...mix(SIX).map((t) => ({
+      type: "gap",
+      w: t.w,
+      img: t.img,
+      q: t.gap[0],
+      opts: t.gap.slice(1),
+    })),
+    ...mix(NAME_IT).map(([t, s]) => nameTense(t, s[0], true)),
+    ...mix(NAME_IT).map(([t, s]) => nameTense(t, s[1], false)),
+  ];
+
   window.LESSON = {
     n: 26,
     key: "en4-u3w2",
@@ -542,6 +839,33 @@
     ideas: [],
 
     games: [
+      {
+        k: "learn-be",
+        g: "🧩 Grammar · Verb tenses",
+        t: "I → am, You → are",
+        en: "Learn by heart: he, she, it → is · we, they → are",
+        ic: "🙋",
+        keep: true,
+        items: LEARN_BE,
+      },
+      {
+        k: "learn-time",
+        g: "🧩 Grammar · Verb tenses",
+        t: "Time words",
+        en: "Yesterday, today, tomorrow, every day, right now",
+        ic: "📅",
+        keep: true,
+        items: TIME_WORDS,
+      },
+      {
+        k: "learn-tenses",
+        g: "🧩 Grammar · Verb tenses",
+        t: "Which tense is it?",
+        en: "Past, present, future · simple and progressive",
+        ic: "🕒",
+        keep: true,
+        items: LEARN_TENSES,
+      },
       {
         k: "tsort",
         g: "🧩 Grammar · Verb tenses",
