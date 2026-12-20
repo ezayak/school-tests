@@ -2,6 +2,7 @@
 // Sources: Classwork Booklet Term 2 (pages 16–27, 31), Homework Booklet Term 2 (pages 18–27); see SOURCES.md. No answer key: answers are unverified (UNVERIFIED.md).
 // The booklet has no Talk About It page for this week: the cover is the picture from "How Vera Helped", and the question is not the book's Essential Question.
 // Grammar sheet « Verb Tenses » (p. 133) = Classwork p. 16. Video from Alex (Verb Tenses, online only): video/u3w2-tenses.mp4.
+// Graded Homework (2), due 23/12 (sheet 20261217-Term2-English-Graded-HW2-Grammar.pdf): exercise hw2, questions in the sheet's order; typo fixed: "everyday" → "every day" (question 1).
 // Every word is read aloud and lights up; the cards have animated pictures (Kit.scene in shared/common.js).
 (function () {
   const SC = (bg, items, cap) => ({ kind: "scene", bg, items, cap });
@@ -29,6 +30,61 @@
     q: `${s} (${base} · ${tense})`,
     opts: o,
     emoji,
+  });
+  // Graded Homework (2): the rule of each tense, shown by the 💡 Help button (not the answer)
+  const TH = {
+    "present simple": {
+      t: "Present simple",
+      lines: [
+        "It happens [always] or [every day].",
+        "he, she, it, one name → the verb + [s]: walks, washes.",
+        "I, you, we, they, two people → the verb with [no s]: walk.",
+      ],
+    },
+    "present progressive": {
+      t: "Present progressive",
+      lines: [
+        "It is happening [now].",
+        "[am / is / are] + the verb with [-ing].",
+        "I → am · he, she, it, one name → is · we, you, they → are.",
+      ],
+    },
+    "past simple": {
+      t: "Past simple",
+      lines: [
+        "It happened and finished: [yesterday], [last week].",
+        "The verb + [ed]: walked, played.",
+        "Some verbs change: go → went, swim → swam.",
+      ],
+    },
+    "past progressive": {
+      t: "Past progressive",
+      lines: [
+        "It was going on in the past, when something else happened.",
+        "[was / were] + the verb with [-ing].",
+        "I, he, she, it, one name → was · we, you, they, two people → were.",
+      ],
+    },
+    "future simple": {
+      t: "Future simple",
+      lines: [
+        "It will happen later: [tomorrow], [next week].",
+        "[will] + the verb: will walk.",
+      ],
+    },
+    "future progressive": {
+      t: "Future progressive",
+      lines: [
+        "It will be going on at a time in the future.",
+        "[will be] + the verb with [-ing]: will be walking.",
+      ],
+    },
+  };
+  // a Graded Homework (2) question: the sentence, the verb, the tense, [right, wrong, wrong]
+  const hw = (s, base, tense, o, emoji) => ({
+    ...vf(s, base, tense, o, emoji),
+    help: TH[tense],
+    x: `${tense}: [${o[0]}]`,
   });
   // circle the present-tense verb, then choose the progressive form (Classwork page 16)
   const prog = (s, verb, o, emoji) => [
@@ -1439,6 +1495,89 @@
             "present simple",
             ["washes", "washs", "wash"],
             "🍽️🧽",
+          ),
+        ],
+      },
+
+      {
+        k: "hw2",
+        g: "🧩 Grammar · Verb tenses",
+        t: "Graded Homework (2)",
+        en: "Tenses · due 23/12",
+        ic: "🏠",
+        from: "Graded Homework (2)",
+        keep: true,
+        items: [
+          // unverified: no school key
+          hw(
+            "The girls ___ their mother clean the house every day.",
+            "help",
+            "present simple",
+            ["help", "helps", "are helping"],
+            "👧👧🧹",
+          ),
+          hw(
+            "While I ___ the television, my brother arrived.",
+            "watch",
+            "past progressive",
+            ["was watching", "were watching", "watched"],
+            "📺🚪",
+          ),
+          hw(
+            "Danny ___ his friend after school.",
+            "meet",
+            "future simple",
+            ["will meet", "will meets", "met"],
+            "🧒🤝",
+          ),
+          hw(
+            "The author ___ his article tomorrow morning.",
+            "write",
+            "future progressive",
+            ["will be writing", "will write", "was writing"],
+            "✍️🌅",
+          ),
+          hw(
+            "We ___ tennis yesterday.",
+            "play",
+            "past simple",
+            ["played", "were playing", "play"],
+            "🎾",
+          ),
+          hw(
+            "Nowadays, Sue ___ London.",
+            "visit",
+            "present progressive",
+            ["is visiting", "are visiting", "visits"],
+            "👩🇬🇧",
+          ),
+          hw(
+            "My friend ___ a new movie last weekend.",
+            "download",
+            "past simple",
+            ["downloaded", "downloads", "was downloading"],
+            "💻🎬",
+          ),
+          hw(
+            "I ___ on my project now.",
+            "work",
+            "present progressive",
+            ["am working", "is working", "work"],
+            "🧑‍💻",
+          ),
+          hw(
+            "My sister ___ cookies every Christmas.",
+            "bake",
+            "present simple",
+            ["bakes", "bake", "is baking"],
+            "🍪🎄",
+          ),
+          hw(
+            "My friend and I ___ to the cinema when it started to rain.",
+            "go",
+            "past progressive",
+            ["were going", "was going", "went"],
+            "🎦🌧️",
           ),
         ],
       },
