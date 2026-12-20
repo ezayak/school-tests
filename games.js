@@ -528,6 +528,21 @@ window.GAMES = [
     grade: 3,
     term: 2,
     period: "Mid-term exam",
+    subject: "Religion",
+    title: "Religion · Unit 1 Review",
+    lesson:
+      "مُرَاجَعَةٌ عَلَى الْوَحْدَةِ الْأُولَى · The book's Unit 1 review (p. 31) + the Unit 1 lessons' games",
+    topics:
+      "Adam and Eve, Holy Communion, Joseph's childhood, the shepherds and the wise men, Daniel in the lions' den · true or false, complete, choose, answer · the lessons' activities · 5 golden verses",
+    path: "grade-3/term-2/religion/revision-4.html",
+    questions: 95,
+    year: "2026–2027",
+    // the page is offline through the Grade 3 Religion entry's "also" (pictures: the lessons')
+  },
+  {
+    grade: 3,
+    term: 2,
+    period: "Mid-term exam",
     subject: "Arabic",
     title: "Arabic Revision",
     lesson:
@@ -1654,6 +1669,8 @@ window.GAMES = [
       "grade-3/term-2/religion/revision-2.js",
       "grade-3/term-2/religion/revision-3.html",
       "grade-3/term-2/religion/revision-3.js",
+      "grade-3/term-2/religion/revision-4.html",
+      "grade-3/term-2/religion/revision-4.js",
       "grade-3/term-1/religion/img/u3-lesson-6/fight.jpg",
       "grade-3/term-1/religion/img/u3-lesson-6/friends.jpg",
       "grade-3/term-1/religion/img/u3-lesson-6/goliath.jpg",
