@@ -37,7 +37,7 @@ window.ENGLISH = {
       date: "23 Dec",
       words:
         "careful, there, here, peer, where, gear, rear, bear, dear, shared",
-      note: "10 words & 5 sentences",
+      note: "10 words & 2 sentences",
       path: "english-r-vowels.html",
       term: 2,
     },
