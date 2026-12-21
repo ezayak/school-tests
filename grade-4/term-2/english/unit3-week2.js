@@ -138,7 +138,7 @@
     },
   ];
 
-  // Play games «I → am, You → are», «I → was, You → were», «I play, He plays», «Time words» and «Which tense is it?»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
+  // Play games «I → am, You → are», «I → was, You → were», «I was, I am, I will be», «I play, He plays», «Time words» and «Which tense is it?»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
   // in Science Topic 3 L1). Pictures b-*.jpg, y-*.jpg, t-*.jpg, w-*.jpg: .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
   const mix = (a) =>
     a
@@ -212,23 +212,6 @@
     img: "b-all",
     label: "I [am]. You [are]. He, she, it [is]. We [are]. They [are].",
   });
-  // now or yesterday? I am / I was: four people, each one both ways
-  const NOW_OR_YESTERDAY = mix(
-    ["I", "You", "She", "They"].flatMap((who) => {
-      const now = BE.find((x) => x[0] === who);
-      const past = WAS.find((x) => x[0] === who);
-      return [
-        ["Now", now],
-        ["Yesterday", past],
-      ].map(([when, [w, to, img]]) => ({
-        type: "pair",
-        w: `${when}: ${w}`,
-        to,
-        img,
-        opts: [now[1], past[1]],
-      }));
-    }),
-  );
   const LEARN_WAS = beGame(
     WAS,
     ["was", "were"],
@@ -237,9 +220,67 @@
       img: "y-all",
       label: "I [was]. You [were]. He, she, it [was]. We [were]. They [were].",
     },
-    NOW_OR_YESTERDAY,
+    null,
     (w, to) => ({ hint: `${w} → ${to.slice(0, 2)}` }), // «w» alone starts both
+  ).map((it) =>
+    it.type === "pair" || it.type === "sayit"
+      ? { ...it, when: "yesterday" }
+      : it,
   );
+  // «I was, I am, I will be»: one person on three days; the buttons stand in the order of the days: was · am · will be
+  const threeDays = (who) => {
+    const [w, now, img] = BE.find((x) => x[0] === who);
+    const past = WAS.find((x) => x[0] === who)[1];
+    return [
+      ["yesterday", past],
+      ["today", now],
+      ["tomorrow", "will be"],
+    ].map(([when, to]) => ({
+      type: "pair",
+      when,
+      w,
+      to,
+      img,
+      opts: [past, now, "will be"],
+    }));
+  };
+  const LEARN_DAYS = [
+    // the answer is shown, then the same from memory
+    ...["I", "He", "They"].flatMap((who) => [
+      ...threeDays(who).map((it) => ({ ...it, show: true })),
+      ...mix(threeDays(who)),
+    ]),
+    {
+      type: "sort",
+      q: "[Yesterday], [today] or [tomorrow]? Tap the words, then their box.",
+      cols: [
+        { k: "yesterday", t: "Yesterday", e: "⬅️" },
+        { k: "today", t: "Today", e: "☀️" },
+        { k: "tomorrow", t: "Tomorrow", e: "➡️" },
+      ],
+      words: [
+        { w: "I was", k: "yesterday", e: "👦" },
+        { w: "She was", k: "yesterday", e: "👩" },
+        { w: "They were", k: "yesterday", e: "👨👩" },
+        { w: "I am", k: "today", e: "👦" },
+        { w: "She is", k: "today", e: "👩" },
+        { w: "They are", k: "today", e: "👨👩" },
+        { w: "I will be", k: "tomorrow", e: "👦" },
+        { w: "She will be", k: "tomorrow", e: "👩" },
+        { w: "They will be", k: "tomorrow", e: "👨👩" },
+      ],
+    },
+    ...mix(["You", "She"].flatMap(threeDays)), // new people
+    ...mix(["I", "They"].flatMap(threeDays)).map(({ when, w, to, img }) => ({
+      type: "sayit",
+      when,
+      w: `${w} → ${to}`,
+      said: `${w} ${to}`,
+      start: `${w} → …`,
+      hint: `${w} → ${to.slice(0, 2)}`,
+      img,
+    })),
+  ];
   // present simple, with or without -s: he, she, it → plays; then one person or thing (the dog runs) and more than one (the dogs run)
   const PLAY = BE.map(([w, v, img, e]) => [
     w,
@@ -958,6 +999,15 @@
         ic: "⏪",
         keep: true,
         items: LEARN_WAS,
+      },
+      {
+        k: "learn-days",
+        g: "🧩 Grammar · Verb tenses",
+        t: "I was, I am, I will be",
+        en: "Yesterday → was, were · today → am, is, are · tomorrow → will be",
+        ic: "🗓️",
+        keep: true,
+        items: LEARN_DAYS,
       },
       {
         k: "learn-s",

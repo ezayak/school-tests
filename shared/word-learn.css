@@ -242,3 +242,46 @@
     font-size: 1.2rem;
   }
 }
+
+/* Yesterday · Today · Tomorrow over the question (when: "yesterday"): the day asked about is lit up, the other two are pale */
+.wl-days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto 10px;
+}
+.wl-day {
+  padding: 6px 2px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0.35;
+}
+.wl-day span,
+.wl-day b {
+  display: block;
+}
+.wl-day.on {
+  border-color: #e53935;
+  background: var(--hl);
+  color: #1b2440;
+  opacity: 1;
+}
+.wl-days ~ .wl-three .opt {
+  padding: 6px;
+}
+@media (max-width: 480px) {
+  .wl-days {
+    gap: 6px;
+  }
+  .wl-day {
+    font-size: 1rem;
+  }
+  .wl-days ~ .wl-three .opt {
+    font-size: 1.5rem;
+  }
+}

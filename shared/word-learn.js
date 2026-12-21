@@ -14,6 +14,8 @@
 //   {type: "pair", w: "I", to: "am", opts: ["am", "is", "are"], img, show} – Learn a pair by heart: "I → ?", tap its partner. The buttons
 //      always stay in this order. show: true → the answer is written and its button glows, he only taps it (no points).
 //      A wrong tap: the right one lights up. Said without the arrow: "I am" (said: "Yesterday: past" = other words for the voice).
+//      when: "yesterday" | "today" | "tomorrow" (pair, sayit): the three days in a row over the question, this one lit up,
+//      and the voice says it first: "Yesterday, I" → "Yesterday, I was".
 //   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked; alt: what the picture shows (for a screen reader).
 //      marks: {k, w, dot: [x, y]} | {k, w, line: [x1, y1, x2, y2]} (an arrow to x2 y2; both: true → two heads); guide: [[x1, y1, x2, y2], …]
 //      thin dashed lines that can't be tapped. A right tap turns the mark red and writes its word under the picture.
@@ -26,6 +28,19 @@
         (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
       )
       .replace(/\[([^\]]+)\]/g, '<b class="kw">$1</b>');
+
+  // the three days, the one asked about lit up; dayOf: the same day for the voice ("Yesterday, ")
+  const DAYS = [
+    ["yesterday", "⬅️", "Yesterday"],
+    ["today", "☀️", "Today"],
+    ["tomorrow", "➡️", "Tomorrow"],
+  ];
+  const days = (when) =>
+    when
+      ? `<div class="wl-days">${DAYS.map(([k, e, t]) => `<div class="wl-day${k === when ? " on" : ""}"${k === when ? "" : ' aria-hidden="true"'}><span>${e}</span><b>${t}</b></div>`).join("")}</div>`
+      : "";
+  const dayOf = (when) =>
+    when ? DAYS.find(([k]) => k === when)[2] + ", " : "";
 
   // the picture, with its pale copy over it that fades in and out (CSS .wl-pulse)
   const pulsePic = (A, img) =>
@@ -104,7 +119,7 @@
     const hint = it.hint || it.w[0];
     A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet wl-say">
     <div class="row center"><span class="qtype">🗣️ Say it</span></div>
-    ${A.pic(it, "wl-pic")}
+    ${days(it.when)}${A.pic(it, "wl-pic")}
     <div class="wl-word wl-hint" id="wlWord">${A.esc(it.start || "") || "&nbsp;"}</div>
     <div class="row center"><button class="btn ghost" id="letterBtn" type="button">💡 ${A.esc(hint)}…</button><button class="btn ghost" id="wordBtn" type="button">👀 🔊</button></div>
     <div id="fbx" class="fbx"></div></section>`;
@@ -115,7 +130,7 @@
     };
     document.getElementById("wordBtn").onclick = () => {
       word.textContent = it.w;
-      A.say(it.said || it.w);
+      A.say(dayOf(it.when) + (it.said || it.w));
     };
     nextBtn(A);
   }
@@ -258,18 +273,18 @@
 
   function pair(it, A) {
     let tries = 0;
-    const said = it.said || it.w + " " + it.to;
+    const said = dayOf(it.when) + (it.said || it.w + " " + it.to);
     const long = (it.w + it.to).length > 12 ? " long" : ""; // smaller letters
     const line = (on) =>
       `${A.esc(it.w)} <span class="wl-arrow">→</span> <span class="wl-gap on">${on ? A.esc(it.to) : "?"}</span>`;
     A.app.innerHTML = `${A.hud()}<section class="card pop fc">${A.split(
       A.pic(it),
-      `<div class="q wl-pair${long}"><span class="wl-word" id="wlWord">${line(it.show)}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
+      `${days(it.when)}<div class="q wl-pair${long}"><span class="wl-word" id="wlWord">${line(it.show)}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
     <div class="wl-three n${it.opts.length}${long}">${it.opts.map((o, j) => `<button type="button" class="opt" data-j="${j}"><span class="ot">${A.esc(o)}</span></button>`).join("")}</div>
     <div id="fbx" class="fbx"></div>`,
     )}</section>`;
     A.bindHome();
-    const ask = it.show ? said : it.w;
+    const ask = it.show ? said : dayOf(it.when) + it.w;
     document.getElementById("sq").onclick = () => A.say(ask);
     const btns = [...A.app.querySelectorAll(".wl-three .opt")];
     const right = btns[it.opts.indexOf(it.to)];
