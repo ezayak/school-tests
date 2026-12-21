@@ -978,9 +978,9 @@ window.GAMES = [
     lesson:
       "Dictations · Learn, Match, Listen & spell, Build the word · Stories",
     topics:
-      "Long O Words (oa, o_e, ow, old) · Long A Words (ai, ay, a_e, eigh, ey) · Term 2: Unit 2 Week 5 (consonant digraphs ch, tch, th, wh, sh), story Problem Solved (leveled reader, paired poem Rainy Day) · Mid-term 2 Revision under Revision 2",
+      "Long O Words (oa, o_e, ow, old) · Long A Words (ai, ay, a_e, eigh, ey) · Term 2: Unit 2 Week 5 (consonant digraphs ch, tch, th, wh, sh), Unit 3 Week 3 dictation (vowels with r: are, air, ear, eer, ere), story Problem Solved (leveled reader, paired poem Rainy Day) · Mid-term 2 Revision under Revision 2",
     path: "grade-3/term-1/english/index.html",
-    countLabel: "3 dictations · 1 story · 1 revision",
+    countLabel: "4 dictations · 1 story · 1 revision",
     year: "2026–2027",
     also: [
       "grade-3/term-1/english/dictations.js",
@@ -992,6 +992,8 @@ window.GAMES = [
       "grade-3/term-1/english/english-long-a.js",
       "grade-3/term-1/english/english-digraphs.html",
       "grade-3/term-1/english/english-digraphs.js",
+      "grade-3/term-1/english/english-r-vowels.html",
+      "grade-3/term-1/english/english-r-vowels.js",
       "grade-3/term-2/english/revision-1.html",
       "grade-3/term-2/english/revision-1.js",
       "grade-3/term-2/english/story-problem-solved.html",

@@ -31,6 +31,17 @@ window.ENGLISH = {
       term: 2,
     },
     {
+      kind: "Dictation",
+      title: "Unit 3 · Week 3",
+      sound: "Vowels with r",
+      date: "23 Dec",
+      words:
+        "careful, there, here, peer, where, gear, rear, bear, dear, shared",
+      note: "10 words & 5 sentences",
+      path: "english-r-vowels.html",
+      term: 2,
+    },
+    {
       kind: "Story",
       title: "Problem Solved",
       sound: "Realistic fiction",
