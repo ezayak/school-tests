@@ -1,5 +1,5 @@
 // Math · Grade 4 · Lesson 6-6 « Multiply Two Multiples of 10 » (Reveal Math, Unit 6).
-// Sources: Student Edition Vol. 1 p. 185–188, Student Practice Book p. 57–58. No teacher's key for this lesson. Video from Alex: video/l6-6-tens.mp4 (Episode 6 - Multiply Two Multiples of 10, online only). Log: grade-4/math/SOURCES.md.
+// Sources: Student Edition Vol. 1 p. 185–188, Student Practice Book p. 57–58. No teacher's key for this lesson. Videos from Alex (online only): video/l6-6-eggs.mp4 (grade_4_math_lesson_6_6_draft), video/l6-6-tens.mp4 (Episode 6 - Multiply Two Multiples of 10). Log: grade-4/math/SOURCES.md.
 // Products are worked out by shared/math-kit.js (step); the two ways of the book: tens, and the Associative Property.
 const { fmt, step } = MathKit;
 // "A × B = A × (B/10) tens = ? tens = ?"
@@ -115,8 +115,17 @@ window.LESSON = {
     },
   ],
 
-  // the video Alex was sent (Math/Episode 6 - Multiply Two Multiples of 10.mp4): a tile on the Learn tab, online only
+  // the videos Alex was sent (Math/grade_4_math_lesson_6_6_draft_tkmzjl8uaj.mp4, then Math/Episode 6 - Multiply Two Multiples of 10.mp4):
+  // tiles on the Learn tab, online only
   videos: [
+    {
+      k: "eggs",
+      t: "Zeros are dinosaur eggs",
+      en: "🎬 Video from Alex",
+      video: "l6-6-eggs",
+      img: "eggs-video",
+      first: true,
+    },
     {
       k: "tens",
       t: "Multiple of 10 × multiple of 10",
