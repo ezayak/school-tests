@@ -138,7 +138,7 @@
     },
   ];
 
-  // Play games «I → am, You → are», «I → was, You → were», «I was, I am, I will be», «I play, He plays», «Time words» and «Which tense is it?»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
+  // Play games «I → am, You → are», «I → was, You → were», «I was, I am, I will be», «I play, He plays», «Time words», «Which tense is it?» and «Build the sentence»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
   // in Science Topic 3 L1). Pictures b-*.jpg, y-*.jpg, t-*.jpg, w-*.jpg: .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
   const mix = (a) =>
     a
@@ -318,6 +318,65 @@
       hint: `${w}: ${to === "plays" ? "+ s" : "no s"}`,
     }),
   );
+
+  // «Build the sentence»: the tense is given, he makes the verb step by step (shared/word-learn.js, type build).
+  // Only verbs that just take an ending (no dancing, running, went). A sentence: [who, "I" | "one" | "many", verb, the rest, emoji]
+  const buildIt = ([who, p, verb, rest, emoji], tense, more) => ({
+    type: "build",
+    who,
+    p,
+    verb,
+    rest,
+    emoji,
+    time: tense.split(" ")[0],
+    prog: tense.endsWith("progressive"),
+    ...more,
+  });
+  const SHE_PLAYS = ["She", "one", "play", "football", "👧⚽"];
+  const LEARN_BUILD = [
+    // the right button glows
+    buildIt(["We", "many", "walk", "to school", "👦🧒🏫"], "past progressive", {
+      show: true,
+    }),
+    buildIt(["He", "one", "help", "his mom", "👦👩"], "present simple", {
+      show: true,
+    }),
+    // one sentence in the six tenses: only the tense changes
+    ...[
+      "past progressive",
+      "present progressive",
+      "future progressive",
+      "past simple",
+      "present simple",
+      "future simple",
+    ].map((t) => buildIt(SHE_PLAYS, t)),
+    // new people and verbs
+    ...mix([
+      [["I", "I", "jump", "on the bed", "👦🛏️"], "past progressive"],
+      [
+        ["The dogs", "many", "play", "in the park", "🐕🐕🌳"],
+        "present progressive",
+      ],
+      [["I", "I", "help", "my mom", "👦👩"], "present progressive"],
+      [["We", "many", "paint", "a picture", "👦🧒🎨"], "future progressive"],
+      [["You", "many", "clean", "your room", "🧒🧹"], "past simple"],
+      [["The boy", "one", "kick", "the ball", "👦⚽"], "present simple"],
+      [["My friends", "many", "walk", "to school", "🧒👧🏫"], "present simple"],
+      [["Dad", "one", "cook", "dinner", "👨🍲"], "future simple"],
+    ]).map(([s, t]) => buildIt(s, t)),
+    // on his own: the whole verb, the steps only behind 💡
+    ...mix([
+      [["I", "I", "cook", "soup", "👦🍲"], "past progressive"],
+      [["The baby", "one", "walk", "to Dad", "👶👨"], "present progressive"],
+      [
+        ["Tom and Sam", "many", "help", "Grandpa", "👦👦👴"],
+        "future progressive",
+      ],
+      [["They", "many", "jump", "into the pool", "👧👦🏊"], "past simple"],
+      [["Mia", "one", "clean", "the table", "👧🧽"], "present simple"],
+      [["You", "many", "play", "a game", "🧒🎲"], "future simple"],
+    ]).map(([s, t]) => buildIt(s, t, { alone: true })),
+  ];
 
   // the six tenses on the line yesterday · now · tomorrow (a dot = simple, a long arrow = progressive):
   // clue = how to know the verb; gap = [sentence, right, wrong]; s = sentences to name, the verb in [ ], and an emoji
@@ -1035,6 +1094,15 @@
         ic: "🕒",
         keep: true,
         items: LEARN_TENSES,
+      },
+      {
+        k: "learn-build",
+        g: "🧩 Grammar · Verb tenses",
+        t: "Build the sentence",
+        en: "Make the verb step by step: + ing, + ed, + s · was, is, will",
+        ic: "🏗️",
+        keep: true,
+        items: LEARN_BUILD,
       },
       {
         k: "tsort",

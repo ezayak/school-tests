@@ -285,3 +285,127 @@
     font-size: 1.5rem;
   }
 }
+
+/* Build the sentence: the tense asked for, the sentence that changes with every tap, the steps one under the other */
+.wl-task {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.wl-emo {
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+.wl-tense {
+  padding: 4px 16px;
+  border: 3px solid #e53935;
+  border-radius: 14px;
+  background: var(--hl);
+  color: #1b2440;
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+.wl-line {
+  margin: 10px 0;
+  font-family: var(--display);
+  font-size: 2.1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.wl-aux,
+.wl-verb {
+  display: inline-block;
+  padding: 0 10px;
+  border: 3px dashed var(--muted);
+  border-radius: 12px;
+  line-height: 1.3;
+}
+.wl-aux {
+  min-width: 2.2em;
+}
+.wl-aux.on,
+.wl-verb.on {
+  border: 3px solid var(--good);
+}
+.wl-aux.on,
+.wl-end {
+  color: #e53935;
+}
+.wl-aux.on,
+.wl-end {
+  animation: wl-drop 0.4s ease-out;
+}
+.wl-end {
+  display: inline-block;
+  font-weight: inherit;
+}
+@keyframes wl-drop {
+  from {
+    transform: translateY(-0.7em);
+    opacity: 0;
+  }
+}
+.wl-steps {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.wl-step {
+  margin-top: 8px;
+}
+.wl-sq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+}
+.wl-sq i {
+  flex: none;
+  width: 1.7em;
+  border-radius: 50%;
+  background: var(--hl);
+  color: #1b2440;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+.wl-step.done .wl-sq i {
+  background: var(--good);
+  color: #fff;
+}
+.wl-build .wl-three {
+  margin-top: 8px;
+}
+.wl-build .wl-three.n1 {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+}
+.wl-build .wl-three .opt {
+  min-height: 72px;
+  padding: 6px;
+  font-size: 1.5rem;
+}
+.wl-build .ot small {
+  display: block;
+  font-family: var(--body, inherit);
+  font-size: 1rem;
+  font-weight: 700;
+}
+@media (max-width: 480px) {
+  .wl-line {
+    font-size: 1.6rem;
+  }
+  .wl-build .wl-three .opt {
+    font-size: 1.15rem;
+  }
+  .wl-build .ot small {
+    font-size: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-aux.on,
+  .wl-end {
+    animation: none;
+  }
+}

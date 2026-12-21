@@ -16,6 +16,11 @@
 //      A wrong tap: the right one lights up. Said without the arrow: "I am" (said: "Yesterday: past" = other words for the voice).
 //      when: "yesterday" | "today" | "tomorrow" (pair, sayit): the three days in a row over the question, this one lit up,
 //      and the voice says it first: "Yesterday, I" → "Yesterday, I was".
+//   {type: "build", who, p: "I" | "one" | "many", verb, rest, time: "past" | "present" | "future", prog, emoji, show, alone} – Build the
+//      sentence in the tense asked for, step by step on one screen: 1 progressive or simple? 2 when? 3 the ending or the helping verb.
+//      Every tap changes the sentence on top; the steps done stay under it. The verb only takes endings (play, jump: no danc-ing, no went);
+//      p: who does it ("many" also for you). show: true → the right button glows in every step (no points).
+//      alone: true → he taps the whole verb (was playing); 💡 opens the steps.
 //   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked; alt: what the picture shows (for a screen reader).
 //      marks: {k, w, dot: [x, y]} | {k, w, line: [x1, y1, x2, y2]} (an arrow to x2 y2; both: true → two heads); guide: [[x1, y1, x2, y2], …]
 //      thin dashed lines that can't be tapped. A right tap turns the mark red and writes its word under the picture.
@@ -319,15 +324,213 @@
     A.autoSayQ(ask);
   }
 
+  // Build the sentence: the helping verb, the verb and its ending for a time (past, present, future), progressive or simple
+  const TIMES = ["past", "present", "future"];
+  const BE = {
+    past: { I: "was", one: "was", many: "were" },
+    present: { I: "am", one: "is", many: "are" },
+  };
+  const verbIn = (it, time, prog) => {
+    const aux =
+      time === "future"
+        ? prog
+          ? "will be"
+          : "will"
+        : prog
+          ? BE[time][it.p]
+          : "";
+    const end = prog
+      ? "ing"
+      : time === "past"
+        ? "ed"
+        : time === "present" && it.p === "one"
+          ? "s"
+          : "";
+    return { aux, end, all: `${aux} ${it.verb}${end}`.trim() };
+  };
+  // the steps: q = the question, opts = [the button, its small line], right = the index, done = the line that stays, say = the voice
+  function buildSteps(it) {
+    const { aux, end, all } = verbIn(it, it.time, it.prog);
+    const steps = [
+      {
+        q: "Progressive or simple?",
+        opts: [
+          ["progressive", "verb + ing"],
+          ["simple", "no ing"],
+        ],
+        right: it.prog ? 0 : 1,
+        done: it.prog
+          ? `Progressive → ${it.verb} + [ing]`
+          : `Simple → ${it.verb}, no ing`,
+        say: it.prog ? `Progressive. ${it.verb}ing` : `Simple. ${it.verb}`,
+      },
+      {
+        q: "When?",
+        opts: it.prog
+          ? [
+              ["⬅️ past", "was, were"],
+              ["☀️ present", "am, is, are"],
+              ["➡️ future", "will be"],
+            ]
+          : [
+              ["⬅️ past", "+ ed"],
+              ["☀️ present", "+ s or no s"],
+              ["➡️ future", "will"],
+            ],
+        right: TIMES.indexOf(it.time),
+        say: it.time,
+      },
+    ];
+    steps[1].done = `${it.time[0].toUpperCase() + it.time.slice(1)} → ${steps[1].opts[steps[1].right][1]}`;
+    if (it.time === "future")
+      steps.push({
+        q: `Put ${aux} before the verb`,
+        opts: [[aux]],
+        right: 0,
+        done: `[${aux}] ${it.verb}${end}`,
+      });
+    else if (it.prog) {
+      const opts = [...new Set(Object.values(BE[it.time]))];
+      steps.push({
+        q: `${it.who} → ?`,
+        opts: opts.map((o) => [o]),
+        right: opts.indexOf(aux),
+        done: `${it.who} → [${aux}]`,
+      });
+    } else if (it.time === "past")
+      steps.push({
+        q: "Add ed to the verb",
+        opts: [["+ ed"]],
+        right: 0,
+        done: `${it.verb} + [ed]`,
+      });
+    else
+      steps.push({
+        q: `${it.who}: one or many?`,
+        opts: [
+          ["☝️ one", "he, she, it: + s"],
+          ["👥 many", "we, they (and I, you): no s"],
+        ],
+        right: it.p === "one" ? 0 : 1,
+        done: `${it.who} → ${end ? `${it.verb} + [s]` : `${all}, no s`}`,
+      });
+    return steps;
+  }
+  function build(it, A) {
+    let tries = 0,
+      at = 0; // the steps done
+    const { aux, end, all } = verbIn(it, it.time, it.prog);
+    const tense = `${it.time} ${it.prog ? "progressive" : "simple"}`;
+    const full = `${it.who} ${all} ${it.rest}.`;
+    const steps = buildSteps(it);
+    // the sentence as it stands: the ending comes with step 1 (ing) or 3 (ed, s), the helping verb with step 3;
+    // an empty place before the verb as soon as one is needed
+    const line = () => {
+      const finished = at === steps.length;
+      const needs = aux && at >= (it.prog ? 1 : 2);
+      const ending = end && at >= (it.prog ? 1 : 3) ? end : "";
+      return `${A.esc(it.who)} ${needs ? `<span class="wl-aux${finished ? " on" : ""}">${finished ? aux : "?"}</span> ` : ""}<span class="wl-verb${finished ? " on" : ""}">${A.esc(it.verb)}${ending ? `<b class="wl-end">${ending}</b>` : ""}</span> ${A.esc(it.rest)}.`;
+    };
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-build">
+    <div class="wl-task"><span class="wl-emo">${A.esc(it.emoji)}</span><span class="wl-tense">${A.esc(tense)}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
+    <div class="wl-line" id="wlLine" aria-live="polite">${line()}</div>
+    <div class="wl-steps" id="wlSteps"></div>
+    <div id="fbx" class="fbx"></div></section>`;
+    A.bindHome();
+    const sentence = document.getElementById("wlLine");
+    const box = document.getElementById("wlSteps");
+    const ask = `${it.who}, ${it.verb}, ${it.rest}. Make it ${tense}.`;
+    document.getElementById("sq").onclick = () =>
+      A.say(at === steps.length ? full : ask);
+    // buttons in a row, the right one lights up after a wrong tap
+    const choose = (host, opts, right, show, onRight) => {
+      host.innerHTML = `<div class="wl-three n${opts.length}">${opts.map(([t, sub]) => `<button type="button" class="opt"><span class="ot">${A.esc(t)}${sub ? `<small>${A.esc(sub)}</small>` : ""}</span></button>`).join("")}</div>`;
+      const btns = [...host.querySelectorAll(".opt")];
+      if (show) btns[right].classList.add("wl-show");
+      btns.forEach(
+        (b, j) =>
+          (b.onclick = () => {
+            if (j === right) return onRight();
+            tries++;
+            b.classList.add("wrong");
+            b.disabled = true;
+            btns[right].classList.add("wl-show");
+            A.say(btns[right].querySelector(".ot").firstChild.textContent);
+          }),
+      );
+    };
+    const finish = () => {
+      at = steps.length;
+      sentence.innerHTML = line();
+      if (!it.show) {
+        if (!tries) A.addPts(1);
+        else A.S.miss.push({ emoji: it.emoji, right: full });
+      }
+      A.feedback(true, `<b class="kw">${A.esc(full)}</b>`);
+      A.say(full);
+    };
+    const step = () => {
+      const s = steps[at];
+      const row = document.createElement("div");
+      row.className = "wl-step";
+      row.innerHTML = `<div class="wl-sq"><i>${at + 1}</i><b>${A.esc(s.q)}</b></div><div></div>`;
+      box.append(row);
+      choose(
+        row.lastElementChild,
+        s.opts,
+        s.right,
+        it.show || s.opts.length === 1,
+        () => {
+          row.className = "wl-step done";
+          row.innerHTML = `<div class="wl-sq"><i>✓</i><span>${kw(s.done)}</span></div>`;
+          at++;
+          if (at === steps.length) return finish();
+          sentence.innerHTML = line();
+          A.say(s.say);
+          step();
+        },
+      );
+      row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    if (it.alone) {
+      // the whole verb: the right one, the other form at the same time, the same form at another time
+      const other = TIMES[(TIMES.indexOf(it.time) + 1) % 3];
+      const opts = A.shuf([
+        all,
+        verbIn(it, it.time, !it.prog).all,
+        verbIn(it, other, it.prog).all,
+      ]);
+      choose(
+        box,
+        opts.map((o) => [o]),
+        opts.indexOf(all),
+        false,
+        () => {
+          box.innerHTML = "";
+          finish();
+        },
+      );
+      const help = document.getElementById("fbx");
+      help.innerHTML = `<div class="row center"><button class="btn ghost" id="helpBtn" type="button">💡 Step by step</button></div>`;
+      document.getElementById("helpBtn").onclick = () => {
+        help.innerHTML = "";
+        box.innerHTML = "";
+        step();
+      };
+    } else step();
+    A.autoSayQ(ask);
+  }
+
   const X = window.CS_EXT || {};
   window.CS_EXT = {
     ...X,
-    items: { ...(X.items || {}), meet, find, sayit, spot, gap, pair },
+    items: { ...(X.items || {}), meet, find, sayit, spot, gap, pair, build },
     pts: {
       ...(X.pts || {}),
       meet: () => 0,
       sayit: () => 0,
       pair: (it) => (it.show ? 0 : 1),
+      build: (it) => (it.show ? 0 : 1),
     },
   };
 })();
