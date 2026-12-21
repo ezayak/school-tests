@@ -92,7 +92,7 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | whole video | `topic-3/lesson-1` · Learn tab video tile `properties-of-waves`, first after Key words (`topic-3/video/properties-of-waves.mp4`, made smaller) | built  |
 
-## Light - How We See - Alex and Lucas.mp4 (4:37 video, 2026-12-10, new version replacing «How We See - Waves and Light - Scientist Alex» (6:37): how we see things, light is a wave that travels through empty space, refract = bend, the pupil = the door of the eye)
+## grade_4_science_lesson_3_3_new_6ahkbrh7q6.mp4 (3:56 video, 2026-12-21, new version replacing «Light - How We See - Alex and Lucas» (4:37, 2026-12-10), which replaced «How We See - Waves and Light - Scientist Alex»: Alex and Lucas play hide and seek: reflect = bounce, refract = bend, absorb = take in, the pupil = a door, lens, retina, optic nerve, white light and the rainbow, transparent / translucent / opaque, the waves we cannot see, «Your turn!» questions)
 
 | Source      | Goes to                                                                                                                      | Status |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------- | ------ |
