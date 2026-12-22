@@ -1,5 +1,6 @@
 // English · Grade 4 · Unit 3 · Week 5 « Irregular Verbs », compound words, vocabulary, Greek roots, argumentative texts. Engine: shared/computer-lesson.js (data-subject="English").
 // Sources: Classwork Booklet Term 2 (pages 32–46), Homework Booklet Term 2 (pages 29–31, 33–44); see SOURCES.md. No answer key: answers are unverified (UNVERIFIED.md).
+// Video from Alex (online only), on the first card of the 8 new words: video/u3w5-vocabulary.mp4.
 // Teacher-sheet typo fixed: HW p. 39 "protect their crops from pets" → "pests".
 // Every word is read aloud and lights up; the cards have animated pictures (Kit.scene in shared/common.js).
 (function () {
@@ -333,7 +334,7 @@
         k: "words",
         g: "🔤 Vocabulary",
         t: "8 new words",
-        en: "advancements · characteristics · concern · prevalent · …",
+        en: "🎬 Video · advancements · characteristics · concern · …",
         ic: "🔤",
         cover: {
           vis: SC("sky", [
@@ -357,6 +358,8 @@
               ],
               "steps forward",
             ),
+            // the video from Alex (online only): the card's 🎬 button plays it
+            video: "u3w5-vocabulary",
           },
           {
             t: "characteristics",
