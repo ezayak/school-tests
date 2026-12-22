@@ -1,6 +1,6 @@
 // English · Grade 4 · Unit 3 · Week 5 « Irregular Verbs », compound words, vocabulary, Greek roots, argumentative texts. Engine: shared/computer-lesson.js (data-subject="English").
 // Sources: Classwork Booklet Term 2 (pages 32–46), Homework Booklet Term 2 (pages 29–31, 33–44); see SOURCES.md. No answer key: answers are unverified (UNVERIFIED.md).
-// Video from Alex (online only), on the first card of the 8 new words: video/u3w5-vocabulary.mp4.
+// Video from Alex (online only), its own tile «Video from Alex» before the 8 new words: video/u3w5-vocabulary.mp4.
 // Teacher-sheet typo fixed: HW p. 39 "protect their crops from pets" → "pests".
 // Every word is read aloud and lights up; the cards have animated pictures (Kit.scene in shared/common.js).
 (function () {
@@ -330,11 +330,30 @@
           },
         ],
       },
+      // the video from Alex (online only), its own tile before the 8 new words: the card's 🎬 button plays it
+      {
+        k: "video",
+        g: "🔤 Vocabulary",
+        t: "Video from Alex",
+        en: "🎬 Video from Alex · the week's words",
+        cover: { src: "img/unit3-week5/video-vocabulary.jpg" },
+        cards: [
+          {
+            t: "The week's words",
+            lines: [
+              "[advancements] · [characteristics] · [concern] · [prevalent]",
+              "Watch Alex and Lucas learn the new words with a dinosaur.",
+            ],
+            src: "img/unit3-week5/video-vocabulary.jpg",
+            video: "u3w5-vocabulary",
+          },
+        ],
+      },
       {
         k: "words",
         g: "🔤 Vocabulary",
         t: "8 new words",
-        en: "🎬 Video · advancements · characteristics · concern · …",
+        en: "advancements · characteristics · concern · prevalent · …",
         ic: "🔤",
         cover: {
           vis: SC("sky", [
@@ -358,8 +377,6 @@
               ],
               "steps forward",
             ),
-            // the video from Alex (online only): the card's 🎬 button plays it
-            video: "u3w5-vocabulary",
           },
           {
             t: "characteristics",
