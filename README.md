@@ -612,6 +612,7 @@ Booklet texts are **story pages** (`story-*.html/.js`, the story engine) with `l
 - `hub: "index.html"` (the English page), `imgDir: "img/unit1-week3"` (the pictures folder)
 - `stories: [{t, en, path, cover: {src}, g}]`, `decks: [{k, g, t, en, ic, cover: {vis | src}, cards: [{t, lines, vis | img | src}]}]`, `ideas: []`
 - `g` on stories, decks, games and exercises: the section the tile belongs to (its section button)
+- `videos: [{k, g, t, en, video: "u3w5-vocabulary", img: "video-vocabulary", before: "words"}]`: a video from Alex as a Learn tile of section `g` that plays at once (`#learn/<k>` links to it), just before the deck `before` (none: after the decks); not a deck with a 🎬 card
 - a picture can be `src: "img/talent-show/girls.jpg"` (any picture of the folder), `emoji: "🐱🐶"`, or a drawing:
   - `vis: {kind: "scene", bg, items, cap}` – an **animated picture made of emoji** (`Kit.scene` in `shared/common.js`, styles in `shared/lesson.css`; tap it to start again).
     `bg`: sky, night, room, grass, stage, school, rain, plain. Items: `{e: "🐱"}` or a word bubble `{t: "Yes!", c: "good" | "bad" | "plain" | "light"}`,

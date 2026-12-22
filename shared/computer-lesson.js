@@ -660,7 +660,21 @@
     let tiles = "",
       items = null; // grouped tiles (English)
     if (tab === "learn" && L.decks) {
-      // English: the stories (their own pages), then card decks (words, grammar, phonics, idioms …)
+      // English: the stories (their own pages), then card decks (words, grammar, phonics, idioms …);
+      // a school video (L.videos) is a tile of its section (v.g) that plays at once: just before the deck v.before, or after the decks
+      const vid = (v) => ({
+        g: v.g,
+        html: tileHTML(
+          { t: v.t, en: v.en || "🎬 Video from school", img: v.img },
+          `data-v="${L.videos.indexOf(v)}" id="v-${v.k}"`,
+        ),
+      });
+      const vidsAt = (k) =>
+        (L.videos || [])
+          .filter((v) =>
+            k ? v.before === k : !L.decks.some((d) => d.k === v.before),
+          )
+          .map(vid);
       items = [
         ...grouped(L.stories || [], (st, i) =>
           tileHTML(
@@ -687,7 +701,8 @@
               `data-d="${i}" id="d-${d.k}"`,
             ),
           (d) => done("d-" + d.k),
-        ),
+        ).flatMap((x, i) => [...vidsAt(L.decks[i].k), x]),
+        ...vidsAt(null),
       ];
     } else if (tab === "learn") {
       tiles =
