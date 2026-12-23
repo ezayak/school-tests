@@ -224,10 +224,10 @@ window.LESSON = {
   videos: [
     {
       k: "how-we-see",
-      t: "How we see",
-      en: "🎬 Video from Alex",
+      t: "Video from Alex",
+      en: "🎬 How we see",
       video: "how-we-see",
-      img: "how-we-see",
+      img: "how-we-see-video",
       first: true,
     },
   ],

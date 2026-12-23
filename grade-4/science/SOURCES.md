@@ -104,3 +104,9 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
 | wave-properties-01…11                  | `topic-3/lesson-1` · Play tab game `words` «Wave words» (3 match boards where a right pair vanishes, word → meaning, meaning → word), `img/lesson-1/v-*.jpg`                         | built  |
 | wave-properties-01…11, 04 (clean wave) | `topic-3/lesson-1` · Play tab games `learn-1`, `learn-2`, `learn-3`, `learn-all` «Learn the words» (shared/word-learn.js: meet, find, spot, gap, say it), `v-*-hi.jpg`, `v-wave.jpg` | built  |
+
+## Videos put here from the app create-animation (online only, not saved offline)
+
+| Date       | Content                                | Goes to                                                                                   | Status |
+| ---------- | -------------------------------------- | ----------------------------------------------------------------------------------------- | ------ |
+| 2026-12-23 | « Video from Alex »: How we see (3:56) | `grade-4/science/topic-3/lesson-3` · Learn tab video `video/how-we-see.mp4` (new version) | built  |
