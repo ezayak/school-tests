@@ -189,3 +189,9 @@ Folder `~/Documents/2026-2027/Alex/English/`. Page = the book page printed at th
 | When the verb needs -s in the present: I play, he plays                                                                                      | `unit3-week2` · game `learn-s` (the last questions: one or more than one, the dog runs / the dogs run), picture `img/unit3-week2/s-all.jpg` | built  |
 | Now or yesterday as a game of its own (21 Dec): the day shown clearly (Yesterday · Today · Tomorrow), with a sorting slide                   | `unit3-week2` · game `learn-days` (was / were, am / is / are, will be), pictures `b-*.jpg`                                                  | built  |
 | Build the sentence in the tense given, step by step on one screen (21 Dec): progressive or simple, when, then the ending or the helping verb | `unit3-week2` · game `learn-build` (question type `build`); our own sentences, only verbs that just take an ending                          | built  |
+
+## Videos put here from the app create-animation (online only, not saved offline)
+
+| Date       | Content                                    | Goes to                                                                                | Status |
+| ---------- | ------------------------------------------ | -------------------------------------------------------------------------------------- | ------ |
+| 2026-12-24 | « Video from Alex »: Compound words (3:54) | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-compound-words.mp4` | built  |

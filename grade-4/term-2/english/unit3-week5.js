@@ -106,6 +106,15 @@
     // the video from Alex (online only): a tile in the Vocabulary section, before the 8 new words, plays it at once
     videos: [
       {
+        k: "compound-words",
+        g: "🔊 Phonics · Compound words",
+        t: "Video from Alex",
+        en: "🎬 Compound words",
+        video: "u3w5-compound-words",
+        img: "compound-words-video",
+        before: "compound",
+      },
+      {
         k: "video",
         g: "🔤 Vocabulary",
         t: "Video from Alex",
