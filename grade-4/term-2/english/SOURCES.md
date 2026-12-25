@@ -192,7 +192,8 @@ Folder `~/Documents/2026-2027/Alex/English/`. Page = the book page printed at th
 
 ## Videos put here from the app create-animation (online only, not saved offline)
 
-| Date       | Content                                    | Goes to                                                                                | Status |
-| ---------- | ------------------------------------------ | -------------------------------------------------------------------------------------- | ------ |
-| 2026-12-24 | « Video from Alex »: Compound words (3:54) | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-compound-words.mp4` | built  |
-| 2026-12-25 | « Video from Alex »: Greek roots (4:18)    | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-greek-roots.mp4`    | built  |
+| Date       | Content                                                   | Goes to                                                                                             | Status |
+| ---------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------ |
+| 2026-12-24 | « Video from Alex »: Compound words (3:54)                | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-compound-words.mp4`              | built  |
+| 2026-12-25 | « Video from Alex »: Greek roots (4:18)                   | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-greek-roots.mp4`                 | built  |
+| 2026-12-25 | « Video from Alex »: Grade 4 English - Greek roots (4:37) | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-grade-4-english-greek-roots.mp4` | built  |

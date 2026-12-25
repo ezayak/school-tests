@@ -106,6 +106,14 @@
     // the video from Alex (online only): a tile in the Vocabulary section, before the 8 new words, plays it at once
     videos: [
       {
+        k: "grade-4-english-greek-roots",
+        g: "📖 Reading · Argumentative text",
+        t: "Video from Alex",
+        en: "🎬 Grade 4 English - Greek roots",
+        video: "u3w5-grade-4-english-greek-roots",
+        img: "grade-4-english-greek-roots-video",
+      },
+      {
         k: "greek-roots",
         g: "🧱 Vocabulary strategy · Greek roots",
         t: "Video from Alex",

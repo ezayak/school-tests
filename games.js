@@ -1200,6 +1200,7 @@ window.GAMES = [
       "grade-4/term-2/english/img/unit3-week5/video-vocabulary.jpg",
       "grade-4/term-2/english/img/unit3-week5/compound-words-video.jpg",
       "grade-4/term-2/english/img/unit3-week5/greek-roots-video.jpg",
+      "grade-4/term-2/english/img/unit3-week5/grade-4-english-greek-roots-video.jpg",
       "grade-4/term-2/english/story-food-thought.html",
       "grade-4/term-2/english/story-food-thought.js",
       "grade-4/term-2/english/img/food-thought/diagram.jpg",
