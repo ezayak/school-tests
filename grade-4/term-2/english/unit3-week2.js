@@ -657,10 +657,10 @@
       {
         k: "video",
         g: "🎬 Video · Alex and Lucas",
-        t: "Verb tenses: the video",
-        en: "🎬 Video from Alex",
+        t: "Video from Alex",
+        en: "🎬 Verbe tenses",
         video: "u3w2-tenses",
-        img: "video-tenses",
+        img: "video-video",
         before: "silent",
       },
     ],
