@@ -57,8 +57,9 @@ is a word list, not a revision: the `english-dictation` skill.
   | `arabic-lesson.js` (Arabic, Religion)                  | `grade-3/term-1/religion/revision-november.html`                                                     |
 
   Then fix the page's list of scripts: every lesson file it reuses, before the revision's own file, before the engine.
-  A Quest page loads `theme.css` + `quiz.css`, then `common.js`, `quiz-common.js`, its own `revision-N.js`, `quest.js`: no lesson files.
-  With reward games (`games: {…}` in the data, the parent asks for them): also `arcade.css` after `quiz.css` and `arcade.js` before `quest.js` (example: `grade-3/term-2/science/revision-2.html`).
+  A Quest page loads `theme.css` + `quiz.css` + `arcade.css`, then `common.js`, `quiz-common.js`, its own `revision-N.js`, `arcade.js`, `quest.js`: no lesson files.
+  **Every new Quest has the reward games** (the parent's rule): always `games: { every: 10, secs: 120, bonus: 30 },` in the data, before `mc`, with these numbers
+  (a game after 10 correct answers, only with « All » questions). Leave them out only when the parent says so for that revision.
 
 - **The card**:
   - Tied to an exam (mid-term or final: A, B, C): a card in `games.js` with `period: "Mid-term exam"` or `"Final exam"`, `grade`, `term`, `subject`
@@ -103,6 +104,6 @@ A revision takes what the lessons already have (pictures, translations, sounds, 
 
 - The header comment says: subject, grade, which revision (mid-term / final / month / chapter), the source files by name and date, the key, which lessons it reuses, and what was left out.
 - Count the sheet's exercises and the page's: every one is there (or named as left out). Memo (C): every topic has a section.
-  Quest: every lesson in `lessons` has questions, the card's `questions` is the "All · N" number of the start screen (mc + mt rounds).
+  Quest: `games` is in the data and the page loads `arcade.css` and `arcade.js`; every lesson in `lessons` has questions, the card's `questions` is the "All · N" number of the start screen (mc + mt rounds).
 - Open the page on the local server: no console errors (a reused lesson that doesn't load shows as an empty section), every section plays, the scores add up.
 - Then the subject skill's own checks (pictures, sound, translations, the older lessons still play).
