@@ -1274,3 +1274,7 @@ Alex/Computer/chapter-6/0044_page-44.png
 Alex/Computer/chapter-6/0045_page-45.png
 Alex/Computer/chapter-6/0046_page-46.png
 Alex/Computer/chapter-6/0047_page-47.png
+Lucas/Arabic/20261222-DOC-20261221-WA0342.pdf
+Lucas/Arabic/20261223-2.pdf
+Lucas/Arabic/20261226-DOC-20261223-WA0226.pdf
+Lucas/Arabic/20261226-DOC-20261224-WA0056.pdf

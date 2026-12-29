@@ -1,9 +1,10 @@
 // Arabic · Grade 3 (Lucas) · Revision December 2 (Term 2). Engine: shared/topic-quest.js with lang: "ar" (format at the top of that file).
 // Source: the school's sheet «مراجعة (2)» (Lucas/Arabic/20261222-DOC-20261221-WA0342.pdf, 9 pages; 20261223-2.pdf is the same sheet with one
 // spelling question corrected). Key: 20261226-DOC-20261223-WA0226.pdf (answers in red).
-// Built so far: Reading (p. 1–5, the 6 texts, 41 questions, in the sheet's order). Next: Spelling, Poems, Grammar (they show « Soon »).
+// Reading (p. 1–5, 6 texts, 41 questions), Spelling (p. 5–6: 5 dictation sentences, 7 choices), Poems (p. 6–8, 21 questions), Grammar (p. 9, 10 choices):
+// 84 questions, every exercise of the sheet in its order. Nothing left out.
 // Changed for the app: « complete » and « answer » became choose or build (the wrong answers are written here); « find in the text » = tap the word.
-// Added: a matching task (Words) next to the Story of each text. Vowel marks: test-1, test-3, lessons 2, 3, 6, 7. The word list is at the end.
+// The dictation is built from word tiles, one of them misspelt. Added: a matching task (Words) next to the Story of each text. Vowel marks: test-1, test-3, lessons 2, 3, 4, 6, 7, 8; the poem «أسرار النجاح» from the mid-term 1 revision. The word list is at the end.
 (function () {
   const mc = (q, tr, o, ot, x, at) => ({ type: "mc", q, tr, o, ot, x, at });
   const word = (q, tr, yes, x) => ({ type: "word", q, tr, yes, x });
@@ -41,14 +42,14 @@
       at,
     );
   // a text: its title, under it the Story (the text with the sheet's questions) and the Words
-  const text = (n, ic, [t, ...tr], img, lines, items, pairs) => {
-    const g = { n: `Text ${n}`, t, tr };
+  const text = (n, ic, [t, ...tr], img, lines, items, pairs, poem) => {
+    const g = { n: `${poem ? "Poem" : "Text"} ${n}`, t, tr };
     return [
       {
         k: "text" + n,
         g,
         ic,
-        t: "Story",
+        t: poem ? "Poem" : "Story",
         how: "Read and answer",
         keep: true,
         text: { t, parts: [{ img, lines }] },
@@ -980,6 +981,785 @@
     ),
   ];
 
+  // right or wrong
+  const tf = (q, tr, ok, x, at) => {
+    const yes = ["صَحِيحٌ ✓", ["right", "правильно"]],
+      no = ["خَطَأٌ ✗", ["wrong", "неправильно"]],
+      a = ok ? [yes, no] : [no, yes];
+    return mc(
+      q,
+      tr,
+      a.map((y) => y[0]),
+      a.map((y) => y[1]),
+      x,
+      at,
+    );
+  };
+  const POEMS = [
+    ...text(
+      1,
+      "🐝",
+      ["أَسْرَارُ النَّجَاحِ", "The secrets of success", "Секрети успіху"],
+      IMG + "lesson-3/w-boy.jpg",
+      [
+        [
+          "النَّاجِحُ الْبَطَلُ رَفِيقُهُ الْأَمَلُ،",
+          "The successful hero: hope is his companion.",
+          "Успішний герой: надія — його супутниця.",
+        ],
+        [
+          "يَعِيشُ يَوْمَهُ كَنَحْلَةِ الْعَسَلِ،",
+          "He lives his day like a honey bee.",
+          "Він живе свій день, як медоносна бджола.",
+        ],
+        [
+          "لِحُلْمِهِ سَعَى لَمْ يَعْرِفِ الْكَسَلَ.",
+          "He worked hard for his dream and never knew laziness.",
+          "Він трудився заради мрії й не знав лінощів.",
+        ],
+      ],
+      [
+        of(
+          "opp",
+          "النَّاجِحُ",
+          ["the successful one", "успішний"],
+          ["الْفَاشِلُ", "الْبَطَلُ", "السَّعِيدُ"],
+          [
+            ["the one who fails", "невдаха"],
+            ["the hero", "герой"],
+            ["the happy one", "щасливий"],
+          ],
+          [
+            "To succeed and to fail are opposites.",
+            "Успіх і невдача — протилежні.",
+          ],
+          0,
+        ),
+        of(
+          "mean",
+          "رَفِيقُهُ",
+          ["his companion", "його супутник"],
+          ["صَاحِبُهُ", "مُعَلِّمُهُ", "أَخُوهُ"],
+          [
+            ["his friend", "його друг"],
+            ["his teacher", "його вчитель"],
+            ["his brother", "його брат"],
+          ],
+          ["Both mean “his friend”.", "Обидва слова означають «його друг»."],
+          0,
+        ),
+        of(
+          "many",
+          "رَفِيقُهُ",
+          ["his companion", "його супутник"],
+          ["رِفَاقُهُ", "رَفِيقَتُهُ", "رَفِيقَانِ"],
+          [
+            ["his companions", "його супутники"],
+            ["his companion (a girl)", "його супутниця"],
+            ["two companions", "два супутники"],
+          ],
+          ["One رَفِيقٌ, many رِفَاقٌ.", "Один رَفِيقٌ, багато رِفَاقٌ."],
+          0,
+        ),
+        tf(
+          "النَّاجِحُ يَتَمَسَّكُ بِالْأَمَلِ لِلْوُصُولِ لِمَا يُرِيدُ.",
+          [
+            "The successful one holds on to hope to reach what he wants.",
+            "Успішна людина тримається надії, щоб досягти бажаного.",
+          ],
+          true,
+          ["Hope is his companion.", "Надія — його супутниця."],
+          0,
+        ),
+        tf(
+          "مِنْ صِفَاتِ الْإِنْسَانِ النَّاجِحِ الْكَسَلُ.",
+          [
+            "Laziness is a quality of a successful person.",
+            "Лінощі — риса успішної людини.",
+          ],
+          false,
+          ["He never knew laziness.", "Він не знав лінощів."],
+          2,
+        ),
+        tf(
+          "الْأَمَلُ هُوَ الرَّفِيقُ الدَّائِمُ لِلشَّخْصِ النَّاجِحِ.",
+          [
+            "Hope is always the companion of a successful person.",
+            "Надія — постійна супутниця успішної людини.",
+          ],
+          true,
+          ["Hope is his companion.", "Надія — його супутниця."],
+          0,
+        ),
+      ],
+      [
+        means(
+          ["النَّاجِحُ", "the successful one", "успішний"],
+          ["الْأَمَلُ", "hope", "надія"],
+          ["نَحْلَةٌ", "a bee", "бджола"],
+          ["الْعَسَلُ", "honey", "мед"],
+        ),
+        means(
+          ["الْكَسَلُ", "laziness", "лінощі"],
+          ["رَفِيقٌ", "a companion", "супутник"],
+          ["يَعِيشُ", "he lives", "він живе"],
+          ["سَعَى", "he worked hard for", "він трудився заради"],
+        ),
+      ],
+      true,
+    ),
+    ...text(
+      2,
+      "☀️",
+      ["أَخْلَاقُنَا", "Our manners", "Наші чесноти"],
+      IMG + "lesson-4/cover.jpg",
+      [
+        [
+          "أَخْلَاقُنَا جَمِيلَةٌ، كَالشَّمْسِ فِي السَّمَاءِ.",
+          "Our manners are beautiful, like the sun in the sky.",
+          "Наші чесноти прекрасні, як сонце на небі.",
+        ],
+        [
+          "تُضِيءُ كُلَّ شَيْءٍ، بِالصِّدْقِ وَالْوَفَاءِ.",
+          "They light up everything, with honesty and loyalty.",
+          "Вони освітлюють усе — правдивістю й вірністю.",
+        ],
+        [
+          "لِلْخَيْرِ نَحْيَا دَوْمًا، وَالْحُبِّ وَالْإِخَاءِ.",
+          "We always live for doing good, for love and brotherhood.",
+          "Ми завжди живемо для добра, любові й братерства.",
+        ],
+      ],
+      [
+        of(
+          "one",
+          "أَخْلَاقٌ",
+          ["manners", "чесноти"],
+          ["خُلُقٌ", "خِلْقَةٌ", "مَخْلُوقٌ"],
+          [
+            ["one good quality", "чеснота"],
+            ["the look of a body", "зовнішність"],
+            ["a creature", "створіння"],
+          ],
+          ["One خُلُقٌ, many أَخْلَاقٌ.", "Однина خُلُقٌ, множина أَخْلَاقٌ."],
+          0,
+        ),
+        of(
+          "opp",
+          "جَمِيلَةٌ",
+          ["beautiful", "гарна"],
+          ["قَبِيحَةٌ", "مُنِيرَةٌ", "مُضِيئَةٌ"],
+          [
+            ["ugly", "негарна"],
+            ["bright", "сяйлива"],
+            ["shining", "світла"],
+          ],
+          [
+            "Beautiful and ugly are opposites.",
+            "Гарна й негарна — протилежні слова.",
+          ],
+          0,
+        ),
+        of(
+          "opp",
+          "الصِّدْقُ",
+          ["honesty", "правдивість"],
+          ["الْكَذِبُ", "الْقَلَقُ", "الْخَوْفُ"],
+          [
+            ["lying", "брехня"],
+            ["worry", "тривога"],
+            ["fear", "страх"],
+          ],
+          [
+            "Telling the truth and lying are opposites.",
+            "Правда й брехня — протилежні.",
+          ],
+          1,
+        ),
+        of(
+          "many",
+          "السَّمَاءُ",
+          ["the sky", "небо"],
+          ["السَّمَاوَاتُ", "الْأَسْمَاءُ", "الْمُسَمَّيَاتُ"],
+          [
+            ["the skies", "небеса"],
+            ["the names", "імена"],
+            ["the named things", "названі речі"],
+          ],
+          [
+            "One السَّمَاءُ, many السَّمَاوَاتُ.",
+            "Однина السَّمَاءُ, множина السَّمَاوَاتُ.",
+          ],
+          0,
+        ),
+        of(
+          "mean",
+          "دَوْمًا",
+          ["always", "завжди"],
+          ["دَائِمًا", "أَحْيَانًا", "قَرِيبًا"],
+          [
+            ["always", "завжди"],
+            ["sometimes", "іноді"],
+            ["soon", "скоро"],
+          ],
+          ["Both mean “always”.", "Обидва слова означають «завжди»."],
+          2,
+        ),
+        mc(
+          "بِمَاذَا شَبَّهَ الشَّاعِرُ الْأَخْلَاقَ فِي الْبَيْتِ الْأَوَّلِ؟",
+          [
+            "What does the poet compare manners to in the first line?",
+            "З чим поет порівнює чесноти в першому рядку?",
+          ],
+          [
+            "بِالشَّمْسِ فِي السَّمَاءِ",
+            "بِالنَّجْمِ فِي اللَّيْلِ",
+            "بِالزَّهْرَةِ فِي الْحَدِيقَةِ",
+          ],
+          [
+            ["to the sun in the sky", "із сонцем на небі"],
+            ["to the star in the night", "із зіркою вночі"],
+            ["to the flower in the garden", "з квіткою в саду"],
+          ],
+          [
+            "The poem says: like the sun in the sky.",
+            "У вірші: як сонце на небі.",
+          ],
+          0,
+        ),
+        tf(
+          "الشَّاعِرُ يَدْعُونَا إِلَى الْأَخْلَاقِ الطَّيِّبَةِ.",
+          [
+            "The poet calls us to good manners.",
+            "Поет закликає нас до добрих чеснот.",
+          ],
+          true,
+          [
+            "Honesty, loyalty, love: all are good manners.",
+            "Правдивість, вірність, любов — це добрі чесноти.",
+          ],
+          1,
+        ),
+        tf(
+          "شَبَّهَ الشَّاعِرُ الْأَخْلَاقَ بِالْقَمَرِ فِي السَّمَاءِ.",
+          [
+            "The poet compares manners to the moon in the sky.",
+            "Поет порівнює чесноти з місяцем на небі.",
+          ],
+          false,
+          ["To the sun, not to the moon.", "Із сонцем, а не з місяцем."],
+          0,
+        ),
+      ],
+      [
+        means(
+          ["أَخْلَاقٌ", "manners, good qualities", "чесноти"],
+          ["الشَّمْسُ", "the sun", "сонце"],
+          ["السَّمَاءُ", "the sky", "небо"],
+          ["الْحُبُّ", "love", "любов"],
+        ),
+        means(
+          ["الصِّدْقُ", "honesty", "правдивість"],
+          ["الْوَفَاءُ", "loyalty", "вірність"],
+          ["الْخَيْرُ", "goodness", "добро"],
+          ["تُضِيءُ", "it lights up", "вона освітлює"],
+        ),
+      ],
+      true,
+    ),
+    ...text(
+      3,
+      "🇪🇬",
+      ["وَطَنِي", "My homeland", "Моя батьківщина"],
+      IMG + "lesson-8/cover.jpg",
+      [
+        [
+          "وَطَنِي وَطَنِي مَا أَغْلَاهُ",
+          "My homeland, my homeland, how dear it is!",
+          "Моя батьківщино, моя батьківщино, яка ж ти дорога!",
+        ],
+        [
+          "هُوَ فِي قَلْبِي لَا أَنْسَاهُ",
+          "It is in my heart; I never forget it.",
+          "Вона в моєму серці, я її не забуваю.",
+        ],
+        [
+          "أَنَا أَبْنِيهِ أَنَا أَرْعَاهُ",
+          "I build it, I look after it.",
+          "Я її будую, я її бережу.",
+        ],
+        [
+          "وَطَنِي الْغَالِي أَنَا أَهْوَاهُ",
+          "My dear homeland, I love it.",
+          "Моя дорога батьківщино, я тебе люблю.",
+        ],
+      ],
+      [
+        of(
+          "mean",
+          "أَهْوَاهُ",
+          ["I love it", "я його люблю"],
+          ["أُحِبُّهُ", "أُسَاعِدُهُ", "أَسْكُنُ بِهِ"],
+          [
+            ["I love it", "я люблю його"],
+            ["I help him", "я допомагаю йому"],
+            ["I live in it", "я живу в ньому"],
+          ],
+          ["Both mean “I love it”.", "Обидва означають «я люблю його»."],
+          3,
+        ),
+        of(
+          "opp",
+          "الْغَالِي",
+          ["the dear, expensive one", "дорогий"],
+          ["الرَّخِيصُ", "الْبَعِيدُ", "الْوَفِيُّ"],
+          [
+            ["the cheap one", "дешевий"],
+            ["the far one", "далекий"],
+            ["the loyal one", "вірний"],
+          ],
+          [
+            "Expensive and cheap are opposites.",
+            "Дорогий і дешевий — протилежні слова.",
+          ],
+          3,
+        ),
+        of(
+          "many",
+          "قَلْبٌ",
+          ["a heart", "серце"],
+          ["قُلُوبٌ", "قَوَالِبُ", "أَلْقَابٌ"],
+          [
+            ["hearts", "серця"],
+            ["moulds (shapes)", "форми"],
+            ["nicknames", "прізвиська"],
+          ],
+          ["One قَلْبٌ, many قُلُوبٌ.", "Однина قَلْبٌ, множина قُلُوبٌ."],
+          1,
+        ),
+        tf(
+          "الشَّاعِرُ يُحِبُّ وَطَنَهُ وَلَا يَنْسَاهُ.",
+          [
+            "The poet loves his homeland and does not forget it.",
+            "Поет любить свою батьківщину й не забуває її.",
+          ],
+          true,
+          [
+            "He says: it is in my heart, I never forget it.",
+            "Він каже: вона в моєму серці, я її не забуваю.",
+          ],
+          1,
+        ),
+        tf(
+          "الْوَطَنُ غَالٍ عَلَى جُنُودِهِ فَقَطْ.",
+          [
+            "The homeland is dear only to its soldiers.",
+            "Батьківщина дорога тільки своїм солдатам.",
+          ],
+          false,
+          ["It is dear to everyone.", "Вона дорога всім."],
+        ),
+        mc(
+          "النَّشِيدُ يَتَحَدَّثُ عَنِ ___",
+          ["The poem is about ___", "Вірш розповідає про ___"],
+          ["الْوَطَنِ", "الْبَحْرِ", "الْمَدْرَسَةِ"],
+          [
+            ["the homeland", "батьківщину"],
+            ["the sea", "море"],
+            ["the school", "школу"],
+          ],
+          ["It is called “My homeland”.", "Він називається «Моя батьківщина»."],
+          0,
+        ),
+        mc(
+          "حُبُّ الْوَطَنِ يَسْكُنُ ___ الشَّاعِرِ.",
+          [
+            "The love of the homeland lives ___ of the poet.",
+            "Любов до батьківщини живе ___ поета.",
+          ],
+          ["فِي قَلْبِ", "فِي بَيْتِ", "فِي كِتَابِ"],
+          [
+            ["in the heart", "у серці"],
+            ["in the house", "у домі"],
+            ["in the book", "у книжці"],
+          ],
+          [
+            "The poet says: it is in my heart.",
+            "Поет каже: вона в моєму серці.",
+          ],
+          1,
+        ),
+      ],
+      [
+        means(
+          ["وَطَنِي", "my homeland", "моя батьківщина"],
+          ["قَلْبِي", "my heart", "моє серце"],
+          ["الْغَالِي", "dear, expensive", "дорогий"],
+          ["أَنْسَاهُ", "I forget it", "я забуваю його"],
+        ),
+        means(
+          ["أَبْنِيهِ", "I build it", "я будую його"],
+          ["أَرْعَاهُ", "I look after it", "я бережу його"],
+          ["أَهْوَاهُ", "I love it", "я люблю його"],
+        ),
+      ],
+      true,
+    ),
+  ];
+
+  const LAST = {
+    t: ["Which letter at the end?", "Яка літера в кінці?"],
+    lines: [
+      [
+        "ة: alone you hear “h”, before the next word you hear “t”: زَهْرَةٌ",
+        "ة: окремо чути «г», перед наступним словом чути «т»: زَهْرَةٌ",
+      ],
+      [
+        "ه: you always hear “h”: الْفَوَاكِهُ",
+        "ه: завжди чути «г»: الْفَوَاكِهُ",
+      ],
+      ["ت: you always hear “t”: الْبَنَاتُ", "ت: завжди чути «т»: الْبَنَاتُ"],
+    ],
+  };
+  // a dictation sentence; more: one of its words misspelt
+  const hear = (a, tra, more, x) => ({
+    ...build(
+      "اسْتَمِعْ وَرَتِّبِ الْكَلِمَاتِ",
+      [
+        "Listen and put the words in order. One word is spelt wrong: leave it.",
+        "Послухай і розстав слова по порядку. Одне слово написане з помилкою: залиш його.",
+      ],
+      a,
+      tra,
+      [more],
+    ),
+    say: a,
+    hear: true,
+    x,
+  });
+  const TA = ["The word ends in ة.", "Слово закінчується на ة."],
+    HA = ["The word ends in ه.", "Слово закінчується на ه."],
+    TT = ["The word ends in ت.", "Слово закінчується на ت."];
+  // the answers are the same word spelt in three ways: no translation under them
+  const spell = (q, tr, o, x) => mc(q, tr, o, undefined, x);
+  const SPELLING = [
+    {
+      k: "dictation",
+      ic: "🎧",
+      t: "Dictation",
+      how: "Listen, then build the sentence",
+      keep: true,
+      rule: LAST,
+      items: [
+        hear(
+          "الْعَمُّ أَمِينٌ حَارِسُ الْمَدْرَسَةِ الْأَمِينُ.",
+          [
+            "Uncle Amin is the honest guard of the school.",
+            "Дядько Амін — чесний сторож школи.",
+          ],
+          "الْمَدْرَسَهِ",
+          TA,
+        ),
+        hear(
+          "مِنْ فَضْلِكَ كَرِّرِ الْمُحَاوَلَةَ.",
+          ["Please try again.", "Будь ласка, спробуй ще раз."],
+          "الْمُحَاوَلَهَ",
+          TA,
+        ),
+        hear(
+          "النَّاجِحُ الْبَطَلُ رَفِيقُهُ الْأَمَلُ.",
+          [
+            "The successful hero: hope is his companion.",
+            "Успішний герой: надія — його супутниця.",
+          ],
+          "رَفِيقُةُ",
+          HA,
+        ),
+        hear(
+          "قَالَتِ الزَّهْرَةُ أَنَا أَهَمُّ نَبَاتٍ لِأَنِّي زَهْرَةٌ جَمِيلَةٌ.",
+          [
+            "The flower said: I am the most important plant, because I am a beautiful flower.",
+            "Квітка сказала: я найважливіша рослина, бо я гарна квітка.",
+          ],
+          "نَبَاةٍ",
+          TT,
+        ),
+        hear(
+          "الْأَشْيَاءُ الْقَدِيمَةُ تَصْلُحُ لِإِعَادَةِ الِاسْتِخْدَامِ.",
+          [
+            "Old things are good to be used again.",
+            "Старі речі можна використати ще раз.",
+          ],
+          "الْقَدِيمَتُ",
+          TA,
+        ),
+      ],
+    },
+    {
+      k: "ending",
+      ic: "🔚",
+      t: "The last letter",
+      how: "ة · ه · ت",
+      keep: true,
+      rule: LAST,
+      items: [
+        spell(
+          "لَوْنُ ___ جَمِيلٌ.",
+          [
+            "The colour of the ___ is beautiful. (flower)",
+            "Колір ___ гарний. (квітка)",
+          ],
+          ["الزَّهْرَةِ", "الزَّهْرَتِ", "الزَّهْرَهِ"],
+          TA,
+        ),
+        spell(
+          "___ مُتَفَوِّقَاتٌ.",
+          ["___ are top pupils. (the girls)", "___ — відмінниці. (дівчата)"],
+          ["الْبَنَاتُ", "الْبَنَاةُ", "الْبَنَاهُ"],
+          [
+            "Many girls: the word ends in ات.",
+            "Багато дівчат: слово закінчується на ات.",
+          ],
+        ),
+        spell(
+          "قَرَأْتُ ___ عَنِ الطَّاقَةِ.",
+          [
+            "I read ___ about energy. (information)",
+            "Я прочитав ___ про енергію. (інформація)",
+          ],
+          ["مَعْلُومَاتٍ", "مَعْلُومَاهٍ", "مَعْلُومَاةٍ"],
+          ["Many: the word ends in ات.", "Множина: слово закінчується на ات."],
+        ),
+        spell(
+          "أَنَا أُحِبُّ ___ وَالْخَضْرَاوَاتِ.",
+          [
+            "I love ___ and vegetables. (fruit)",
+            "Я люблю ___ й овочі. (фрукти)",
+          ],
+          ["الْفَوَاكِهَ", "الْفَوَاكِةَ", "الْفَوَاكِتَ"],
+          HA,
+        ),
+        spell(
+          "___ بَارِعَةٌ فِي عَمَلِهَا.",
+          [
+            "___ is very good at her work. (the engineer, a woman)",
+            "___ чудово працює. (інженерка)",
+          ],
+          ["الْمُهَنْدِسَةُ", "الْمُهَنْدِسَهُ", "الْمُهَنْدِسَتُ"],
+          TA,
+        ),
+        spell(
+          "سَارَةُ ___ مُحَمَّدٍ.",
+          ["Sara is Mohamed’s ___. (sister)", "Сара — ___ Мухаммеда. (сестра)"],
+          ["أُخْتُ", "أُخْةُ", "أُخْهُ"],
+          TT,
+        ),
+        spell(
+          "___ نَظِيفٌ.",
+          ["___ is clean. (the house)", "___ чистий. (дім)"],
+          ["الْبَيْتُ", "الْبَيْهُ", "الْبَيْةُ"],
+          TT,
+        ),
+      ],
+    },
+  ];
+
+  const pickOne = (k, t, rule, items) => ({
+    k,
+    ic: "🧩",
+    t,
+    how: "Choose the right word",
+    keep: true,
+    rule,
+    items,
+  });
+  const GRAMMAR = [
+    pickOne(
+      "one",
+      "Choose 1–5",
+      {
+        t: ["Small words", "Маленькі слова"],
+        lines: [
+          [
+            "مَنْ who · مَا what · لِمَاذَا why",
+            "مَنْ хто · مَا що · لِمَاذَا чому",
+          ],
+          [
+            "أَنَا I · نَحْنُ we · هُمْ they",
+            "أَنَا я · نَحْنُ ми · هُمْ вони",
+          ],
+          [
+            "لَنْ will not (tomorrow) · لَمْ did not (yesterday)",
+            "لَنْ не буде (завтра) · لَمْ не було (вчора)",
+          ],
+          [
+            "ثُمَّ then, after some time · فَـ and at once · أَوْ or",
+            "ثُمَّ потім, згодом · فَـ і одразу · أَوْ або",
+          ],
+        ],
+      },
+      [
+        mc(
+          "___ لَاعِبُكَ الْمُفَضَّلُ؟ مُحَمَّدُ صَلَاحٍ لَاعِبِي الْمُفَضَّلُ.",
+          [
+            "___ is your favourite player? Mohamed Salah is my favourite player.",
+            "___ твій улюблений гравець? Мохамед Салах — мій улюблений гравець.",
+          ],
+          ["مَنْ", "مَا", "لِمَاذَا"],
+          [
+            ["who", "хто"],
+            ["what", "що"],
+            ["why", "чому"],
+          ],
+          ["The answer is a person: who?", "Відповідь — людина: хто?"],
+        ),
+        mc(
+          "___ جُنْدِيٌّ شُجَاعٌ.",
+          ["___ am a brave soldier.", "___ хоробрий солдат."],
+          ["أَنَا", "نَحْنُ", "هُمْ"],
+          [
+            ["I", "я"],
+            ["we", "ми"],
+            ["they", "вони"],
+          ],
+          [
+            "One soldier: I. “We” and “they” are many.",
+            "Один солдат: я. «Ми» і «вони» — це багато.",
+          ],
+        ),
+        mc(
+          "هَؤُلَاءِ ___ مُتَفَوِّقُونَ.",
+          ["These are top ___.", "Це ___-відмінники."],
+          ["تَلَامِيذُ", "تِلْمِيذَةٌ", "تِلْمِيذَاتٌ"],
+          [
+            ["pupils", "учні"],
+            ["a girl pupil", "учениця"],
+            ["girl pupils", "учениці"],
+          ],
+          [
+            "مُتَفَوِّقُونَ is for many boys: تَلَامِيذُ.",
+            "مُتَفَوِّقُونَ — про багатьох хлопців: تَلَامِيذُ.",
+          ],
+        ),
+        mc(
+          "___ نُسَافِرَ إِلَى الْأُقْصُرِ غَدًا.",
+          [
+            "We ___ travel to Luxor tomorrow.",
+            "Ми ___ поїдемо до Луксора завтра.",
+          ],
+          ["لَنْ", "لَمْ", "لَا"],
+          [
+            ["will not", "не (у майбутньому)"],
+            ["did not", "не (у минулому)"],
+            ["do not", "не (зараз)"],
+          ],
+          ["Tomorrow is the future: لَنْ.", "Завтра — майбутнє: لَنْ."],
+        ),
+        mc(
+          "اشْتَرَيْتُ أَلْوَانًا ___ رَسَمْتُ لَوْحَةً.",
+          [
+            "I bought colours, ___ I painted a picture.",
+            "Я купив фарби, ___ намалював картину.",
+          ],
+          ["ثُمَّ", "فَـ", "أَوْ"],
+          [
+            ["then (after some time)", "потім (згодом)"],
+            ["and at once", "і одразу"],
+            ["or", "або"],
+          ],
+          [
+            "Painting comes some time after buying: ثُمَّ.",
+            "Малюють через якийсь час після покупки: ثُمَّ.",
+          ],
+        ),
+      ],
+    ),
+    pickOne(
+      "two",
+      "Choose 6–10",
+      {
+        t: ["Small words", "Маленькі слова"],
+        lines: [
+          [
+            "فَـ and at once · ثُمَّ then, after some time · أَوْ or",
+            "فَـ і одразу · ثُمَّ потім, згодом · أَوْ або",
+          ],
+          [
+            "مِنْ from · عَنْ about · فِي in · عَلَى on · إِلَى to",
+            "مِنْ з, від · عَنْ про · فِي у · عَلَى на · إِلَى до",
+          ],
+          ["Two: the word ends in انِ", "Двоє: слово закінчується на انِ"],
+        ],
+      },
+      [
+        mc(
+          "رَأَيْتُ صَدِيقِي ___ سَلَّمْتُ عَلَيْهِ.",
+          [
+            "I saw my friend ___ greeted him.",
+            "Я побачив друга ___ привітався з ним.",
+          ],
+          ["فَـ", "ثُمَّ", "أَوْ"],
+          [
+            ["and at once", "і одразу"],
+            ["then (after some time)", "потім (згодом)"],
+            ["or", "або"],
+          ],
+          [
+            "You greet a friend at once: فَـ.",
+            "З другом вітаються одразу: فَـ.",
+          ],
+        ),
+        mc(
+          "عَبَّرَ الشَّاعِرُ ___ أَفْكَارِهِ.",
+          ["The poet spoke ___ his ideas.", "Поет висловився ___ свої думки."],
+          ["عَنْ", "مِنْ", "فِي"],
+          [
+            ["about", "про"],
+            ["from", "з, від"],
+            ["in", "у"],
+          ],
+          [
+            "عَبَّرَ always goes with عَنْ.",
+            "Після عَبَّرَ завжди стоїть عَنْ.",
+          ],
+        ),
+        mc(
+          "الزَّهْرِيَّةُ ___ الطَّاوِلَةِ.",
+          ["The vase is ___ the table.", "Ваза ___ столі."],
+          ["عَلَى", "مِنْ", "عَنْ"],
+          [
+            ["on", "на"],
+            ["from", "з, від"],
+            ["about", "про"],
+          ],
+          ["The vase stands on the table.", "Ваза стоїть на столі."],
+        ),
+        mc(
+          "___ يَلْعَبَانِ الْكُرَةَ.",
+          ["___ are playing ball.", "___ грають у м’яча."],
+          ["التِّلْمِيذَانِ", "التِّلْمِيذَاتُ", "التِّلْمِيذَتَانِ"],
+          [
+            ["the two pupils (boys)", "два учні"],
+            ["the pupils (many girls)", "учениці (багато)"],
+            ["the two pupils (girls)", "дві учениці"],
+          ],
+          ["يَلْعَبَانِ is for two boys.", "يَلْعَبَانِ — про двох хлопців."],
+        ),
+        mc(
+          "نَضَعُ الْقُمَامَةَ ___ الصُّنْدُوقِ.",
+          ["We put the rubbish ___ the bin.", "Ми кладемо сміття ___ смітник."],
+          ["فِي", "مِنْ", "إِلَى"],
+          [
+            ["in", "у"],
+            ["from", "з, від"],
+            ["to", "до"],
+          ],
+          ["The rubbish goes in the bin.", "Сміття кладуть у смітник."],
+        ),
+      ],
+    ),
+  ];
+
   window.TOPIC_QUEST = {
     key: "g3ar-t2-dec2",
     lang: "ar",
@@ -997,14 +1777,29 @@
         c: "cool",
         tasks: READING,
       },
-      { k: "spell", ic: "✏️", t: "Spelling", sub: "الْإِمْلَاءُ", c: "ke" },
-      { k: "poems", ic: "🎵", t: "Poems", sub: "النُّصُوصُ", c: "pe" },
+      {
+        k: "spell",
+        ic: "✏️",
+        t: "Spelling",
+        sub: "الْإِمْلَاءُ",
+        c: "ke",
+        tasks: SPELLING,
+      },
+      {
+        k: "poems",
+        ic: "🎵",
+        t: "Poems",
+        sub: "النُّصُوصُ",
+        c: "pe",
+        tasks: POEMS,
+      },
       {
         k: "grammar",
         ic: "🧩",
         t: "Grammar",
         sub: "الْأَسَالِيبُ وَالتَّرَاكِيبُ",
         c: "green",
+        tasks: GRAMMAR,
       },
     ],
     // every word of the page: [English, Ukrainian]
@@ -1085,7 +1880,7 @@
       قِصَّةً: ["a story", "історію"],
       الْفَائِزَةُ: ["the winning", "переможна"],
       بَابِ: ["the door of", "двері"],
-      الْبَيْتِ: ["the house", "дім"],
+      الْبَيْتِ: ["the house; in a poem: a line", "дім; у вірші: рядок"],
       شَجَرَةِ: ["the tree of", "дерево"],
       الْحَدِيقَةِ: ["the garden", "сад"],
       اسْتَخْرِجْ: ["find in the text, take out", "знайди в тексті, випиши"],
@@ -1318,6 +2113,194 @@
       النُّصُوصُ: ["the texts, poems", "тексти, вірші"],
       الْأَسَالِيبُ: ["sentence styles (grammar)", "мовні конструкції"],
       وَالتَّرَاكِيبُ: ["and structures", "і звороти"],
+      ة: ["the letter ta marbuta", "літера та-марбута"],
+      ه: ["the letter ha", "літера ха"],
+      ت: ["the letter ta", "літера та"],
+      وَرَتِّبِ: ["and put in order", "і розстав по порядку"],
+      الْعَمُّ: ["uncle", "дядько"],
+      أَمِينٌ: ["Amin (a name)", "Амін (ім’я)"],
+      حَارِسُ: ["the guard of", "сторож"],
+      الْأَمِينُ: ["the honest one", "чесний"],
+      تَصْلُحُ: ["they are good for", "вони годяться для"],
+      الِاسْتِخْدَامِ: ["using", "використання"],
+      لِإِعَادَةِ: ["for doing again", "щоб зробити знову"],
+      أَسْرَارُ: ["the secrets of", "секрети"],
+      الْفَاشِلُ: ["the one who fails", "невдаха"],
+      صَاحِبُهُ: ["his friend", "його друг"],
+      أَخُوهُ: ["his brother", "його брат"],
+      رِفَاقُهُ: ["his companions", "його супутники"],
+      رَفِيقَتُهُ: ["his companion (a girl)", "його супутниця"],
+      رَفِيقَانِ: ["two companions", "два супутники"],
+      رِفَاقٌ: ["companions", "супутники"],
+      يَتَمَسَّكُ: ["he holds on", "він тримається"],
+      بِالْأَمَلِ: ["to hope", "надії"],
+      لِمَا: ["what, to what", "того, що"],
+      صِفَاتِ: ["the qualities of", "риси"],
+      الرَّفِيقُ: ["the companion", "супутник"],
+      الدَّائِمُ: ["constant, lasting", "постійний"],
+      لِلشَّخْصِ: ["of the person", "для людини"],
+      أَخْلَاقٌ: ["manners, good qualities", "чесноти"],
+      خُلُقٌ: ["one good quality", "чеснота"],
+      خِلْقَةٌ: ["the look of a body", "зовнішність"],
+      مَخْلُوقٌ: ["a creature", "створіння"],
+      مُنِيرَةٌ: ["bright", "сяйлива"],
+      مُضِيئَةٌ: ["shining", "світла"],
+      الْكَذِبُ: ["lying", "брехня"],
+      الْقَلَقُ: ["worry", "тривога"],
+      الْخَوْفُ: ["fear", "страх"],
+      السَّمَاوَاتُ: ["the skies", "небеса"],
+      الْأَسْمَاءُ: ["the names", "імена"],
+      الْمُسَمَّيَاتُ: ["the named things", "названі речі"],
+      أَحْيَانًا: ["sometimes", "іноді"],
+      قَرِيبًا: ["soon", "скоро"],
+      بِالنَّجْمِ: ["to the star", "із зіркою"],
+      اللَّيْلِ: ["the night", "ніч"],
+      بِالزَّهْرَةِ: ["to the flower", "з квіткою"],
+      يَدْعُونَا: ["he calls us", "він закликає нас"],
+      الطَّيِّبَةِ: ["good, kind", "добрі"],
+      بِالْقَمَرِ: ["to the moon", "з місяцем"],
+      بِالشَّمْسِ: ["to the sun", "із сонцем"],
+      أُسَاعِدُهُ: ["I help him", "я допомагаю йому"],
+      أَسْكُنُ: ["I live (in)", "я живу"],
+      بِهِ: ["in it", "у ньому"],
+      الْبَعِيدُ: ["the far one", "далекий"],
+      الْوَفِيُّ: ["the loyal one", "вірний"],
+      غَالٍ: ["dear, expensive", "дорогий"],
+      لَاعِبُكَ: ["your player", "твій гравець"],
+      صَلَاحٍ: ["Salah (a name)", "Салах (ім’я)"],
+      لَاعِبِي: ["my player", "мій гравець"],
+      جُنْدِيٌّ: ["a soldier", "солдат"],
+      اشْتَرَيْتُ: ["I bought", "я купив"],
+      انِ: ["the ending “-an” (two)", "закінчення «-ан» (двоє)"],
+      أَفْكَارِهِ: ["his ideas", "його думки"],
+      الزَّهْرِيَّةُ: ["the vase", "ваза"],
+      يَلْعَبَانِ: ["the two of them play", "вони вдвох грають"],
+      التِّلْمِيذَاتُ: ["the girl pupils", "учениці"],
+      التِّلْمِيذَتَانِ: ["the two girl pupils", "дві учениці"],
+      التِّلْمِيذَانِ: ["the two pupils (boys)", "два учні"],
+      نَضَعُ: ["we put", "ми кладемо"],
+      الْفَوَاكِهُ: ["fruit", "фрукти"],
+      اسْتَمِعْ: ["listen!", "послухай"],
+      الْأَشْيَاءُ: ["the things", "речі"],
+      الْقَدِيمَةُ: ["old", "старі"],
+      قَرَأْتُ: ["I read", "я прочитав"],
+      مَعْلُومَاتٍ: ["information", "інформація"],
+      رَسَمْتُ: ["I drew, I painted", "я намалював"],
+      سَلَّمْتُ: ["I greeted", "я привітався"],
+      عَلَيْهِ: ["on him, to him", "на нього, з ним"],
+      وَطَنَهُ: ["his homeland", "його батьківщина"],
+      كِتَابِ: ["the book of", "книжка"],
+      بَيْتِ: ["the house of", "дім"],
+      قَلْبٌ: ["a heart", "серце"],
+      قُلُوبٌ: ["hearts", "серця"],
+      أَلْقَابٌ: ["nicknames", "прізвиська"],
+      شَيْءٍ: ["a thing", "річ"],
+      مُعَلِّمُهُ: ["his teacher", "його вчитель"],
+      الْإِنْسَانِ: ["a person", "людина"],
+      الطَّاوِلَةِ: ["the table", "стіл"],
+      الْبَحْرِ: ["the sea", "море"],
+      النَّشِيدُ: ["the poem, the song", "вірш, пісня"],
+      وَطَنِي: ["my homeland", "моя батьківщина"],
+      قَلْبِي: ["my heart", "моє серце"],
+      الْوَطَنُ: ["the homeland", "батьківщина"],
+      جُنُودِهِ: ["its soldiers", "його солдати"],
+      صَدِيقِي: ["my friend", "мій друг"],
+      يَعْرِفِ: ["he knew (after لَمْ)", "він знав (після لَمْ)"],
+      بِمَاذَا: ["with what, to what", "з чим"],
+      الصُّنْدُوقِ: ["the bin, the box", "смітник, скринька"],
+      الْكُرَةَ: ["the ball", "м’яч"],
+      خَطَأٌ: ["wrong, a mistake", "неправильно, помилка"],
+      صَحِيحٌ: ["right", "правильно"],
+      السَّمَاءِ: ["the sky", "небо"],
+      النَّجَاحِ: ["success", "успіх"],
+      كَنَحْلَةِ: ["like the bee (of)", "як бджола"],
+      رَسَمَتْ: ["she drew", "вона намалювала"],
+      رَفِيقُهُ: ["his companion", "його супутник"],
+      الْبَنَاتُ: ["the girls", "дівчата"],
+      الْكَلِمَاتِ: ["the words", "слова"],
+      النَّاجِحُ: ["the successful one", "успішний"],
+      الْأَمَلُ: ["hope", "надія"],
+      الزَّهْرَةُ: ["the flower", "квітка"],
+      أَنَا: ["I", "я"],
+      أَهَمُّ: ["the most important", "найважливіша"],
+      لِأَنِّي: ["because I (am)", "бо я"],
+      لَوْنُ: ["colour", "колір"],
+      مُتَفَوِّقَاتٌ: ["top students", "відмінниці"],
+      الطَّاقَةِ: ["energy", "енергію"],
+      وَالْخَضْرَاوَاتِ: ["and vegetables", "і овочі"],
+      بَارِعَةٌ: ["skilful", "майстерна"],
+      عَمَلِهَا: ["her work", "своїй роботі"],
+      الْمُهَنْدِسَةُ: ["the engineer (f.)", "інженерка"],
+      سَارَةُ: ["Sara (a name)", "Сара (ім’я)"],
+      مُحَمَّدٍ: ["Mohamed (a name)", "Мухаммад (ім’я)"],
+      أُخْتُ: ["sister", "сестра"],
+      نَظِيفٌ: ["clean", "чистий"],
+      يَعِيشُ: ["lives", "живе"],
+      يَوْمَهُ: ["his day", "свій день"],
+      الْعَسَلِ: ["honey", "мед"],
+      لِحُلْمِهِ: ["for his dream", "заради мрії"],
+      سَعَى: ["worked hard", "трудився"],
+      الْكَسَلَ: ["laziness", "лінь"],
+      رَفِيقٌ: ["companion", "супутник"],
+      لِلْوُصُولِ: ["to reach", "дістатися"],
+      يُرِيدُ: ["wants", "хоче"],
+      هُوَ: ["he, it", "він"],
+      نَحْلَةٌ: ["bee", "бджілка"],
+      أَخْلَاقُنَا: ["our manners", "наші чесноти"],
+      كَالشَّمْسِ: ["like the sun", "як сонце"],
+      تُضِيءُ: ["light up", "освітлюють"],
+      بِالصِّدْقِ: ["with honesty", "правдивістю"],
+      وَالْوَفَاءِ: ["and loyalty", "і вірністю"],
+      لِلْخَيْرِ: ["for good", "для добра"],
+      نَحْيَا: ["we live", "живемо"],
+      دَوْمًا: ["always", "завжди"],
+      وَالْحُبِّ: ["and love", "і любові"],
+      وَالْإِخَاءِ: ["and brotherhood", "і братерства"],
+      الصِّدْقُ: ["honesty", "правдивість"],
+      دَائِمًا: ["always", "завжди"],
+      شَبَّهَ: ["compared", "порівняв"],
+      الشَّاعِرُ: ["the poet", "поет"],
+      الْأَخْلَاقَ: ["manners", "чесноти"],
+      الْأَوَّلِ: ["the first", "першого"],
+      الشَّمْسُ: ["the sun", "сонце"],
+      الْحُبُّ: ["love", "любов"],
+      الْوَفَاءُ: ["loyalty", "вірність"],
+      الْخَيْرُ: ["good", "добро"],
+      أَغْلَاهُ: ["how dear it is", "яка дорога"],
+      لَا: ["not, no", "не, ні"],
+      أَنْسَاهُ: ["I forget it", "забуваю її"],
+      أَبْنِيهِ: ["I build it", "будую її"],
+      أَرْعَاهُ: ["I look after it", "бережу її"],
+      الْغَالِي: ["dear", "дорога"],
+      أَهْوَاهُ: ["I love it", "люблю її"],
+      أُحِبُّهُ: ["I love it", "люблю її"],
+      الرَّخِيصُ: ["cheap", "дешевий"],
+      قَوَالِبُ: ["moulds", "форми"],
+      يُحِبُّ: ["loves, wants", "любить, хоче"],
+      وَلَا: ["and don't", "і не"],
+      يَنْسَاهُ: ["forgets it", "забуває її"],
+      يَتَحَدَّثُ: ["talks", "говорить"],
+      حُبُّ: ["love", "любов"],
+      يَسْكُنُ: ["lives", "живе"],
+      هُمْ: ["they", "вони"],
+      لَنْ: ["will not", "не (буде)"],
+      فَـ: ["and so, and then (at once)", "і (одразу)"],
+      أَوْ: ["or", "або"],
+      الْمُفَضَّلُ: ["favourite", "улюблений"],
+      شُجَاعٌ: ["brave", "відважний"],
+      هَؤُلَاءِ: ["these", "ці"],
+      مُتَفَوِّقُونَ: ["top students", "відмінники"],
+      تَلَامِيذُ: ["pupils", "учні"],
+      تِلْمِيذَةٌ: ["a pupil (girl)", "учениця"],
+      تِلْمِيذَاتٌ: ["pupils (girls)", "учениці"],
+      نُسَافِرَ: ["we travel", "ми поїдемо"],
+      الْأُقْصُرِ: ["Luxor (a city)", "Луксор (місто)"],
+      غَدًا: ["tomorrow", "завтра"],
+      أَلْوَانًا: ["colours", "фарби"],
+      رَأَيْتُ: ["I saw", "я побачив"],
+      عَبَّرَ: ["expressed", "висловив"],
+      الْقُمَامَةَ: ["the rubbish", "сміття"],
+      مِنَ: ["from, of", "з, від"],
     },
   };
 })();

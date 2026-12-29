@@ -630,6 +630,21 @@ window.GAMES = [
     // the page is offline through the Grade 3 Arabic entry's "also" (pictures: the lessons')
   },
   {
+    grade: 3,
+    term: 2,
+    period: "Mid-term exam",
+    subject: "Arabic",
+    title: "Arabic Trail · Revision December 2",
+    lesson:
+      "مُرَاجَعَةُ دِيسَمْبِرَ (٢) · The school's revision sheet (2), December",
+    topics:
+      "Reading: 6 texts · spelling: dictation, ة / ه / ت · poems «أسرار النجاح», «أخلاقنا», «وطني» · grammar: small words · tap a word for its translation, reward games",
+    path: "grade-3/term-2/arabic/revision-december-2.html",
+    questions: 84,
+    year: "2026–2027",
+    // the page is offline through the Grade 3 Arabic entry's "also" (pictures: the lessons')
+  },
+  {
     grade: 4,
     term: 1,
     period: "Mid-term exam",
@@ -1539,6 +1554,8 @@ window.GAMES = [
       "grade-3/term-2/arabic/revision-november.js",
       "grade-3/term-2/arabic/revision-december-1.html",
       "grade-3/term-2/arabic/revision-december-1.js",
+      "grade-3/term-2/arabic/revision-december-2.html",
+      "grade-3/term-2/arabic/revision-december-2.js",
       "arabic-reading/lessons.js",
       "arabic-reading/hub.js",
       "arabic-reading/letters.html",

@@ -39,6 +39,8 @@
 //   mc: ot: [[en, uk], …] in the order of o;  build: no from, at the end tra: [en, uk] (the sentence);  match: p: [["", ar, en, uk], …]
 //   a task can have g: { n: "Text 1", t: Arabic title, tr: [en, uk] }: tasks with the same g are one card (the title, a button for each task),
 //   one dot on the trail and one stamp for all of them together
+//   dictation: a build with say: the sentence and hear: true (it is read when the question opens); more: the same words misspelt; x: the rule
+//   a rule (💡 Help): { t: [en, uk], lines: [[en, uk], …] }
 //   { type: "word", q, yes: ["تَحْكِي", …], x }                    tap one word of the task's text; yes: every word that is right, as in the text
 (function () {
   const D = window.TOPIC_QUEST;
@@ -110,7 +112,7 @@
   };
   const say = (t) => {
     hush();
-    const words = (AR ? t.replace(/[«»()]/g, "") : t)
+    const words = (AR ? t.replace(/[«»()✓✗]/g, "") : t)
       .replace(/_+/g, "…")
       .replace(/\p{Extended_Pictographic}/gu, "")
       .trim();
@@ -182,8 +184,9 @@
   }
   // the meaning of the word just tapped, in the line #mean of the question
   const mean = (w) => {
-    const g = AR && $("mean") && gloss(cut(w)[1]);
-    if (g) $("mean").innerHTML = `${tx(cut(w)[1])} = ${trs(g)}`;
+    if (!AR || !$("mean")) return;
+    const g = gloss(cut(w)[1]);
+    $("mean").innerHTML = g ? `${tx(cut(w)[1])} = ${trs(g)}` : "";
   };
   const meanHTML = AR ? `<p class="tq-mean rv" id="mean"></p>` : "";
   let popEl = null;
@@ -429,6 +432,7 @@
     if (S.i >= S.list.length) return end();
     const q = S.list[S.i];
     ITEMS[q.type](q);
+    if (q.hear) say(q.say);
     $("exitBtn").onclick = () => topic(S.T);
     if ($("ruleBtn"))
       $("ruleBtn").onclick = () => {
@@ -467,7 +471,7 @@
   <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
     <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && q.type !== "write" ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}${trSeg()}</div>
     ${pic(q)}
-    ${R ? `<div class="tq-rule" id="rule" hidden><b>${esc(R.t)}</b>${R.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
+    ${R ? `<div class="tq-rule" id="rule" hidden><b>${why(R.t)}</b>${R.lines.map((l) => `<span>${why(l)}</span>`).join("")}</div>` : ""}
     ${body}
     <div id="fbx"></div>${X ? "</div>" : ""}
   </section>`;
@@ -651,7 +655,7 @@
       const end = q.a.slice(-1),
         want = q.a.slice(0, -1);
       frame(
-        { ...q, say: AR ? q.q : `${q.from} ${q.q}` },
+        { ...q, say: AR ? q.say || q.q : `${q.from} ${q.q}` },
         AR ? "Build the answer" : "Change the sentence",
         `${AR ? "" : `<p class="tq-from">${esc(q.from)}</p>`}<p class="qtext">${tx(q.q)}</p>${trs(q.tr)}<div class="line" id="line"${RTL}></div><div class="bank" id="bank"${RTL}></div>${meanHTML}<div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
       );
@@ -677,7 +681,7 @@
           +ok,
           1,
           ok ? good() : "Not quite.",
-          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${why(AR ? q.tra : q.x)}`,
+          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${why(AR ? q.tra : q.x)}${AR && q.x ? why(q.x) : ""}`,
           { q: AR ? q.q : `${q.from} ${q.q}`, your: mine + end, right: q.a },
         );
       };
