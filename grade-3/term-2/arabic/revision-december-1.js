@@ -2,7 +2,7 @@
    p. 1 listening texts «مريم والنباتات» (new, not in a lesson) and «الزهرة والصبار» (Lesson 1, its first paragraph); p. 2 listening text «العصفور الجريء» (Lesson 5, start);
    p. 3 الأساليب والتراكيب: 15 choose-the-right-word items (ما / من / لماذا, هذا / هؤلاء, لم / لن, عن / على / في, ثم / ف / أو, one, two, many);
    p. 4–5 التعبير الكتابي: the parts of a story («مسابقة الرسم»), two right endings to choose, a story to finish (the last two from Lesson 7, p. 203).
-   No key came with the sheet: the answers are from the lesson texts; the feelings question (p. 1) and the story parts / ending have model answers (unverified).
+   The answers are from the lesson texts, checked with the key that came later (20261226-DOC-20261224-WA0056.pdf): the same, the feelings (p. 1) corrected from it.
    Nothing left out. Pictures: the lessons' (../../term-1/arabic/img/), emoji where no lesson has one. Tashkeel of the lesson texts taken from lesson-1.js and lesson-5.js.
    Data for ../../term-1/arabic/arabic-lesson.js. Format: see README ("Arabic lessons"). */
 window.LESSON = {
@@ -343,18 +343,17 @@ window.LESSON = {
       uk: "б) Почуття, які є в тексті для слухання «Квітка і кактус»",
       ic: "😊",
       items: [
-        // unverified: no key; the sheet has three blanks
         {
           type: "open",
           read: [1, 1],
           img: "../../term-1/arabic/img/lesson-1/p1.jpg",
           q: "مِنَ الْمَشَاعِرِ الَّتِي ظَهَرَتْ فِي النَّصِّ: ___ – ___ – ___",
-          a: "الْغُرُورُ – التَّكَبُّرُ – الْحُزْنُ",
-          en: "Some feelings in the text: ___ – ___ – ___ (the flower is arrogant and proud, the cactus is sad).",
-          uk: "Деякі почуття в тексті: ___ – ___ – ___ (квітка зарозуміла й горда, кактус сумний).",
+          a: "الْغُرُورُ – الْحُزْنُ – الْغَضَبُ",
+          en: "Some feelings in the text: ___ – ___ – ___ (arrogance, sadness and anger).",
+          uk: "Деякі почуття в тексті: ___ – ___ – ___ (зарозумілість, смуток і гнів).",
           at: {
-            en: "Arrogance – pride – sadness.",
-            uk: "Зарозумілість – гордовитість – смуток.",
+            en: "Arrogance – sadness – anger.",
+            uk: "Зарозумілість – смуток – гнів.",
           },
           help: {
             qs: [
@@ -364,21 +363,21 @@ window.LESSON = {
                 "Якою була квітка?",
               ],
               [
-                "مَاذَا كَانَتْ تَقُولُ الزَّهْرَةُ: أَنَا أَهَمُّ نَبَاتٍ؟",
-                "What did the flower say: I am the most important plant?",
-                "Що казала квітка: я найважливіша рослина?",
-              ],
-              [
                 "كَيْفَ شَعَرَ الصَّبَّارُ؟",
                 "How did the cactus feel?",
                 "Що відчував кактус?",
+              ],
+              [
+                "بِمَاذَا نَشْعُرُ عِنْدَمَا نَسْمَعُ كَلَامًا غَيْرَ لَطِيفٍ؟",
+                "What do we feel when we hear unkind words?",
+                "Що ми відчуваємо, коли чуємо недобрі слова?",
               ],
             ],
           },
           words: [
             ["الْغُرُورُ", "arrogance", "зарозумілість"],
-            ["التَّكَبُّرُ", "pride", "гордовитість"],
             ["الْحُزْنُ", "sadness", "смуток"],
+            ["الْغَضَبُ", "anger", "гнів"],
           ],
         },
       ],
@@ -814,6 +813,13 @@ window.LESSON = {
     akmil: "../../term-1/arabic/img/lesson-7/garden.jpg",
   },
   gloss: {
+    بِمَاذَا: ["what (do we)", "що"],
+    نَشْعُرُ: ["we feel", "ми відчуваємо"],
+    نَسْمَعُ: ["we hear", "ми чуємо"],
+    كَلَامًا: ["words, talk", "слова"],
+    غَيْرَ: ["not, un-", "не"],
+    لَطِيفٍ: ["kind", "добрі, люб’язні"],
+    الْغَضَبُ: ["anger", "гнів"],
     مَرْيَمُ: ["Maryam (a name)", "Мар’ям (ім’я)"],
     نَصِّ: ["the text of", "текст"],
     تُحِبُّ: ["loves", "любить"],
