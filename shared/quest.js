@@ -13,6 +13,9 @@
 //   lessons: [{ n: 2, l: "L2 · Early explorers" }],  // the lesson filter (shown when there are 2 or more); "All lessons" is added
 //   mc: [ { l, q, o: [answers], c: right (default 0), k: keep order, x: why, and one picture:
 //           p: "name" | e: "🌍 🌦️" (emoji) | ps: ["a", "b", "c"] (pictures A B C…) | svg: "<…>" (drawn in a 320×180 box) } ],
+//   games: { every: [5, 10], secs: 120, bonus: 30 },  // optional: reward games (the page loads arcade.css and arcade.js before this file):
+//           // the start screen then asks « Questions only » or « With games », and a game after how many questions;
+//           // a game lasts secs seconds, bonus more when every answer since the last game was right
 //   mt: [ { l, t: "Match each word to its meaning", p: [["🌦️", "Weather", "The condition of the air…"], …] } ],
 // };
 // An answer list ["True", "False"] shows as « True or false ».
@@ -104,6 +107,12 @@
   };
   let lenIdx = load("len", LENS, 1),
     lesIdx = LESSONS.length > 2 ? load("lesson", LESSONS, 0) : 0;
+  // reward games: only for a page with D.games that loads arcade.js
+  const GAMES = window.Arcade && D.games;
+  let gamesOn = GAMES ? load("games", ["off", "on"], 1) : 0,
+    everyIdx = GAMES ? load("every", GAMES.every, 0) : 0,
+    clean = true; // no mistake since the last game
+  const gameDue = (n) => !!gamesOn && n > 0 && n % GAMES.every[everyIdx] === 0;
   const pool = () => {
     const n = LESSONS[lesIdx].n;
     return {
@@ -137,6 +146,7 @@
     S.i = 0;
     S.score = 0;
     S.miss = [];
+    clean = true;
     S.max = list.reduce((t, q) => t + (q.type === "mc" ? 1 : q.p.length), 0);
     render();
   }
@@ -154,6 +164,12 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // the start screen's choice: the questions alone, or with games
+  const gameRows = () =>
+    !GAMES
+      ? ""
+      : `<div class="row"><span class="eyebrow">How do you want to play?</span><div class="seg" role="group" aria-label="With or without games">${["📝 Questions only", "🎮 With games"].map((t, i) => `<button type="button" id="gm-${i}" data-gm="${i}" aria-pressed="${i === gamesOn}">${t}</button>`).join("")}</div></div>${gamesOn ? `<div class="row"><span class="eyebrow">A game after every…</span><div class="seg" role="group" aria-label="A game after how many questions">${GAMES.every.map((n, i) => `<button type="button" id="ev-${i}" data-ev="${i}" aria-pressed="${i === everyIdx}">${n} questions</button>`).join("")}</div></div>` : ""}`;
+
   function home() {
     const P = pool(),
       n = P.mc.length + P.mt.length,
@@ -165,7 +181,7 @@
     ${scene(cover)}
     <p class="howto">Ready? Look at each picture, then choose the right answer.${MT.length ? " In matching rounds, tap a word and then tap its meaning." : ""} The questions are mixed up every time you play.</p>
     ${(D.chips || []).length ? `<div class="chips">${D.chips.map((c) => `<span class="chip ${esc(c[1] || "")}">${esc(c[0])}</span>`).join("")}</div>` : ""}
-    ${LESSONS.length > 2 ? `<div class="row"><span class="eyebrow">Which lessons?</span><div class="seg" role="group" aria-label="Lessons">${LESSONS.map((l, i) => `<button type="button" id="les-${i}" data-les="${i}" aria-pressed="${i === lesIdx}">${esc(l.l)}</button>`).join("")}</div></div>` : ""}
+    ${LESSONS.length > 2 ? `<div class="row"><span class="eyebrow">Which lessons?</span><div class="seg" role="group" aria-label="Lessons">${LESSONS.map((l, i) => `<button type="button" id="les-${i}" data-les="${i}" aria-pressed="${i === lesIdx}">${esc(l.l)}</button>`).join("")}</div></div>` : ""}${gameRows()}
     <div class="row"><span class="eyebrow">How many questions?</span><div class="seg" role="group" aria-label="Number of questions">${LENS.map((l, i) => `<button type="button" id="len-${i}" data-len="${i}" aria-pressed="${i === lenIdx}">${i === LENS.length - 1 ? "All · " + n : l.l}</button>`).join("")}</div></div>
     <div class="row"><button class="btn big" id="startBtn" type="button">Start</button></div>
   </section>`;
@@ -185,6 +201,22 @@
           home();
         }),
     );
+    app.querySelectorAll("[data-gm]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          gamesOn = +b.dataset.gm;
+          store("games", gamesOn);
+          home();
+        }),
+    );
+    app.querySelectorAll("[data-ev]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          everyIdx = +b.dataset.ev;
+          store("every", everyIdx);
+          home();
+        }),
+    );
     document.getElementById("startBtn").onclick = start;
     // the address names the chosen lesson (Kit.link, the 🔗 button copies it): "#lesson/2"; all lessons: no #
     if (window.Kit && Kit.link)
@@ -192,15 +224,42 @@
   }
 
   const nextRow = () =>
-    `<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn next" id="nextBtn" type="button">${S.i + 1 < S.list.length ? "Next" : "See my score"}</button></div>`;
+    `<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn next" id="nextBtn" type="button">${gameDue(S.i + 1) ? "Play a game 🎮" : S.i + 1 < S.list.length ? "Next" : "See my score"}</button></div>`;
   function bindNext() {
     const n = document.getElementById("nextBtn");
     n.onclick = () => {
       hush();
       S.i++;
-      render();
+      gameDue(S.i) ? reward() : render();
     };
     n.focus({ preventScroll: true });
+  }
+
+  // the reward: choose a game, play it, then the next question (or the score)
+  function reward() {
+    const secs = GAMES.secs + (clean ? GAMES.bonus : 0),
+      left = S.list.length - S.i;
+    app.innerHTML = `<section class="card pop">
+    <span class="eyebrow">${left ? `${left} more questions after the game` : "All the questions are done"}</span>
+    <h2>🎉 Game time!</h2>
+    <p class="howto">${clean ? `All your answers were right: ${GAMES.bonus} seconds more!` : "Good work! Now have some fun."}</p>
+    <div class="arc-pick">${Arcade.list.map((g) => `<button type="button" data-game="${g.k}"><span class="ic">${g.ic}</span><span>${esc(g.t)}</span></button>`).join("")}</div>
+    <div class="row"><button class="btn ghost" id="skipBtn" type="button">No game now</button></div>
+  </section>`;
+    clean = true;
+    app.querySelectorAll("[data-game]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          app.innerHTML = `<section class="card" id="arcHost"></section>`;
+          Arcade.play(document.getElementById("arcHost"), b.dataset.game, {
+            secs,
+            onEnd: render,
+          });
+          window.scrollTo({ top: 0 });
+        }),
+    );
+    document.getElementById("skipBtn").onclick = render;
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderMC(q) {
@@ -246,6 +305,7 @@
       });
       if (o.ok) S.score++;
       else {
+        clean = false;
         b.classList.add("wrong");
         S.miss.push({ q: q.q, your: o.t, right });
       }
@@ -355,6 +415,7 @@
       document.getElementById("pts").textContent = S.score;
       draw();
       const all = got === q.p.length;
+      if (!all) clean = false;
       document.getElementById("fbx").innerHTML =
         `<div class="fb ${all ? "ok" : "no"}"><b>${all ? "All matched!" : got + " of " + q.p.length + " correct"}</b><span>${all ? "Every pair is right. Great job!" : "Check the green and red boxes. The red ones show the right meaning under the word."}</span></div>${nextRow()}`;
       bindNext();

@@ -1,0 +1,91 @@
+/* Reward games (shared/arcade.js): the choice of a game, the board, the bar over it. Load after theme.css. */
+.arc-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.arc-pick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--card);
+  font-weight: 700;
+}
+.arc-pick .ic {
+  font-family: var(--emoji);
+  font-size: 3rem;
+  line-height: 1.1;
+}
+.arcade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.arc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+.arc-n {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+/* a phone: the clock, the points and the two buttons stay on one line */
+@media (max-width: 480px) {
+  .arc-bar {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+  .arc-n {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .arc-bar .abtn {
+    padding: 6px 9px;
+  }
+}
+/* the whole board fits on the screen, on a tablet and on a phone */
+.arc-board {
+  position: relative;
+  width: min(100%, calc((100vh - 190px) * 4 / 3));
+  min-width: 240px;
+  aspect-ratio: 4 / 3;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.arc-board canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.arc-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border: 0;
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+.arc-cover[hidden] {
+  display: none;
+}
+.arc-cover b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2rem;
+}

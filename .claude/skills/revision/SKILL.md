@@ -58,6 +58,7 @@ is a word list, not a revision: the `english-dictation` skill.
 
   Then fix the page's list of scripts: every lesson file it reuses, before the revision's own file, before the engine.
   A Quest page loads `theme.css` + `quiz.css`, then `common.js`, `quiz-common.js`, its own `revision-N.js`, `quest.js`: no lesson files.
+  With reward games (`games: {…}` in the data, the parent asks for them): also `arcade.css` after `quiz.css` and `arcade.js` before `quest.js` (example: `grade-3/term-2/science/revision-2.html`).
 
 - **The card**:
   - Tied to an exam (mid-term or final: A, B, C): a card in `games.js` with `period: "Mid-term exam"` or `"Final exam"`, `grade`, `term`, `subject`
