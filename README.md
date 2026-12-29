@@ -641,7 +641,7 @@ new exercises use the week's texts (pictures by `src`). It is a "Final exam" car
 
 New English revisions are **Topic Quests** instead (`shared/topic-quest.js`; the model is `grade-4/term-2/english/revision-2.js`, "Word Trail"): one topic per memo topic,
 each with about 4 short tasks that are all new (no `ref`, no Learn cards), and a mini exam at the end.
-The same engine makes an Arabic revision with `lang: "ar"` (model: `grade-3/term-2/arabic/revision-december-2.js`, "Arabic Trail"): right to left, the online Arabic voice,
+The same engine makes an Arabic revision with `lang: "ar"` (model: `grade-3/term-2/arabic/revision-december-2.js`, "Arabic Trail"; Religion: `grade-3/term-2/religion/revision-5.js`, "Religion Trail"): right to left, the online Arabic voice,
 a pop-up with both translations on every word (`gloss`), 🌐 for the translation of the sentences, one card and one star for a text's Story and Words.
 
 ## My dictations (made by parents)

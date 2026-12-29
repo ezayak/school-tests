@@ -602,6 +602,21 @@ window.GAMES = [
   {
     grade: 3,
     term: 2,
+    period: "Final exam",
+    subject: "Religion",
+    title: "Religion Trail",
+    lesson:
+      "مُرَاجَعَةٌ · Final exam, Term 2 · the school's revision sheet (December), Units 1–3",
+    topics:
+      "Who said it, complete the verses, answer, choose, right or wrong, who is it · Adam and Eve, Covenant Thursday, Joseph, the wise men, Daniel, the Holy Family in Egypt, the Good Samaritan, Saint Pachomius, David and Jonathan · tap a word for its translation, reward games",
+    path: "grade-3/term-2/religion/revision-5.html",
+    questions: 60,
+    year: "2026–2027",
+    // the page is offline through the Grade 3 Religion entry's "also" (pictures: the lessons')
+  },
+  {
+    grade: 3,
+    term: 2,
     period: "Mid-term exam",
     subject: "Arabic",
     title: "Arabic Revision",
@@ -1826,6 +1841,8 @@ window.GAMES = [
       "grade-3/term-2/religion/revision-3.js",
       "grade-3/term-2/religion/revision-4.html",
       "grade-3/term-2/religion/revision-4.js",
+      "grade-3/term-2/religion/revision-5.html",
+      "grade-3/term-2/religion/revision-5.js",
       "grade-3/term-1/religion/img/u3-lesson-6/fight.jpg",
       "grade-3/term-1/religion/img/u3-lesson-6/friends.jpg",
       "grade-3/term-1/religion/img/u3-lesson-6/goliath.jpg",
