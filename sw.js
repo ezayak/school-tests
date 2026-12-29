@@ -2,7 +2,7 @@
 // Every game listed in games.js is downloaded automatically, so adding a game
 // only needs games.js to change. Shared styles/scripts live in shared/ and are listed in CORE.
 // Bump VERSION if you want to force a full refresh.
-const VERSION = "v430";
+const VERSION = "v431";
 const CACHE = "study-games-" + VERSION;
 const CORE = [
   "./",
@@ -97,6 +97,27 @@ const CORE = [
   "./shared/mediasim-clip.js",
   "./shared/mediasim-ppt.js",
   "./shared/mediasim-excel.js",
+  "./shared/mediasim-scratch.css",
+  "./shared/mediasim-scratch.js",
+  "./shared/media/scratch/bear-a.png",
+  "./shared/media/scratch/bear-b.png",
+  "./shared/media/scratch/bluesky.jpg",
+  "./shared/media/scratch/cat-2.png",
+  "./shared/media/scratch/cat-a.png",
+  "./shared/media/scratch/cat-flying.png",
+  "./shared/media/scratch/dinosaur4-a.png",
+  "./shared/media/scratch/dinosaur4-b.png",
+  "./shared/media/scratch/dinosaur4-c.png",
+  "./shared/media/scratch/dinosaur4-d.png",
+  "./shared/media/scratch/diver1-a.png",
+  "./shared/media/scratch/fish-a.png",
+  "./shared/media/scratch/jurassic.jpg",
+  "./shared/media/scratch/light.jpg",
+  "./shared/media/scratch/mouse1-a.png",
+  "./shared/media/scratch/octopus-a.png",
+  "./shared/media/scratch/octopus-d.png",
+  "./shared/media/scratch/octopus-e.png",
+  "./shared/media/scratch/underwater.jpg",
   "./shared/media/bigben.jpg",
   "./shared/media/booths.jpg",
   "./shared/media/bus.jpg",

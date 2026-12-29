@@ -205,5 +205,21 @@ window.CS_LESSONS = {
         },
       ],
     },
+    {
+      n: 6,
+      dir: "chapter-6",
+      ic: "🐱",
+      title: "Coding with Scratch",
+      items: [
+        {
+          n: 1,
+          title: "How to design a program",
+          en: "Programs and programmers, algorithms, flowcharts and their shapes, the four steps, team roles",
+          path: "lesson-1.html",
+          cover: "img/lesson-1/cover.jpg",
+          note: "34 picture cards · 4 how-to's in Mini Scratch · 7 games · 4 exercises",
+        },
+      ],
+    },
   ],
 };
