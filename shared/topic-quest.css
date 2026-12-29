@@ -169,6 +169,8 @@ div.tq-ticket {
 }
 .tq-dots {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   margin-top: auto;
   padding-top: 6px;
@@ -182,6 +184,10 @@ div.tq-ticket {
 }
 .tq-dots .on {
   background: var(--c);
+}
+/* a group with a part of its tasks done */
+.tq-dots .half {
+  background: linear-gradient(90deg, var(--c) 50%, var(--card) 50%);
 }
 .tq-soon {
   margin-top: auto;
@@ -222,6 +228,63 @@ div.tq-ticket {
   font-family: var(--display);
   font-size: 1.3rem;
   color: var(--muted);
+}
+
+/* a group of tasks (Arabic: a text): one card, the title in the first row, the buttons Story and Words in the second */
+.tq-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}
+.tq-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 14%, var(--card));
+}
+.tq-group h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+}
+.tq-group h3 .ar {
+  font-size: 1.6rem;
+}
+.tq-gn {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tq-gos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tq-go {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 8px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+}
+.tq-go b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+.tq-go .stars svg {
+  width: 24px;
+  height: 24px;
 }
 
 /* the questions */
@@ -442,7 +505,8 @@ div.tq-ticket {
   color: var(--muted);
   font-size: 0.95rem;
 }
-.tq-part.lit {
+.tq-part.lit,
+.tq-part.say {
   background: color-mix(in srgb, var(--hl) 35%, var(--card));
 }
 .tq-map.lit svg {
@@ -466,6 +530,72 @@ div.tq-ticket {
 .tq-long .tile {
   font: 700 1.1rem var(--body);
   text-align: left;
+}
+/* Arabic (lang: "ar"): translations (off, English, Ukrainian; .rv: shown also when they are off) */
+.tr {
+  display: none;
+  color: var(--muted);
+  font: 400 1.05rem/1.4 var(--body);
+}
+[data-tr="en"] .tr.en,
+[data-tr="uk"] .tr.uk,
+[data-trl="en"] :is(.rv, .opt.chosen, .opt.right, .opt.wrong) .tr.en,
+[data-trl="uk"] :is(.rv, .opt.chosen, .opt.right, .opt.wrong) .tr.uk {
+  display: block;
+}
+.fb .tr,
+.mi .tr {
+  color: inherit;
+}
+[data-trl="en"] .tq-mean.rv .tr.en,
+[data-trl="uk"] .tq-mean.rv .tr.uk {
+  display: inline;
+  color: var(--ink);
+}
+.tq-mean {
+  min-height: 2rem;
+  margin: 0;
+  font-size: 1.3rem;
+}
+.tq-tr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tq-tr button {
+  min-width: 40px;
+  min-height: 36px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--card);
+  font-weight: 700;
+}
+.tq-tr [aria-pressed="true"] {
+  background: var(--hl);
+  color: #1b2440;
+}
+/* a line of an Arabic text */
+.tq-ln {
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.tq-ln .ar {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.9;
+}
+.tq-page .tq-ln .ar {
+  font-size: 1.65rem;
+}
+.qtext > .ar {
+  display: block;
+  font-size: 1.6rem;
+}
+.tq-sent.ar {
+  font-size: 1.65rem;
+}
+.tile.ar {
+  font-size: 1.5rem;
 }
 @media (max-width: 560px) {
   .tq-trail {

@@ -29,8 +29,20 @@
 //   { type: "write", word, q, a: model sentence, e, sum: true (then shows all the sentences of the task together) }                                     his own sentence, written or said: no right or wrong
 // « Read taps » (as in the Quest, off when the page opens): while it is on, an answer, a word or a tile is read aloud when it is tapped,
 // and a tapped answer is only chosen: « Check » marks it.
+//
+// An Arabic revision (model: grade-3/term-2/arabic/revision-december-2.js) has lang: "ar", back: "Arabic" (the name on the back link) and
+// gloss: { word: [en, uk] } (every word; found with or without tashkeel). Its page also loads arabic.css and has the no-referrer meta (online voice).
+// Arabic is drawn right to left, every word can be tapped (pop-up: both translations, 🔊); 🌐 shows the translation of the sentences (off at first).
+// « Read taps » is on when the page opens: a tapped answer is read and its meaning shown, « Check » marks it. What is different in the data:
+//   text: { t, parts: [{ img, lines: [[ar, en, uk], …] }] }       lines: at most about 12 words (the online voice); at: the number of the line
+//   every item: tr: [en, uk] (the question), x: [en, uk]; text: null = the text is not shown next to this question
+//   mc: ot: [[en, uk], …] in the order of o;  build: no from, at the end tra: [en, uk] (the sentence);  match: p: [["", ar, en, uk], …]
+//   a task can have g: { n: "Text 1", t: Arabic title, tr: [en, uk] }: tasks with the same g are one card (the title, a button for each task),
+//   one dot on the trail and one stamp for all of them together
+//   { type: "word", q, yes: ["تَحْكِي", …], x }                    tap one word of the task's text; yes: every word that is right, as in the text
 (function () {
   const D = window.TOPIC_QUEST;
+  const AR = D.lang === "ar";
   const { esc, shuf, pick, star } = Kit;
   const app = document.getElementById("app");
   const $ = (id) => document.getElementById(id);
@@ -56,23 +68,55 @@
   const id = (T, K) => T.k + "/" + K.k;
   const isDone = (T, K) => best[id(T, K)] !== undefined;
   const doneIn = (T) => T.tasks.filter((K) => isDone(T, K)).length;
+  // the tasks of a topic by group, a list each (a task without a group is a list of its own)
+  const groups = (T) =>
+    Object.values(
+      T.tasks.reduce((all, K) => {
+        (all[K.g ? K.g.n : "/" + K.k] ??= []).push(K);
+        return all;
+      }, {}),
+    );
+  // the stamps of a finished task. A group gives one stamp for all its tasks together: `part` = the tasks finished since its last stamp
+  const part = load("part", {});
+  function earn(T, K) {
+    const all = K.g ? groups(T).find((l) => l.includes(K)) : [K],
+      key = T.k + "/" + (K.g ? K.g.n : K.k),
+      have = new Set(part[key]).add(K.k),
+      full = all.every((x) => have.has(x.k));
+    part[key] = full ? [] : [...have];
+    if (K.g) store("part", part);
+    if (full) stamps += K.stamps || 1;
+    return full;
+  }
+  // the tasks of the group still to do for its stamp: "Words"
+  const rest = (T, K) =>
+    groups(T)
+      .find((l) => l.includes(K))
+      .filter((x) => !(part[T.k + "/" + K.g.n] || []).includes(x.k))
+      .map((x) => x.t)
+      .join(" and ");
+  const name = (K) => (K.g ? K.g.n + " · " : "") + K.t;
 
   /* ---------- reading aloud ---------- */
-  const V = Kit.voice("en-US");
+  const V = AR ? Kit.voice("ar", { online: true }) : Kit.voice("en-US");
   let turn = 0; // a newer sound stops the sentences still waiting of an older one
   const hush = () => {
     turn++;
     V.hush();
+    if (AR)
+      app
+        .querySelectorAll(".tq-ln.say, .tq-lines .lit")
+        .forEach((x) => x.classList.remove("say", "lit"));
   };
   const say = (t) => {
     hush();
-    const words = t
+    const words = (AR ? t.replace(/[«»()]/g, "") : t)
       .replace(/_+/g, "…")
       .replace(/\p{Extended_Pictographic}/gu, "")
       .trim();
     setTimeout(() => V.say(words, 0.75), 60);
   };
-  let tapSay = false, // « Read taps »
+  let tapSay = AR, // « Read taps »
     onTapSay = null; // what the question does when it is switched
   const tapRead = (t) => tapSay && say(t);
   const tapLabel = () => "👆 Read taps: " + (tapSay ? "On" : "Off");
@@ -81,13 +125,110 @@
       ? `<button type="button" class="abtn sm" data-say="${esc(t)}" aria-label="Listen">🔊</button>`
       : "";
 
+  /* ---------- Arabic: right to left, words to tap, translations ---------- */
+  const PUNCT = /^([«"“(]*)(.*?)([»"”)،,.؛;:؟?!…]*)$/;
+  const bare = (t) => t.replace(/[ً-ٰٟـ]/g, "");
+  const isAr = (t) => /[ء-ي]/.test(t);
+  const cut = (raw) => raw.match(PUNCT).slice(1); // [before, word, after]
+  const GLOSS = {};
+  Object.entries(D.gloss || {}).forEach(([w, g]) => (GLOSS[bare(w)] = g));
+  const gloss = (w) => (D.gloss || {})[w] || GLOSS[bare(w)];
+  // a text of the data as HTML; tap: its Arabic words open the pop-up (not inside a button)
+  function tx(t, tap = true) {
+    if (!AR) return esc(t);
+    const word = (raw) => {
+      if (/^_+/.test(raw))
+        return raw.replace(/^_+/, '<span class="gap">&nbsp;</span>');
+      const [a, w, b] = cut(raw);
+      return tap && isAr(w)
+        ? `${esc(a)}<span class="w">${esc(w)}</span>${esc(b)}`
+        : esc(raw);
+    };
+    const run = (x) =>
+      `<span class="ar${tap ? " tapw" : ""}" dir="rtl">${x.split(" ").map(word).join(" ")}</span>`;
+    // Arabic words inside an English or Ukrainian sentence
+    if (/[a-zа-яіїєґ]/i.test(t))
+      return t
+        .split(/([ء-ي][ء-ٰٟ]*(?: [ء-ي][ء-ٰٟ]*)*)/)
+        .map((x, i) => (i % 2 ? run(x) : esc(x)))
+        .join("");
+    return isAr(t) ? run(t) : esc(t);
+  }
+  // both translations; the CSS shows the chosen one (.rv: also when translations are off, for what has been answered or tapped)
+  const trs = (o) =>
+    AR && o
+      ? `<span class="tr en">${tx(o[0])}</span><span class="tr uk">${tx(o[1])}</span>`
+      : "";
+  const why = (x) => (AR ? `<span class="rv">${trs(x)}</span>` : esc(x));
+  let trMode = load("tr", "off"),
+    trLang = load("tr-lang", "en"); // the language of .rv
+  const langs = [
+    ["off", "Off"],
+    ["en", "EN"],
+    ["uk", "UA"],
+  ];
+  const trSeg = () =>
+    AR
+      ? `<span class="tq-tr" role="group" aria-label="Translation">🌐${langs.map(([k, n]) => `<button type="button" data-tr-set="${k}" aria-pressed="${trMode === k}">${n}</button>`).join("")}</span>`
+      : "";
+  function showTr() {
+    app.dataset.tr = trMode;
+    app.dataset.trl = trLang;
+    app
+      .querySelectorAll("[data-tr-set]")
+      .forEach((b) =>
+        b.setAttribute("aria-pressed", b.dataset.trSet === trMode),
+      );
+  }
+  // the meaning of the word just tapped, in the line #mean of the question
+  const mean = (w) => {
+    const g = AR && $("mean") && gloss(cut(w)[1]);
+    if (g) $("mean").innerHTML = `${tx(cut(w)[1])} = ${trs(g)}`;
+  };
+  const meanHTML = AR ? `<p class="tq-mean rv" id="mean"></p>` : "";
+  let popEl = null;
+  function closePop() {
+    if (!popEl) return;
+    popEl.remove();
+    popEl = null;
+    app.querySelectorAll(".w.on").forEach((x) => x.classList.remove("on"));
+  }
+  function pop(el) {
+    closePop();
+    const w = el.textContent,
+      g = gloss(w) || ["—", "—"];
+    el.classList.add("on");
+    popEl = document.createElement("div");
+    popEl.className = "wpop";
+    popEl.setAttribute("role", "dialog");
+    popEl.innerHTML = `<div class="wa ar" dir="rtl">${esc(w)}</div><div class="wt"><b>EN</b>${esc(g[0])}</div><div class="wbtns"><button type="button" class="abtn" id="popSay" aria-label="Listen">🔊</button><button type="button" class="x" id="popX" aria-label="Close">✕</button></div><div class="wt"><b>UA</b>${esc(g[1])}</div>`;
+    document.body.appendChild(popEl);
+    $("popSay").onclick = () => say(w);
+    $("popX").onclick = closePop;
+  }
+  if (AR) {
+    showTr();
+    document.addEventListener("click", (e) => {
+      const lang = e.target.closest("[data-tr-set]"),
+        w = e.target.closest(".tapw .w");
+      if (lang) {
+        trMode = lang.dataset.trSet;
+        if (trMode !== "off") trLang = trMode;
+        store("tr", trMode);
+        store("tr-lang", trLang);
+        showTr();
+      } else if (w) pop(w);
+      else if (popEl && !popEl.contains(e.target)) closePop();
+    });
+  }
+
   /* ---------- the game ticket ---------- */
   const won = () => !!GAMES && stamps >= GAMES.price;
   const toGame = () => {
     const left = GAMES.price - stamps;
     return won()
       ? "Your ticket is full: play a game!"
-      : `${left} more task${left === 1 ? "" : "s"} to a game`;
+      : `${left} more ${AR ? "star" : "task"}${left === 1 ? "" : "s"} to a game`;
   };
   // the ticket floats in the top right corner of every screen (as the circle of the Quest does), a star for every stamp;
   // tap: a full ticket opens the games (not in the middle of a task); fresh: the last stamp is new
@@ -112,8 +253,11 @@
     GAMES ? `<p class="to-game">🎮 <span>${toGame()}</span></p>` : "";
 
   // the emoji picture of a question or a page (only e: Kit.qPic takes p for a file name, here p is the pairs or the text)
-  const pic = (q) => Kit.qPic({ e: q.e });
-  const top = () => window.scrollTo({ top: 0 });
+  const pic = (q) => Kit.qPic({ p: q.img, e: q.e });
+  const top = () => {
+    closePop();
+    window.scrollTo({ top: 0 });
+  };
   // the buttons every screen can have; back: where the game returns to
   function bind(back, videos) {
     app
@@ -133,7 +277,7 @@
   function home() {
     hush();
     Kit.link.set("");
-    app.innerHTML = `<div class="topbar tq-bar"><a class="back" href="${esc(D.hub)}">← English</a><span class="eyebrow">${esc(D.eyebrow)}</span></div>${ticket(true)}
+    app.innerHTML = `<div class="topbar tq-bar"><a class="back" href="${esc(D.hub)}">← ${esc(D.back || "English")}</a><span class="eyebrow">${esc(D.eyebrow)}</span></div>${ticket(true)}
   <section class="card pop">
     <div class="tq-head"><h1 class="hero-title"><span class="p">${esc(D.title[0])}</span> <span class="k">${esc(D.title[1])}</span></h1>${Kit.videos.html(D.videos)}</div>
     ${gameLine()}
@@ -141,7 +285,18 @@
       .map((T, i) => {
         const n = (T.tasks || []).length,
           d = n ? doneIn(T) : 0;
-        return `<button type="button" class="tq-stop${n && d === n ? " done" : ""}" style="--c:var(--${esc(T.c)})" data-t="${i}" ${n ? "" : "disabled"}><span class="tq-no">${n && d === n ? "✓" : i + 1}</span><span class="tq-ic" aria-hidden="true">${T.ic}</span><b>${esc(T.t)}</b><span class="tq-sub">${esc(T.sub)}</span>${n ? `<span class="tq-dots" role="img" aria-label="${d} of ${n} tasks done">${T.tasks.map((K) => `<i class="${isDone(T, K) ? "on" : ""}"></i>`).join("")}</span>` : `<span class="tq-soon">Soon</span>`}</button>`;
+        return `<button type="button" class="tq-stop${n && d === n ? " done" : ""}" style="--c:var(--${esc(T.c)})" data-t="${i}" ${n ? "" : "disabled"}><span class="tq-no">${n && d === n ? "✓" : i + 1}</span><span class="tq-ic" aria-hidden="true">${T.ic}</span><b>${esc(T.t)}</b><span class="tq-sub">${tx(T.sub, false)}</span>${
+          n
+            ? `<span class="tq-dots" role="img" aria-label="${d} of ${n} tasks done">${groups(
+                T,
+              )
+                .map(
+                  (l) =>
+                    `<i class="${l.every((K) => isDone(T, K)) ? "on" : l.some((K) => isDone(T, K)) ? "half" : ""}"></i>`,
+                )
+                .join("")}</span>`
+            : `<span class="tq-soon">Soon</span>`
+        }</button>`;
       })
       .join("")}</div>
   </section>`;
@@ -156,11 +311,24 @@
   function topic(T) {
     hush();
     Kit.link.set(T.k);
+    const tile = (K, i) =>
+      `<button type="button" class="tq-task${isDone(T, K) ? " done" : ""}" data-k="${i}"><span class="tq-ic" aria-hidden="true">${K.ic}</span><span class="tq-in"><b>${esc(K.t)}</b><span class="tq-sub">${tx(K.how, false)}</span></span>${isDone(T, K) ? `<span class="stars">${[0, 1, 2].map((s) => star(s < best[id(T, K)])).join("")}</span>` : `<span class="tq-n">${K.items.length}</span>`}</button>`;
+    // tasks with a group (g): one card for the group, its title in the first row, a button for each task in the second
+    const small = (K) =>
+      `<button type="button" class="tq-go${isDone(T, K) ? " done" : ""}" data-k="${T.tasks.indexOf(K)}"><b><span aria-hidden="true">${K.ic}</span> ${esc(K.t)}</b>${isDone(T, K) ? `<span class="stars">${[0, 1, 2].map((s) => star(s < best[id(T, K)])).join("")}</span>` : `<span class="tq-sub">${esc(K.how)}</span>`}</button>`;
+    const tiles = T.tasks.some((K) => K.g)
+      ? `<div class="tq-groups">${groups(T)
+          .map(
+            (l) =>
+              `<section class="tq-group"><h3><span class="tq-gn">${esc(l[0].g.n)}</span>${tx(l[0].g.t)}<span class="rv">${trs(l[0].g.tr)}</span></h3><div class="tq-gos">${l.map(small).join("")}</div></section>`,
+          )
+          .join("")}</div>`
+      : `<div class="tq-tasks">${T.tasks.map(tile).join("")}</div>`;
     app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="homeBtn">← All topics</button><span class="eyebrow">${doneIn(T)} of ${T.tasks.length} tasks done</span></div>${ticket(true)}
   <section class="card pop tq-topic" style="--c:var(--${esc(T.c)})">
     <div class="tq-head"><h2><span aria-hidden="true">${T.ic}</span> ${esc(T.t)}</h2>${Kit.videos.html(T.videos)}</div>
     ${gameLine()}
-    <div class="tq-tasks">${T.tasks.map((K, i) => `<button type="button" class="tq-task${isDone(T, K) ? " done" : ""}" data-k="${i}"><span class="tq-ic" aria-hidden="true">${K.ic}</span><span class="tq-in"><b>${esc(K.t)}</b><span class="tq-sub">${esc(K.how)}</span></span>${isDone(T, K) ? `<span class="stars">${[0, 1, 2].map((s) => star(s < best[id(T, K)])).join("")}</span>` : `<span class="tq-n">${K.items.length}</span>`}</button>`).join("")}</div>
+    ${tiles}
   </section>`;
     $("homeBtn").onclick = home;
     app
@@ -189,8 +357,45 @@
     K.text ? read() : ask();
   }
   // the text of a reading task; lit: a part's number
+  // Arabic: a sentence on a line, with its translation; one 🔊 reads the whole text; the part's number is the line's
+  const lineHTML = (l) => `<div>${tx(l[0])}${trs(l.slice(1))}</div>`;
+  const textAR = (X) =>
+    `<h3>${tx(X.t)}${V.ok ? ` <button type="button" class="abtn sm" id="readText" aria-label="Read the story">🔊</button>` : ""}</h3>${X.parts
+      .flatMap((b) => b.lines)
+      .map(
+        (l, i) =>
+          `<div class="tq-part tq-ln" data-part="${i}">${lineHTML(l)}</div>`,
+      )
+      .join("")}`;
   const textHTML = (X) =>
-    `<h3>${esc(X.t)}</h3>${X.parts.map((b, i) => `<div class="tq-part" data-part="${i}">${b.h ? `<h4>${esc(b.h)}</h4>` : ""}<p>${esc(b.p)} ${ear((b.h ? b.h + ". " : "") + b.p)}</p></div>`).join("")}${X.svg ? `<figure class="tq-map" data-part="map"><svg viewBox="0 0 320 180" role="img" aria-label="Map">${X.svg}</svg><figcaption>${esc(X.cap || "")}</figcaption></figure>` : ""}`;
+    AR
+      ? textAR(X)
+      : `<h3>${esc(X.t)}</h3>${X.parts.map((b, i) => `<div class="tq-part" data-part="${i}">${b.h ? `<h4>${esc(b.h)}</h4>` : ""}<p>${esc(b.p)} ${ear((b.h ? b.h + ". " : "") + b.p)}</p></div>`).join("")}${X.svg ? `<figure class="tq-map" data-part="map"><svg viewBox="0 0 320 180" role="img" aria-label="Map">${X.svg}</svg><figcaption>${esc(X.cap || "")}</figcaption></figure>` : ""}`;
+  // reads the lines from … to … aloud; bs: their elements, each one has the class cls while it is read
+  async function readLines(bs, lines, from, to, cls) {
+    const light = (n) => bs.forEach((b, i) => b.classList.toggle(cls, i === n));
+    hush();
+    const me = turn;
+    for (let i = from; i <= to; i++) {
+      light(i);
+      await new Promise((r) => setTimeout(r, 120)); // speaking right after a stop is ignored by Chrome
+      if (me !== turn) return;
+      await V.say(lines[i], 0.75);
+      // Kit's say() gives up waiting after 3.5 s: a long sentence is still being read
+      for (
+        let n = 0;
+        n < 120 && V.ok && window.speechSynthesis && speechSynthesis.speaking;
+        n++
+      ) {
+        if (me !== turn) return;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      if (me !== turn) return;
+      await new Promise((r) => setTimeout(r, 350));
+      if (me !== turn) return;
+    }
+    light(-1);
+  }
   // the text before the questions: page k, one part of it (the last page: the map)
   function read(k = 0) {
     hush();
@@ -198,39 +403,20 @@
       last = X.parts.length + (X.svg ? 1 : 0) - 1,
       map = k === X.parts.length,
       part = map ? { h: "Look at the map", p: X.look || X.cap } : X.parts[k],
-      lines = part.p.split(/(?<=[.!?]”?)\s+/);
-    app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><b>${esc(X.t)}</b><span class="tq-pages" role="img" aria-label="Page ${k + 1} of ${last + 1}">${Array.from({ length: last + 1 }, (_, i) => `<i class="${i === k ? "now" : i < k ? "on" : ""}"></i>`).join("")}</span></div>${ticket()}
+      lines = AR
+        ? part.lines.map((l) => l[0])
+        : part.p.split(/(?<=[.!?]”?)\s+/);
+    app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><b>${tx(X.t)}</b>${trSeg()}<span class="tq-pages" role="img" aria-label="Page ${k + 1} of ${last + 1}">${Array.from({ length: last + 1 }, (_, i) => `<i class="${i === k ? "now" : i < k ? "on" : ""}"></i>`).join("")}</span></div>${ticket()}
   <section class="card pop tq-page">
     ${map ? `<div class="scene" role="img" aria-label="Map"><svg viewBox="0 0 320 180">${X.svg}</svg></div>` : pic(part)}
-    <h2>${esc(part.h || X.t)}</h2>
-    <div class="tq-lines">${lines.map((l, i) => `<button type="button" data-line="${i}">${esc(l)}</button>`).join("")}</div>
+    <h2>${tx(part.h || X.t)}</h2>
+    <div class="tq-lines">${AR ? part.lines.map((l, i) => `<div class="tq-ln" data-line="${i}">${lineHTML(l)}</div>`).join("") : lines.map((l, i) => `<button type="button" data-line="${i}">${esc(l)}</button>`).join("")}</div>
     ${part.w ? `<div class="tq-hard">${part.w.map(([w, m]) => `<span>💡 <b>${esc(w)}</b> = ${esc(m)}</span>`).join("")}</div>` : ""}
     <div class="row tq-turn">${k ? `<button type="button" class="btn ghost" id="pgBack" aria-label="Page before">←</button>` : ""}${V.ok ? `<button type="button" class="btn ghost" id="readAll">🔊 Read to me</button>` : ""}<button type="button" class="btn" id="pgNext">${k < last ? "Next →" : "Questions →"}</button></div>
   </section>`;
     const bs = [...app.querySelectorAll("[data-line]")];
-    const light = (n) =>
-      bs.forEach((b, i) => b.classList.toggle("lit", i === n));
-    // the sentences from … to …, each one lit while it is read
-    async function aloud(from, to) {
-      hush();
-      const me = turn;
-      for (let i = from; i <= to; i++) {
-        light(i);
-        await new Promise((r) => setTimeout(r, 120)); // speaking right after a stop is ignored by Chrome
-        if (me !== turn) return;
-        await V.say(lines[i], 0.75);
-        // Kit's say() gives up waiting after 3.5 s: a long sentence is still being read
-        for (let n = 0; n < 120 && V.ok && speechSynthesis.speaking; n++) {
-          if (me !== turn) return;
-          await new Promise((r) => setTimeout(r, 100));
-        }
-        if (me !== turn) return;
-        await new Promise((r) => setTimeout(r, 350));
-        if (me !== turn) return;
-      }
-      light(-1);
-    }
-    bs.forEach((b, i) => (b.onclick = () => aloud(i, i)));
+    const aloud = (from, to) => readLines(bs, lines, from, to, "lit");
+    if (!AR) bs.forEach((b, i) => (b.onclick = () => aloud(i, i)));
     if ($("readAll")) $("readAll").onclick = () => aloud(0, lines.length - 1);
     if ($("pgBack")) $("pgBack").onclick = () => read(k - 1);
     $("pgNext").onclick = () => (k < last ? read(k + 1) : ask());
@@ -250,6 +436,18 @@
         r.hidden = !r.hidden;
         $("ruleBtn").setAttribute("aria-expanded", !r.hidden);
       };
+    if ($("readText"))
+      $("readText").onclick = () => {
+        const X = q.text || S.K.text,
+          lines = X.parts.flatMap((b) => b.lines).map((l) => l[0]);
+        readLines(
+          [...app.querySelectorAll("[data-part]")],
+          lines,
+          0,
+          lines.length - 1,
+          "say",
+        );
+      };
     if ($("tapSay"))
       $("tapSay").onclick = () => {
         tapSay = !tapSay;
@@ -264,10 +462,10 @@
   // the frame of a question; label: what to do; body: the engine's part
   function frame(q, label, body) {
     const R = S.K.rule,
-      X = q.text || S.K.text;
-    app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(S.K.t)} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
+      X = q.text === undefined ? S.K.text : q.text;
+    app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(name(S.K))} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
   <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
-    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && q.type !== "write" ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}</div>
+    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && q.type !== "write" ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}${trSeg()}</div>
     ${pic(q)}
     ${R ? `<div class="tq-rule" id="rule" hidden><b>${esc(R.t)}</b>${R.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
     ${body}
@@ -302,8 +500,13 @@
   }
   const good = () =>
     pick(["Correct!", "Great job!", "You got it!", "Nice work!"]);
-  const optsHTML = (o) =>
-    `<div class="opts${o.some((x) => x.length > 34) ? " long" : ""}">${o.map((t, i) => `<button type="button" class="opt" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>`;
+  // q: the item, for the translations of its answers (Arabic)
+  const optsAR = (o, q) =>
+    `<div class="opts${o.some((x) => bare(x).length > 30) ? " long" : ""}">${o.map((t, i) => `<button type="button" class="opt aro" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span class="ow">${tx(t, false)}<small>${trs((q.ot || [])[q.o.indexOf(t)])}</small></span></button>`).join("")}</div>`;
+  const optsHTML = (o, q) =>
+    AR
+      ? optsAR(o, q)
+      : `<div class="opts${o.some((x) => x.length > 34) ? " long" : ""}">${o.map((t, i) => `<button type="button" class="opt" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>`;
   // one of the buttons bs is the answer: a tap answers at once; with « Read taps » on it reads and chooses, « Check » answers.
   // cls: the class of the chosen one
   function choose(bs, texts, cls, answer) {
@@ -329,6 +532,7 @@
         (b.onclick = () => {
           if (!tapSay) return answer(k);
           say(texts[k]);
+          mean(texts[k]);
           chosen = k;
           show();
         }),
@@ -351,20 +555,50 @@
     });
   }
 
+  const RTL = AR ? ' dir="rtl"' : "";
   const ITEMS = {
+    // Arabic: one word of the task's text
+    word(q) {
+      const all = S.K.text.parts
+        .flatMap((b) => b.lines)
+        .flatMap((l) => l[0].split(" ").map(cut));
+      const texts = all.map((w) => w[1]);
+      frame(
+        { ...q, text: null },
+        "Find the word",
+        `<p class="qtext">${tx(q.q)}</p>${trs(q.tr)}<p class="tq-sent ar" dir="rtl">${all.map(([a, w, b], i) => `${esc(a)}<button type="button" data-w="${i}">${esc(w)}</button>${esc(b)}`).join(" ")}</p>${meanHTML}`,
+      );
+      const ws = [...app.querySelectorAll("[data-w]")];
+      choose(ws, texts, "on", (k) => {
+        const ok = q.yes.includes(texts[k]);
+        ws.forEach((b, i) => {
+          b.disabled = true;
+          if (q.yes.includes(texts[i])) b.classList.add("hit");
+          else if (i === k) b.classList.add("bad");
+        });
+        mark(
+          +ok,
+          1,
+          ok ? good() : "Not quite.",
+          `${ok ? "" : `The answer is <strong>${tx(q.yes[0])}</strong>. `}${why(q.x)}`,
+          { q: q.q, your: texts[k], right: q.yes[0] },
+        );
+      });
+    },
+
     mc(q) {
       const o = shuf(q.o);
       frame(
         q,
         "Choose the answer",
-        `<p class="qtext">${esc(q.q)}</p>${optsHTML(o)}`,
+        `<p class="qtext">${tx(q.q)}</p>${trs(q.tr)}${optsHTML(o, q)}`,
       );
       bindOpts(app, o, q.o[0], (ok, t) =>
         mark(
           +ok,
           1,
           ok ? good() : "Not quite.",
-          `${ok ? "" : `The answer is <strong>${esc(q.o[0])}</strong>. `}${esc(q.x)}`,
+          `${ok ? "" : `The answer is <strong>${tx(q.o[0])}</strong>. `}${why(q.x)}`,
           { q: q.q, your: t, right: q.o[0] },
         ),
       );
@@ -417,16 +651,20 @@
       const end = q.a.slice(-1),
         want = q.a.slice(0, -1);
       frame(
-        { ...q, say: `${q.from} ${q.q}` },
-        "Change the sentence",
-        `<p class="tq-from">${esc(q.from)}</p><p class="qtext">${esc(q.q)}</p><div class="line" id="line"></div><div class="bank" id="bank"></div><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
+        { ...q, say: AR ? q.q : `${q.from} ${q.q}` },
+        AR ? "Build the answer" : "Change the sentence",
+        `${AR ? "" : `<p class="tq-from">${esc(q.from)}</p>`}<p class="qtext">${tx(q.q)}</p>${trs(q.tr)}<div class="line" id="line"${RTL}></div><div class="bank" id="bank"${RTL}></div>${meanHTML}<div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
       );
       const tiles = shuf([...want.split(" "), ...(q.more || [])]).map((t) => ({
         t,
       }));
       const T = Kit.dragTiles($("line"), $("bank"), tiles, {
         ph: "Tap the words in order",
-        onPlace: (w) => tapRead(w.t),
+        cls: AR ? "ar" : "",
+        onPlace: (w) => {
+          tapRead(w.t);
+          mean(w.t);
+        },
         onChange: (l) => ($("checkBtn").disabled = l.length < 2),
       });
       $("checkBtn").onclick = () => {
@@ -439,8 +677,8 @@
           +ok,
           1,
           ok ? good() : "Not quite.",
-          `${ok ? "" : `<strong>${esc(q.a)}</strong> `}${esc(q.x)}`,
-          { q: `${q.from} ${q.q}`, your: mine + end, right: q.a },
+          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${why(AR ? q.tra : q.x)}`,
+          { q: AR ? q.q : `${q.from} ${q.q}`, your: mine + end, right: q.a },
         );
       };
     },
@@ -482,13 +720,17 @@
       const L = shuf(q.p.map((_, i) => i)),
         R = shuf(L);
       const col = ["ke", "pe", "cool", "heat", "green"];
+      // the right side: a text, or the translation of the Arabic word (in the language of .rv)
+      const side = (i) =>
+        AR ? `<span class="rv">${trs(q.p[i].slice(2))}</span>` : esc(q.p[i][2]);
+      const plain = (i) => q.p[i][AR && trLang === "uk" ? 3 : 2];
       let sel = null,
         pair = {},
         over = false;
       frame(
         q,
         "Matching",
-        `<p class="qtext">${esc(q.q)}</p><div class="match"><div class="mcol" id="colL"></div><div class="mcol" id="colR"></div></div><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn">Check</button></div>`,
+        `<p class="qtext">${tx(q.q)}</p>${trs(q.tr)}<div class="match"><div class="mcol" id="colL"></div><div class="mcol" id="colR"></div></div><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn">Check</button></div>`,
       );
       const tag = (l) =>
         `<span class="tag" style="background:var(--${col[L.indexOf(l)]})">${L.indexOf(l) + 1}</span>`;
@@ -496,11 +738,11 @@
         const off = over ? "disabled" : "";
         $("colL").innerHTML = L.map((l) => {
           const has = pair[l] !== undefined;
-          return `<button type="button" class="mi ${over ? (pair[l] === l ? "ok" : "no") : sel === l ? "sel" : ""}" data-l="${l}" ${off}><span class="ic">${q.p[l][0]}</span><span class="tx">${esc(q.p[l][1])}${over && pair[l] !== l ? `<span class="fix">→ ${esc(q.p[l][2])}</span>` : ""}</span>${has ? tag(l) : ""}</button>`;
+          return `<button type="button" class="mi ${over ? (pair[l] === l ? "ok" : "no") : sel === l ? "sel" : ""}" data-l="${l}" ${off}>${q.p[l][0] || !AR ? `<span class="ic">${q.p[l][0]}</span>` : ""}<span class="tx">${tx(q.p[l][1], false)}${over && pair[l] !== l ? `<span class="fix">→ ${side(l)}</span>` : ""}</span>${has ? tag(l) : ""}</button>`;
         }).join("");
         $("colR").innerHTML = R.map((r) => {
           const l = L.find((x) => pair[x] === r);
-          return `<button type="button" class="mi ${over ? (l === r ? "ok" : "no") : ""}" data-r="${r}" ${off}><span class="tx">${esc(q.p[r][2])}</span>${l !== undefined ? tag(l) : ""}</button>`;
+          return `<button type="button" class="mi ${over ? (l === r ? "ok" : "no") : ""}" data-r="${r}" ${off}><span class="tx">${side(r)}</span>${l !== undefined ? tag(l) : ""}</button>`;
         }).join("");
         app.querySelectorAll("[data-l]").forEach(
           (b) =>
@@ -517,7 +759,7 @@
             (b.onclick = () => {
               const r = +b.dataset.r,
                 l = L.find((x) => pair[x] === r);
-              tapRead(q.p[r][2]);
+              if (!AR) tapRead(q.p[r][2]);
               if (l !== undefined) delete pair[l];
               if (sel !== null) pair[sel] = r;
               sel = null;
@@ -542,8 +784,8 @@
           got === all ? "Every pair is right." : "Look at the red boxes.",
           no !== undefined && {
             q: "Match: " + q.p[no][1],
-            your: q.p[pair[no]][2],
-            right: q.p[no][2],
+            your: plain(pair[no]),
+            right: plain(no),
           },
         );
       };
@@ -706,19 +948,19 @@
       st = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
     best[id(T, K)] = Math.max(best[id(T, K)] || 0, st);
     store("best", best);
-    stamps += K.stamps || 1;
+    const stamped = earn(T, K);
     store("stamps", stamps);
     if (S.miss.length) clean = false;
     store("clean", clean);
     const nx = T.tasks.find((k) => !isDone(T, k));
-    app.innerHTML = `<div class="topbar tq-bar"><b>${esc(T.t)} · ${esc(K.t)}</b></div>${ticket(true, true)}
+    app.innerHTML = `<div class="topbar tq-bar"><b>${esc(T.t)} · ${esc(name(K))}</b></div>${ticket(true, stamped)}
   <section class="card pop">
     <h2>${st === 3 ? "🎉 Excellent!" : st ? "👍 Good work!" : "💪 Task finished!"}</h2>
     <div class="stars">${[0, 1, 2].map((i) => star(i < st)).join("")}</div>
-    <p class="howto">${S.score} of ${S.max} points</p>
+    <p class="howto">${S.score} of ${S.max} points</p>${stamped ? "" : `<p class="howto">⭐ Finish ${esc(rest(T, K))} too to get the star</p>`}
     ${gameLine()}
-    <div class="row">${won() ? `<button class="btn big" data-play type="button">Play a game 🎮</button>` : ""}${nx ? `<button class="btn${won() ? " ghost" : ""}" id="nxBtn" type="button">Next task: ${esc(nx.t)}</button>` : ""}<button class="btn ghost" id="againBtn" type="button">Try again</button><button class="btn ghost" id="topicBtn" type="button">All tasks</button></div>
-  </section>${S.miss.length ? `<section class="card"><h3>Let's review (${S.miss.length})</h3><ul class="review">${S.miss.map((m) => `<li><div class="q">${esc(m.q)}</div><div class="a">You chose: <s>${esc(m.your)}</s><br>Right answer: <em>${esc(m.right)}</em></div></li>`).join("")}</ul></section>` : ""}`;
+    <div class="row">${won() ? `<button class="btn big" data-play type="button">Play a game 🎮</button>` : ""}${nx ? `<button class="btn${won() ? " ghost" : ""}" id="nxBtn" type="button">Next task: ${esc(name(nx))}</button>` : ""}<button class="btn ghost" id="againBtn" type="button">Try again</button><button class="btn ghost" id="topicBtn" type="button">All tasks</button></div>
+  </section>${S.miss.length ? `<section class="card"><h3>Let's review (${S.miss.length})</h3><ul class="review">${S.miss.map((m) => `<li><div class="q">${tx(m.q)}</div><div class="a">You chose: <s>${tx(m.your)}</s><br>Right answer: <em>${tx(m.right)}</em></div></li>`).join("")}</ul></section>` : ""}`;
     if (nx) $("nxBtn").onclick = () => start(T, nx);
     $("againBtn").onclick = () => start(T, K);
     $("topicBtn").onclick = () => topic(T);

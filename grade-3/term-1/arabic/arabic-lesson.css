@@ -150,22 +150,6 @@ body {
   margin: 0;
   text-align: right;
 }
-.story .w,
-.tapw .w {
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 0 1px;
-  transition: background 0.15s;
-}
-.story .w:hover,
-.tapw .w:hover {
-  background: color-mix(in srgb, var(--hl) 45%, transparent);
-}
-.story .w.on,
-.tapw .w.on {
-  background: var(--hl);
-  color: #1b2440;
-}
 .story .w.say {
   background: color-mix(in srgb, var(--cool) 30%, transparent);
 }
@@ -222,54 +206,6 @@ body {
   margin: 0;
 }
 /* word pop-up */
-.wpop {
-  position: fixed;
-  left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 40;
-  width: min(440px, calc(100vw - 32px));
-  background: var(--card);
-  border: 2.5px solid var(--ink);
-  border-radius: 18px;
-  box-shadow: 6px 6px 0 var(--ink);
-  padding: 14px 16px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px 12px;
-  align-items: center;
-}
-.wpop .wa {
-  font-size: 2.1rem;
-  font-weight: 700;
-  line-height: 1.4;
-  grid-column: 1/-1;
-  text-align: center;
-}
-.wpop .wt {
-  font-size: 1.15rem;
-}
-.wpop .wt b {
-  font-family: var(--display);
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin-right: 6px;
-}
-.wpop .wbtns {
-  display: flex;
-  gap: 8px;
-  grid-row: 2/4;
-  grid-column: 2;
-}
-.wpop .x {
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: var(--card);
-  width: 40px;
-  height: 40px;
-  font-size: 1.2rem;
-}
 /* words */
 .wcard {
   display: flex;
@@ -790,34 +726,6 @@ body.vopen {
   border-radius: 10px;
 }
 
-/* word pop-up: listen and close buttons the same size */
-/* word pop-up: the word clipboard (Add / Clear) under the translations */
-.wpop .wsave {
-  grid-column: 1/-1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-.wpop .wsave .abtn[disabled] {
-  opacity: 0.6;
-}
-.wpop .wbtns .abtn,
-.wpop .wbtns .x {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  justify-content: center;
-  align-items: center;
-  display: inline-flex;
-  font-size: 1.2rem;
-  line-height: 1;
-  border-radius: 10px;
-  box-shadow: 2px 2px 0 var(--ink);
-  border: 2px solid var(--ink);
-  background: var(--card);
-  color: var(--ink);
-}
 /* listen & choose: word under each picture */
 .pics button {
   display: flex;
