@@ -1110,6 +1110,16 @@ The book's sheets are presets: `start: {app: "excel", xl: {sheet, cells, fills, 
 `{name: "Library.xlsx", kind: "sheet", sheet: "books"}` in `start.files`. Keys for steps: `Up Down Left Right Tab F2 Delete CtrlEnter`
 (Mini Media sends them only to a program that lists them in `keys`). Button pictures: `btn:excel:fill|styles|save|blank|fx|name`.
 
+## Mini Scratch (Grade 4, chapter 6)
+
+For the book's Unit 6 « Coding with Scratch » (pages 218–277): `shared/mediasim-scratch.js` + `mediasim-scratch.css`, one more Mini Media program
+with its own stylesheet. A page loads `mediasim.css`, `mediasim-scratch.css`, `mediasim.js`, `mediasim-scratch.js`, then `computer-lesson.js`.
+Blocks are dragged from the palette and connected, and the scripts really run (green flag, stop sign, a click on a sprite, keys). It has the Sprite Pane,
+the libraries of sprites and backdrops, costumes, duplicate, Undo, full screen, and on-screen arrow keys when a script uses keys.
+Pictures: `shared/media/scratch/`, cut from the book's figures. Targets, the block names and the start format are at the top of the file:
+`start: {app: "scratch", sc: {backdrop: "Jurassic", sprites: [{lib: "Dinosaur4", scripts: [[["flag"], ["next"]]]}]}}`.
+Ids of blocks count in the order they were made (`flag1`, `move1`, `move2`). Block pictures for games: `btn:scratch:<op>`.
+
 ## Science lessons (Grade 4)
 
 Folder: `grade-4/science/`. One card on the home page ("Science", under Subjects) opens `index.html`, which lists the lessons from `lessons.js`,
