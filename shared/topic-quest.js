@@ -15,6 +15,8 @@
 //     tasks: [ { k, ic, t, how, stamps, keep: true (items stay in order), rule: { t, lines } (the 💡 Help button), items } ] } ]
 //           // a topic without tasks shows « Soon »
 // };
+// A task (or one item) with a text to read has text: { t, parts: [{ h: heading, p: "…" }], svg: a map in a 320×180 box, cap }:
+// the task opens with the text, then the text stays next to every question; at: the part with the answer, lit after the answer.
 // Items (e: emoji picture, x: why):
 //   { type: "mc", q, o: [answers, the right one first], e, x }
 //   { type: "fix", s: "Right now, the boys [was] playing.", o: [right word, …], e, x }   tap the wrong word, then choose the right one
@@ -22,7 +24,8 @@
 //   { type: "match", q, p: [[emoji, left, right], …] }
 //   { type: "find", s: "He took a [raincoat] and a [flashlight].", what: "compound words", e, x }   tap every word in [ ], a point each
 //   { type: "sort", q, boxes: ["💧 water", …], w: [["hydrant", 0], …], x }            put every word in its box, a point each
-//   { type: "write", word, q, a: model sentence, e }                                     his own sentence, written or said: no right or wrong
+//   { type: "order", q, a: ["I think …", "First, …"], e, x }                           sentences of a paragraph, put in order
+//   { type: "write", word, q, a: model sentence, e, sum: true (then shows all the sentences of the task together) }                                     his own sentence, written or said: no right or wrong
 (function () {
   const D = window.TOPIC_QUEST;
   const { esc, shuf, pick, star } = Kit;
@@ -163,8 +166,21 @@
       score: 0,
       max: K.items.reduce((n, q) => n + points(q), 0),
       miss: [],
+      own: [],
     });
-    ask();
+    K.text ? read() : ask();
+  }
+  // the text of a reading task; lit: a part's number
+  const textHTML = (X) =>
+    `<h3>${esc(X.t)}</h3>${X.parts.map((b, i) => `<div class="tq-part" data-part="${i}">${b.h ? `<h4>${esc(b.h)}</h4>` : ""}<p>${esc(b.p)} ${ear((b.h ? b.h + ". " : "") + b.p)}</p></div>`).join("")}${X.svg ? `<figure class="tq-map" data-part="map"><svg viewBox="0 0 320 180" role="img" aria-label="Map">${X.svg}</svg><figcaption>${esc(X.cap || "")}</figcaption></figure>` : ""}`;
+  function read() {
+    V.hush();
+    app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><b>${esc(S.K.t)}</b></div>${ticket()}
+  <section class="card pop"><div class="tq-full">${textHTML(S.K.text)}</div><div class="row tq-end"><button class="btn big" id="readBtn" type="button">I read it →</button></div></section>`;
+    $("exitBtn").onclick = () => topic(S.T);
+    $("readBtn").onclick = ask;
+    bind();
+    top();
   }
   function ask() {
     V.hush();
@@ -183,20 +199,34 @@
   }
   // the frame of a question; label: what to do; body: the engine's part
   function frame(q, label, body) {
-    const R = S.K.rule;
+    const R = S.K.rule,
+      X = q.text || S.K.text;
     app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(S.K.t)} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
-  <section class="card pop">
+  <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
     <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}</div>
     ${Kit.qPic(q)}
     ${R ? `<div class="tq-rule" id="rule" hidden><b>${esc(R.t)}</b>${R.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
     ${body}
-    <div id="fbx"></div>
+    <div id="fbx"></div>${X ? "</div>" : ""}
   </section>`;
   }
   // after an answer: got points, the message, « Next »
   function mark(got, all, title, html, miss) {
     S.score += got;
     if (got < all) S.miss.push(miss);
+    // the place in the text
+    const at = S.list[S.i].at,
+      part =
+        at !== undefined &&
+        [...app.querySelectorAll("[data-part]")].find(
+          (b) => b.dataset.part === String(at),
+        );
+    if (part) {
+      part.classList.add("lit");
+      const box = $("text");
+      box.scrollTop +=
+        part.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    }
     $("fbx").innerHTML =
       `<div class="fb ${got === all ? "ok" : "no"}"><b>${title}</b><span>${html}</span></div><div class="row tq-end"><button class="btn next" id="nextBtn" type="button">${S.i + 1 < S.list.length ? "Next" : "Finish"}</button></div>`;
     $("nextBtn").onclick = () => {
@@ -318,6 +348,38 @@
           ok ? good() : "Not quite.",
           `${ok ? "" : `<strong>${esc(q.a)}</strong> `}${esc(q.x)}`,
           { q: `${q.from} ${q.q}`, your: mine + end, right: q.a },
+        );
+      };
+    },
+
+    order(q) {
+      frame(
+        q,
+        "Put in order",
+        `<p class="qtext">${esc(q.q)}</p><div class="line tq-long" id="line"></div><div class="bank tq-long" id="bank"></div><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
+      );
+      const T = Kit.dragTiles(
+        $("line"),
+        $("bank"),
+        shuf(q.a).map((t) => ({ t })),
+        {
+          ph: "Tap the sentences in order",
+          onChange: (l, bank) => ($("checkBtn").disabled = bank.length > 0),
+        },
+      );
+      $("checkBtn").onclick = () => {
+        const mine = T.line.map((w) => w.t).join(" "),
+          right = q.a.join(" "),
+          ok = mine === right;
+        T.lock();
+        $("line").classList.add(ok ? "ok" : "no");
+        $("chk").remove();
+        mark(
+          +ok,
+          1,
+          ok ? good() : "Not quite.",
+          `${ok ? "" : `<strong>${esc(right)}</strong> `}${esc(q.x)}`,
+          { q: q.q, your: mine, right },
         );
       };
     },
@@ -516,17 +578,21 @@
         $("chk").remove();
         $("tip").remove();
         $("own").readOnly = true;
+        if (mine) S.own.push(mine);
         mark(
           1,
           1,
           "Good work!",
-          `${mine ? `You wrote: ${esc(mine)}<br>` : ""}Another sentence: <strong>${esc(q.a)}</strong>`,
+          `${mine ? `You wrote: ${esc(mine)}<br>` : ""}Another sentence: <strong>${esc(q.a)}</strong>${q.sum && S.own.length > 1 ? `<br>All together: <strong>${esc(S.own.join(" "))}</strong>` : ""}`,
         );
       };
       $("saidBtn").onclick = () => done("");
       $("checkBtn").onclick = () => {
         const t = $("own").value.trim();
-        if (t.split(/\s+/).length < 3 || !t.toLowerCase().includes(q.word))
+        if (
+          t.split(/\s+/).length < 3 ||
+          !t.toLowerCase().includes(q.word.toLowerCase())
+        )
           return ($("tip").textContent =
             `Write a whole sentence with the word “${q.word}”.`);
         done(t);

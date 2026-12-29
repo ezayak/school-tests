@@ -340,6 +340,77 @@ div.tq-ticket {
   color: var(--ink);
   font: 1.25rem var(--body);
 }
+/* reading: the text (its own scroll) next to the question; above it on a phone and a tablet held upright */
+.tq-full,
+.tq-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.tq-text {
+  max-height: 42vh;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border: 2.5px solid var(--grid);
+  border-radius: 14px;
+}
+.tq-q {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.tq-part {
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+.tq-part p {
+  margin: 0;
+}
+.tq-part h4 {
+  margin: 0;
+  font: 400 1.2rem var(--display);
+  color: var(--pe);
+}
+.tq-map {
+  margin: 12px 0 0;
+}
+.tq-map svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+}
+.tq-map figcaption {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tq-part.lit {
+  background: color-mix(in srgb, var(--hl) 35%, var(--card));
+}
+.tq-map.lit svg {
+  outline: 5px solid var(--hl);
+}
+@media (orientation: landscape) and (min-width: 760px) {
+  .tq-read {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .tq-text {
+    max-height: calc(100vh - 130px);
+  }
+}
+/* whole sentences as tiles: one under the other */
+.tq-long {
+  flex-direction: column;
+  align-items: stretch;
+}
+.tq-long .tile {
+  font: 700 1.1rem var(--body);
+  text-align: left;
+}
 @media (max-width: 560px) {
   .tq-trail {
     grid-template-columns: 1fr;

@@ -2,7 +2,7 @@
 // Topics: the school's memo «English-G4-FinalTerm2-Memo» (29 Dec 2026, 1 page): Unit 3 Week 2 verb tenses; Unit 3 Week 5 vocabulary (8 words),
 // compound words, Greek roots, argumentative text (reread, maps and headings, author's claim), writing.
 // Every task is new: nothing is copied from the lessons (the lessons have the booklets' exercises). No school key: the answers are unverified.
-// PREVIEW: only the first four topics have tasks.
+// The texts, their maps and the exam's short text were written for this revision (the exam's text is "unseen").
 (function () {
   const mc = (e, q, o, x) => ({ type: "mc", e, q, o, x });
   const fix = (e, s, o, x) => ({ type: "fix", e, s, o, x });
@@ -38,6 +38,86 @@
     lines: [
       "phys = nature, body · hydro = water · photo = light · astro = stars",
       "chron = time · gen = race, kind · agr = field · tech = art, skill, method",
+    ],
+  };
+
+  // a question about a text; at: the part with the answer
+  const ask = (at, q, o, x) => ({ type: "mc", at, q, o, x });
+  const READ = {
+    t: "An argument",
+    lines: [
+      "Claim: what the author wants. Reasons: why.",
+      "The other side: “Some people say…”",
+      "Not sure? Go back to the text and reread.",
+    ],
+  };
+  // the maps: 320 × 180
+  const box = (x, y, w, h, c, t) =>
+    `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" stroke="currentColor" stroke-width="2"/><text class="lbl" x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle">${t}</text>`;
+  const emo = (x, y, e) =>
+    `<text class="emo" x="${x}" y="${y}" font-size="22" text-anchor="middle">${e}</text>`;
+  const GARDEN = {
+    t: "A Garden for Our Town",
+    parts: [
+      {
+        p: "There is an empty lot on Palm Street. Nobody uses it. Our town should turn this lot into a garden for everyone.",
+      },
+      {
+        h: "Fresh Food Close to Home",
+        p: "Many families here live far from the market. In a garden, they can grow tomatoes, beans and mint. Fresh vegetables help people stay healthy.",
+      },
+      {
+        h: "A Cleaner Street",
+        p: "Right now, the lot is ugly. People throw bags and bottles in the lot. Let’s put flowers there! Plants help to clean the air.",
+      },
+      {
+        h: "Is Water a Problem?",
+        p: "Some people disagree. They say a garden needs too much water. Look at the map: the river is very close. We can also collect rainwater in barrels.",
+      },
+      {
+        h: "Let’s Start!",
+        p: "A garden gives us food, clean air and a place to meet. Let’s start planting!",
+      },
+    ],
+    svg: `<rect class="f-grass" width="320" height="180"/><rect class="f-water" x="272" width="48" height="180"/><rect class="f-card" y="84" width="272" height="18"/><text class="lbl" x="130" y="98" text-anchor="middle">Palm Street</text><text class="lbl" x="296" y="30" text-anchor="middle">River</text>${box(8, 114, 66, 46, "f-card", "Market")}${box(84, 26, 66, 46, "f-card", "School")}${box(188, 112, 78, 52, "f-card", "Empty lot")}${emo(210, 66, "🏠")}${emo(245, 66, "🏠")}`,
+    cap: "Map of our town · 🏠 = homes · blue = the river",
+  };
+  const WALK = {
+    t: "The Walking Bus",
+    parts: [
+      {
+        p: "Every morning, the street in front of our school is full of cars. Our school should start a walking bus. In a walking bus, children walk to school together with two adults.",
+      },
+      {
+        h: "Good for the Body",
+        p: "Walking is good exercise. After a walk, children feel awake and ready to learn.",
+      },
+      {
+        h: "Fewer Cars",
+        p: "Twenty children in a walking bus can mean twenty fewer cars. The street is quiet and the air is cleaner.",
+      },
+      {
+        h: "Is It Safe?",
+        p: "Some parents have a concern: is it safe? Two adults walk with the children, and everyone wears a yellow vest. The map shows the route. It does not cross Main Road.",
+      },
+      {
+        h: "Try It for One Week",
+        p: "Let’s try a walking bus for one week. We only need good shoes and two kind adults!",
+      },
+    ],
+    svg: `<rect class="f-grass" width="320" height="180"/><rect class="f-card" y="10" width="320" height="22"/><text class="lbl" x="160" y="26" text-anchor="middle">Main Road</text><path class="st-heat" d="M34 160V76H285V112" stroke-width="5" stroke-dasharray="9 6"/>${emo(105, 122, "🌳")}${emo(160, 122, "🌳")}<text class="lbl" x="132" y="142" text-anchor="middle">Park</text>${emo(64, 140, "🏠")}${emo(64, 168, "🏠")}${box(250, 114, 64, 44, "f-card", "School")}${box(8, 128, 26, 26, "f-card", "1")}${box(120, 63, 26, 26, "f-card", "2")}${box(222, 63, 26, 26, "f-card", "3")}`,
+    cap: "The route · 1, 2, 3 = the stops · red line = the way to school",
+  };
+  const VAN = {
+    t: "Bring Back the Library Van",
+    parts: [
+      {
+        p: "The library van came to our village every Monday. Last year, it stopped. The town should bring it back.",
+      },
+      {
+        h: "Books for Everyone",
+        p: "The nearest library is 20 kilometres away. Many children cannot go there alone. The van brought the books to us.",
+      },
     ],
   };
 
@@ -801,6 +881,254 @@
         t: "Reading",
         sub: "Maps, headings, the claim",
         c: "heat",
+        tasks: [
+          {
+            k: "garden",
+            ic: "🌻",
+            t: "A Garden for Our Town",
+            how: "Read the text and the map, then answer",
+            keep: true,
+            rule: READ,
+            text: GARDEN,
+            items: [
+              ask(
+                0,
+                "What is the author’s claim?",
+                [
+                  "The town should turn the empty lot into a garden.",
+                  "The town should build a bigger market.",
+                  "People should not throw bottles in the river.",
+                ],
+                "The claim is what the author wants: “Our town should…”",
+              ),
+              ask(
+                1,
+                "Under which heading can you read about healthy vegetables?",
+                [
+                  "Fresh Food Close to Home",
+                  "A Cleaner Street",
+                  "Is Water a Problem?",
+                ],
+                "The heading tells what the part is about.",
+              ),
+              ask(
+                2,
+                "Which reason does the author give?",
+                [
+                  "Plants help to clean the air.",
+                  "Gardens make a lot of money.",
+                  "Children can play football there.",
+                ],
+                "It is in the part “A Cleaner Street”.",
+              ),
+              ask(
+                "map",
+                "Look at the map. What is next to the empty lot?",
+                ["the river", "the market", "the school"],
+                "The blue river is beside the lot.",
+              ),
+              ask(
+                "map",
+                "Look at the map. Which place is the farthest from the empty lot?",
+                ["the market", "the school", "the river"],
+                "The market is at the other end of Palm Street.",
+              ),
+              ask(
+                3,
+                "Reread. Why do some people disagree?",
+                [
+                  "They think a garden needs too much water.",
+                  "They do not like vegetables.",
+                  "They want to keep the rubbish.",
+                ],
+                "“They say a garden needs too much water.”",
+              ),
+              ask(
+                "map",
+                "How does the map help the author?",
+                [
+                  "It shows that water is close to the lot.",
+                  "It shows how to grow tomatoes.",
+                  "It shows who lives in the town.",
+                ],
+                "The river is next to the lot, so water is not a problem.",
+              ),
+              ask(
+                2,
+                "Which sentence proves that the lot is dirty now?",
+                [
+                  "“People throw bags and bottles in the lot.”",
+                  "“Fresh vegetables help people stay healthy.”",
+                  "“We can also collect rainwater in barrels.”",
+                ],
+                "Bags and bottles are rubbish.",
+              ),
+            ],
+          },
+          {
+            k: "walkingbus",
+            ic: "🚸",
+            t: "The Walking Bus",
+            how: "Read the text and the map, then answer",
+            keep: true,
+            rule: READ,
+            text: WALK,
+            items: [
+              ask(
+                0,
+                "What is a walking bus?",
+                [
+                  "children who walk to school together with adults",
+                  "a yellow bus with no driver",
+                  "a bus that stops at the park",
+                ],
+                "Reread the first part.",
+              ),
+              ask(
+                0,
+                "What is the author’s claim?",
+                [
+                  "The school should start a walking bus.",
+                  "The school should buy a new bus.",
+                  "Children should come to school by car.",
+                ],
+                "“Our school should start a walking bus.”",
+              ),
+              ask(
+                2,
+                "What is the part “Fewer Cars” about?",
+                [
+                  "less traffic and cleaner air",
+                  "how to drive a car",
+                  "the price of a bus",
+                ],
+                "The heading helps you to guess.",
+              ),
+              ask(
+                "map",
+                "Look at the map. Which stop is next to the park?",
+                ["Stop 2", "Stop 1", "Stop 3"],
+                "Stop 2 is just above the trees.",
+              ),
+              ask(
+                "map",
+                "Look at the map. Which stop is the closest to the school?",
+                ["Stop 3", "Stop 1", "Stop 2"],
+                "Stop 3 is the last one before the school.",
+              ),
+              ask(
+                3,
+                "What is the parents’ concern?",
+                ["Is it safe?", "Is it cheap?", "Is it fast?"],
+                "A concern is a worry.",
+              ),
+              ask(
+                3,
+                "How does the author answer this concern?",
+                [
+                  "Two adults walk with the children.",
+                  "The children walk alone.",
+                  "The children run across Main Road.",
+                ],
+                "Adults, yellow vests, and a safe route.",
+              ),
+              ask(
+                1,
+                "Which sentence is a reason for a walking bus?",
+                [
+                  "“Walking is good exercise.”",
+                  "“It does not cross Main Road.”",
+                  "“The map shows the route.”",
+                ],
+                "A reason tells why the claim is a good idea.",
+              ),
+            ],
+          },
+          {
+            k: "sort",
+            ic: "🗂️",
+            t: "Claim, reason, other side",
+            how: "Sort the sentences of two authors",
+            keep: true,
+            rule: READ,
+            items: [
+              {
+                type: "sort",
+                q: "Two authors write about school. What is each sentence?",
+                boxes: ["📣 the claim", "👍 a reason", "🙅 the other side"],
+                w: [
+                  ["Our school should have a longer break.", 0],
+                  ["Every class should have a pet.", 0],
+                  ["A longer break lets children rest and move.", 1],
+                  ["Pets teach children to be kind.", 1],
+                  ["Some people say a break takes time from lessons.", 2],
+                  ["Some parents say pets make a mess.", 2],
+                ],
+                x: "A claim often has “should”. The other side often starts with “Some people say…”.",
+              },
+            ],
+          },
+          {
+            k: "smart",
+            ic: "🧠",
+            t: "Smart reader",
+            how: "What does a good reader do?",
+            items: [
+              mc(
+                "😕 📖",
+                "You read a part and do not understand it. What do you do?",
+                [
+                  "I go back and reread it slowly.",
+                  "I close the book.",
+                  "I jump to the last page.",
+                ],
+                "This is what “reread” means.",
+              ),
+              mc(
+                "🏷️ 📄",
+                "What does a heading tell you?",
+                [
+                  "what the part is about",
+                  "who drew the pictures",
+                  "how many pages there are",
+                ],
+                "Read the headings first: they help you find things.",
+              ),
+              mc(
+                "🗺️ 📍",
+                "What does a map show you?",
+                ["where places are", "what people say", "what happened first"],
+                "A map shows places.",
+              ),
+              mc(
+                "🗝️ 🗺️",
+                "What is the key of a map for?",
+                [
+                  "It explains the signs and colors.",
+                  "It opens the map.",
+                  "It tells the author’s name.",
+                ],
+                "For example: a blue line = a river.",
+              ),
+              mc(
+                "📣 👩‍💼",
+                "What does an argumentative text do?",
+                [
+                  "It gives a claim and reasons for it.",
+                  "It tells a funny story.",
+                  "It teaches you a recipe.",
+                ],
+                "The author wants you to agree.",
+              ),
+              mc(
+                "🔍 📣",
+                "Which word often helps you find the claim?",
+                ["should", "yesterday", "under"],
+                "“We should…”, “The school should…”",
+              ),
+            ],
+          },
+        ],
       },
       {
         k: "writing",
@@ -808,6 +1136,170 @@
         t: "Writing",
         sub: "Say what you think and why",
         c: "other",
+        tasks: [
+          {
+            k: "claim",
+            ic: "📣",
+            t: "Find the claim",
+            how: "Which sentence says what the writer thinks?",
+            items: [
+              mc(
+                "📱 🍽️",
+                "The topic is phones at dinner. Which sentence is a claim?",
+                [
+                  "Families should put phones away at dinner.",
+                  "We eat dinner at 7.",
+                  "Do you have a phone?",
+                ],
+                "A claim says what you think people should do.",
+              ),
+              mc(
+                "🚲 ⛑️",
+                "The topic is bike helmets. Which sentence is a claim?",
+                [
+                  "Every child on a bike should wear a helmet.",
+                  "My helmet is blue.",
+                  "Where is my bike?",
+                ],
+                "The others are a fact and a question.",
+              ),
+              mc(
+                "🛍️ 🐢",
+                "The topic is plastic bags. Which sentence is a claim?",
+                [
+                  "Shops should stop giving plastic bags.",
+                  "This bag is made of plastic.",
+                  "How much is a bag?",
+                ],
+                "A claim can be right or wrong for other people: they can disagree.",
+              ),
+              mc(
+                "🦁 🚌",
+                "The topic is a class trip. Which sentence is a claim?",
+                [
+                  "The zoo is the best place for our class trip.",
+                  "The zoo opens at 9.",
+                  "Lions live in the zoo.",
+                ],
+                "“The best place” is what the writer thinks.",
+              ),
+            ],
+          },
+          {
+            k: "reasons",
+            ic: "🧲",
+            t: "Match the reason",
+            how: "Which reason goes with which claim?",
+            keep: true,
+            items: [
+              {
+                type: "match",
+                q: "Match each claim to its reason",
+                p: [
+                  ["⛑️", "Wear a helmet!", "It keeps your head safe."],
+                  ["🛍️", "Use a cloth bag!", "Plastic hurts sea animals."],
+                  ["😴", "Go to bed early!", "Your brain needs sleep."],
+                  ["📚", "Read every day!", "You learn new words."],
+                ],
+              },
+              {
+                type: "match",
+                q: "Now match these claims and reasons",
+                p: [
+                  ["🚰", "Turn off the tap!", "Clean water is precious."],
+                  ["🪥", "Brush your teeth!", "Sugar makes holes in them."],
+                  ["🌳", "Plant a tree!", "It gives shade and clean air."],
+                  ["🤝", "Help new students!", "They do not know anyone yet."],
+                ],
+              },
+            ],
+          },
+          {
+            k: "order",
+            ic: "🧱",
+            t: "Build the paragraph",
+            how: "Put the sentences in order",
+            keep: true,
+            rule: {
+              t: "A strong paragraph",
+              lines: [
+                "1. I think… (the claim)",
+                "2. First, … (reason 1)",
+                "3. Also, … (reason 2)",
+                "4. That is why… (the end)",
+              ],
+            },
+            items: [
+              {
+                type: "order",
+                e: "🚲 ⛑️",
+                q: "Put the paragraph about helmets in order.",
+                a: [
+                  "I think every child on a bike should wear a helmet.",
+                  "First, a helmet keeps your head safe when you fall.",
+                  "Also, drivers can see a bright helmet easily.",
+                  "That is why I always put on my helmet.",
+                ],
+                x: "Claim, reason 1, reason 2, the end.",
+              },
+              {
+                type: "order",
+                e: "🍽️ 📱",
+                q: "Put the paragraph about phones in order.",
+                a: [
+                  "I think families should put phones away at dinner.",
+                  "First, we can talk about our day.",
+                  "Also, we eat more slowly and enjoy the food.",
+                  "That is why our phones should stay in another room.",
+                ],
+                x: "Claim, reason 1, reason 2, the end.",
+              },
+            ],
+          },
+          {
+            k: "own",
+            ic: "✍️",
+            t: "My own argument",
+            how: "Write or say it, one sentence at a time",
+            keep: true,
+            rule: {
+              t: "The question",
+              lines: [
+                "Should children help to cook dinner?",
+                "Say what you think. You can say yes or no.",
+              ],
+            },
+            items: [
+              write(
+                "👧 🍳",
+                "should",
+                "Should children help to cook dinner? Write your claim.",
+                "I think children should help to cook dinner.",
+              ),
+              write(
+                "🥕 🔪",
+                "because",
+                "Why do you think so? Give one reason.",
+                "It is a good idea because children learn a new skill.",
+              ),
+              write(
+                "👨‍👩‍👧 😊",
+                "also",
+                "Give one more reason.",
+                "Also, cooking together is fun for the family.",
+              ),
+              {
+                ...write(
+                  "🍲 🎉",
+                  "that is why",
+                  "Finish your paragraph.",
+                  "That is why I want to help in the kitchen.",
+                ),
+                sum: true,
+              },
+            ],
+          },
+        ],
       },
       {
         k: "exam",
@@ -815,6 +1307,130 @@
         t: "Mini exam",
         sub: "A bit of everything",
         c: "hl",
+        tasks: [
+          {
+            k: "one",
+            ic: "🏆",
+            t: "Mini exam",
+            how: "15 questions from all the topics. It gives 2 stamps!",
+            keep: true,
+            stamps: 2,
+            items: [
+              mc(
+                "🎂 🎈",
+                "Next Friday, my cousin ___ ten years old.",
+                ["will be", "was", "is being"],
+                "“Next Friday” is the future.",
+              ),
+              mc(
+                "📞 🚿",
+                "I ___ a shower when the phone rang.",
+                ["was taking", "am taking", "will take"],
+                "The phone rang in the middle of it.",
+              ),
+              mc(
+                "🤫 👶",
+                "Be quiet! The baby ___.",
+                ["is sleeping", "slept", "sleeps"],
+                "“Be quiet!” It is happening right now.",
+              ),
+              fix(
+                "🚌 🏫",
+                "The bus [leave] at 7 every morning.",
+                ["leaves", "leaving", "are leaving"],
+                "One bus, a habit: leaves.",
+              ),
+              build(
+                "🐱 🥛",
+                "The cat drinks milk.",
+                "Make it past progressive.",
+                "The cat was drinking milk.",
+                ["is", "drank"],
+                "was + drinking.",
+              ),
+              mc(
+                "🤖 🚗",
+                "Cars with no driver are one of the new ___ of our time.",
+                ["advancements", "concerns", "characteristics"],
+                "Advancements are new steps forward.",
+              ),
+              mc(
+                "🎬 😐",
+                "I loved the film but Dad did not. We ___ about it.",
+                ["disagree", "inherit", "resistance"],
+                "We have different opinions.",
+              ),
+              mc(
+                "🦠 💊",
+                "Some germs have a ___ to medicine: it does not stop them.",
+                ["resistance", "concern", "agriculture"],
+                "Resistance is fighting against something.",
+              ),
+              find(
+                "🌞 🏖️",
+                "Dad forgot his [sunglasses] and his [newspaper] at the beach.",
+                "sun + glasses, news + paper.",
+              ),
+              mc(
+                "🚪 🔔",
+                "Someone is at the door. I can hear the ___.",
+                ["doorbell", "belldoor", "bedspread"],
+                "door + bell.",
+              ),
+              mc(
+                "🪴 🥀",
+                "The flower is dehydrated. What does it need?",
+                ["water", "light", "time"],
+                "hydr = water.",
+              ),
+              mc(
+                "🔭 🌠",
+                "She studies the stars. She is an ___.",
+                ["astronomer", "agronomist", "animal"],
+                "astro = stars.",
+              ),
+              {
+                ...ask(
+                  0,
+                  "What is the author’s claim?",
+                  [
+                    "The town should bring the library van back.",
+                    "The town should close the library.",
+                    "Children should buy more books.",
+                  ],
+                  "“The town should bring it back.”",
+                ),
+                text: VAN,
+              },
+              {
+                ...ask(
+                  1,
+                  "Reread. Why do children need the van?",
+                  [
+                    "The library is too far away.",
+                    "The library has no books.",
+                    "The van is very fast.",
+                  ],
+                  "The nearest library is 20 kilometres away.",
+                ),
+                text: VAN,
+              },
+              {
+                ...ask(
+                  1,
+                  "Which other heading fits the part “Books for Everyone”?",
+                  [
+                    "A Library Too Far",
+                    "How to Drive a Van",
+                    "My Favorite Monday",
+                  ],
+                  "The part tells how far the library is.",
+                ),
+                text: VAN,
+              },
+            ],
+          },
+        ],
       },
     ],
   };
