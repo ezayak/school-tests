@@ -2,7 +2,7 @@
 // Every game listed in games.js is downloaded automatically, so adding a game
 // only needs games.js to change. Shared styles/scripts live in shared/ and are listed in CORE.
 // Bump VERSION if you want to force a full refresh.
-const VERSION = "v421";
+const VERSION = "v422";
 const CACHE = "study-games-" + VERSION;
 const CORE = [
   "./",
@@ -42,6 +42,9 @@ const CORE = [
   "./shared/arcade/bubble-4.webp",
   "./shared/arcade/bubble-5.webp",
   "./shared/arcade/bubbles-bg.webp",
+  "./shared/arcade/bug-ant.webp",
+  "./shared/arcade/bug-ladybird.webp",
+  "./shared/arcade/bug-snail.webp",
   "./shared/arcade/cannon-base.webp",
   "./shared/arcade/cannon.webp",
   "./shared/arcade/fire.webp",
@@ -56,6 +59,14 @@ const CORE = [
   "./shared/arcade/gift-wide.webp",
   "./shared/arcade/lucas.webp",
   "./shared/arcade/paddle.webp",
+  "./shared/arcade/run-alex-jump.webp",
+  "./shared/arcade/run-alex.webp",
+  "./shared/arcade/run-bg.webp",
+  "./shared/arcade/run-box.webp",
+  "./shared/arcade/run-log.webp",
+  "./shared/arcade/run-lucas-jump.webp",
+  "./shared/arcade/run-lucas.webp",
+  "./shared/arcade/run-rock.webp",
   "./shared/arcade/snake-bg.webp",
   "./shared/arcade/snake-body.webp",
   "./shared/arcade/snake-eat.webp",

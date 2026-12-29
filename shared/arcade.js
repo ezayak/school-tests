@@ -1428,6 +1428,632 @@
     },
   });
 
+  /* ==================== Runner ==================== */
+  add({
+    k: "runner",
+    ic: "🏃",
+    t: "Runner",
+    how: "Tap to jump. Tap again in the air to jump higher!",
+    speeds: true,
+    // prettier-ignore
+    art: ["run-bg", "run-rock", "run-log", "run-box", "run-alex", "run-alex-jump", "run-lucas", "run-lucas-jump", "food-1", "food-2", "food-3", "food-4", "food-5", "food-star"],
+    make({ col, pts, beep, speed: sp, pic, burst, float, confetti }) {
+      // v: pixels a second, up: more after every flag, gap: seconds between two things to jump over
+      const C = [
+        { v: 200, up: 0, gap: 2.6 },
+        { v: 280, up: 10, gap: 2 },
+        { v: 360, up: 18, gap: 1.6 },
+      ][sp];
+      const GY = 404, // the ground
+        X = 130, // the runner's place
+        HIGH = 128, // how tall the runner is
+        G = 1150,
+        JUMP = 540;
+      const THINGS = [
+        { n: "run-rock", e: "🪨", w: 58, h: 49 },
+        { n: "run-log", e: "🪵", w: 68, h: 43 },
+        { n: "run-box", e: "📦", w: 52, h: 52 },
+      ];
+      const WHO = ["alex", "lucas"];
+      let y = 0, // how high the feet are
+        vy = 0,
+        jumps = 0,
+        time = 0,
+        way = 0,
+        who = 0,
+        flags = 0,
+        trip = 0, // it hit something: slower for a moment
+        safe = 0, // and nothing can hit it
+        combo = 0,
+        next = 1.6, // seconds to the next thing
+        toFlag = 24,
+        things = [],
+        fruit = [],
+        flag = null;
+      const speed = () =>
+        Math.min(C.v + flags * C.up, C.v * 1.3) * (trip > 0 ? 0.45 : 1);
+      function jump() {
+        if (jumps >= 2) return;
+        vy = jumps ? JUMP * 0.8 : JUMP;
+        jumps++;
+        beep("hit");
+      }
+      const fresh = (x, h) =>
+        fruit.push({ x, y: GY - h, n: rnd(5), star: false });
+      function more() {
+        const t = THINGS[rnd(THINGS.length)],
+          x = W + 60;
+        next = C.gap * (1 + Math.random() * 0.5);
+        things.push({ x, t });
+        // fruit in a bow over the thing: it shows the way to jump
+        for (const [dx, h] of [
+          [-70, 105],
+          [0, 150],
+          [70, 105],
+        ])
+          fresh(x + dx, h);
+        fruit[fruit.length - 2].star = rnd(4) === 0;
+        // and on the ground before the next one
+        for (let i = 0; i < 2; i++) fresh(x + C.v * C.gap * 0.5 + i * 60, 45);
+      }
+      const move = (list, d) =>
+        list.filter((o) => {
+          o.x -= d;
+          return o.x > -80;
+        });
+      return {
+        down() {
+          jump();
+          return true;
+        },
+        key: (d) => d === "up" && jump(),
+        step(dt) {
+          const d = speed() * dt;
+          time += dt;
+          way += d;
+          trip -= dt;
+          safe -= dt;
+          if (jumps) {
+            y += vy * dt;
+            vy -= G * dt;
+            if (y <= 0) y = vy = jumps = 0;
+          }
+          things = move(things, d);
+          fruit = move(fruit, d);
+          if (trip <= 0) next -= dt;
+          toFlag -= dt;
+          if (toFlag <= 0 && !flag) flag = { x: W + 60 };
+          else if (next <= 0 && !flag && toFlag > 1.5) more();
+          if (flag) {
+            flag.x -= d;
+            if (flag.x < X) {
+              // the flag: now the other boy runs
+              flag = null;
+              flags++;
+              who = 1 - who;
+              toFlag = 24;
+              next = 1.2;
+              pts(50);
+              float(X + 60, GY - 190, "+50");
+              beep("end");
+              confetti();
+            }
+          }
+          if (safe <= 0) {
+            const hit = things.find(
+              (o) => Math.abs(o.x - X) < o.t.w / 2 + 16 && y < o.t.h * 0.75,
+            );
+            if (hit) {
+              things.splice(things.indexOf(hit), 1);
+              burst(hit.x, GY - 20, "--wood", 16);
+              beep("miss");
+              trip = 0.7;
+              safe = 1.6;
+              combo = 0;
+            }
+          }
+          fruit = fruit.filter((f) => {
+            if (
+              Math.abs(f.x - X) > 40 ||
+              f.y < GY - y - HIGH - 14 ||
+              f.y > GY - y + 14
+            )
+              return true;
+            const n = f.star ? 25 : 5;
+            pts(n);
+            float(f.x, f.y - 16, "+" + n);
+            burst(f.x, f.y, "--hl", 5);
+            beep(f.star ? "bonus" : "eat", f.star ? 0 : combo++ % 8);
+            return false;
+          });
+        },
+        draw(g) {
+          // the hills go slowly; every second picture is a mirror, so the edges fit
+          const at = (way * 0.12) % (W * 2);
+          for (let i = 0; i < 4; i++) {
+            const x = i * W - at;
+            if (x <= -W || x >= W) continue;
+            g.save();
+            g.translate(i % 2 ? x + W : x, 0);
+            if (i % 2) g.scale(-1, 1);
+            pic(g, "run-bg", 0, 0, W + 1, H);
+            g.restore();
+          }
+          g.fillStyle = col("--wood");
+          g.fillRect(0, GY, W, H - GY);
+          g.fillStyle = col("--sand2");
+          for (let x = -((way * 1) % 90); x < W; x += 90) {
+            g.fillRect(x + 14, GY + 34, 26, 7);
+            g.fillRect(x + 58, GY + 54, 18, 6);
+          }
+          g.fillStyle = col("--grass");
+          g.fillRect(0, GY - 4, W, 18);
+          for (let x = -(way % 32); x < W + 16; x += 32)
+            disc(g, x, GY + 12, 11);
+          if (flag) {
+            g.fillStyle = col("--snow");
+            g.fillRect(flag.x - 3, GY - 170, 6, 168);
+            for (let i = 0; i < 12; i++) {
+              g.fillStyle = col((i + (i >> 2)) % 2 ? "--deep" : "--snow");
+              g.fillRect(
+                flag.x + 3 + (i % 4) * 18,
+                GY - 170 + (i >> 2) * 18,
+                18,
+                18,
+              );
+            }
+          }
+          for (const f of fruit) {
+            const s = f.star ? 42 : 34,
+              b = Math.sin(time * 5 + f.x / 60) * 3;
+            pic(
+              g,
+              f.star ? "food-star" : `food-${f.n + 1}`,
+              f.x - s / 2,
+              f.y - s / 2 + b,
+              s,
+              s,
+            );
+          }
+          for (const { x, t } of things)
+            if (!pic(g, t.n, x - t.w / 2, GY - t.h + 4, t.w, t.h)) {
+              g.fillStyle = col("--ink");
+              emoji(g, t.e, x, GY - t.h / 2 + 4, t.h * 1.05);
+            }
+          // the runner
+          g.fillStyle = col("--deep");
+          g.globalAlpha = 0.25;
+          g.save();
+          g.translate(X, GY + 4);
+          g.scale(1, 0.2);
+          disc(g, 0, 0, Math.max(10, 30 - y / 12));
+          g.restore();
+          g.globalAlpha = safe > 0 && Math.floor(time * 12) % 2 ? 0.35 : 1;
+          // running: a strip of 8 steps, one step every 22 pixels of the way; in the air: the jump picture
+          const run = pics["run-" + WHO[who]],
+            air = pics[`run-${WHO[who]}-jump`];
+          g.save();
+          g.translate(X, GY + 8 - y);
+          if (jumps && air && air.ok)
+            g.drawImage(
+              air,
+              -air.width / 4,
+              -air.height / 2,
+              air.width / 2,
+              air.height / 2,
+            );
+          else if (run && run.ok) {
+            const w = run.width / 8,
+              h = run.height;
+            g.drawImage(
+              run,
+              (Math.floor(way / 22) % 8) * w,
+              0,
+              w,
+              h,
+              -w / 4,
+              -h / 2,
+              w / 2,
+              h / 2,
+            );
+          } else pic(g, WHO[who], -HIGH * 0.31, -HIGH, HIGH * 0.62, HIGH);
+          g.restore();
+          g.globalAlpha = 1;
+        },
+      };
+    },
+  });
+
+  /* ==================== Tower defence ==================== */
+  add({
+    k: "tower",
+    ic: "🏰",
+    t: "Picnic defence",
+    how: "The bugs want your picnic! Tap a circle to build a bubble cannon.",
+    speeds: true,
+    // prettier-ignore
+    art: ["snake-bg", "bug-ladybird", "bug-ant", "bug-snail", "cannon", "bubble-1", "bubble-4", "bubble-5", "food-1", "food-2", "food-3", "food-4", "food-5"],
+    make({ col, pts, beep, speed: sp, pic, burst, float, confetti }) {
+      // v: how fast the bugs walk, gap: seconds between two bugs, hp: how strong they are, coins at the start
+      const C = [
+        { v: 46, gap: 2, hp: 1, coins: 90 },
+        { v: 60, gap: 1.4, hp: 1.25, coins: 90 },
+        { v: 78, gap: 1.1, hp: 1.3, coins: 100 },
+      ][sp];
+      const WAY = [
+        [-30, 96],
+        [476, 96],
+        [476, 222],
+        [116, 222],
+        [116, 352],
+        [548, 352],
+      ];
+      const SPOTS = [
+        [170, 159],
+        [290, 159],
+        [404, 159],
+        [562, 159],
+        [44, 287],
+        [200, 287],
+        [326, 287],
+        [452, 287],
+      ];
+      // hue: the picture of its bubble; cold: the bug walks slowly; wide: bugs beside it are hit too
+      const KINDS = [
+        {
+          t: "Bubbles",
+          hue: 4,
+          c: "--cool",
+          cost: 30,
+          far: 112,
+          every: 0.75,
+          hit: 1,
+        },
+        {
+          t: "Cold",
+          hue: 5,
+          c: "--comp",
+          cost: 40,
+          far: 108,
+          every: 1,
+          hit: 0.6,
+          cold: 2,
+        },
+        {
+          t: "Big",
+          hue: 1,
+          c: "--heat",
+          cost: 70,
+          far: 126,
+          every: 1.6,
+          hit: 1.8,
+          wide: 60,
+        },
+      ];
+      const BUGS = [
+        { n: "bug-ladybird", e: "🐞", hp: 3, v: 1, pts: 10, coins: 6 },
+        { n: "bug-ant", e: "🐜", hp: 2, v: 1.4, pts: 10, coins: 5 },
+        { n: "bug-snail", e: "🐌", hp: 7, v: 0.6, pts: 25, coins: 10 },
+      ];
+      const PICK = [140, 320, 500], // the three big buttons
+        PY = 236,
+        PR = 74;
+      const legs = WAY.slice(1).map((b, i) =>
+        Math.hypot(b[0] - WAY[i][0], b[1] - WAY[i][1]),
+      );
+      const LONG = legs.reduce((a, b) => a + b);
+      let coins = C.coins,
+        purse = 0, // a coin comes by itself now and then: nobody is stuck without a cannon
+        towers = SPOTS.map(() => null),
+        bugs = [],
+        shots = [],
+        gone = [], // bugs that fly away in a bubble
+        food = 5,
+        wave = 0,
+        left = 0, // bugs of this wave that still have to come
+        wait = 1,
+        time = 0,
+        pick = -1; // the circle that asks which cannon
+      function place(d) {
+        for (let i = 0; i < legs.length; i++) {
+          if (d <= legs[i] || i === legs.length - 1) {
+            const [ax, ay] = WAY[i],
+              [bx, by] = WAY[i + 1],
+              k = d / legs[i];
+            return [ax + (bx - ax) * k, ay + (by - ay) * k, Math.sign(bx - ax)];
+          }
+          d -= legs[i];
+        }
+      }
+      const price = (t) => Math.round(KINDS[t.k].cost * (t.n === 1 ? 1 : 1.5));
+      const far = (t) => KINDS[t.k].far * (1 + 0.12 * (t.n - 1));
+      function pay(n, x, y) {
+        coins -= n;
+        float(x, y - 34, "-" + n);
+        beep("bonus");
+      }
+      function build(k) {
+        const [x, y] = SPOTS[pick];
+        if (coins < KINDS[k].cost) return beep("miss");
+        pay(KINDS[k].cost, x, y);
+        towers[pick] = { k, n: 1, x, y, a: 0, wait: 0.2 };
+        burst(x, y, KINDS[k].c, 12);
+        pick = -1;
+      }
+      function tap(x, y) {
+        if (pick >= 0) {
+          const k = PICK.findIndex((p) => Math.hypot(p - x, PY - y) < PR);
+          if (k >= 0) build(k);
+          else pick = -1;
+          return;
+        }
+        let i = -1,
+          near = 44;
+        SPOTS.forEach(([a, b], j) => {
+          const d = Math.hypot(a - x, b - y);
+          if (d < near) ((near = d), (i = j));
+        });
+        if (i < 0) return;
+        const t = towers[i];
+        if (!t) {
+          pick = i;
+          beep("hit");
+        } else if (t.n < 3 && coins >= price(t)) {
+          pay(price(t), t.x, t.y);
+          t.n++;
+          burst(t.x, t.y, "--hl", 16);
+        } else beep("hit");
+      }
+      function come() {
+        // every wave has more bugs, and they get stronger
+        const b = BUGS[wave < 2 ? 0 : rnd(wave < 3 ? 2 : 3)],
+          hp = b.hp * C.hp * (1 + (wave - 1) * 0.26);
+        bugs.push({
+          b,
+          hp,
+          all: hp,
+          d: 0,
+          cold: 0,
+          x: WAY[0][0],
+          y: WAY[0][1],
+          s: 1,
+        });
+      }
+      function hurt(b, n, cold) {
+        b.hp -= n;
+        if (cold) b.cold = cold;
+        if (b.hp > 0 || b.out) return;
+        b.out = true;
+        gone.push({ b: b.b, x: b.x, y: b.y, t: 1.6 });
+        coins += b.b.coins;
+        pts(b.b.pts);
+        float(b.x, b.y - 22, "+" + b.b.pts);
+        beep("eat");
+      }
+      function shoot(t, dt) {
+        t.wait -= dt;
+        // the bug that is nearest to the picnic
+        let to = null;
+        for (const b of bugs)
+          if (Math.hypot(b.x - t.x, b.y - t.y) < far(t) && (!to || b.d > to.d))
+            to = b;
+        if (!to) return;
+        t.a = Math.atan2(to.x - t.x, t.y - to.y);
+        if (t.wait > 0) return;
+        t.wait = KINDS[t.k].every;
+        shots.push({
+          x: t.x + Math.sin(t.a) * 26,
+          y: t.y - Math.cos(t.a) * 26,
+          to,
+          k: KINDS[t.k],
+          hit: KINDS[t.k].hit * [1, 1.8, 3][t.n - 1],
+        });
+      }
+      const none = () => !towers.some(Boolean);
+      // one coin: a yellow circle
+      function coin(g, x, y, r) {
+        g.fillStyle = col("--ke");
+        disc(g, x, y, r);
+        g.fillStyle = col("--hl");
+        disc(g, x, y, r * 0.75);
+      }
+      function cannon(g, k, x, y, a, s) {
+        g.fillStyle = col("--deep");
+        disc(g, x, y, 30 * s);
+        g.fillStyle = col(KINDS[k].c);
+        disc(g, x, y, 27 * s);
+        g.save();
+        g.translate(x, y);
+        g.rotate(a);
+        pic(g, "cannon", -17 * s, -36 * s, 34 * s, 51 * s);
+        g.restore();
+      }
+      function bug(g, b, x, y, side, size) {
+        g.save();
+        g.translate(x, y);
+        if (side > 0) g.scale(-1, 1); // the pictures look to the left
+        const im = pics[b.n],
+          h = im && im.ok ? (size * im.height) / im.width : size;
+        if (!pic(g, b.n, -size / 2, -h / 2, size, h)) {
+          g.fillStyle = col("--ink");
+          emoji(g, b.e, 0, 0, size * 0.85);
+        }
+        g.restore();
+      }
+      function road(g, wide, c) {
+        g.fillStyle = col(c);
+        WAY.forEach(([x, y], i) => {
+          disc(g, x, y, wide / 2);
+          if (!i) return;
+          const [a, b] = WAY[i - 1];
+          g.fillRect(
+            Math.min(a, x) - (a === x ? wide / 2 : 0),
+            Math.min(b, y) - (b === y ? wide / 2 : 0),
+            Math.abs(a - x) || wide,
+            Math.abs(b - y) || wide,
+          );
+        });
+      }
+      return {
+        down(x, y) {
+          tap(x, y);
+          return true;
+        },
+        idle: () => pick >= 0 || none(),
+        step(dt) {
+          time += dt;
+          if (pick >= 0 || none()) return; // the child thinks: everything waits
+          purse += dt;
+          if (purse > 0.8) {
+            purse = 0;
+            coins++;
+          }
+          wait -= dt;
+          if (wait <= 0) {
+            if (!left) {
+              wave++;
+              left = 4 + wave;
+              float(W / 2, 40, `Wave ${wave}`);
+            }
+            come();
+            left--;
+            wait = left ? C.gap : C.gap + 3;
+          }
+          for (const b of bugs) {
+            b.cold -= dt;
+            b.d += C.v * b.b.v * (b.cold > 0 ? 0.45 : 1) * dt;
+            [b.x, b.y] = place(b.d);
+            b.s = place(b.d)[2] || b.s;
+            if (b.d < LONG || b.out) continue;
+            // it takes one fruit; when all are gone, there is a new picnic
+            b.out = true;
+            food--;
+            beep("miss");
+            burst(b.x, b.y, "--heat", 8);
+            if (food <= 0) {
+              food = 5;
+              float(540, 300, "New picnic!");
+            }
+          }
+          for (const t of towers) if (t) shoot(t, dt);
+          shots = shots.filter((s) => {
+            const dx = s.to.x - s.x,
+              dy = s.to.y - s.y,
+              d = Math.hypot(dx, dy),
+              go = 330 * dt;
+            if (d > go) {
+              s.x += (dx / d) * go;
+              s.y += (dy / d) * go;
+              return true;
+            }
+            burst(s.to.x, s.to.y, s.k.c, s.k.wide ? 12 : 4);
+            if (s.k.wide) {
+              for (const b of bugs)
+                if (Math.hypot(b.x - s.to.x, b.y - s.to.y) < s.k.wide)
+                  hurt(b, s.hit);
+            } else hurt(s.to, s.hit, s.k.cold);
+            return false;
+          });
+          bugs = bugs.filter((b) => !b.out);
+          gone = gone.filter((b) => {
+            b.t -= dt;
+            b.y -= 70 * dt;
+            return b.t > 0;
+          });
+        },
+        draw(g) {
+          if (!pic(g, "snake-bg", 0, 0, W, H)) {
+            g.fillStyle = col("--ground");
+            g.fillRect(0, 0, W, H);
+          }
+          road(g, 54, "--wood");
+          road(g, 46, "--sand");
+          // the picnic
+          g.fillStyle = col("--deep");
+          disc(g, 580, 352, 50);
+          g.fillStyle = col("--card");
+          disc(g, 580, 352, 46);
+          for (let i = 0; i < food; i++) {
+            const a = (i / 5) * Math.PI * 2 - 1.57;
+            pic(
+              g,
+              `food-${i + 1}`,
+              580 + Math.cos(a) * 25 - 15,
+              352 + Math.sin(a) * 25 - 15,
+              30,
+              30,
+            );
+          }
+          SPOTS.forEach(([x, y], i) => {
+            const t = towers[i];
+            if (!t) {
+              g.globalAlpha = 0.55 + (none() ? 0.3 * Math.sin(time * 5) : 0);
+              g.fillStyle = col("--snow");
+              disc(g, x, y, 28);
+              g.globalAlpha = 1;
+              return label(g, "+", x, y, 34, col);
+            }
+            cannon(g, t.k, x, y, t.a, 1);
+            g.fillStyle = col("--hl");
+            for (let s = 0; s < t.n; s++)
+              disc(g, x + (s - (t.n - 1) / 2) * 12, y + 24, 4.5);
+            // enough coins: this cannon can get better
+            if (t.n < 3 && coins >= price(t))
+              label(g, "⬆", x + 26, y - 20, 24, col);
+          });
+          for (const b of bugs) {
+            const hop = Math.abs(Math.sin(b.d / 7)) * 3;
+            if (b.cold > 0) {
+              g.globalAlpha = 0.45;
+              g.fillStyle = col("--glow");
+              disc(g, b.x, b.y, 21);
+              g.globalAlpha = 1;
+            }
+            bug(g, b.b, b.x, b.y - hop - 4, b.s, 48);
+            if (b.hp < b.all) {
+              g.fillStyle = col("--deep");
+              g.fillRect(b.x - 17, b.y - 34, 34, 6);
+              g.fillStyle = col("--green");
+              g.fillRect(b.x - 16, b.y - 33, 32 * Math.max(0, b.hp / b.all), 4);
+            }
+          }
+          for (const s of shots) {
+            const r = s.k.wide ? 11 : 7;
+            pic(g, "bubble-" + s.k.hue, s.x - r, s.y - r, r * 2, r * 2);
+          }
+          for (const b of gone) {
+            g.globalAlpha = Math.min(1, b.t);
+            bug(g, b.b, b.x, b.y, 0, 38);
+            g.globalAlpha = Math.min(0.4, b.t * 0.4);
+            pic(g, "bubble-4", b.x - 28, b.y - 28, 56, 56);
+            g.globalAlpha = 1;
+          }
+          coin(g, 40, 446, 17);
+          label(g, coins, 92, 447, 34, col);
+          if (wave) label(g, `Wave ${wave}`, 320, 447, 26, col);
+          if (pick >= 0) {
+            g.fillStyle = col("--deep");
+            g.globalAlpha = 0.72;
+            g.fillRect(0, 0, W, H);
+            g.globalAlpha = 1;
+            label(g, "Choose a cannon", W / 2, 90, 42, col);
+            KINDS.forEach((k, i) => {
+              const x = PICK[i];
+              g.globalAlpha = coins < k.cost ? 0.4 : 1;
+              g.fillStyle = col("--card");
+              disc(g, x, PY, PR);
+              cannon(g, i, x, PY - 8, 0, 1.5);
+              label(g, k.t, x, PY + 98, 28, col);
+              coin(g, x - 20, PY + 52, 10);
+              label(g, k.cost, x + 10, PY + 53, 24, col);
+              g.globalAlpha = 1;
+            });
+          } else if (none()) label(g, "👆 Tap a circle!", W / 2, 40, 36, col);
+        },
+      };
+    },
+  });
+
   window.Arcade = {
     list: list.map(({ k, ic, t, how }) => ({ k, ic, t, how })),
     play,
