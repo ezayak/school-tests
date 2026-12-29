@@ -2654,8 +2654,8 @@
   window.TOPIC_QUEST = {
     key: "g3ar-t2-dec2",
     lang: "ar",
-    hub: "../../term-1/arabic/index.html",
-    back: "Arabic",
+    hub: "../../../index.html",
+    back: "All games",
     eyebrow: "Grade 3 Arabic · Final exam, Term 2",
     title: ["Arabic", "Trail"],
     games: { price: 2, secs: 120, bonus: 30 },

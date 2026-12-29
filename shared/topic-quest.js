@@ -30,7 +30,7 @@
 // « Read taps » (as in the Quest, off when the page opens): while it is on, an answer, a word or a tile is read aloud when it is tapped,
 // and a tapped answer is only chosen: « Check » marks it.
 //
-// An Arabic revision (model: grade-3/term-2/arabic/revision-december-2.js) has lang: "ar", back: "Arabic" (the name on the back link) and
+// An Arabic revision (model: grade-3/term-2/arabic/revision-december-2.js) has lang: "ar", back: "All games" (the name on the back link) and
 // gloss: { word: [en, uk] } (every word; found with or without tashkeel). Its page also loads arabic.css and has the no-referrer meta (online voice).
 // Arabic is drawn right to left, every word can be tapped (pop-up: both translations, 🔊); 🌐 shows the translation of the sentences (off at first).
 // « Read taps » is on when the page opens: a tapped answer is read and its meaning shown, « Check » marks it. What is different in the data:

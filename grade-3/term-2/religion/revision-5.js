@@ -1669,8 +1669,8 @@
   window.TOPIC_QUEST = {
     key: "g3rel-t2-final",
     lang: "ar",
-    hub: "../../term-1/religion/index.html",
-    back: "Religion",
+    hub: "../../../index.html",
+    back: "All games",
     eyebrow: "Grade 3 Religion · Final exam, Term 2",
     title: ["Religion", "Trail"],
     games: { price: 2, secs: 120, bonus: 30 },
