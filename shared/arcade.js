@@ -7,7 +7,9 @@
 //   draws game k in host and plays it for secs seconds (the clock stands still on ⏸, before the first tap and when the page is hidden);
 //   nobody loses: a miss only costs time. onEnd() is called once, by the button back to the revision. Returns { stop }.
 //
-// A game: add({ k, ic, t, how, make(api) }), make returns { step(dt), draw(g), move(x, y), swipe(dir) } (the last two when it needs them).
+// A game: add({ k, ic, t, how, make(api) }), make returns { step(dt), draw(g) } and, when it needs them:
+//   move(x, y) the finger is here · swipe(dir) every 26 px of a stroke, "left" … "down" · down(x, y) a touch begins (true: used up, no swipe or up follows)
+//   up(moved) the finger is lifted (moved: it was a swipe) · key(dir) an arrow key (without it: swipe).
 //   The board is always W × H; api: W, H, col("--ke") (a theme colour), pts(n), beep(name), held (the arrow keys held down).
 (function () {
   const W = 640,
@@ -177,7 +179,8 @@
     }
 
     /* ---------- finger, mouse, keys ---------- */
-    let from = null; // where the swipe began
+    let from = null, // where the swipe began
+      moved = false;
     const at = (e) => {
       const r = cv.getBoundingClientRect();
       return [
@@ -188,7 +191,9 @@
     cv.onpointerdown = (e) => {
       if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
       from = at(e);
+      moved = false;
       if (game.move) game.move(...from);
+      if (state === "run" && game.down && game.down(...from)) from = null;
     };
     cv.onpointermove = (e) => {
       const [x, y] = at(e);
@@ -197,6 +202,7 @@
       const dx = x - from[0],
         dy = y - from[1];
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 26) return;
+      moved = true;
       from = [x, y]; // one long stroke can turn several times
       game.swipe(
         Math.abs(dx) > Math.abs(dy)
@@ -208,13 +214,18 @@
             : "up",
       );
     };
-    cv.onpointerup = cv.onpointercancel = () => (from = null);
+    cv.onpointerup = () => {
+      if (from && state === "run" && game.up) game.up(moved);
+      from = null;
+    };
+    cv.onpointercancel = () => (from = null);
     function key(e) {
       const d = KEYS[e.key];
       if (!d || state !== "run") return;
       e.preventDefault();
       held.add(d);
-      if (game.swipe && !e.repeat) game.swipe(d);
+      const press = game.key || game.swipe;
+      if (press && (!e.repeat || game.repeat)) press(d);
     }
     const keyUp = (e) => held.delete(KEYS[e.key]);
     const hide = () => document.hidden && pause();
@@ -493,6 +504,381 @@
             disc(g, ex, ey, 5);
             g.fillStyle = col("--deep");
             disc(g, ex, ey, 2.5);
+          }
+        },
+      };
+    },
+  });
+
+  /* ==================== Bubble shooter ==================== */
+  add({
+    k: "bubbles",
+    ic: "🫧",
+    t: "Bubble shooter",
+    how: "Point with your finger, lift it to shoot. Put 3 of one colour together!",
+    make({ col, pts, beep, held }) {
+      const N = 13, // bubbles in a long row; a short row has one less and starts half a bubble later
+        D = W / N,
+        R = D / 2,
+        RH = R * Math.sqrt(3),
+        ROWS = 9, // a bubble below this row: too low
+        SX = W / 2,
+        SY = H - 34,
+        MAX = 1.35; // the flattest shot
+      const HUES = ["--heat", "--hl", "--green", "--cool", "--comp"];
+      let grid, // grid[row][column] = a colour or null
+        par = 0, // which rows are the short ones (changes when a new row comes in at the top)
+        hues = 4,
+        misses = 0,
+        angle = 0,
+        ball = null, // the flying bubble
+        falling = [];
+      const short = (r) => (r + par) % 2;
+      const cols = (r) => N - short(r);
+      const X = (r, c) => R + c * D + (short(r) ? R : 0);
+      const Y = (r) => R + r * RH;
+      const newRow = (n) => Array.from({ length: n }, () => HUES[rnd(hues)]);
+      const at = (r, c) => (grid[r] && grid[r][c]) || null;
+      function near(r, c) {
+        const s = short(r) ? 0 : -1; // the two neighbours in the row above and below
+        return [
+          [r, c - 1],
+          [r, c + 1],
+          [r - 1, c + s],
+          [r - 1, c + s + 1],
+          [r + 1, c + s],
+          [r + 1, c + s + 1],
+        ];
+      }
+      // every bubble reached from the start places, going only through bubbles that pass the test
+      function reach(todo, ok) {
+        const seen = new Set();
+        while (todo.length) {
+          const [r, c] = todo.pop(),
+            id = r * 100 + c;
+          if (seen.has(id) || !at(r, c) || !ok(at(r, c))) continue;
+          seen.add(id);
+          todo.push(...near(r, c));
+        }
+        return seen;
+      }
+      function build() {
+        grid = [];
+        for (let r = 0; r < 5; r++) grid.push(newRow(cols(r)));
+      }
+      const all = () => grid.flat().filter(Boolean);
+      // only colours that are still on the board
+      const choose = () => {
+        const a = all();
+        return a.length ? a[rnd(a.length)] : HUES[rnd(hues)];
+      };
+      build();
+      let now = choose(),
+        next = choose();
+      function drop(r, c, fast) {
+        falling.push({ x: X(r, c), y: Y(r), h: grid[r][c], v: fast });
+        grid[r][c] = null;
+      }
+      // bubbles that hang on nothing fall too; returns how many
+      function dropLoose() {
+        const top = reach(
+          grid[0].map((_, i) => [0, i]),
+          () => true,
+        );
+        let n = 0;
+        grid.forEach((row, y) =>
+          row.forEach((h, x) => {
+            if (h && !top.has(y * 100 + x)) {
+              drop(y, x, 0);
+              n++;
+            }
+          }),
+        );
+        return n;
+      }
+      function land(b) {
+        // the free place nearest to the bubble that touches the top or another bubble
+        let best = null,
+          bd = Infinity;
+        for (let r = 0; r <= grid.length; r++)
+          for (let c = 0; c < cols(r); c++) {
+            if (at(r, c) || (r && !near(r, c).some(([a, d]) => at(a, d))))
+              continue;
+            const d = Math.hypot(X(r, c) - b.x, Y(r) - b.y);
+            if (d < bd) ((bd = d), (best = [r, c]));
+          }
+        const [r, c] = best;
+        if (!grid[r]) grid[r] = Array(cols(r)).fill(null);
+        grid[r][c] = b.h;
+        const same = reach([[r, c]], (h) => h === b.h);
+        if (same.size >= 3) {
+          for (const id of same) drop(Math.floor(id / 100), id % 100, -120);
+          const loose = dropLoose();
+          pts(same.size * 10 + loose * 15);
+          beep(loose ? "bonus" : "brick");
+          misses = 0;
+        } else {
+          beep("hit");
+          if (++misses >= 5) {
+            // five shots without a hit: a new row pushes the others down
+            misses = 0;
+            par = 1 - par;
+            grid.unshift(newRow(cols(0)));
+          }
+        }
+        while (grid.length && !grid[grid.length - 1].some(Boolean)) grid.pop();
+        if (!grid.length) {
+          pts(100);
+          beep("bonus");
+          hues = 5;
+          build();
+        } else if (grid.length > ROWS) {
+          // too low: the lower half falls down, the points stay
+          beep("miss");
+          for (let y = 4; y < grid.length; y++)
+            grid[y].forEach((h, x) => h && drop(y, x, 0));
+          grid.length = 4;
+          dropLoose();
+        }
+        // a colour that is gone from the board is not asked for any more
+        const left = new Set(all());
+        if (!left.has(now)) now = choose();
+        if (!left.has(next)) next = choose();
+      }
+      function shoot() {
+        if (ball) return;
+        ball = {
+          x: SX,
+          y: SY,
+          vx: Math.sin(angle) * 820,
+          vy: -Math.cos(angle) * 820,
+          h: now,
+        };
+        now = next;
+        next = choose();
+      }
+      const touches = (b) =>
+        b.y <= R ||
+        grid.some((row, r) =>
+          row.some(
+            (h, c) => h && Math.hypot(X(r, c) - b.x, Y(r) - b.y) < D * 0.88,
+          ),
+        );
+      function fly(b, dt) {
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        if (b.x < R) ((b.x = R), (b.vx = Math.abs(b.vx)));
+        if (b.x > W - R) ((b.x = W - R), (b.vx = -Math.abs(b.vx)));
+      }
+      const turn = (a) => (angle = Math.max(-MAX, Math.min(MAX, a)));
+      const bubble = (g, x, y, h) => {
+        g.fillStyle = col(h);
+        disc(g, x, y, R - 1.5);
+        g.globalAlpha = 0.5;
+        g.fillStyle = col("--snow");
+        disc(g, x - R * 0.35, y - R * 0.35, R * 0.2);
+        g.globalAlpha = 1;
+      };
+      return {
+        move: (x, y) => turn(Math.atan2(x - SX, Math.max(1, SY - y))),
+        up: shoot,
+        key: (d) => d === "up" && shoot(),
+        step(dt) {
+          if (held.has("left")) turn(angle - 1.4 * dt);
+          if (held.has("right")) turn(angle + 1.4 * dt);
+          if (ball) {
+            fly(ball, dt);
+            if (touches(ball)) {
+              const b = ball;
+              ball = null;
+              land(b);
+            }
+          }
+          falling = falling.filter((f) => {
+            f.v += 900 * dt;
+            f.y += f.v * dt;
+            return f.y < H + R;
+          });
+        },
+        draw(g) {
+          grid.forEach((row, r) =>
+            row.forEach((h, c) => h && bubble(g, X(r, c), Y(r), h)),
+          );
+          if (!ball) {
+            // the dotted line shows the way, also after a wall
+            g.fillStyle = col("--muted");
+            const b = {
+              x: SX,
+              y: SY,
+              vx: Math.sin(angle) * 820,
+              vy: -Math.cos(angle) * 820,
+            };
+            for (let i = 1; i < 90 && !touches(b); i++) {
+              fly(b, 1 / 120);
+              if (i % 4 === 0 && i > 4) disc(g, b.x, b.y, 3);
+            }
+          }
+          for (const f of falling) bubble(g, f.x, f.y, f.h);
+          if (ball) bubble(g, ball.x, ball.y, ball.h);
+          bubble(g, SX, SY, now);
+          bubble(g, SX - D * 1.6, SY + 6, next);
+        },
+      };
+    },
+  });
+
+  /* ==================== Falling blocks ==================== */
+  add({
+    k: "blocks",
+    ic: "🟦",
+    t: "Falling blocks",
+    how: "Use the buttons, or slide the block. Tap it to turn it. Fill a whole row!",
+    make({ col, pts, beep }) {
+      const NX = 10,
+        NY = 16,
+        S = H / NY,
+        LEFT = (W - NX * S) / 2;
+      // [colour, the cells of the block, the size of the square it turns in]
+      // prettier-ignore
+      const SHAPES = [
+        ["--cool", [[0, 1], [1, 1], [2, 1], [3, 1]], 4],
+        ["--hl", [[0, 0], [1, 0], [0, 1], [1, 1]], 2],
+        ["--comp", [[1, 0], [0, 1], [1, 1], [2, 1]], 3],
+        ["--ke", [[2, 0], [0, 1], [1, 1], [2, 1]], 3],
+        ["--pe", [[0, 0], [0, 1], [1, 1], [2, 1]], 3],
+        ["--green", [[1, 0], [2, 0], [0, 1], [1, 1]], 3],
+        ["--heat", [[0, 0], [1, 0], [1, 1], [2, 1]], 3],
+      ];
+      const ROWPTS = [0, 100, 250, 450, 700];
+      // the round buttons beside the board
+      const BUTTONS = [
+        { k: "up", x: LEFT / 2, y: 225, e: "↻" },
+        { k: "left", x: LEFT / 2, y: 370, e: "◀" },
+        { k: "down", x: W - LEFT / 2, y: 225, e: "▼" },
+        { k: "right", x: W - LEFT / 2, y: 370, e: "▶" },
+      ];
+      const BR = 56;
+      const empty = () => Array(NX).fill(null);
+      let grid = Array.from({ length: NY }, empty),
+        bag = [],
+        lines = 0,
+        wait = 0,
+        fast = false,
+        calm = 0, // just after a landing ▼ does nothing, so one long stroke never drops two blocks
+        cur,
+        next;
+      function draws() {
+        // all seven blocks come once before one comes again
+        if (!bag.length) {
+          bag = SHAPES.slice();
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = rnd(i + 1);
+            [bag[i], bag[j]] = [bag[j], bag[i]];
+          }
+        }
+        const [h, cells, n] = bag.pop();
+        return { h, cells, n, x: Math.floor((NX - n) / 2), y: 0 };
+      }
+      const free = (x, y, cells) =>
+        cells.every(
+          ([a, b]) =>
+            x + a >= 0 &&
+            x + a < NX &&
+            y + b < NY &&
+            !(grid[y + b] || [])[x + a],
+        );
+      function enter() {
+        cur = next || draws();
+        next = draws();
+        wait = 0;
+        fast = false;
+        calm = 0.25;
+        if (!free(cur.x, cur.y, cur.cells)) {
+          // full to the top: an empty board, the points stay
+          beep("miss");
+          grid = Array.from({ length: NY }, empty);
+        }
+      }
+      enter();
+      function shift(d) {
+        if (free(cur.x + d, cur.y, cur.cells)) cur.x += d;
+      }
+      function turn() {
+        const cells = cur.cells.map(([a, b]) => [cur.n - 1 - b, a]);
+        // beside a wall or another block it moves over a little
+        for (const d of [0, -1, 1, -2, 2])
+          if (free(cur.x + d, cur.y, cells)) {
+            cur.x += d;
+            cur.cells = cells;
+            return beep("hit");
+          }
+      }
+      function lock() {
+        for (const [a, b] of cur.cells) grid[cur.y + b][cur.x + a] = cur.h;
+        const keep = grid.filter((row) => !row.every(Boolean)),
+          n = NY - keep.length;
+        while (keep.length < NY) keep.unshift(empty());
+        grid = keep;
+        lines += n;
+        pts(5 + ROWPTS[n]);
+        beep(n ? "bonus" : "brick");
+        enter();
+      }
+      function act(d) {
+        if (d === "left") shift(-1);
+        else if (d === "right") shift(1);
+        else if (d === "up") turn();
+        else if (calm <= 0) fast = true;
+      }
+      const cell = (g, x, y) => g.fillRect(x + 1, y + 1, S - 2, S - 2);
+      return {
+        repeat: true, // an arrow key held down goes on moving
+        key: act,
+        swipe: (d) => d !== "up" && act(d),
+        up: (moved) => !moved && turn(),
+        down(x, y) {
+          const b = BUTTONS.find((b) => Math.hypot(b.x - x, b.y - y) < BR + 8);
+          if (b) act(b.k);
+          return !!b || x < LEFT || x > W - LEFT;
+        },
+        step(dt) {
+          calm -= dt;
+          wait += dt;
+          if (wait < (fast ? 0.02 : Math.max(0.25, 0.7 - lines * 0.03))) return;
+          wait = 0;
+          if (free(cur.x, cur.y + 1, cur.cells)) cur.y++;
+          else lock();
+        },
+        draw(g) {
+          g.fillStyle = col("--card");
+          g.fillRect(LEFT, 0, NX * S, H);
+          g.fillStyle = col("--grid");
+          for (let x = 0; x <= NX; x++) g.fillRect(LEFT + x * S - 1, 0, 2, H);
+          grid.forEach((row, y) =>
+            row.forEach((h, x) => {
+              if (!h) return;
+              g.fillStyle = col(h);
+              cell(g, LEFT + x * S, y * S);
+            }),
+          );
+          // the grey shadow shows where the block will land
+          let y = cur.y;
+          while (free(cur.x, y + 1, cur.cells)) y++;
+          g.fillStyle = col("--grid");
+          for (const [a, b] of cur.cells)
+            cell(g, LEFT + (cur.x + a) * S, (y + b) * S);
+          g.fillStyle = col(cur.h);
+          for (const [a, b] of cur.cells)
+            cell(g, LEFT + (cur.x + a) * S, (cur.y + b) * S);
+          // the next block, top left
+          g.fillStyle = col(next.h);
+          for (const [a, b] of next.cells)
+            cell(g, LEFT / 2 + (a - next.n / 2) * S, 50 + b * S);
+          for (const b of BUTTONS) {
+            g.fillStyle = col("--card");
+            disc(g, b.x, b.y, BR);
+            g.fillStyle = col("--ink");
+            emoji(g, b.e, b.x, b.y, 48);
           }
         },
       };
