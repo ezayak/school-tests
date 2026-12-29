@@ -248,6 +248,11 @@
   box-sizing: border-box;
 }
 /* every page: plain paper in the school's colour (no grid) */
+/* pulling the page down with a finger must not refresh it: the child would lose the exercise */
+html,
+body {
+  overscroll-behavior-y: contain;
+}
 body {
   background-color: var(--paper);
   color: var(--ink);
