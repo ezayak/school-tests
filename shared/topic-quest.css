@@ -1,0 +1,314 @@
+/* Topic Quest (shared/topic-quest.js): the trail of topics, the game ticket, the tasks. Load after quiz.css and arcade.css. */
+.tq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tq-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* the game ticket: floats over everything in the top right corner, also when the page is scrolled (the place of the Quest's circle) */
+.tq-ticket {
+  position: fixed;
+  z-index: 40;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(12px, calc(50vw - 360px));
+  width: 132px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+@media (orientation: landscape) and (min-width: 760px) {
+  .tq-ticket {
+    right: max(12px, calc(50vw - 600px));
+  }
+}
+div.tq-ticket {
+  pointer-events: none;
+}
+.tq-ticket > svg {
+  position: absolute;
+  inset: 0;
+}
+.tq-ticket > svg path {
+  fill: color-mix(in srgb, var(--hl) 30%, var(--card));
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.tq-ticket > svg .cut {
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.tq-ticket.won {
+  color: #1b2440;
+}
+.tq-ticket.won > svg path {
+  fill: var(--hl);
+}
+.tq-tk,
+.tq-holes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tq-tk {
+  left: 10px;
+  width: 36px;
+  font-size: 1.5rem;
+}
+.tq-holes {
+  left: 48px;
+  right: 10px;
+  gap: 2px;
+}
+.tq-holes i {
+  display: flex;
+}
+.tq-holes svg {
+  width: 30px;
+  height: 30px;
+}
+/* three stamps: smaller stars */
+.tq-holes i:nth-last-child(n + 3),
+.tq-holes i:nth-last-child(n + 3) ~ i {
+  width: 22px;
+}
+.tq-holes b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+/* the bar at the top of every screen leaves the corner free */
+.tq-bar,
+.hud:has(+ .tq-ticket) {
+  min-height: 60px;
+  padding-right: 144px;
+}
+/* "← English", 🔗 and the grade line on one line (.back sits at the top of its row by default) */
+.tq-bar > * {
+  align-self: center;
+  line-height: 1.2;
+}
+
+/* the trail: topics joined by a dashed path */
+.tq-trail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 26px 28px;
+  padding-top: 12px;
+  overflow: hidden;
+}
+.tq-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c) 20%, var(--card));
+  text-align: center;
+}
+.tq-stop::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 2.5px);
+  top: 50%;
+  width: 28px;
+  border-top: 5px dotted var(--ink);
+}
+.tq-stop:last-child::after {
+  display: none;
+}
+.tq-stop b,
+.tq-task b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.tq-ic {
+  font-family: var(--emoji);
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+.tq-no {
+  position: absolute;
+  top: -12px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+  font-family: var(--display);
+}
+.tq-stop.done .tq-no {
+  background: var(--good);
+  color: var(--card);
+}
+.tq-stop:disabled {
+  cursor: default;
+  border-style: dashed;
+  background: var(--card);
+}
+.tq-stop:disabled .tq-ic {
+  opacity: 0.5;
+}
+.tq-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.tq-dots i {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+}
+.tq-dots .on {
+  background: var(--c);
+}
+.tq-soon {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* the tasks of a topic */
+.tq-topic h2 {
+  font-size: 2rem;
+}
+.tq-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+.tq-task {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 14%, var(--card));
+  text-align: left;
+}
+.tq-in {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.tq-task .stars svg {
+  width: 26px;
+  height: 26px;
+}
+.tq-n {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+/* the questions */
+.tq-end {
+  justify-content: flex-end;
+}
+.tq-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--hl) 28%, var(--card));
+}
+.tq-rule[hidden] {
+  display: none;
+}
+.tq-sent {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 2;
+}
+.tq-sent button {
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 2.5px dotted var(--muted);
+  background: none;
+  font-weight: 700;
+}
+.tq-sent .fine {
+  opacity: 0.5;
+}
+.tq-sent .bad {
+  border-bottom-color: var(--bad);
+  color: var(--bad);
+  text-decoration: line-through;
+}
+.tq-from {
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  font-size: 1.2rem;
+}
+.tq-word {
+  font-size: 1.3rem;
+  color: var(--pe);
+}
+.tq-write {
+  width: 100%;
+  padding: 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1.25rem var(--body);
+}
+@media (max-width: 560px) {
+  .tq-trail {
+    grid-template-columns: 1fr;
+  }
+  .tq-stop::after {
+    left: 50%;
+    top: calc(100% + 2.5px);
+    width: 0;
+    height: 26px;
+    border-top: 0;
+    border-left: 5px dotted var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tq-holes .new {
+    animation: tq-stamp 0.5s ease both;
+  }
+  .tq-ticket.won {
+    animation: tq-won 0.9s ease infinite;
+  }
+}
+@keyframes tq-won {
+  40% {
+    scale: 1.1;
+  }
+}
+@keyframes tq-stamp {
+  from {
+    scale: 2.4;
+    opacity: 0;
+  }
+}
