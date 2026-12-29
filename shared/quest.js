@@ -13,13 +13,15 @@
 //   lessons: [{ n: 2, l: "L2 · Early explorers" }],  // the lesson filter (shown when there are 2 or more); "All lessons" is added
 //   mc: [ { l, q, o: [answers], c: right (default 0), k: keep order, x: why, and one picture:
 //           p: "name" | e: "🌍 🌦️" (emoji) | ps: ["a", "b", "c"] (pictures A B C…) | svg: "<…>" (drawn in a 320×180 box) } ],
-//   games: { every: [5, 10], secs: 120, bonus: 30 },  // optional: reward games (the page loads arcade.css and arcade.js before this file):
-//           // the start screen then asks « Questions only » or « With games », and a game after how many correct answers
+//   games: { every: 10, secs: 120, bonus: 30 },  // optional: reward games (the page loads arcade.css and arcade.js before this file):
+//           // with « All » questions chosen, the start screen then asks « Questions only » or « With games »: a game after `every` correct answers
 //           // (a matching round counts as one, when every pair is right); a line under the progress bar shows how many are left;
 //           // a game lasts secs seconds, bonus more when every answer since the last game was right
 //   mt: [ { l, t: "Match each word to its meaning", p: [["🌦️", "Weather", "The condition of the air…"], …] } ],
 // };
 // An answer list ["True", "False"] shows as « True or false ».
+// The child's place is saved after every answer (localStorage key-run): after a refresh, « ✕ Exit » or a closed page
+// the start screen shows « Go on: question 34 of 107 ». An answered question is never asked again in the same round.
 // Every question has 🔊 (reads the question) and « Read taps » (off when the page opens): while it is on,
 // each answer or matching box is read aloud when it is tapped, and a tapped answer is only chosen:
 // « Check » marks it, then only « Next » is left.
@@ -111,15 +113,17 @@
   // reward games: only for a page with D.games that loads arcade.js
   const GAMES = window.Arcade && D.games;
   let gamesOn = GAMES ? load("games", ["off", "on"], 1) : 0,
-    everyIdx = GAMES ? load("every", GAMES.every, 0) : 0,
     clean = true, // no mistake since the last game
     won = GAMES ? load("won", Array(100).fill(1), 0) : 0, // correct answers since the last game (kept when the page closes)
     due = false; // the game is won: it comes after this question
-  const need = () => Math.max(1, GAMES.every[everyIdx] - won);
+  // the games come only with all the questions, not with a short round
+  const ALL = LENS.length - 1,
+    playing = () => !!gamesOn && lenIdx === ALL;
+  const need = () => Math.max(1, GAMES.every - won);
   // the way to the next game: a star for every correct answer
   function toGame() {
-    if (!gamesOn) return "";
-    const n = GAMES.every[everyIdx],
+    if (!playing()) return "";
+    const n = GAMES.every,
       has = due ? n : Math.min(won, n - 1),
       stars = `<span class="tg-stars" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i < has ? "on" : ""}">★</i>`).join("")}</span>`;
     return `<p class="to-game" id="toGame">🎮 ${stars} <span>${due ? "You won a game!" : `<b>${need()}</b> more correct answer${need() === 1 ? "" : "s"} to the game`}</span></p>`;
@@ -127,10 +131,10 @@
   // after every answer
   function count(ok) {
     if (!ok) clean = false;
-    if (!gamesOn) return;
+    if (!playing()) return;
     if (ok) {
       won++;
-      due = won >= GAMES.every[everyIdx];
+      due = won >= GAMES.every;
       store("won", won);
     }
     document.getElementById("toGame").outerHTML = toGame();
@@ -144,6 +148,63 @@
   };
 
   const S = { list: [], i: 0, score: 0, max: 0, miss: [] };
+
+  /* ---------- the saved place ---------- */
+  // when the data file changes, the old numbers of the questions mean nothing: the sign of the data tells
+  const SIGN = (() => {
+    let h = 0;
+    for (const c of MC.map((q) => q.q + q.o).join() + MT.map((q) => q.t + q.p))
+      h = (h * 31 + c.charCodeAt(0)) | 0;
+    return h;
+  })();
+  const drop = () => {
+    try {
+      localStorage.removeItem(D.key + "-run");
+    } catch (e) {}
+  };
+  // next: the question to go on with
+  function keep(next) {
+    store(
+      "run",
+      JSON.stringify({
+        sign: SIGN,
+        len: lenIdx,
+        les: lesIdx,
+        ids: S.list.map((q) => [
+          q.type,
+          (q.type === "mc" ? MC : MT).indexOf(q.of),
+        ]),
+        i: next,
+        score: S.score,
+        miss: S.miss,
+        clean,
+        due,
+      }),
+    );
+  }
+  function saved() {
+    try {
+      const r = JSON.parse(localStorage.getItem(D.key + "-run"));
+      if (r && r.sign === SIGN && r.ids.length && LENS[r.len] && LESSONS[r.les])
+        return r;
+    } catch (e) {}
+    return null;
+  }
+  const points = (list) =>
+    list.reduce((t, q) => t + (q.type === "mc" ? 1 : q.p.length), 0);
+  const ask = (type, q) => ({ type, of: q, ...q });
+  function goOn(r) {
+    lenIdx = r.len;
+    lesIdx = r.les;
+    S.list = r.ids.map(([t, k]) => ask(t, (t === "mc" ? MC : MT)[k]));
+    S.i = r.i;
+    S.score = r.score;
+    S.miss = r.miss;
+    S.max = points(S.list);
+    clean = r.clean;
+    due = r.due && playing(); // a game that is won but not played yet
+    due ? reward() : render();
+  }
   const bolt =
     '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1L3 9h4l-1 6 6-8H8z" fill="#1B2440"/></svg>';
 
@@ -152,10 +213,10 @@
       P = pool();
     const mc = shuf(P.mc)
       .slice(0, L.mc || P.mc.length)
-      .map((q) => ({ type: "mc", ...q }));
+      .map((q) => ask("mc", q));
     const mt = shuf(P.mt)
       .slice(0, L.mt || P.mt.length)
-      .map((q) => ({ type: "mt", ...q }));
+      .map((q) => ask("mt", q));
     let list = shuf(mc.concat(mt));
     // avoid two matching rounds in a row when possible
     for (let i = 1; i < list.length; i++) {
@@ -170,13 +231,13 @@
     S.miss = [];
     clean = true;
     due = false;
-    S.max = list.reduce((t, q) => t + (q.type === "mc" ? 1 : q.p.length), 0);
+    S.max = points(list);
     render();
   }
 
   function hud() {
     const pct = Math.round((S.i / S.list.length) * 100);
-    return `<div class="hud"><span class="qnum">Question ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></div><span class="score" aria-label="Points">${bolt}<b id="pts">${S.score}</b></span></div>${toGame()}`;
+    return `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">Question ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:${pct}%"></i></div><span class="score" aria-label="Points">${bolt}<b id="pts">${S.score}</b></span></div>${toGame()}`;
   }
 
   function render() {
@@ -184,29 +245,39 @@
     if (S.i >= S.list.length) return end();
     const q = S.list[S.i];
     q.type === "mc" ? renderMC(q) : renderMT(q);
+    // back to the start screen; the place is saved, « Go on » is there
+    document.getElementById("exitBtn").onclick = () => {
+      hush();
+      S.list = [];
+      home();
+      window.scrollTo({ top: 0 });
+    };
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // the start screen's choice: the questions alone, or with games
+  // the start screen's choice under the number of questions: the questions alone, or with games
   const gameRows = () =>
     !GAMES
       ? ""
-      : `<div class="row"><span class="eyebrow">How do you want to play?</span><div class="seg" role="group" aria-label="With or without games">${["📝 Questions only", "🎮 With games"].map((t, i) => `<button type="button" id="gm-${i}" data-gm="${i}" aria-pressed="${i === gamesOn}">${t}</button>`).join("")}</div></div>${gamesOn ? `<div class="row"><span class="eyebrow">A game after…</span><div class="seg" role="group" aria-label="A game after how many correct answers">${GAMES.every.map((n, i) => `<button type="button" id="ev-${i}" data-ev="${i}" aria-pressed="${i === everyIdx}">${n} correct answers</button>`).join("")}</div></div>` : ""}`;
+      : lenIdx !== ALL
+        ? `<p class="to-game">🎮 <span>Choose <b>All</b> to play with games.</span></p>`
+        : `<div class="row"><span class="eyebrow">How do you want to play?</span><div class="seg" role="group" aria-label="With or without games">${["📝 Questions only", "🎮 With games"].map((t, i) => `<button type="button" id="gm-${i}" data-gm="${i}" aria-pressed="${i === gamesOn}">${t}</button>`).join("")}</div></div>${gamesOn ? `<p class="to-game">🎮 <span>A game after every <b>${GAMES.every}</b> correct answers.</span></p>` : ""}`;
 
   function home() {
     const P = pool(),
       n = P.mc.length + P.mt.length,
+      run = saved(),
       cover =
         typeof D.cover === "string" ? { p: D.cover } : D.cover || { e: "⭐" };
     app.innerHTML = `<section class="card pop">
     <div class="topbar"><a class="back" href="${esc(D.hub)}">← All games</a><span class="eyebrow">${esc(D.eyebrow)}</span></div>
     <h1 class="hero-title"><span class="p">${esc(D.title[0])}</span> <span class="k">${esc(D.title[1])}</span></h1>
     ${scene(cover)}
-    <p class="howto">Ready? Look at each picture, then choose the right answer.${MT.length ? " In matching rounds, tap a word and then tap its meaning." : ""} The questions are mixed up every time you play.</p>
+    <p class="howto">Ready? Look at each picture, then choose the right answer.${MT.length ? " In matching rounds, tap a word and then tap its meaning." : ""} The questions are mixed up every time you play.</p>${run ? `<div class="row"><button class="btn big" id="goBtn" type="button">▶ ${run.i < run.ids.length ? `Go on: question ${run.i + 1} of ${run.ids.length}` : "Go on: see my score"}</button></div>` : ""}
     ${(D.chips || []).length ? `<div class="chips">${D.chips.map((c) => `<span class="chip ${esc(c[1] || "")}">${esc(c[0])}</span>`).join("")}</div>` : ""}
-    ${LESSONS.length > 2 ? `<div class="row"><span class="eyebrow">Which lessons?</span><div class="seg" role="group" aria-label="Lessons">${LESSONS.map((l, i) => `<button type="button" id="les-${i}" data-les="${i}" aria-pressed="${i === lesIdx}">${esc(l.l)}</button>`).join("")}</div></div>` : ""}${gameRows()}
-    <div class="row"><span class="eyebrow">How many questions?</span><div class="seg" role="group" aria-label="Number of questions">${LENS.map((l, i) => `<button type="button" id="len-${i}" data-len="${i}" aria-pressed="${i === lenIdx}">${i === LENS.length - 1 ? "All · " + n : l.l}</button>`).join("")}</div></div>
-    <div class="row"><button class="btn big" id="startBtn" type="button">Start</button></div>
+    ${LESSONS.length > 2 ? `<div class="row"><span class="eyebrow">Which lessons?</span><div class="seg" role="group" aria-label="Lessons">${LESSONS.map((l, i) => `<button type="button" id="les-${i}" data-les="${i}" aria-pressed="${i === lesIdx}">${esc(l.l)}</button>`).join("")}</div></div>` : ""}
+    <div class="row"><span class="eyebrow">How many questions?</span><div class="seg" role="group" aria-label="Number of questions">${LENS.map((l, i) => `<button type="button" id="len-${i}" data-len="${i}" aria-pressed="${i === lenIdx}">${i === ALL ? "All · " + n : l.l}</button>`).join("")}</div></div>${gameRows()}
+    <div class="row"><button class="btn ${run ? "ghost" : "big"}" id="startBtn" type="button">${run ? "Start again" : "Start"}</button></div>
   </section>`;
     app.querySelectorAll("[data-len]").forEach(
       (b) =>
@@ -232,15 +303,8 @@
           home();
         }),
     );
-    app.querySelectorAll("[data-ev]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          everyIdx = +b.dataset.ev;
-          store("every", everyIdx);
-          home();
-        }),
-    );
     document.getElementById("startBtn").onclick = start;
+    if (run) document.getElementById("goBtn").onclick = () => goOn(run);
     // the address names the chosen lesson (Kit.link, the 🔗 button copies it): "#lesson/2"; all lessons: no #
     if (window.Kit && Kit.link)
       Kit.link.set(lesIdx ? "lesson/" + LESSONS[lesIdx].n : "");
@@ -269,13 +333,15 @@
     <div class="arc-pick">${Arcade.list.map((g) => `<button type="button" data-game="${g.k}"><span class="ic">${g.ic}</span><span>${esc(g.t)}</span></button>`).join("")}</div>
     <div class="row"><button class="btn ghost" id="skipBtn" type="button">No game now</button></div>
   </section>`;
-    clean = true;
-    due = false;
     won = 0;
     store("won", 0);
+    clean = true;
+    due = false;
+    const used = () => keep(S.i); // from now on the game is not waiting any more
     app.querySelectorAll("[data-game]").forEach(
       (b) =>
         (b.onclick = () => {
+          used();
           app.innerHTML = `<section class="card" id="arcHost"></section>`;
           Arcade.play(document.getElementById("arcHost"), b.dataset.game, {
             secs,
@@ -284,7 +350,10 @@
           window.scrollTo({ top: 0 });
         }),
     );
-    document.getElementById("skipBtn").onclick = render;
+    document.getElementById("skipBtn").onclick = () => {
+      used();
+      render();
+    };
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -336,6 +405,7 @@
       }
       document.getElementById("pts").textContent = S.score;
       count(o.ok);
+      keep(S.i + 1);
       fbx.innerHTML = `<div class="fb ${o.ok ? "ok" : "no"}"><b>${o.ok ? pick(["Correct!", "Great job!", "You got it!", "Nice work!"]) : "Not quite."}</b><span>${o.ok ? "" : "The answer is <strong>" + esc(right) + "</strong>. "}${esc(q.x || "")}</span></div>${nextRow()}`;
       bindNext();
     }
@@ -442,6 +512,7 @@
       draw();
       const all = got === q.p.length;
       count(all);
+      keep(S.i + 1);
       document.getElementById("fbx").innerHTML =
         `<div class="fb ${all ? "ok" : "no"}"><b>${all ? "All matched!" : got + " of " + q.p.length + " correct"}</b><span>${all ? "Every pair is right. Great job!" : "Check the green and red boxes. The red ones show the right meaning under the word."}</span></div>${nextRow()}`;
       bindNext();
@@ -449,6 +520,7 @@
   }
 
   function end() {
+    drop();
     const pct = Math.round((S.score / S.max) * 100);
     const st = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
     const msg =

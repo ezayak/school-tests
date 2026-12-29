@@ -51,7 +51,7 @@
       { n: WAT, l: "Water and weather" },
       { n: SEA, l: "Seasonal weather" },
     ],
-    games: { every: [5, 10], secs: 120, bonus: 30 },
+    games: { every: 10, secs: 120, bonus: 30 },
     mc: [
       /* ===== Topic 2 Lesson 2 · Magnetic Forces: booklet pp. 14–18 ===== */
       ...[
