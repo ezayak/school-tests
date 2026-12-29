@@ -632,30 +632,15 @@ window.GAMES = [
   {
     grade: 3,
     term: 2,
-    period: "Mid-term exam",
-    subject: "Arabic",
-    title: "Arabic · Revision December 1",
-    lesson:
-      "مُرَاجَعَةُ دِيسَمْبِرَ (١) · The school's revision sheet (1), December",
-    topics:
-      "Listening: Maryam and the plants, «الزهرة والصبار», «العصفور الجريء» · grammar: ما / من / لماذا, هذا / هؤلاء, لم / لن, عن / على / في, ثم / ف / أو, one, two, many · writing: the parts of a story, the right ending, finish a story",
-    path: "grade-3/term-2/arabic/revision-december-1.html",
-    questions: 36,
-    year: "2026–2027",
-    // the page is offline through the Grade 3 Arabic entry's "also" (pictures: the lessons')
-  },
-  {
-    grade: 3,
-    term: 2,
     period: "Final exam",
     subject: "Arabic",
     title: "Arabic Trail",
     lesson:
-      "مُرَاجَعَةٌ (٢) · Final exam, Term 2 · the school's revision sheet (2)",
+      "مُرَاجَعَةٌ (١) وَ(٢) · Final exam, Term 2 · the school's revision sheets (1) and (2)",
     topics:
-      "Reading: 6 texts · spelling: dictation (from letters, typed), ة / ه / ت · poems «أسرار النجاح», «أخلاقنا», «وطني» · grammar: small words · tap a word for its translation, reward games",
+      "Listening: 3 texts · reading: 6 texts · spelling: dictation (from letters, typed), ة / ه / ت · poems «أسرار النجاح», «أخلاقنا», «وطني» · grammar: small words, one / two / many · writing: the parts of a story, the right ending · tap a word for its translation, reward games",
     path: "grade-3/term-2/arabic/revision-december-2.html",
-    questions: 89,
+    questions: 125,
     year: "2026–2027",
     // the page is offline through the Grade 3 Arabic entry's "also" (pictures: the lessons')
   },
@@ -1567,8 +1552,6 @@ window.GAMES = [
       "grade-3/term-1/arabic/img/lesson-8/tree.jpg",
       "grade-3/term-2/arabic/revision-november.html",
       "grade-3/term-2/arabic/revision-november.js",
-      "grade-3/term-2/arabic/revision-december-1.html",
-      "grade-3/term-2/arabic/revision-december-1.js",
       "grade-3/term-2/arabic/revision-december-2.html",
       "grade-3/term-2/arabic/revision-december-2.js",
       "arabic-reading/lessons.js",

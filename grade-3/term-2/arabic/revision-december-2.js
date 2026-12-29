@@ -2,8 +2,10 @@
 // Source: the school's sheet «مراجعة (2)» (Lucas/Arabic/20261222-DOC-20261221-WA0342.pdf, 9 pages; 20261223-2.pdf is the same sheet with one
 // spelling question corrected). Key: 20261226-DOC-20261223-WA0226.pdf (answers in red).
 // Reading (p. 1–5, 6 texts, 41 questions), Spelling (p. 5–6: 5 dictation sentences, 7 choices), Poems (p. 6–8, 21 questions), Grammar (p. 9, 10 choices):
-// 84 questions, every exercise of the sheet in its order (89 on the page: the 5 dictation sentences come twice). Nothing left out.
+// 84 questions of sheet (2), every exercise of the sheet in its order (89 on the page: the 5 dictation sentences come twice). Nothing left out.
 // Changed for the app: « complete » and « answer » became choose or build (the wrong answers are written here); « find in the text » = tap the word.
+// Sheet (1) «مراجعة (1)» (20261214-DOC-20261214-WA0082.pdf, 5 pages; key 20261226-DOC-20261224-WA0056.pdf): Listening (3 texts, 14 questions),
+// Grammar « Sheet 1 » (15 choices), Writing (7: the parts of a story, two right endings, a story to finish): 36 questions, nothing left out.
 // The dictation has two tasks with the same 5 sentences: words from letters, typing. Added: a matching task (Words) next to the Story of each text. Vowel marks: test-1, test-3, lessons 2, 3, 4, 6, 7, 8; the poem «أسرار النجاح» from the mid-term 1 revision. The word list is at the end.
 (function () {
   const mc = (q, tr, o, ot, x, at) => ({ type: "mc", q, tr, o, ot, x, at });
@@ -42,15 +44,19 @@
       at,
     );
   // a text: its title, under it the Story (the text with the sheet's questions) and the Words
-  const text = (n, ic, [t, ...tr], img, lines, items, pairs, poem) => {
-    const g = { n: `${poem ? "Poem" : "Text"} ${n}`, t, tr };
+  const text = (n, ic, [t, ...tr], img, lines, items, pairs, kind = "text") => {
+    const g = {
+      n: `${{ text: "Text", poem: "Poem", listen: "Listening" }[kind]} ${n}`,
+      t,
+      tr,
+    };
     return [
       {
         k: "text" + n,
         g,
         ic,
-        t: poem ? "Poem" : "Story",
-        how: "Read and answer",
+        t: kind === "poem" ? "Poem" : "Story",
+        how: kind === "listen" ? "Listen and answer" : "Read and answer",
         keep: true,
         text: { t, parts: [{ img, lines }] },
         items,
@@ -1106,7 +1112,7 @@
           ["سَعَى", "he worked hard for", "він трудився заради"],
         ),
       ],
-      true,
+      "poem",
     ),
     ...text(
       2,
@@ -1265,7 +1271,7 @@
           ["تُضِيءُ", "it lights up", "вона освітлює"],
         ),
       ],
-      true,
+      "poem",
     ),
     ...text(
       3,
@@ -1403,7 +1409,7 @@
           ["أَهْوَاهُ", "I love it", "я люблю його"],
         ),
       ],
-      true,
+      "poem",
     ),
   ];
 
@@ -1556,7 +1562,7 @@
   const GRAMMAR = [
     pickOne(
       "one",
-      "Choose 1–5",
+      "Sheet 2 · 1–5",
       {
         t: ["Small words", "Маленькі слова"],
         lines: [
@@ -1656,7 +1662,7 @@
     ),
     pickOne(
       "two",
-      "Choose 6–10",
+      "Sheet 2 · 6–10",
       {
         t: ["Small words", "Маленькі слова"],
         lines: [
@@ -1740,6 +1746,911 @@
     ),
   ];
 
+  /* ---------- sheet (1): three listening texts, 15 grammar choices, writing ---------- */
+  const LESSON = (n, p) => `${IMG}lesson-${n}/${p}.jpg`;
+  const pic = (o, q) => ({ ...q, ...o }); // a question with its picture: e (emoji) or img
+  const LISTENING = [
+    ...text(
+      1,
+      "🌱",
+      ["مَرْيَمُ وَالنَّبَاتَاتُ", "Maryam and the plants", "Мар’ям і рослини"],
+      LESSON(3, "maryam"),
+      [
+        [
+          "مَرْيَمُ تُحِبُّ النَّبَاتَاتِ وَالْوَرْدَ،",
+          "Maryam loves plants and roses,",
+          "Мар’ям любить рослини й троянди,",
+        ],
+        [
+          "لِذَلِكَ أَرَادَتْ أَنْ تَزْرَعَ نَبْتَةً فِي شُبَّاكِ غُرْفَتِهَا،",
+          "so she wanted to grow a plant in the window of her room.",
+          "тому вона захотіла виростити рослинку на вікні своєї кімнати.",
+        ],
+        [
+          "بَدَأَتْ تَبْحَثُ فِي الْإِنْتَرْنِتْ عَنْ كَيْفِيَّةِ الزِّرَاعَةِ فِي الْمَنْزِلِ،",
+          "She began searching the internet for how to grow plants at home,",
+          "Вона почала шукати в інтернеті, як вирощувати рослини вдома,",
+        ],
+        [
+          "وَطَلَبَتْ مِنْ وَالِدِهَا أَنْ يَشْتَرِيَ لَهَا بَعْضَ الْبُذُورِ.",
+          "and she asked her father to buy her some seeds.",
+          "і попросила тата купити їй насіння.",
+        ],
+      ],
+      [
+        tf(
+          "أَرَادَتْ مَرْيَمُ أَنْ تَزْرَعَ فِي حَدِيقَةِ مَنْزِلِهَا.",
+          [
+            "Maryam wanted to plant in the garden of her house.",
+            "Мар’ям хотіла посадити рослину в саду свого будинку.",
+          ],
+          false,
+          [
+            "She wanted to grow a plant in the window of her room.",
+            "Вона хотіла виростити рослинку на вікні своєї кімнати.",
+          ],
+          1,
+        ),
+        tf(
+          "بَحَثَتْ مَرْيَمُ فِي الْمَكْتَبَةِ عَنْ كَيْفِيَّةِ الزِّرَاعَةِ فِي الْمَنْزِلِ.",
+          [
+            "Maryam searched in the library for how to grow plants at home.",
+            "Мар’ям шукала в бібліотеці, як вирощувати рослини вдома.",
+          ],
+          false,
+          ["She searched on the internet.", "Вона шукала в інтернеті."],
+          2,
+        ),
+        tf(
+          "طَلَبَتْ مَرْيَمُ مِنْ وَالِدِهَا شِرَاءَ وَرْدٍ أَحْمَرَ.",
+          [
+            "Maryam asked her father to buy red roses.",
+            "Мар’ям попросила тата купити червоні троянди.",
+          ],
+          false,
+          [
+            "She asked him to buy her some seeds.",
+            "Вона попросила його купити їй насіння.",
+          ],
+          3,
+        ),
+        mc(
+          "مَا الَّذِي تُحِبُّهُ مَرْيَمُ؟",
+          ["What does Maryam love?", "Що любить Мар’ям?"],
+          [
+            "النَّبَاتَاتِ وَالْوَرْدَ",
+            "الْكُرَةَ وَاللَّعِبَ",
+            "الْكُتُبَ وَالرَّسْمَ",
+          ],
+          [
+            ["plants and roses", "рослини й троянди"],
+            ["the ball and playing", "м’яч та ігри"],
+            ["books and drawing", "книжки й малювання"],
+          ],
+          [
+            "Maryam loves plants and roses.",
+            "Мар’ям любить рослини й троянди.",
+          ],
+          0,
+        ),
+      ],
+      [
+        means(
+          ["نَبْتَةٌ", "a plant", "рослинка"],
+          ["الْوَرْدُ", "roses", "троянди"],
+          ["شُبَّاكٌ", "a window", "вікно"],
+          ["الْبُذُورُ", "the seeds", "насіння"],
+        ),
+      ],
+      "listen",
+    ),
+    ...text(
+      2,
+      "🌻",
+      [
+        "الزَّهْرَةُ وَالصَّبَّارُ",
+        "The Flower and the Cactus",
+        "Квітка і кактус",
+      ],
+      LESSON(1, "p1"),
+      [
+        [
+          "كَانَتْ هُنَاكَ زَهْرَةٌ جَمِيلَةٌ جِدًّا، لَوْنُهَا بُرْتُقَالِيٌّ،",
+          "There was a very beautiful flower. Its colour was orange.",
+          "Була собі дуже гарна квітка помаранчевого кольору.",
+        ],
+        [
+          "عِنْدَمَا تَتَفَتَّحُ أَوْرَاقُهَا كَأَنَّهَا شَمْسٌ كَبِيرَةٌ بِنُورِهَا الْبُرْتُقَالِيِّ الْجَمِيلِ.",
+          "When its petals opened, it looked like a big sun with its beautiful orange light.",
+          "Коли її пелюстки розкривалися, вона була наче велике сонце з гарним помаранчевим світлом.",
+        ],
+        [
+          "لَكِنَّ هَذِهِ الزَّهْرَةَ كَانَتْ مَغْرُورَةً، وَكَانَتْ تَقُولُ لِنَبَاتِ الصَّبَّارِ:",
+          "But this flower was arrogant. She used to tell the cactus:",
+          "Але ця квітка була зарозумілою. Вона казала кактусу:",
+        ],
+        [
+          "«أَنَا أَهَمُّ نَبَاتٍ؛ لِأَنِّي زَهْرَةٌ جَمِيلَةٌ».",
+          "“I am the most important plant, because I am a beautiful flower.”",
+          "«Я найважливіша рослина, бо я гарна квітка».",
+        ],
+        [
+          "فَيَحْزَنُ الصَّبَّارُ؛ لِأَنَّ شَكْلَهُ لَيْسَ جَمِيلًا مِثْلَهَا.",
+          "And the cactus felt sad, because he did not look beautiful like her.",
+          "І кактус сумував, бо він не був таким гарним, як вона.",
+        ],
+      ],
+      [
+        tf(
+          "الزَّهْرَةُ جَمِيلَةٌ، لَكِنَّهَا مَغْرُورَةٌ.",
+          [
+            "The flower is beautiful, but she is arrogant.",
+            "Квітка гарна, але зарозуміла.",
+          ],
+          true,
+          [
+            "She said: “I am the most important plant.”",
+            "Вона казала: «Я найважливіша рослина».",
+          ],
+          2,
+        ),
+        tf(
+          "حَزِنَ الصَّبَّارُ لِأَنَّ شَكْلَهُ لَيْسَ جَمِيلًا مِثْلَ الزَّهْرَةِ.",
+          [
+            "The cactus was sad because he did not look beautiful like the flower.",
+            "Кактус сумував, бо не був таким гарним, як квітка.",
+          ],
+          true,
+          [
+            "The cactus did not look beautiful like her.",
+            "Кактус не був таким гарним, як вона.",
+          ],
+          4,
+        ),
+        tf(
+          "كَانَ لَوْنُ الزَّهْرَةِ أَحْمَرَ مِثْلَ الشَّمْسِ.",
+          [
+            "The flower’s colour was red like the sun.",
+            "Колір квітки був червоний, як сонце.",
+          ],
+          false,
+          ["Its colour was orange.", "Її колір був помаранчевий."],
+          0,
+        ),
+        mc(
+          "مِنَ الْمَشَاعِرِ الَّتِي ظَهَرَتْ فِي النَّصِّ: ___",
+          ["Some feelings in the text: ___", "Деякі почуття в тексті: ___"],
+          [
+            "الْغُرُورُ وَالْحُزْنُ وَالْغَضَبُ",
+            "الْفَرَحُ وَالْأَمَلُ وَالشَّجَاعَةُ",
+            "الْخَوْفُ وَالْخَجَلُ وَالْمَلَلُ",
+          ],
+          [
+            ["arrogance, sadness and anger", "зарозумілість, смуток і гнів"],
+            ["joy, hope and courage", "радість, надія і сміливість"],
+            ["fear, shyness and boredom", "страх, сором’язливість і нудьга"],
+          ],
+          [
+            "The flower was arrogant. The cactus was sad and angry.",
+            "Квітка була зарозумілою. Кактус сумував і гнівався.",
+          ],
+        ),
+      ],
+      [
+        means(
+          ["بُرْتُقَالِيٌّ", "orange", "помаранчевий"],
+          ["مَغْرُورَةٌ", "arrogant", "зарозуміла"],
+          ["الْحُزْنُ", "sadness", "смуток"],
+          ["الْغَضَبُ", "anger", "гнів"],
+        ),
+      ],
+      "listen",
+    ),
+    ...text(
+      3,
+      "🐦",
+      ["الْعُصْفُورُ الْجَرِيءُ", "The Brave Sparrow", "Сміливий горобчик"],
+      LESSON(5, "fight"),
+      [
+        [
+          "كُلَّ صَبَاحٍ أَقِفُ فِي شُرْفَتِي؛ لِأَسْتَمْتِعَ بِصَوْتِ غِنَاءِ عُصْفُورٍ جَمِيلٍ،",
+          "Every morning I stand on my balcony to enjoy the singing of a beautiful sparrow.",
+          "Щоранку я стою на своєму балконі, щоб насолоджуватися співом гарного горобчика.",
+        ],
+        [
+          "هَذَا الْعُصْفُورُ بَنَى عُشَّهُ فَوْقَ شَجَرَةٍ أَمَامَ بَيْتِي مُنْذُ فَتْرَةٍ،",
+          "Some time ago this sparrow built its nest in a tree in front of my house.",
+          "Цей горобчик уже давно звив гніздо на дереві перед моїм будинком.",
+        ],
+        [
+          "لَكِنِ الْيَوْمَ كَانَ صَوْتُ الْعُصْفُورِ مُرْتَفِعًا،",
+          "But today the sparrow’s voice was loud.",
+          "Але сьогодні голос горобчика був гучним.",
+        ],
+        [
+          "نَظَرْتُ مِنَ الشُّرْفَةِ فَوَجَدْتُهُ يُدَافِعُ عَنْ عُشِّهِ بِشَجَاعَةٍ وَقُوَّةٍ",
+          "I looked from the balcony and saw it defending its nest bravely and strongly",
+          "Я визирнув із балкона й побачив, що він сміливо й сильно захищає своє гніздо",
+        ],
+        [
+          "ضِدَّ هُجُومِ طَائِرٍ آخَرَ أَرَادَ أَنْ يَأْخُذَ عُشَّهُ،",
+          "against the attack of another bird that wanted to take its nest.",
+          "від нападу іншого птаха, який хотів забрати його гніздо.",
+        ],
+        [
+          "تَعَجَّبْتُ مِنْ هَذَا الْعُصْفُورِ الصَّغِيرِ،",
+          "I was amazed at this small sparrow:",
+          "Я здивувався цьому маленькому горобчикові:",
+        ],
+        [
+          "كَيْفَ أَصْبَحَ جَرِيئًا وَقَوِيًّا فِي الدِّفَاعِ عَنْ عُشِّهِ؟",
+          "how did it become so brave and strong in defending its nest?",
+          "як він став таким сміливим і сильним, захищаючи своє гніздо?",
+        ],
+      ],
+      [
+        tf(
+          "بَنَى الْعُصْفُورُ عُشَّهُ فَوْقَ شَجَرَةٍ أَمَامَ الْمَنْزِلِ.",
+          [
+            "The sparrow built its nest in a tree in front of the house.",
+            "Горобчик звив гніздо на дереві перед будинком.",
+          ],
+          true,
+          [
+            "Its nest is in the tree in front of the house.",
+            "Його гніздо на дереві перед будинком.",
+          ],
+          1,
+        ),
+        tf(
+          "الطَّائِرُ الْغَرِيبُ أَرَادَ أَنْ يَسْرِقَ طَعَامَ الْعُصْفُورِ.",
+          [
+            "The strange bird wanted to steal the sparrow’s food.",
+            "Чужий птах хотів украсти їжу горобчика.",
+          ],
+          false,
+          ["It wanted to take its nest.", "Він хотів забрати його гніздо."],
+          4,
+        ),
+        tf(
+          "الْجَيْشُ يَحْمِي الْبِلَادَ مِنَ الْأَعْدَاءِ.",
+          [
+            "The army protects the country from enemies.",
+            "Армія захищає країну від ворогів.",
+          ],
+          true,
+          [
+            "The army defends the country, as the sparrow defends its nest.",
+            "Армія захищає країну, як горобчик своє гніздо.",
+          ],
+        ),
+        mc(
+          "يَقِفُ الطِّفْلُ فِي شُرْفَةِ مَنْزِلِهِ؛ لِيَسْتَمْتِعَ بِصَوْتِ ___",
+          [
+            "The boy stands on the balcony of his house to enjoy the sound of ___",
+            "Хлопчик стоїть на балконі свого дому, щоб насолоджуватися звуком ___",
+          ],
+          ["غِنَاءِ الْعُصْفُورِ", "جَرَسِ الْمَدْرَسَةِ", "الْبَحْرِ"],
+          [
+            ["the singing of the sparrow", "співу горобчика"],
+            ["the school bell", "шкільного дзвоника"],
+            ["the sea", "моря"],
+          ],
+          [
+            "Every morning he enjoys the singing of the sparrow.",
+            "Щоранку він насолоджується співом горобчика.",
+          ],
+          0,
+        ),
+        mc(
+          "ارْتَفَعَ صَوْتُ الْعُصْفُورِ؛ لِهُجُومِ ___",
+          [
+            "The sparrow’s voice got loud because of the attack of ___",
+            "Голос горобчика став гучним через напад ___",
+          ],
+          ["طَائِرٍ آخَرَ", "أَسَدٍ كَبِيرٍ", "الطِّفْلِ"],
+          [
+            ["another bird", "іншого птаха"],
+            ["a big lion", "великого лева"],
+            ["the boy", "хлопчика"],
+          ],
+          [
+            "Another bird wanted to take its nest.",
+            "Інший птах хотів забрати його гніздо.",
+          ],
+          4,
+        ),
+        mc(
+          "أَيْنَ بَنَى الْعُصْفُورُ عُشَّهُ؟",
+          ["Where did the sparrow build its nest?", "Де горобчик звив гніздо?"],
+          [
+            "فَوْقَ شَجَرَةٍ أَمَامَ الْمَنْزِلِ",
+            "فِي شُرْفَةِ الْمَنْزِلِ",
+            "فَوْقَ جِدَارِ الْمَدْرَسَةِ",
+          ],
+          [
+            ["in a tree in front of the house", "на дереві перед будинком"],
+            ["on the balcony of the house", "на балконі будинку"],
+            ["on the school wall", "на стіні школи"],
+          ],
+          [
+            "It built its nest in a tree in front of the house.",
+            "Він звив гніздо на дереві перед будинком.",
+          ],
+          1,
+        ),
+      ],
+      [
+        means(
+          ["عُصْفُورٌ", "a sparrow", "горобчик"],
+          ["عُشٌّ", "a nest", "гніздо"],
+          ["شُرْفَةٌ", "a balcony", "балкон"],
+          ["هُجُومٌ", "an attack", "напад"],
+        ),
+        means(
+          ["صَوْتٌ", "a voice, a sound", "голос, звук"],
+          ["مُرْتَفِعٌ", "loud, high", "гучний, високий"],
+          ["جَرِيءٌ", "brave", "сміливий"],
+          ["قَوِيٌّ", "strong", "сильний"],
+        ),
+      ],
+      "listen",
+    ),
+  ];
+
+  const ASKING = {
+    t: ["Small words", "Маленькі слова"],
+    lines: [
+      [
+        "مَنْ who · مَا what · لِمَاذَا why",
+        "مَنْ хто · مَا що · لِمَاذَا чому",
+      ],
+      [
+        "هَذَا this (one) · هَذَانِ these two · هَؤُلَاءِ these (many)",
+        "هَذَا цей (один) · هَذَانِ ці двоє · هَؤُلَاءِ ці (багато)",
+      ],
+      [
+        "لَنْ will not (tomorrow) · لَمْ did not (yesterday)",
+        "لَنْ не (завтра) · لَمْ не (вчора)",
+      ],
+      [
+        "فَ and at once · ثُمَّ then, after some time · أَوْ or",
+        "فَ і одразу · ثُمَّ потім, згодом · أَوْ або",
+      ],
+    ],
+  };
+  const NUMBER = {
+    t: ["One, two or many?", "Один, два чи багато?"],
+    lines: [
+      ["ending ان / ين: two", "закінчення ان / ين: два"],
+      ["ending ون / ات: many", "закінчення ون / ات: багато"],
+      ...ASKING.lines.slice(1),
+    ],
+  };
+  const W = {
+    what: ["what", "що"],
+    who: ["who", "хто"],
+    why: ["why", "чому"],
+    these: ["these (many)", "ці (багато)"],
+    this: ["this (one)", "цей (один)"],
+    that: ["that (one)", "той (один)"],
+    two: ["these two", "ці двоє"],
+    wont: ["will not", "не (у майбутньому)"],
+    didnt: ["did not", "не (у минулому)"],
+    on: ["on", "на"],
+    in: ["in", "у"],
+    about: ["about, from", "про, від"],
+    then: ["then, after some time", "потім, згодом"],
+    or: ["or", "або"],
+    fa: ["and at once", "і одразу"],
+  };
+  const GRAMMAR1 = [
+    pic(
+      { e: "👕" },
+      mc(
+        "___ الْأَشْيَاءُ الَّتِي اشْتَرَيْتَهَا؟ مَلَابِسُ جَدِيدَةٌ.",
+        [
+          "___ are the things you bought? New clothes.",
+          "___ ти купив? Новий одяг.",
+        ],
+        ["مَا", "مَنْ", "لِمَاذَا"],
+        [W.what, W.who, W.why],
+        ["The answer is a thing: what?", "Відповідь — річ: що?"],
+      ),
+    ),
+    pic(
+      { e: "🧑‍🔬" },
+      mc(
+        "___ عُلَمَاءُ أَذْكِيَاءُ.",
+        ["___ are clever scientists.", "___ — розумні вчені."],
+        ["هَؤُلَاءِ", "هَذَا", "ذَلِكَ"],
+        [W.these, W.this, W.that],
+        ["Many scientists: هَؤُلَاءِ.", "Багато вчених: هَؤُلَاءِ."],
+      ),
+    ),
+    pic(
+      { e: "👵" },
+      mc(
+        "___ سَتُسَافِرُ إِلَى الْأُقْصُرِ؟ لِأَزُورَ جَدَّتِي.",
+        [
+          "___ will you travel to Luxor? To visit my grandmother.",
+          "___ ти поїдеш до Луксора? Щоб відвідати бабусю.",
+        ],
+        ["لِمَاذَا", "مَنْ", "مَا"],
+        [W.why, W.who, W.what],
+        ["The answer gives the reason: why?", "Відповідь — причина: чому?"],
+      ),
+    ),
+    pic(
+      { e: "🌳" },
+      mc(
+        "___ نَذْهَبَ إِلَى الْحَدِيقَةِ غَدًا.",
+        ["We ___ go to the park tomorrow.", "Ми ___ підемо в парк завтра."],
+        ["لَنْ", "لَمْ", "عَلَى"],
+        [W.wont, W.didnt, W.on],
+        ["Tomorrow: لَنْ (will not).", "Завтра: لَنْ (не, у майбутньому)."],
+      ),
+    ),
+    pic(
+      { img: LESSON(5, "soldier") },
+      mc(
+        "دَافَعَ الْجُنْدِيُّ ___ وَطَنِهِ.",
+        [
+          "The soldier defended (___) his homeland.",
+          "Солдат захищав (___) свою батьківщину.",
+        ],
+        ["عَنْ", "عَلَى", "فِي"],
+        [W.about, W.on, W.in],
+        ["دَافَعَ always goes with عَنْ.", "Після دَافَعَ завжди стоїть عَنْ."],
+      ),
+    ),
+    pic(
+      { img: LESSON(7, "farmer") },
+      mc(
+        "زَرَعَ الْفَلَّاحُ الْقَمْحَ، ___ حَصَدَهُ.",
+        [
+          "The farmer planted the wheat, ___ he harvested it.",
+          "Селянин посіяв пшеницю, ___ зібрав її.",
+        ],
+        ["ثُمَّ", "أَوْ", "فَـ"],
+        [W.then, W.or, W.fa],
+        [
+          "The wheat needs a long time to grow: ثُمَّ.",
+          "Пшениця росте довго: ثُمَّ.",
+        ],
+      ),
+    ),
+    pic(
+      { e: "📜" },
+      mc(
+        "عَبَّرَ الشَّاعِرُ ___ مَشَاعِرِهِ بِصِدْقٍ.",
+        [
+          "The poet expressed (___) his feelings honestly.",
+          "Поет щиро висловив (___) свої почуття.",
+        ],
+        ["عَنْ", "عَلَى", "فِي"],
+        [W.about, W.on, W.in],
+        ["عَبَّرَ always goes with عَنْ.", "Після عَبَّرَ завжди стоїть عَنْ."],
+      ),
+    ),
+    pic(
+      { e: "👮" },
+      mc(
+        "رَأَى اللِّصُّ الشُّرْطَةَ، ___ هَرَبَ مُسْرِعًا.",
+        [
+          "The thief saw the police, ___ ran away fast.",
+          "Злодій побачив поліцію, ___ швидко втік.",
+        ],
+        ["فَـ", "أَوْ", "ثُمَّ"],
+        [W.fa, W.or, W.then],
+        ["He ran away at once: فَـ.", "Він утік одразу: فَـ."],
+      ),
+    ),
+    pic(
+      { e: "🧑‍🎓" },
+      mc(
+        "___ طُلَّابٌ مُجْتَهِدُونَ.",
+        ["___ are hard-working students.", "___ — старанні учні."],
+        ["هَؤُلَاءِ", "هَذَا", "هَذَانِ"],
+        [W.these, W.this, W.two],
+        ["Many students: هَؤُلَاءِ.", "Багато учнів: هَؤُلَاءِ."],
+      ),
+    ),
+    pic(
+      { e: "🔔" },
+      mc(
+        "دَقَّ جَرَسُ الْمَدْرَسَةِ، ___ أَسْرَعْتُ إِلَى الْفَصْلِ.",
+        [
+          "The school bell rang, ___ I hurried to the classroom.",
+          "Пролунав шкільний дзвоник, ___ я поспішив до класу.",
+        ],
+        ["فَـ", "ثُمَّ", "أَوْ"],
+        [W.fa, W.then, W.or],
+        ["I hurried at once: فَـ.", "Я поспішив одразу: فَـ."],
+      ),
+    ),
+    pic(
+      { e: "🏅" },
+      mc(
+        "هَؤُلَاءِ ___ مُتَفَوِّقُونَ.",
+        ["These are top ___.", "Це ___-відмінники."],
+        ["تَلَامِيذُ", "تِلْمِيذَةٌ", "تِلْمِيذَاتٌ"],
+        [
+          ["pupils", "учні"],
+          ["a girl pupil", "учениця"],
+          ["girl pupils", "учениці"],
+        ],
+        [
+          "مُتَفَوِّقُونَ is for many boys: تَلَامِيذُ.",
+          "مُتَفَوِّقُونَ — про багатьох хлопців: تَلَامِيذُ.",
+        ],
+      ),
+    ),
+    pic(
+      { e: "⚽" },
+      mc(
+        "___ نَذْهَبْ إِلَى النَّادِي أَمْسِ.",
+        ["We ___ go to the club yesterday.", "Ми ___ ходили до клубу вчора."],
+        ["لَمْ", "لَنْ", "عَنْ"],
+        [W.didnt, W.wont, W.about],
+        ["Yesterday: لَمْ (did not).", "Вчора: لَمْ (не, у минулому)."],
+      ),
+    ),
+    pic(
+      { img: LESSON(6, "t-water") },
+      mc(
+        "الزُّجَاجَتَانِ ___",
+        ["The two bottles are ___", "Дві пляшки ___"],
+        ["فَارِغَتَانِ", "فَارِغٌ", "فَارِغَانِ"],
+        [
+          ["empty (two, girl words)", "порожні (дві, жіночий рід)"],
+          ["empty (one)", "порожній (один)"],
+          ["empty (two, boy words)", "порожні (два, чоловічий рід)"],
+        ],
+        [
+          "الزُّجَاجَتَانِ is two and a girl word: فَارِغَتَانِ.",
+          "الزُّجَاجَتَانِ — дві, жіночий рід: فَارِغَتَانِ.",
+        ],
+      ),
+    ),
+    pic(
+      { e: "📚" },
+      mc(
+        "أَنْتَ تُذَاكِرُ دُرُوسَكَ. كَلِمَةُ «دُرُوسَكَ»: ___",
+        [
+          "You are studying your lessons. The word “your lessons” is ___",
+          "Ти вчиш свої уроки. Слово «твої уроки» — це ___",
+        ],
+        ["جَمْعٌ", "مُفْرَدٌ", "مُثَنًّى"],
+        [
+          ["plural (many)", "множина (багато)"],
+          ["singular (one)", "однина (один)"],
+          ["dual (two)", "двоїна (два)"],
+        ],
+        ["Lessons are many: جَمْعٌ.", "Уроків багато: جَمْعٌ."],
+      ),
+    ),
+    pic(
+      { e: "✏️" },
+      mc(
+        "___ جَدِيدَةٌ.",
+        ["___ is new.", "___ нова."],
+        ["الْمِقْلَمَةُ", "الْمِقْلَمَتَانِ", "الْمِقْلَمَتَيْنِ"],
+        [
+          ["the pencil case", "ручечниця (одна)"],
+          ["the two pencil cases", "дві ручечниці"],
+          ["the two pencil cases", "дві ручечниці"],
+        ],
+        [
+          "جَدِيدَةٌ is for one: الْمِقْلَمَةُ.",
+          "جَدِيدَةٌ — про одну: الْمِقْلَمَةُ.",
+        ],
+      ),
+    ),
+  ];
+
+  // writing: the parts of a story, the right ending, finish a story
+  const small = (t, ...lines) => ({ t, parts: [{ lines }] });
+  const SAID = [
+    "مَا النِّهَايَةُ الْمُنَاسِبَةُ؟",
+    ["Which ending fits?", "Який кінець пасує?"],
+  ];
+  const HEBA = {
+    begin:
+      "كَانَتْ هِبَةُ مُتَحَمِّسَةً لِلِاشْتِرَاكِ فِي مُسَابَقَةِ الرَّسْمِ بِالْمَدْرَسَةِ.",
+    then: "بَدَأَتْ هِبَةُ تَرْسُمُ، وَلَكِنْ لَمْ تُعْجِبْهَا رَسْمَتُهَا، فَنَصَحَهَا وَالِدُهَا بِتَكْرَارِ الْمُحَاوَلَةِ.",
+    end: "اسْتَطَاعَتْ هِبَةُ الرَّسْمَ بِشَكْلٍ جَمِيلٍ، وَفَازَتْ بِالْمُسَابَقَةِ.",
+  };
+  const HEBA_TR = {
+    begin: [
+      "Heba was excited to take part in the school drawing competition.",
+      "Хеба з радістю хотіла взяти участь у шкільному конкурсі малюнків.",
+    ],
+    then: [
+      "Heba began to draw, but she did not like her drawing, so her father advised her to try again.",
+      "Хеба почала малювати, але малюнок їй не сподобався, тож тато порадив їй спробувати ще раз.",
+    ],
+    end: [
+      "Heba managed to draw beautifully, and she won the competition.",
+      "Хебі вдалося гарно намалювати, і вона перемогла в конкурсі.",
+    ],
+  };
+  // « the beginning / the events / the ending: ___ »; o: the right part first
+  const partOf = (q, tr, o, x, at) =>
+    mc(
+      q,
+      tr,
+      o.map((k) => HEBA[k]),
+      o.map((k) => HEBA_TR[k]),
+      x,
+      at,
+    );
+  const WRITING = [
+    {
+      k: "parts",
+      ic: "🎨",
+      t: "Story parts",
+      how: "Title, beginning, events, ending",
+      keep: true,
+      rule: {
+        t: ["A story has 4 parts", "Історія має 4 частини"],
+        lines: [
+          ["الْعُنْوَانُ: the title", "الْعُنْوَانُ: назва"],
+          [
+            "الْبِدَايَةُ: the beginning, who and where",
+            "الْبِدَايَةُ: початок, хто і де",
+          ],
+          [
+            "الْأَحْدَاثُ: the events, what happened",
+            "الْأَحْدَاثُ: події, що сталося",
+          ],
+          [
+            "النِّهَايَةُ: the ending, how it finished",
+            "النِّهَايَةُ: кінець, чим усе закінчилося",
+          ],
+        ],
+      },
+      text: {
+        t: "هِبَةُ وَالرَّسْمُ",
+        parts: [
+          {
+            img: LESSON(6, "t-girl"),
+            lines: [
+              [HEBA.begin, ...HEBA_TR.begin],
+              [
+                "بَدَأَتْ هِبَةُ تَرْسُمُ، وَلَكِنْ لَمْ تُعْجِبْهَا رَسْمَتُهَا،",
+                "Heba began to draw, but she did not like her drawing,",
+                "Хеба почала малювати, але малюнок їй не сподобався,",
+              ],
+              [
+                "فَنَصَحَهَا وَالِدُهَا بِتَكْرَارِ الْمُحَاوَلَةِ.",
+                "so her father advised her to try again.",
+                "тож тато порадив їй спробувати ще раз.",
+              ],
+              [HEBA.end, ...HEBA_TR.end],
+            ],
+          },
+        ],
+      },
+      items: [
+        mc(
+          "الْعُنْوَانُ: ___",
+          ["The title: ___", "Назва: ___"],
+          ["مُسَابَقَةُ الرَّسْمِ", "كُرَةُ الْقَدَمِ", "حَدِيقَةُ الْحَيِّ"],
+          [
+            ["The drawing competition", "Конкурс малюнків"],
+            ["Football", "Футбол"],
+            ["The neighbourhood park", "Парк біля дому"],
+          ],
+          [
+            "The story is about the drawing competition.",
+            "Історія — про конкурс малюнків.",
+          ],
+          0,
+        ),
+        partOf(
+          "الْبِدَايَةُ (الْمُقَدِّمَةُ): ___",
+          ["The beginning (introduction): ___", "Початок (вступ): ___"],
+          ["begin", "then", "end"],
+          [
+            "First we meet Heba and the competition.",
+            "Спочатку ми знайомимося з Хебою і конкурсом.",
+          ],
+          0,
+        ),
+        partOf(
+          "الْأَحْدَاثُ: ___",
+          ["The events: ___", "Події: ___"],
+          ["then", "begin", "end"],
+          [
+            "Then things happen: she draws, her father helps.",
+            "Потім щось відбувається: вона малює, тато допомагає.",
+          ],
+          1,
+        ),
+        partOf(
+          "النِّهَايَةُ: ___",
+          ["The ending: ___", "Кінець: ___"],
+          ["end", "begin", "then"],
+          ["At the end she wins.", "У кінці вона перемагає."],
+          3,
+        ),
+      ],
+    },
+    {
+      k: "finish",
+      ic: "📖",
+      t: "The right ending",
+      how: "Read the story and finish it",
+      keep: true,
+      items: [
+        {
+          ...mc(
+            ...SAID,
+            [
+              "فَقَامَ بِتَكْرِيمِهِ فِي الطَّابُورِ الصَّبَاحِيِّ؛ لِيَكُونَ قُدْوَةً لِزُمَلَائِهِ فِي الْأَمَانَةِ.",
+              "وَتَحَدَّثَ فِي طَابُورِ الصَّبَاحِ عَنْ أَهَمِّيَّةِ الرِّيَاضَةِ لِلصِّحَّةِ.",
+            ],
+            [
+              [
+                "So he honoured him at the morning assembly, to be an example of honesty for his classmates.",
+                "Тож він нагородив його на ранковій лінійці, щоб він був прикладом чесності для однокласників.",
+              ],
+              [
+                "And he spoke at the morning assembly about why sport is good for health.",
+                "І він говорив на ранковій лінійці про те, чому спорт корисний для здоров’я.",
+              ],
+            ],
+            [
+              "Salem was honest: the story is about honesty, not sport.",
+              "Салем був чесний: історія про чесність, а не про спорт.",
+            ],
+            3,
+          ),
+          img: LESSON(3, "end"),
+          text: small(
+            "سَالِمٌ وَالْمِحْفَظَةُ",
+            [
+              "وَجَدَ سَالِمٌ مِحْفَظَةَ نُقُودٍ فِي الْمَدْرَسَةِ،",
+              "Salem found a wallet with money at school.",
+              "Салем знайшов у школі гаманець із грошима.",
+            ],
+            ["لَمْ يَفْتَحْهَا،", "He did not open it,", "Він не відкрив його"],
+            [
+              "وَأَخَذَهَا مُبَاشَرَةً إِلَى مَكْتَبِ الْمُدِيرِ،",
+              "and he took it straight to the head teacher’s office.",
+              "і одразу відніс до кабінету директора.",
+            ],
+            [
+              "أُعْجِبَ الْمُدِيرُ بِتَصَرُّفِ سَالِمٍ، …",
+              "The head teacher liked what Salem did, …",
+              "Директорові сподобався вчинок Салема, …",
+            ],
+          ),
+        },
+        {
+          ...mc(
+            ...SAID,
+            [
+              "فَأَحْضَرَ عَصًا طَوِيلَةً، وَسَاعَدَهُ فِي إِسْقَاطِ الْكُرَةِ؛ فَشَكَرَهُ سَامِحٌ، وَعَادَ الْجَمِيعُ لِلَّعِبِ بِسَعَادَةٍ، فَالتَّعَاوُنُ يَجْعَلُ كُلَّ شَيْءٍ أَسْهَلَ.",
+              "فَقَرَّرَ الذَّهَابَ إِلَى الطَّبِيبِ؛ لِيُسَاعِدَ صَدِيقَهُ الْمَرِيضَ؛ لِأَنَّ مُسَاعَدَةَ الْآخَرِينَ تَنْشُرُ الْخَيْرَ وَالْحُبَّ بَيْنَ النَّاسِ.",
+            ],
+            [
+              [
+                "So he brought a long stick and helped him knock the ball down; Sameh thanked him, and everyone went back to playing happily: teamwork makes everything easier.",
+                "Тож він приніс довгу палицю й допоміг збити м’яч; Самех подякував йому, і всі знову радісно гралися: співпраця робить усе легшим.",
+              ],
+              [
+                "So he decided to go to the doctor to help his sick friend, because helping others spreads goodness and love among people.",
+                "Тож він вирішив піти до лікаря, щоб допомогти хворому другові, бо допомога іншим поширює добро й любов між людьми.",
+              ],
+            ],
+            [
+              "The ball is stuck in the tree. Nobody is sick.",
+              "М’яч застряг на дереві. Ніхто не хворий.",
+            ],
+            5,
+          ),
+          img: LESSON(7, "ball"),
+          text: small(
+            "سَامِحٌ وَالْكُرَةُ",
+            [
+              "كَانَ سَامِحٌ يَلْعَبُ كُرَةَ الْقَدَمِ مَعَ أَصْدِقَائِهِ فِي الْحَدِيقَةِ،",
+              "Sameh was playing football with his friends in the park.",
+              "Самех грав із друзями у футбол у парку.",
+            ],
+            [
+              "وَفِي أَثْنَاءِ اللَّعِبِ، رَكَلَ الْكُرَةَ بِقُوَّةٍ؛",
+              "While they were playing, he kicked the ball hard;",
+              "Під час гри він сильно вдарив м’яч,",
+            ],
+            [
+              "فَارْتَفَعَتْ وَعَلِقَتْ بَيْنَ أَغْصَانِ الشَّجَرَةِ،",
+              "it flew up and got stuck in the branches of a tree.",
+              "і той злетів і застряг між гілками дерева.",
+            ],
+            [
+              "حَاوَلَ اسْتِعَادَتَهَا، لَكِنَّهُ لَمْ يَسْتَطِعْ..",
+              "He tried to get it back, but he couldn’t.",
+              "Самех намагався дістати його, але не зміг.",
+            ],
+            [
+              "رَأَى صَدِيقُهُ أَحْمَدُ",
+              "His friend Ahmad saw",
+              "Його друг Ахмад побачив,",
+            ],
+            ["مَا حَدَثَ، …", "what happened, …", "що сталося, …"],
+          ),
+        },
+        {
+          ...build(
+            "أَكْمِلِ الْقِصَّةَ بِنِهَايَةٍ مُنَاسِبَةٍ",
+            [
+              "Finish the story with an ending that fits",
+              "Допиши історію кінцем, який пасує",
+            ],
+            "أَصْبَحَتِ الْحَدِيقَةُ نَظِيفَةً وَجَمِيلَةً.",
+            [
+              "The park became clean and beautiful.",
+              "Парк став чистим і гарним.",
+            ],
+            ["الْمَدْرَسَةُ"],
+          ),
+          img: LESSON(7, "garden"),
+          at: 4,
+          text: small(
+            "الْحَدِيقَةُ النَّظِيفَةُ",
+            [
+              "خَرَجَتْ سَارَةُ مَعَ أَصْدِقَائِهَا لِلَّعِبِ فِي حَدِيقَةِ الْحَيِّ،",
+              "Sara went out with her friends to play in the neighbourhood park,",
+              "Сара з друзями пішла гратися в парк біля дому,",
+            ],
+            [
+              "لَكِنَّهُمْ وَجَدُوا الْحَدِيقَةَ مَلِيئَةً بِالنُّفَايَاتِ،",
+              "but they found the park full of rubbish.",
+              "але вони побачили, що парк повний сміття.",
+            ],
+            [
+              "اقْتَرَحَتْ سَارَةُ تَنْظِيفَهَا،",
+              "Sara suggested cleaning it,",
+              "Сара запропонувала прибрати його,",
+            ],
+            [
+              "وَافَقَ الْجَمِيعُ بِحَمَاسٍ،",
+              "everyone agreed eagerly,",
+              "усі охоче погодилися,",
+            ],
+            [
+              "وَبِفَضْلِ تَعَاوُنِهِمْ …",
+              "and thanks to their teamwork …",
+              "і завдяки їхній співпраці …",
+            ],
+          ),
+        },
+      ],
+    },
+    {
+      k: "words",
+      ic: "🔤",
+      t: "Words",
+      how: "Match the meanings",
+      items: [
+        means(
+          ["الْعُنْوَانُ", "the title", "назва"],
+          ["الْبِدَايَةُ", "the beginning", "початок"],
+          ["الْأَحْدَاثُ", "the events", "події"],
+          ["النِّهَايَةُ", "the ending", "кінець"],
+        ),
+        means(
+          ["مِحْفَظَةٌ", "a wallet", "гаманець"],
+          ["الْأَمَانَةُ", "honesty", "чесність"],
+          ["عَصًا", "a stick", "палиця"],
+          ["التَّعَاوُنُ", "teamwork", "співпраця"],
+        ),
+      ],
+    },
+  ];
+
   window.TOPIC_QUEST = {
     key: "g3ar-t2-dec2",
     lang: "ar",
@@ -1749,6 +2660,14 @@
     title: ["Arabic", "Trail"],
     games: { price: 2, secs: 120, bonus: 30 },
     topics: [
+      {
+        k: "listen",
+        ic: "👂",
+        t: "Listening",
+        sub: "الِاسْتِمَاعُ",
+        c: "heat",
+        tasks: LISTENING,
+      },
       {
         k: "read",
         ic: "📖",
@@ -1779,11 +2698,346 @@
         t: "Grammar",
         sub: "الْأَسَالِيبُ وَالتَّرَاكِيبُ",
         c: "green",
-        tasks: GRAMMAR,
+        tasks: [
+          pickOne("s1a", "Sheet 1 · 1–5", ASKING, GRAMMAR1.slice(0, 5)),
+          pickOne("s1b", "Sheet 1 · 6–10", ASKING, GRAMMAR1.slice(5, 10)),
+          pickOne("s1c", "Sheet 1 · 11–15", NUMBER, GRAMMAR1.slice(10)),
+          ...GRAMMAR,
+        ],
+      },
+      {
+        k: "write",
+        ic: "✍️",
+        t: "Writing",
+        sub: "التَّعْبِيرُ الْكِتَابِيُّ",
+        c: "cool",
+        tasks: WRITING,
       },
     ],
     // every word of the page: [English, Ukrainian]
     gloss: {
+      مَرْيَمُ: ["Maryam (a name)", "Мар’ям (ім’я)"],
+      وَالنَّبَاتَاتُ: ["and the plants", "і рослини"],
+      تُحِبُّ: ["loves", "любить"],
+      النَّبَاتَاتِ: ["the plants", "рослини"],
+      وَالْوَرْدَ: ["and the roses", "і троянди"],
+      لِذَلِكَ: ["so, therefore", "тому"],
+      أَرَادَتْ: ["wanted", "хотіла"],
+      تَزْرَعَ: ["(to) plant, grow", "посадити, виростити"],
+      نَبْتَةً: ["a plant", "рослинку"],
+      شُبَّاكِ: ["the window (of)", "вікні"],
+      غُرْفَتِهَا: ["her room", "своїй кімнаті"],
+      بَدَأَتْ: ["she began", "почала"],
+      تَبْحَثُ: ["looks for", "шукає"],
+      الْإِنْتَرْنِتْ: ["the internet", "інтернеті"],
+      كَيْفِيَّةِ: ["how (the way of)", "як, спосіб"],
+      الزِّرَاعَةِ: ["growing plants", "вирощування рослин"],
+      الْمَنْزِلِ: ["the house", "дому"],
+      وَطَلَبَتْ: ["and (she) asked", "і попросила"],
+      يَشْتَرِيَ: ["(to) buy", "купити"],
+      بَعْضَ: ["some", "кілька"],
+      الْبُذُورِ: ["seeds", "насіння"],
+      حَدِيقَةِ: ["the garden of", "саду"],
+      مَنْزِلِهَا: ["her house", "її будинку"],
+      بَحَثَتْ: ["(she) searched", "шукала"],
+      الْمَكْتَبَةِ: ["the library", "бібліотеки"],
+      طَلَبَتْ: ["asked", "попросила"],
+      شِرَاءَ: ["buying", "купити"],
+      وَرْدٍ: ["roses", "троянд"],
+      أَحْمَرَ: ["red", "червоний"],
+      تُحِبُّهُ: ["(she) loves (it)", "любить"],
+      الْكُتُبَ: ["the books", "книжки"],
+      نَبْتَةٌ: ["a plant", "рослинка"],
+      وَالصَّبَّارُ: ["and the cactus", "і кактус"],
+      كَانَتْ: ["was (she)", "була"],
+      هُنَاكَ: [
+        "there (كَانَتْ هُنَاكَ = there was)",
+        "там (كَانَتْ هُنَاكَ = була)",
+      ],
+      جِدًّا: ["very", "дуже"],
+      لَوْنُهَا: ["its colour", "її колір"],
+      بُرْتُقَالِيٌّ: ["orange", "помаранчевий"],
+      تَتَفَتَّحُ: ["open (bloom)", "розкриваються"],
+      أَوْرَاقُهَا: ["its petals / leaves", "її пелюстки / листя"],
+      كَأَنَّهَا: ["as if it were", "наче вона"],
+      شَمْسٌ: ["a sun", "сонце"],
+      كَبِيرَةٌ: ["big", "велике"],
+      بِنُورِهَا: ["with its light", "своїм світлом"],
+      الْبُرْتُقَالِيِّ: ["orange", "помаранчевим"],
+      الْجَمِيلِ: ["beautiful", "гарним"],
+      لَكِنَّ: ["but", "але"],
+      مَغْرُورَةً: ["arrogant, vain", "зарозумілою"],
+      وَكَانَتْ: ["and she was / used to", "і вона (була)"],
+      تَقُولُ: ["(she) says", "каже"],
+      لِنَبَاتِ: ["to the plant", "рослині"],
+      الصَّبَّارِ: ["the cactus", "кактуса"],
+      فَيَحْزَنُ: ["so he becomes sad", "і сумує"],
+      الصَّبَّارُ: ["the cactus", "кактус"],
+      شَكْلَهُ: ["his shape / looks", "його вигляд"],
+      مِثْلَهَا: ["like her", "як вона"],
+      لَكِنَّهَا: ["but she", "але вона"],
+      مَغْرُورَةٌ: ["arrogant", "зарозуміла"],
+      حَزِنَ: ["was sad", "сумував"],
+      مِثْلَ: ["like", "як"],
+      الْمَشَاعِرِ: ["the feelings", "почуття"],
+      الَّتِي: ["which, that", "які"],
+      ظَهَرَتْ: ["appeared", "з’явилися"],
+      النَّصِّ: ["the text", "текст"],
+      الْغُرُورُ: ["arrogance", "зарозумілість"],
+      وَالْغَضَبُ: ["and anger", "і гнів"],
+      الْفَرَحُ: ["joy", "радість"],
+      الْغَضَبُ: ["anger", "гнів"],
+      الْعُصْفُورُ: ["the sparrow", "горобчик"],
+      الْجَرِيءُ: ["the brave", "сміливий"],
+      صَبَاحٍ: ["morning", "ранку"],
+      أَقِفُ: ["I stand", "я стою"],
+      شُرْفَتِي: ["my balcony", "мій балкон"],
+      لِأَسْتَمْتِعَ: ["to enjoy", "щоб насолоджуватися"],
+      بِصَوْتِ: ["the sound of", "звуком, голосом"],
+      غِنَاءِ: ["singing", "співу"],
+      عُصْفُورٍ: ["a sparrow", "горобчика"],
+      بَنَى: ["built", "збудував"],
+      عُشَّهُ: ["its nest", "своє гніздо"],
+      أَمَامَ: ["in front of", "перед"],
+      بَيْتِي: ["my house", "мій будинок"],
+      مُنْذُ: [
+        "since (مُنْذُ فَتْرَةٍ = some time ago)",
+        "від (مُنْذُ فَتْرَةٍ = уже давно)",
+      ],
+      فَتْرَةٍ: ["a while", "деякого часу"],
+      لَكِنِ: ["but", "але"],
+      صَوْتُ: ["the voice of", "голос"],
+      مُرْتَفِعًا: ["loud", "гучним"],
+      نَظَرْتُ: ["I looked", "я подивився"],
+      الشُّرْفَةِ: ["the balcony", "балкона"],
+      فَوَجَدْتُهُ: ["and I found it", "і побачив його"],
+      يُدَافِعُ: ["defends", "захищає"],
+      عُشِّهِ: ["its nest", "своє гніздо"],
+      بِشَجَاعَةٍ: ["bravely", "сміливо"],
+      وَقُوَّةٍ: ["and strongly", "і сильно"],
+      ضِدَّ: ["against", "проти"],
+      هُجُومِ: ["the attack of", "нападу"],
+      طَائِرٍ: ["a bird", "птаха"],
+      آخَرَ: ["another", "іншого"],
+      أَرَادَ: ["wanted", "хотів"],
+      يَأْخُذَ: ["take", "забрати"],
+      تَعَجَّبْتُ: ["I was amazed", "я здивувався"],
+      الصَّغِيرِ: ["little", "маленького"],
+      كَيْفَ: ["how", "як"],
+      أَصْبَحَ: ["became", "став"],
+      جَرِيئًا: ["brave", "сміливим"],
+      وَقَوِيًّا: ["and strong", "і сильним"],
+      الدِّفَاعِ: ["defending", "захисті"],
+      الطَّائِرُ: ["the bird", "птах"],
+      الْغَرِيبُ: ["strange", "чужий"],
+      يَسْرِقَ: ["steal", "украсти"],
+      طَعَامَ: ["the food of", "їжу"],
+      الْجَيْشُ: ["the army", "армія"],
+      يَحْمِي: ["protects", "захищає"],
+      الْبِلَادَ: ["the country", "країну"],
+      الْأَعْدَاءِ: ["enemies", "ворогів"],
+      يَقِفُ: ["stands", "стоїть"],
+      الطِّفْلُ: ["the child, the boy", "хлопчик"],
+      شُرْفَةِ: ["the balcony of", "балконі"],
+      مَنْزِلِهِ: ["his house", "його домі"],
+      لِيَسْتَمْتِعَ: ["to enjoy", "щоб насолоджуватися"],
+      ارْتَفَعَ: ["became loud", "став гучним"],
+      لِهُجُومِ: ["because of an attack of", "через напад"],
+      كَبِيرٍ: ["big", "великого"],
+      الطِّفْلِ: ["the child, the boy", "хлопчика"],
+      قَوِيٌّ: ["strong", "сильний"],
+      اشْتَرَيْتَهَا: ["you bought (them)", "ти купив"],
+      مَلَابِسُ: ["clothes", "одяг"],
+      عُلَمَاءُ: ["scientists", "вчені"],
+      أَذْكِيَاءُ: ["clever", "розумні"],
+      ذَلِكَ: ["that (far)", "той (далеко)"],
+      سَتُسَافِرُ: ["you will travel", "ти поїдеш"],
+      لِأَزُورَ: ["to visit", "щоб відвідати"],
+      جَدَّتِي: ["my grandmother", "моєї бабусі"],
+      نَذْهَبَ: [
+        "go (لَنْ نَذْهَبَ = we will not go)",
+        "підемо (لَنْ نَذْهَبَ = ми не підемо)",
+      ],
+      دَافَعَ: ["defended", "захистив"],
+      الْجُنْدِيُّ: ["the soldier", "солдат"],
+      زَرَعَ: ["planted", "посіяв"],
+      الْفَلَّاحُ: ["the farmer", "селянин"],
+      الْقَمْحَ: ["the wheat", "пшеницю"],
+      حَصَدَهُ: ["harvested it", "зібрав її"],
+      مَشَاعِرِهِ: ["his feelings", "свої почуття"],
+      بِصِدْقٍ: ["honestly", "щиро"],
+      رَأَى: ["saw", "побачив"],
+      اللِّصُّ: ["the thief", "злодій"],
+      الشُّرْطَةَ: ["the police", "поліцію"],
+      هَرَبَ: ["ran away", "утік"],
+      مُسْرِعًا: ["quickly", "поспіхом"],
+      طُلَّابٌ: ["students", "учні"],
+      مُجْتَهِدُونَ: ["(many) hard-working", "старанні"],
+      هَذَانِ: ["these two", "ці двоє"],
+      دَقَّ: ["rang", "задзвонив"],
+      جَرَسُ: ["the bell of", "дзвінок"],
+      أَسْرَعْتُ: ["I hurried", "я поспішив"],
+      الْفَصْلِ: ["the classroom", "класу"],
+      نَذْهَبْ: [
+        "go (لَمْ نَذْهَبْ = we did not go)",
+        "ходили (لَمْ نَذْهَبْ = ми не ходили)",
+      ],
+      النَّادِي: ["the club", "клубу"],
+      أَمْسِ: ["yesterday", "учора"],
+      الزُّجَاجَتَانِ: ["the two bottles", "дві пляшки"],
+      فَارِغَتَانِ: ["empty (two, girl word)", "порожні (дві, жін.)"],
+      فَارِغٌ: ["empty (one, boy word)", "порожній (один)"],
+      فَارِغَانِ: ["empty (two, boy word)", "порожні (двоє, чол.)"],
+      أَنْتَ: ["you", "ти"],
+      تُذَاكِرُ: ["study, revise", "повторюєш, вчиш"],
+      دُرُوسَكَ: ["your lessons", "свої уроки"],
+      مُثَنًّى: ["dual (two)", "двоїна (два)"],
+      الْمِقْلَمَتَانِ: ["the two pencil cases", "дві ручечниці"],
+      الْمِقْلَمَتَيْنِ: ["the two pencil cases", "дві ручечниці"],
+      التَّعْبِيرُ: ["expression, writing", "висловлювання"],
+      الْكِتَابِيُّ: ["written", "письмове"],
+      مُتَحَمِّسَةً: ["excited, eager", "сповнена бажання"],
+      لِلِاشْتِرَاكِ: ["to take part", "взяти участь"],
+      بِالْمَدْرَسَةِ: ["at the school", "у школі"],
+      تَرْسُمُ: ["draws, to draw", "малювати"],
+      وَلَكِنْ: ["but", "а, але"],
+      تُعْجِبْهَا: ["(she did not) like it", "(не) сподобалася їй"],
+      رَسْمَتُهَا: ["her drawing", "її малюнок"],
+      فَنَصَحَهَا: ["so (he) advised her", "тож порадив їй"],
+      وَالِدُهَا: ["her father", "її тато"],
+      بِتَكْرَارِ: ["to repeat", "повторити"],
+      اسْتَطَاعَتْ: ["(she) managed, could", "змогла"],
+      بِشَكْلٍ: ["in a way", "у спосіб"],
+      وَفَازَتْ: ["and (she) won", "і перемогла"],
+      بِالْمُسَابَقَةِ: ["the competition", "у конкурсі"],
+      الْعُنْوَانُ: ["the title", "назва"],
+      الْقَدَمِ: ["foot", "ногою (футбол)"],
+      حَدِيقَةُ: ["the garden of", "сад"],
+      الْحَيِّ: ["the neighbourhood", "району"],
+      الْبِدَايَةُ: ["the beginning", "початок"],
+      الْمُقَدِّمَةُ: ["the introduction", "вступ"],
+      الْأَحْدَاثُ: ["the events", "події"],
+      النِّهَايَةُ: ["the ending", "кінець"],
+      الْمُنَاسِبَةُ: ["suitable", "відповідна"],
+      وَالْمِحْفَظَةُ: ["and the wallet", "і гаманець"],
+      وَجَدَ: ["found", "знайшов"],
+      مِحْفَظَةَ: ["a wallet", "гаманець"],
+      نُقُودٍ: ["money", "грошей"],
+      يَفْتَحْهَا: ["open it", "відкрив його"],
+      وَأَخَذَهَا: ["and (he) took it", "і взяв його"],
+      مُبَاشَرَةً: ["right away", "одразу"],
+      مَكْتَبِ: ["the office (of)", "кабінету"],
+      أُعْجِبَ: ["liked, was impressed", "був захоплений"],
+      الْمُدِيرُ: ["the headteacher", "директор"],
+      بِتَصَرُّفِ: ["with the action, what (he) did", "вчинком"],
+      سَالِمٍ: ["Salem (a name)", "Салема (ім’я)"],
+      فَقَامَ: ["so (he) did", "тож він"],
+      بِتَكْرِيمِهِ: ["honouring him", "нагородив його"],
+      الطَّابُورِ: ["the (school) line, assembly", "лінійці"],
+      الصَّبَاحِيِّ: ["morning", "ранковій"],
+      لِيَكُونَ: ["to be", "щоб бути"],
+      قُدْوَةً: ["an example (to follow)", "прикладом"],
+      لِزُمَلَائِهِ: ["for his classmates", "однокласникам"],
+      الْأَمَانَةِ: ["honesty, trustworthiness", "чесність"],
+      وَتَحَدَّثَ: ["and talked", "і поговорив"],
+      طَابُورِ: ["the line-up, assembly", "лінійці"],
+      الصَّبَاحِ: ["the morning", "ранку"],
+      أَهَمِّيَّةِ: ["the importance of", "важливість"],
+      الرِّيَاضَةِ: ["sport", "спорту"],
+      لِلصِّحَّةِ: ["for health", "для здоров’я"],
+      سَامِحٌ: ["Sameh (a name)", "Самех (ім’я)"],
+      وَالْكُرَةُ: ["and the ball", "і м’яч"],
+      كُرَةَ: ["ball", "у м’яч"],
+      مَعَ: ["with", "з"],
+      أَصْدِقَائِهِ: ["his friends", "своїми друзями"],
+      أَثْنَاءِ: ["during", "під час"],
+      اللَّعِبِ: ["playing", "гри"],
+      رَكَلَ: ["kicked", "ударив"],
+      بِقُوَّةٍ: ["hard", "сильно"],
+      فَارْتَفَعَتْ: ["and it flew up", "і він злетів"],
+      وَعَلِقَتْ: ["and got stuck", "і застряг"],
+      بَيْنَ: ["between", "між"],
+      أَغْصَانِ: ["the branches of", "гілках"],
+      الشَّجَرَةِ: ["the tree", "дерева"],
+      حَاوَلَ: ["tried", "намагався"],
+      اسْتِعَادَتَهَا: ["to get it back", "дістати його"],
+      لَكِنَّهُ: ["but he", "але він"],
+      يَسْتَطِعْ: ["could", "зміг"],
+      صَدِيقُهُ: ["his friend", "його друг"],
+      حَدَثَ: ["happened", "сталося"],
+      فَأَحْضَرَ: ["so he brought", "тож приніс"],
+      عَصًا: ["a stick", "палиця"],
+      طَوِيلَةً: ["long", "довгу"],
+      وَسَاعَدَهُ: ["and helped him", "і допоміг йому"],
+      إِسْقَاطِ: ["bringing down", "збити"],
+      فَشَكَرَهُ: ["so he thanked him", "і той подякував йому"],
+      وَعَادَ: ["and went back", "і повернулися"],
+      لِلَّعِبِ: ["for playing", "для гри"],
+      بِسَعَادَةٍ: ["happily", "радісно"],
+      فَالتَّعَاوُنُ: ["for working together", "бо співпраця"],
+      يَجْعَلُ: ["makes", "робить"],
+      أَسْهَلَ: ["easier", "легшим"],
+      فَقَرَّرَ: ["so he decided", "тож він вирішив"],
+      الذَّهَابَ: ["going", "піти"],
+      الطَّبِيبِ: ["the doctor", "лікаря"],
+      لِيُسَاعِدَ: ["to help", "щоб допомогти"],
+      صَدِيقَهُ: ["his friend", "його друг"],
+      الْمَرِيضَ: ["the patient", "хворий"],
+      مُسَاعَدَةَ: ["helping (of)", "допомога"],
+      تَنْشُرُ: ["spreads", "поширює"],
+      النَّاسِ: ["people", "людьми"],
+      أَكْمِلِ: ["complete", "доповни"],
+      الْقِصَّةَ: ["the story", "історію"],
+      بِنِهَايَةٍ: ["with an ending", "кінцем"],
+      مُنَاسِبَةٍ: ["fitting", "відповідним"],
+      أَصْبَحَتِ: ["became", "став"],
+      نَظِيفَةً: ["clean", "чистим"],
+      وَجَمِيلَةً: ["and beautiful", "і гарним"],
+      النَّظِيفَةُ: ["clean", "чистий"],
+      خَرَجَتْ: ["went out", "вийшла"],
+      أَصْدِقَائِهَا: ["her friends", "своїми друзями"],
+      لَكِنَّهُمْ: ["but they", "але вони"],
+      وَجَدُوا: ["found", "знайшли"],
+      مَلِيئَةً: ["full", "повним"],
+      بِالنُّفَايَاتِ: ["with rubbish", "сміття"],
+      اقْتَرَحَتْ: ["suggested", "запропонувала"],
+      تَنْظِيفَهَا: ["cleaning it", "прибрати його"],
+      وَافَقَ: ["agreed", "погодилися"],
+      بِحَمَاسٍ: ["eagerly", "охоче"],
+      وَبِفَضْلِ: ["and thanks to", "і завдяки"],
+      تَعَاوُنِهِمْ: ["their teamwork", "їхній співпраці"],
+      الْأَمَانَةُ: ["honesty", "чесність"],
+      التَّعَاوُنُ: ["teamwork", "співпраця"],
+      الِاسْتِمَاعُ: ["listening", "слухання"],
+      وَالِدِهَا: ["her father", "її тата"],
+      وَاللَّعِبَ: ["and playing", "і гру"],
+      وَالرَّسْمَ: ["and drawing", "і малювання"],
+      الْوَرْدُ: ["roses", "троянди"],
+      شُبَّاكٌ: ["a window", "вікно"],
+      الْبُذُورُ: ["the seeds", "насіння"],
+      وَالْحُزْنُ: ["and sadness", "і смуток"],
+      وَالْأَمَلُ: ["and hope", "і надія"],
+      وَالشَّجَاعَةُ: ["and courage", "і сміливість"],
+      وَالْخَجَلُ: ["and shyness", "і сором’язливість"],
+      وَالْمَلَلُ: ["and boredom", "і нудьга"],
+      الْعُصْفُورِ: ["the sparrow", "горобчика"],
+      جَرَسِ: ["the bell of", "дзвоника"],
+      أَسَدٍ: ["a lion", "лева"],
+      عُصْفُورٌ: ["a sparrow", "горобчик"],
+      عُشٌّ: ["a nest", "гніздо"],
+      شُرْفَةٌ: ["a balcony", "балкон"],
+      هُجُومٌ: ["an attack", "напад"],
+      صَوْتٌ: ["a voice, a sound", "голос, звук"],
+      مُرْتَفِعٌ: ["loud, high", "гучний, високий"],
+      جَرِيءٌ: ["brave", "сміливий"],
+      وَالرَّسْمُ: ["and drawing", "і малювання"],
+      كُرَةُ: [
+        "the ball (كُرَةُ الْقَدَمِ = football)",
+        "м’яч (كُرَةُ الْقَدَمِ = футбол)",
+      ],
+      سَالِمٌ: ["Salem (a name)", "Салем (ім’я)"],
+      الْمُدِيرِ: ["the head teacher", "директора"],
+      مِحْفَظَةٌ: ["a wallet", "гаманець"],
       الْقِرَاءَةُ: ["reading", "читання"],
       مِنْ: ["from", "з"],
       فَضْلِكَ: [
