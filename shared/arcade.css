@@ -50,6 +50,9 @@
   .arc-bar .abtn {
     padding: 6px 9px;
   }
+  .arc-best {
+    display: none;
+  }
 }
 /* the whole board fits on the screen, on a tablet and on a phone */
 .arc-board {
@@ -74,9 +77,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 16px;
-  border: 0;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
   background: color-mix(in srgb, var(--card) 82%, transparent);
   color: var(--ink);
   font-size: 1.15rem;
@@ -88,4 +91,42 @@
   font-family: var(--display);
   font-weight: 400;
   font-size: 2rem;
+}
+.arc-cover .seg {
+  flex-wrap: nowrap;
+}
+.arc-go {
+  font-size: 1.3rem;
+}
+.arc-bar [aria-pressed="false"] {
+  opacity: 0.45;
+}
+.arc-boys {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  height: 38%;
+}
+.arc-boys img {
+  height: 100%;
+}
+/* a phone: the card over the board is small, everything on it has to fit */
+@media (max-width: 480px) {
+  .arc-cover {
+    gap: 5px;
+    padding: 6px;
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .arc-cover b {
+    font-size: 1.45rem;
+  }
+  .arc-cover .seg button {
+    padding: 5px 8px;
+    font-size: 0.9rem;
+  }
+  .arc-go {
+    padding: 7px 16px;
+    font-size: 1.1rem;
+  }
 }
