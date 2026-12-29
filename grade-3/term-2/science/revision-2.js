@@ -46,6 +46,12 @@
       ["Water and weather", "cool"],
       ["Seasons and instruments", "ke"],
     ],
+    videos: [
+      {
+        t: "Grade 3 Science - Revision Term 2",
+        video: "r2-grade-3-science-revision-term",
+      },
+    ],
     lessons: [
       { n: MAG, l: "Magnetic forces" },
       { n: WAT, l: "Water and weather" },
