@@ -1096,6 +1096,38 @@ body.popopen {
 .pop-body .voff {
   margin: 20px;
 }
+/* several videos (Kit.videos): the choice in the pop-up */
+.vpick {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+}
+.vpick button {
+  padding: 0;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.vpick img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--grid);
+}
+.vpick span {
+  display: block;
+  padding: 10px 12px;
+}
+
 /* Review mode (Kit.review, the parent only): the ✎ button, the note box, the short messages */
 h1,
 .qnum {

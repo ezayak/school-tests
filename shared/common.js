@@ -896,6 +896,85 @@ window.Kit = (function () {
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
+  // Videos of a page (Quest revisions): list = [{ t: "Magnets", video: "r2-magnets" }], in the folder video/ next to the page
+  // (video/r2-magnets.mp4 and its poster video/r2-magnets.jpg; a name with a "/" is a path without the extension).
+  // html(list): the button, "" when there is no video; open(list): the pop-up, with a choice first when there are several.
+  // Videos are online only (sw.js never saves a video/ folder).
+  const videos = (() => {
+    const src = (v) => (v.video.includes("/") ? v.video : "video/" + v.video);
+    const html = (list) =>
+      !(list && list.length)
+        ? ""
+        : `<button class="btn ghost" id="videoBtn" type="button">🎬 ${list.length > 1 ? `Videos · ${list.length}` : "Watch the video"}</button>`;
+    let pop = null;
+    function stop() {
+      const v = pop && pop.querySelector("video");
+      if (v) v.pause();
+    }
+    function close() {
+      if (!pop) return;
+      stop();
+      pop.remove();
+      pop = null;
+      document.body.classList.remove("popopen");
+      const b = document.getElementById("videoBtn");
+      if (b) b.focus({ preventScroll: true });
+    }
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+    function fill(title, inner, back) {
+      stop();
+      pop.setAttribute("aria-label", title);
+      pop.innerHTML = `<div class="pop-in"><div class="pop-bar">${back ? `<button type="button" class="abtn" id="popBack">← All videos</button>` : ""}<b>🎬 ${esc(title)}</b><button type="button" class="abtn" id="popX" aria-label="Close">✕</button></div><div class="pop-body">${inner}</div></div>`;
+      pop.querySelector("#popX").onclick = close;
+      if (back) pop.querySelector("#popBack").onclick = back;
+    }
+    function play(list, v) {
+      const several = list.length > 1;
+      fill(
+        v.t || "Video",
+        `<div class="vbox"></div>`,
+        several && (() => choose(list)),
+      );
+      const box = pop.querySelector(".vbox");
+      const off = () => {
+        box.innerHTML = `<div class="voff">📶<b>You need the internet to watch the video.</b><span>Connect to Wi-Fi and try again.</span></div>`;
+      };
+      if (navigator.onLine === false) return off();
+      box.innerHTML = `<video controls playsinline preload="none" poster="${esc(src(v))}.jpg"><source src="${esc(src(v))}.mp4" type="video/mp4"></video>`;
+      const el = box.querySelector("video");
+      el.addEventListener("error", off);
+      el.querySelector("source").addEventListener("error", off);
+      // refused to start by itself: the video's own ▶ is there
+      el.play().catch(() => {});
+    }
+    function choose(list) {
+      fill(
+        "Choose a video",
+        `<div class="vpick">${list.map((v, i) => `<button type="button" data-v="${i}"><img src="${esc(src(v))}.jpg" alt=""><span>${esc(v.t || "Video " + (i + 1))}</span></button>`).join("")}</div>`,
+      );
+      pop
+        .querySelectorAll("[data-v]")
+        .forEach((b) => (b.onclick = () => play(list, list[+b.dataset.v])));
+    }
+    function open(list) {
+      close();
+      pop = document.createElement("div");
+      pop.className = "popup";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-modal", "true");
+      pop.onclick = (e) => {
+        if (e.target === pop) close();
+      };
+      document.body.appendChild(pop);
+      document.body.classList.add("popopen");
+      list.length > 1 ? choose(list) : play(list, list[0]);
+      pop.querySelector("#popX").focus();
+    }
+    return { html, open };
+  })();
+
   return {
     esc,
     tabRow,
@@ -915,6 +994,7 @@ window.Kit = (function () {
     review,
     link,
     saved,
+    videos,
     pack,
     unpack,
   };

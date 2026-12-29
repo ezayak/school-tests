@@ -17,6 +17,8 @@
 //           // with « All » questions chosen, the start screen then asks « Questions only » or « With games »: a game after `every` correct answers
 //           // (a matching round counts as one, when every pair is right); a circle that floats over the page counts down how many are left;
 //           // a game lasts secs seconds, bonus more when every answer since the last game was right
+//   videos: [{ t: "Magnets", video: "r2-magnets" }],  // optional: the « 🎬 » button on the start screen, one or more videos
+//           // (video/r2-magnets.mp4 + .jpg next to the page, Kit.videos in common.js, online only); no list or an empty one: no button
 //   mt: [ { l, t: "Match each word to its meaning", p: [["🌦️", "Weather", "The condition of the air…"], …] } ],
 // };
 // An answer list ["True", "False"] shows as « True or false ».
@@ -278,7 +280,7 @@
     app.innerHTML = `<section class="card pop">
     <div class="topbar"><a class="back" href="${esc(D.hub)}">← All games</a><span class="eyebrow">${esc(D.eyebrow)}</span></div>
     <h1 class="hero-title"><span class="p">${esc(D.title[0])}</span> <span class="k">${esc(D.title[1])}</span></h1>
-    ${scene(cover)}
+    ${scene(cover)}${(D.videos || []).length ? `<div class="row">${Kit.videos.html(D.videos)}</div>` : ""}
     <p class="howto">Ready? Look at each picture, then choose the right answer.${MT.length ? " In matching rounds, tap a word and then tap its meaning." : ""} The questions are mixed up every time you play.</p>${run ? `<div class="row"><button class="btn big" id="goBtn" type="button">▶ ${run.i < run.ids.length ? `Go on: question ${run.i + 1} of ${run.ids.length}` : "Go on: see my score"}</button></div>` : ""}
     ${(D.chips || []).length ? `<div class="chips">${D.chips.map((c) => `<span class="chip ${esc(c[1] || "")}">${esc(c[0])}</span>`).join("")}</div>` : ""}
     ${LESSONS.length > 2 ? `<div class="row"><span class="eyebrow">Which lessons?</span><div class="seg" role="group" aria-label="Lessons">${LESSONS.map((l, i) => `<button type="button" id="les-${i}" data-les="${i}" aria-pressed="${i === lesIdx}">${esc(l.l)}</button>`).join("")}</div></div>` : ""}
@@ -310,6 +312,12 @@
         }),
     );
     document.getElementById("startBtn").onclick = start;
+    const vb = document.getElementById("videoBtn");
+    if (vb)
+      vb.onclick = () => {
+        hush();
+        Kit.videos.open(D.videos);
+      };
     if (run) document.getElementById("goBtn").onclick = () => goOn(run);
     // the address names the chosen lesson (Kit.link, the 🔗 button copies it): "#lesson/2"; all lessons: no #
     if (window.Kit && Kit.link)
