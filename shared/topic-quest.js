@@ -39,7 +39,9 @@
 //   mc: ot: [[en, uk], …] in the order of o;  build: no from, at the end tra: [en, uk] (the sentence);  match: p: [["", ar, en, uk], …]
 //   a task can have g: { n: "Text 1", t: Arabic title, tr: [en, uk] }: tasks with the same g are one card (the title, a button for each task),
 //   one dot on the trail and one stamp for all of them together
-//   dictation: a build with say: the sentence and hear: true (it is read when the question opens); more: the same words misspelt; x: the rule
+//   { type: "letters", a: sentence, tra }   dictation: every word is heard and built from its letters, a point a word
+//   { type: "typing", a: sentence, tra }    dictation: the sentence is heard and typed, a point a word
+//           both read the sentence when they open and check only the letters: no vowel marks, no punctuation, أ إ آ = ا when typed (ة, ه and ت differ)
 //   a rule (💡 Help): { t: [en, uk], lines: [[en, uk], …] }
 //   { type: "word", q, yes: ["تَحْكِي", …], x }                    tap one word of the task's text; yes: every word that is right, as in the text
 (function () {
@@ -344,7 +346,11 @@
   /* ---------- one task ---------- */
   const S = {};
   const points = (q) =>
-    q.type === "find" ? q.s.split("[").length - 1 : (q.p || q.w || [1]).length;
+    q.type === "find"
+      ? q.s.split("[").length - 1
+      : q.type === "letters" || q.type === "typing"
+        ? spoken(q.a).length
+        : (q.p || q.w || [1]).length;
   function start(T, K) {
     Kit.link.set(id(T, K));
     Object.assign(S, {
@@ -432,7 +438,6 @@
     if (S.i >= S.list.length) return end();
     const q = S.list[S.i];
     ITEMS[q.type](q);
-    if (q.hear) say(q.say);
     $("exitBtn").onclick = () => topic(S.T);
     if ($("ruleBtn"))
       $("ruleBtn").onclick = () => {
@@ -469,7 +474,7 @@
       X = q.text === undefined ? S.K.text : q.text;
     app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(name(S.K))} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
   <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
-    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && q.type !== "write" ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}${trSeg()}</div>
+    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && !["write", "letters", "typing"].includes(q.type) ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}${trSeg()}</div>
     ${pic(q)}
     ${R ? `<div class="tq-rule" id="rule" hidden><b>${why(R.t)}</b>${R.lines.map((l) => `<span>${why(l)}</span>`).join("")}</div>` : ""}
     ${body}
@@ -559,8 +564,159 @@
     });
   }
 
+  /* ---------- Arabic dictation: only the letters count ---------- */
+  // the words of a sentence, as they are said
+  const spoken = (a) => a.split(" ").map((w) => cut(w)[1]);
+  const onlyLetters = (w) => bare(w).replace(/[^ء-ي]/g, "");
+  const same = (w) => onlyLetters(w).replace(/[أإآ]/g, "ا"); // for the check of a typed word
+  // the longest common part of two lists: which places of each are in it; eq(x, y): how alike two of them are, 0–1
+  function align(A, B, eq) {
+    const t = Array.from({ length: A.length + 1 }, () =>
+      Array(B.length + 1).fill(0),
+    );
+    for (let i = A.length - 1; i >= 0; i--)
+      for (let j = B.length - 1; j >= 0; j--)
+        t[i][j] = Math.max(
+          t[i + 1][j],
+          t[i][j + 1],
+          t[i + 1][j + 1] + eq(A[i], B[j]),
+        );
+    const pairs = [];
+    for (let i = 0, j = 0; i < A.length && j < B.length;) {
+      const e = eq(A[i], B[j]);
+      if (e && t[i][j] === t[i + 1][j + 1] + e) pairs.push([i++, j++]);
+      else if (t[i][j] === t[i + 1][j]) i++;
+      else j++;
+    }
+    return pairs;
+  }
+  const common = (a, b) =>
+    align([...same(a)], [...same(b)], (x, y) => +(x === y));
+  const alike = (a, b) => {
+    const n = Math.max(same(a).length, same(b).length);
+    return n ? common(a, b).length / n : 0;
+  };
+  // a word written wrong: its letters green or red, then the right word with the letters that were missed marked
+  function wordHTML(mine, right) {
+    const P = common(mine, right);
+    const show = (w, k, bad) =>
+      `<span class="ar" dir="rtl">${[...onlyLetters(w)].map((c, i) => `<span class="${P.some((x) => x[k] === i) ? "hit" : bad}">${esc(c)}</span>`).join("")}</span>`;
+    return mine
+      ? `${show(mine, 0, "bad")} ← ${show(right, 1, "missed")}`
+      : show(right, 1, "missed");
+  }
+  // the end of a dictated sentence; list: [[the word he wrote, the right word], …]
+  function dictated(q, list) {
+    const ok = ([m, w]) => same(m) === same(w),
+      n = list.filter(ok).length,
+      wrong = list.filter((x) => !ok(x));
+    mark(
+      n,
+      list.length,
+      n === list.length ? good() : `${n} of ${list.length} words are right`,
+      `${wrong.map(([m, w]) => `<span class="tq-dict" dir="rtl">${wordHTML(m, w)}</span>`).join("")}<strong>${tx(q.a)}</strong>${why(q.tra)}`,
+      {
+        q: q.a,
+        your: wrong.map((x) => onlyLetters(x[0]) || "—").join(" ، "),
+        right: wrong.map((x) => onlyLetters(x[1])).join(" ، "),
+      },
+    );
+  }
+
   const RTL = AR ? ' dir="rtl"' : "";
   const ITEMS = {
+    // dictation, word after word: the letters of the word, and one that sounds like its last letter
+    letters(q) {
+      const words = spoken(q.a),
+        mine = [];
+      frame(
+        { ...q, say: q.a },
+        "Build the words",
+        `${trs(q.tra)}<p class="tq-done ar" dir="rtl" id="done"></p><div id="word"></div>`,
+      );
+      const next = () => {
+        const k = mine.length,
+          w = words[k];
+        $("done").innerHTML = words
+          .map((x, i) =>
+            i < k
+              ? `<span class="${same(mine[i]) === same(x) ? "hit" : "bad"}">${esc(onlyLetters(x))}</span>`
+              : `<span class="gap${i === k ? " now" : ""}">&nbsp;</span>`,
+          )
+          .join(" ");
+        if (k === words.length) {
+          $("word").innerHTML = "";
+          return dictated(
+            q,
+            words.map((x, i) => [mine[i], x]),
+          );
+        }
+        $("word").innerHTML =
+          `<p class="hint">Word ${k + 1} of ${words.length} <button type="button" class="abtn" id="wordSay" aria-label="Listen to the word">🔊 The word</button></p><div class="joined" dir="rtl" id="joined"></div><div class="line" id="line" dir="rtl"></div><div class="bank" id="bank" dir="rtl"></div><div class="row tq-end"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`;
+        $("wordSay").onclick = () => say(w);
+        const letters = [...onlyLetters(w)],
+          extra = { ة: "ه", ه: "ة", ت: "ة" }[letters.at(-1)];
+        const T = Kit.dragTiles(
+          $("line"),
+          $("bank"),
+          shuf(extra ? [...letters, extra] : letters).map((t) => ({ t })),
+          {
+            ph: "Tap the letters in order",
+            cls: "letter",
+            joined: $("joined"),
+            onChange: (l) => ($("checkBtn").disabled = !l.length),
+          },
+        );
+        $("checkBtn").onclick = () => {
+          const m = T.line.map((x) => x.t).join("");
+          T.lock();
+          mine.push(m);
+          const ok = same(m) === same(w);
+          $("line").classList.add(ok ? "ok" : "no");
+          $("checkBtn").textContent =
+            mine.length < words.length ? "Next word" : "See the sentence";
+          if (!ok)
+            $("joined").innerHTML =
+              `<span class="tq-dict" dir="rtl">${wordHTML(m, w)}</span>`;
+          $("checkBtn").onclick = () => {
+            next();
+            if (mine.length < words.length) say(words[mine.length]);
+          };
+        };
+      };
+      next();
+      readLines([], [q.a, words[0]], 0, 1, "say");
+    },
+
+    // dictation: the whole sentence, typed
+    typing(q) {
+      frame(
+        { ...q, say: q.a },
+        "Type what you hear",
+        `<p class="qtext">${tx("اكْتُبْ مَا تَسْمَعُ")}</p>${trs(q.tra)}<div class="row"><button type="button" class="abtn" id="sentSay">🔊 Again</button></div><textarea class="tq-write ar" id="own" rows="2" lang="ar" dir="rtl" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the sentence"></textarea><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
+      );
+      $("sentSay").onclick = () => say(q.a);
+      $("own").oninput = () =>
+        ($("checkBtn").disabled = !onlyLetters($("own").value));
+      $("checkBtn").onclick = () => {
+        const words = spoken(q.a),
+          typed = $("own").value.split(/\s+/).filter(onlyLetters);
+        const at = new Map(
+          align(typed, words, (a, b) => {
+            const e = alike(a, b);
+            return e >= 0.4 ? e : 0;
+          }).map(([i, j]) => [j, typed[i]]),
+        );
+        $("own").readOnly = true;
+        $("chk").remove();
+        dictated(
+          q,
+          words.map((w, j) => [at.get(j) || "", w]),
+        );
+      };
+      say(q.a);
+    },
+
     // Arabic: one word of the task's text
     word(q) {
       const all = S.K.text.parts
@@ -655,7 +811,7 @@
       const end = q.a.slice(-1),
         want = q.a.slice(0, -1);
       frame(
-        { ...q, say: AR ? q.say || q.q : `${q.from} ${q.q}` },
+        { ...q, say: AR ? q.q : `${q.from} ${q.q}` },
         AR ? "Build the answer" : "Change the sentence",
         `${AR ? "" : `<p class="tq-from">${esc(q.from)}</p>`}<p class="qtext">${tx(q.q)}</p>${trs(q.tr)}<div class="line" id="line"${RTL}></div><div class="bank" id="bank"${RTL}></div>${meanHTML}<div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
       );
@@ -681,7 +837,7 @@
           +ok,
           1,
           ok ? good() : "Not quite.",
-          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${why(AR ? q.tra : q.x)}${AR && q.x ? why(q.x) : ""}`,
+          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${why(AR ? q.tra : q.x)}`,
           { q: AR ? q.q : `${q.from} ${q.q}`, your: mine + end, right: q.a },
         );
       };

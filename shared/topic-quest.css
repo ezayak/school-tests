@@ -594,6 +594,33 @@ div.tq-ticket {
 .tq-sent.ar {
   font-size: 1.65rem;
 }
+/* dictation: the words already written, a word with its right and wrong letters */
+.tq-done {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.tq-done .now {
+  border-bottom-color: var(--pe);
+  background: color-mix(in srgb, var(--hl) 40%, var(--card));
+}
+.tq-dict {
+  display: block;
+  font-size: 1.3rem;
+}
+:is(.tq-dict, .tq-done) :is(.hit, .missed) {
+  color: var(--good);
+}
+.tq-dict .missed {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+:is(.tq-dict, .tq-done) .bad {
+  color: var(--bad);
+}
+.tq-write.ar {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", serif;
+  font-size: 1.8rem;
+}
 .tile.ar {
   font-size: 1.5rem;
 }

@@ -26,7 +26,7 @@ the subject's skill says how items are written for that engine (pictures, sound,
   The Quest look comes from `shared/quest.js` (the same markup as `final-term-1/social-studies-revision.html`); their questions and pictures may be reused (section 3).
 - **Arabic as a Topic Quest**: when the parent asks for the look of the English revision, `shared/topic-quest.js` with `lang: "ar"` (model `grade-3/term-2/arabic/revision-december-2.js`, page `.html` next to it;
   format at the top of the engine): every exercise of the sheet in its order, a translation `[en, uk]` on every line, question and answer, every word in `gloss`. A text or poem = one card with Story and Words,
-  one star for both; no 🔊 on single lines, one for the whole text.
+  one star for both; no 🔊 on single lines, one for the whole text. Dictation = two tasks with the same sentences: `letters` (words from letters) and `typing`; only the letters are checked.
 - SS Arabic: a data file for `shared/ss-arabic-revision.js` (moved out of the old Mid-term 1 page, checked in node to draw the same screens); format, sections and card in the `ss-arabic-revision` skill.
   CLAUDE.md "Arabic voice" applies (online voice, no referrer, full tashkeel).
 - Kind D (a book review in the lessons list) stays a lesson-style page in every subject.

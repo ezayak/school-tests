@@ -638,9 +638,9 @@ window.GAMES = [
     lesson:
       "مُرَاجَعَةُ دِيسَمْبِرَ (٢) · The school's revision sheet (2), December",
     topics:
-      "Reading: 6 texts · spelling: dictation, ة / ه / ت · poems «أسرار النجاح», «أخلاقنا», «وطني» · grammar: small words · tap a word for its translation, reward games",
+      "Reading: 6 texts · spelling: dictation (from letters, typed), ة / ه / ت · poems «أسرار النجاح», «أخلاقنا», «وطني» · grammar: small words · tap a word for its translation, reward games",
     path: "grade-3/term-2/arabic/revision-december-2.html",
-    questions: 84,
+    questions: 89,
     year: "2026–2027",
     // the page is offline through the Grade 3 Arabic entry's "also" (pictures: the lessons')
   },

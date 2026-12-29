@@ -2,9 +2,9 @@
 // Source: the school's sheet «مراجعة (2)» (Lucas/Arabic/20261222-DOC-20261221-WA0342.pdf, 9 pages; 20261223-2.pdf is the same sheet with one
 // spelling question corrected). Key: 20261226-DOC-20261223-WA0226.pdf (answers in red).
 // Reading (p. 1–5, 6 texts, 41 questions), Spelling (p. 5–6: 5 dictation sentences, 7 choices), Poems (p. 6–8, 21 questions), Grammar (p. 9, 10 choices):
-// 84 questions, every exercise of the sheet in its order. Nothing left out.
+// 84 questions, every exercise of the sheet in its order (89 on the page: the 5 dictation sentences come twice). Nothing left out.
 // Changed for the app: « complete » and « answer » became choose or build (the wrong answers are written here); « find in the text » = tap the word.
-// The dictation is built from word tiles, one of them misspelt. Added: a matching task (Words) next to the Story of each text. Vowel marks: test-1, test-3, lessons 2, 3, 4, 6, 7, 8; the poem «أسرار النجاح» from the mid-term 1 revision. The word list is at the end.
+// The dictation has two tasks with the same 5 sentences: words from letters, typing. Added: a matching task (Words) next to the Story of each text. Vowel marks: test-1, test-3, lessons 2, 3, 4, 6, 7, 8; the poem «أسرار النجاح» from the mid-term 1 revision. The word list is at the end.
 (function () {
   const mc = (q, tr, o, ot, x, at) => ({ type: "mc", q, tr, o, ot, x, at });
   const word = (q, tr, yes, x) => ({ type: "word", q, tr, yes, x });
@@ -1421,22 +1421,36 @@
       ["ت: you always hear “t”: الْبَنَاتُ", "ت: завжди чути «т»: الْبَنَاتُ"],
     ],
   };
-  // a dictation sentence; more: one of its words misspelt
-  const hear = (a, tra, more, x) => ({
-    ...build(
-      "اسْتَمِعْ وَرَتِّبِ الْكَلِمَاتِ",
-      [
-        "Listen and put the words in order. One word is spelt wrong: leave it.",
-        "Послухай і розстав слова по порядку. Одне слово написане з помилкою: залиш його.",
-      ],
-      a,
-      tra,
-      [more],
-    ),
-    say: a,
-    hear: true,
-    x,
-  });
+  // the dictation: the 5 sentences of the sheet, built from letters, then typed
+  const DICTATION = [
+    [
+      "الْعَمُّ أَمِينٌ حَارِسُ الْمَدْرَسَةِ الْأَمِينُ.",
+      "Uncle Amin is the honest guard of the school.",
+      "Дядько Амін — чесний сторож школи.",
+    ],
+    [
+      "مِنْ فَضْلِكَ كَرِّرِ الْمُحَاوَلَةَ.",
+      "Please try again.",
+      "Будь ласка, спробуй ще раз.",
+    ],
+    [
+      "النَّاجِحُ الْبَطَلُ رَفِيقُهُ الْأَمَلُ.",
+      "The successful hero: hope is his companion.",
+      "Успішний герой: надія — його супутниця.",
+    ],
+    [
+      "قَالَتِ الزَّهْرَةُ: أَنَا أَهَمُّ نَبَاتٍ؛ لِأَنِّي زَهْرَةٌ جَمِيلَةٌ.",
+      "The flower said: I am the most important plant, because I am a beautiful flower.",
+      "Квітка сказала: я найважливіша рослина, бо я гарна квітка.",
+    ],
+    [
+      "الْأَشْيَاءُ الْقَدِيمَةُ تَصْلُحُ لِإِعَادَةِ الِاسْتِخْدَامِ.",
+      "Old things are good to be used again.",
+      "Старі речі можна використати ще раз.",
+    ],
+  ];
+  const dictation = (type) =>
+    DICTATION.map(([a, ...tra]) => ({ type, a, tra }));
   const TA = ["The word ends in ة.", "Слово закінчується на ة."],
     HA = ["The word ends in ه.", "Слово закінчується на ه."],
     TT = ["The word ends in ت.", "Слово закінчується на ت."];
@@ -1444,56 +1458,22 @@
   const spell = (q, tr, o, x) => mc(q, tr, o, undefined, x);
   const SPELLING = [
     {
-      k: "dictation",
-      ic: "🎧",
-      t: "Dictation",
-      how: "Listen, then build the sentence",
+      k: "letters",
+      ic: "🔤",
+      t: "Dictation: letters",
+      how: "Listen, build each word",
       keep: true,
       rule: LAST,
-      items: [
-        hear(
-          "الْعَمُّ أَمِينٌ حَارِسُ الْمَدْرَسَةِ الْأَمِينُ.",
-          [
-            "Uncle Amin is the honest guard of the school.",
-            "Дядько Амін — чесний сторож школи.",
-          ],
-          "الْمَدْرَسَهِ",
-          TA,
-        ),
-        hear(
-          "مِنْ فَضْلِكَ كَرِّرِ الْمُحَاوَلَةَ.",
-          ["Please try again.", "Будь ласка, спробуй ще раз."],
-          "الْمُحَاوَلَهَ",
-          TA,
-        ),
-        hear(
-          "النَّاجِحُ الْبَطَلُ رَفِيقُهُ الْأَمَلُ.",
-          [
-            "The successful hero: hope is his companion.",
-            "Успішний герой: надія — його супутниця.",
-          ],
-          "رَفِيقُةُ",
-          HA,
-        ),
-        hear(
-          "قَالَتِ الزَّهْرَةُ أَنَا أَهَمُّ نَبَاتٍ لِأَنِّي زَهْرَةٌ جَمِيلَةٌ.",
-          [
-            "The flower said: I am the most important plant, because I am a beautiful flower.",
-            "Квітка сказала: я найважливіша рослина, бо я гарна квітка.",
-          ],
-          "نَبَاةٍ",
-          TT,
-        ),
-        hear(
-          "الْأَشْيَاءُ الْقَدِيمَةُ تَصْلُحُ لِإِعَادَةِ الِاسْتِخْدَامِ.",
-          [
-            "Old things are good to be used again.",
-            "Старі речі можна використати ще раз.",
-          ],
-          "الْقَدِيمَتُ",
-          TA,
-        ),
-      ],
+      items: dictation("letters"),
+    },
+    {
+      k: "typing",
+      ic: "⌨️",
+      t: "Dictation: typing",
+      how: "Listen, type the sentence",
+      keep: true,
+      rule: LAST,
+      items: dictation("typing"),
     },
     {
       k: "ending",
@@ -2301,6 +2281,7 @@
       عَبَّرَ: ["expressed", "висловив"],
       الْقُمَامَةَ: ["the rubbish", "сміття"],
       مِنَ: ["from, of", "з, від"],
+      تَسْمَعُ: ["you hear", "ти чуєш"],
     },
   };
 })();
