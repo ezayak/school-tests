@@ -340,8 +340,64 @@ div.tq-ticket {
   color: var(--ink);
   font: 1.25rem var(--body);
 }
+/* reading: the text before the questions, one part on a page, a big sentence on a line (tap: it is read) */
+.tq-pages {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.tq-pages i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+}
+.tq-pages .on {
+  background: var(--pe);
+}
+.tq-pages .now {
+  background: var(--hl);
+  scale: 1.3;
+}
+.tq-page h2 {
+  font-size: 1.8rem;
+  color: var(--pe);
+}
+.tq-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tq-lines button {
+  padding: 6px 12px;
+  border: 0;
+  border-left: 5px solid var(--grid);
+  border-radius: 8px;
+  background: none;
+  font-size: 1.45rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.tq-lines .lit {
+  border-left-color: var(--ke);
+  background: color-mix(in srgb, var(--hl) 45%, var(--card));
+}
+.tq-hard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.tq-hard b {
+  color: var(--ink);
+}
+.tq-turn #pgNext {
+  margin-left: auto;
+}
+
 /* reading: the text (its own scroll) next to the question; above it on a phone and a tablet held upright */
-.tq-full,
 .tq-text {
   font-size: 1.15rem;
   line-height: 1.6;

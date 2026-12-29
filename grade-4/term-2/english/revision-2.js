@@ -60,52 +60,76 @@
     t: "A Garden for Our Town",
     parts: [
       {
+        e: "🏚️ 🌻",
         p: "There is an empty lot on Palm Street. Nobody uses it. Our town should turn this lot into a garden for everyone.",
+        w: [["empty lot", "land with nothing on it"]],
       },
       {
         h: "Fresh Food Close to Home",
+        e: "🍅 🌿",
         p: "Many families here live far from the market. In a garden, they can grow tomatoes, beans and mint. Fresh vegetables help people stay healthy.",
+        w: [["healthy", "strong, not sick"]],
       },
       {
         h: "A Cleaner Street",
+        e: "🗑️ 🌷",
         p: "Right now, the lot is ugly. People throw bags and bottles in the lot. Let’s put flowers there! Plants help to clean the air.",
       },
       {
         h: "Is Water a Problem?",
+        e: "🪣 🌧️",
         p: "Some people disagree. They say a garden needs too much water. Look at the map: the river is very close. We can also collect rainwater in barrels.",
+        w: [
+          ["disagree", "think something different"],
+          ["barrel", "a very big, round box for water"],
+        ],
       },
       {
         h: "Let’s Start!",
+        e: "👨‍👩‍👧 🌱",
         p: "A garden gives us food, clean air and a place to meet. Let’s start planting!",
       },
     ],
     svg: `<rect class="f-grass" width="320" height="180"/><rect class="f-water" x="272" width="48" height="180"/><rect class="f-card" y="84" width="272" height="18"/><text class="lbl" x="130" y="98" text-anchor="middle">Palm Street</text><text class="lbl" x="296" y="30" text-anchor="middle">River</text>${box(8, 114, 66, 46, "f-card", "Market")}${box(84, 26, 66, 46, "f-card", "School")}${box(188, 112, 78, 52, "f-card", "Empty lot")}${emo(210, 66, "🏠")}${emo(245, 66, "🏠")}`,
+    look: "Find Palm Street. Find the empty lot. What is next to it? Find the market. Is it near or far?",
     cap: "Map of our town · 🏠 = homes · blue = the river",
   };
   const WALK = {
     t: "The Walking Bus",
     parts: [
       {
+        e: "🚗 🚸",
         p: "Every morning, the street in front of our school is full of cars. Our school should start a walking bus. In a walking bus, children walk to school together with two adults.",
+        w: [["adults", "grown-up people"]],
       },
       {
         h: "Good for the Body",
+        e: "🚶 💪",
         p: "Walking is good exercise. After a walk, children feel awake and ready to learn.",
+        w: [["awake", "not sleepy"]],
       },
       {
         h: "Fewer Cars",
+        e: "🚗 🌬️",
         p: "Twenty children in a walking bus can mean twenty fewer cars. The street is quiet and the air is cleaner.",
       },
       {
         h: "Is It Safe?",
+        e: "🦺 🤔",
         p: "Some parents have a concern: is it safe? Two adults walk with the children, and everyone wears a yellow vest. The map shows the route. It does not cross Main Road.",
+        w: [
+          ["concern", "a worry"],
+          ["route", "the way you go"],
+        ],
       },
       {
         h: "Try It for One Week",
+        e: "👟 📅",
         p: "Let’s try a walking bus for one week. We only need good shoes and two kind adults!",
       },
     ],
     svg: `<rect class="f-grass" width="320" height="180"/><rect class="f-card" y="10" width="320" height="22"/><text class="lbl" x="160" y="26" text-anchor="middle">Main Road</text><path class="st-heat" d="M34 160V76H285V112" stroke-width="5" stroke-dasharray="9 6"/>${emo(105, 122, "🌳")}${emo(160, 122, "🌳")}<text class="lbl" x="132" y="142" text-anchor="middle">Park</text>${emo(64, 140, "🏠")}${emo(64, 168, "🏠")}${box(250, 114, 64, 44, "f-card", "School")}${box(8, 128, 26, 26, "f-card", "1")}${box(120, 63, 26, 26, "f-card", "2")}${box(222, 63, 26, 26, "f-card", "3")}`,
+    look: "The red line is the way to school. Find stops 1, 2 and 3. Find the park. Find Main Road. Does the red line cross it?",
     cap: "The route · 1, 2, 3 = the stops · red line = the way to school",
   };
   const VAN = {

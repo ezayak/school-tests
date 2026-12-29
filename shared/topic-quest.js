@@ -16,7 +16,8 @@
 //           // a topic without tasks shows « Soon »
 // };
 // A task (or one item) with a text to read has text: { t, parts: [{ h: heading, p: "…" }], svg: a map in a 320×180 box, cap }:
-// the task opens with the text, then the text stays next to every question; at: the part with the answer, lit after the answer.
+// the task opens with the text, one part on a page (e: its picture, w: [[hard word, meaning]]), a sentence on a line, and the map on the last page
+// (look: what to find on it); then the whole text stays next to every question; at: the part with the answer, lit after the answer.
 // Items (e: emoji picture, x: why):
 //   { type: "mc", q, o: [answers, the right one first], e, x }
 //   { type: "fix", s: "Right now, the boys [was] playing.", o: [right word, …], e, x }   tap the wrong word, then choose the right one
@@ -58,8 +59,13 @@
 
   /* ---------- reading aloud ---------- */
   const V = Kit.voice("en-US");
-  const say = (t) => {
+  let turn = 0; // a newer sound stops the sentences still waiting of an older one
+  const hush = () => {
+    turn++;
     V.hush();
+  };
+  const say = (t) => {
+    hush();
     const words = t
       .replace(/_+/g, "…")
       .replace(/\p{Extended_Pictographic}/gu, "")
@@ -105,6 +111,8 @@
   const gameLine = () =>
     GAMES ? `<p class="to-game">🎮 <span>${toGame()}</span></p>` : "";
 
+  // the emoji picture of a question or a page (only e: Kit.qPic takes p for a file name, here p is the pairs or the text)
+  const pic = (q) => Kit.qPic({ e: q.e });
   const top = () => window.scrollTo({ top: 0 });
   // the buttons every screen can have; back: where the game returns to
   function bind(back, videos) {
@@ -116,14 +124,14 @@
       .forEach((b) => (b.onclick = () => reward(back)));
     if ($("videoBtn"))
       $("videoBtn").onclick = () => {
-        V.hush();
+        hush();
         Kit.videos.open(videos);
       };
   }
 
   /* ---------- the trail ---------- */
   function home() {
-    V.hush();
+    hush();
     Kit.link.set("");
     app.innerHTML = `<div class="topbar tq-bar"><a class="back" href="${esc(D.hub)}">← English</a><span class="eyebrow">${esc(D.eyebrow)}</span></div>${ticket(true)}
   <section class="card pop">
@@ -146,7 +154,7 @@
 
   /* ---------- one topic: its videos and tasks ---------- */
   function topic(T) {
-    V.hush();
+    hush();
     Kit.link.set(T.k);
     app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="homeBtn">← All topics</button><span class="eyebrow">${doneIn(T)} of ${T.tasks.length} tasks done</span></div>${ticket(true)}
   <section class="card pop tq-topic" style="--c:var(--${esc(T.c)})">
@@ -183,17 +191,54 @@
   // the text of a reading task; lit: a part's number
   const textHTML = (X) =>
     `<h3>${esc(X.t)}</h3>${X.parts.map((b, i) => `<div class="tq-part" data-part="${i}">${b.h ? `<h4>${esc(b.h)}</h4>` : ""}<p>${esc(b.p)} ${ear((b.h ? b.h + ". " : "") + b.p)}</p></div>`).join("")}${X.svg ? `<figure class="tq-map" data-part="map"><svg viewBox="0 0 320 180" role="img" aria-label="Map">${X.svg}</svg><figcaption>${esc(X.cap || "")}</figcaption></figure>` : ""}`;
-  function read() {
-    V.hush();
-    app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><b>${esc(S.K.t)}</b></div>${ticket()}
-  <section class="card pop"><div class="tq-full">${textHTML(S.K.text)}</div><div class="row tq-end"><button class="btn big" id="readBtn" type="button">I read it →</button></div></section>`;
+  // the text before the questions: page k, one part of it (the last page: the map)
+  function read(k = 0) {
+    hush();
+    const X = S.K.text,
+      last = X.parts.length + (X.svg ? 1 : 0) - 1,
+      map = k === X.parts.length,
+      part = map ? { h: "Look at the map", p: X.look || X.cap } : X.parts[k],
+      lines = part.p.split(/(?<=[.!?]”?)\s+/);
+    app.innerHTML = `<div class="topbar tq-bar"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><b>${esc(X.t)}</b><span class="tq-pages" role="img" aria-label="Page ${k + 1} of ${last + 1}">${Array.from({ length: last + 1 }, (_, i) => `<i class="${i === k ? "now" : i < k ? "on" : ""}"></i>`).join("")}</span></div>${ticket()}
+  <section class="card pop tq-page">
+    ${map ? `<div class="scene" role="img" aria-label="Map"><svg viewBox="0 0 320 180">${X.svg}</svg></div>` : pic(part)}
+    <h2>${esc(part.h || X.t)}</h2>
+    <div class="tq-lines">${lines.map((l, i) => `<button type="button" data-line="${i}">${esc(l)}</button>`).join("")}</div>
+    ${part.w ? `<div class="tq-hard">${part.w.map(([w, m]) => `<span>💡 <b>${esc(w)}</b> = ${esc(m)}</span>`).join("")}</div>` : ""}
+    <div class="row tq-turn">${k ? `<button type="button" class="btn ghost" id="pgBack" aria-label="Page before">←</button>` : ""}${V.ok ? `<button type="button" class="btn ghost" id="readAll">🔊 Read to me</button>` : ""}<button type="button" class="btn" id="pgNext">${k < last ? "Next →" : "Questions →"}</button></div>
+  </section>`;
+    const bs = [...app.querySelectorAll("[data-line]")];
+    const light = (n) =>
+      bs.forEach((b, i) => b.classList.toggle("lit", i === n));
+    // the sentences from … to …, each one lit while it is read
+    async function aloud(from, to) {
+      hush();
+      const me = turn;
+      for (let i = from; i <= to; i++) {
+        light(i);
+        await new Promise((r) => setTimeout(r, 120)); // speaking right after a stop is ignored by Chrome
+        if (me !== turn) return;
+        await V.say(lines[i], 0.75);
+        // Kit's say() gives up waiting after 3.5 s: a long sentence is still being read
+        for (let n = 0; n < 120 && V.ok && speechSynthesis.speaking; n++) {
+          if (me !== turn) return;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        if (me !== turn) return;
+        await new Promise((r) => setTimeout(r, 350));
+        if (me !== turn) return;
+      }
+      light(-1);
+    }
+    bs.forEach((b, i) => (b.onclick = () => aloud(i, i)));
+    if ($("readAll")) $("readAll").onclick = () => aloud(0, lines.length - 1);
+    if ($("pgBack")) $("pgBack").onclick = () => read(k - 1);
+    $("pgNext").onclick = () => (k < last ? read(k + 1) : ask());
     $("exitBtn").onclick = () => topic(S.T);
-    $("readBtn").onclick = ask;
-    bind();
     top();
   }
   function ask() {
-    V.hush();
+    hush();
     onTapSay = null;
     if (S.i >= S.list.length) return end();
     const q = S.list[S.i];
@@ -210,7 +255,7 @@
         tapSay = !tapSay;
         $("tapSay").setAttribute("aria-pressed", tapSay);
         $("tapSay").textContent = tapLabel();
-        if (!tapSay) V.hush();
+        if (!tapSay) hush();
         if (onTapSay) onTapSay();
       };
     bind();
@@ -223,7 +268,7 @@
     app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(S.K.t)} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
   <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
     <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && q.type !== "write" ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}</div>
-    ${Kit.qPic(q)}
+    ${pic(q)}
     ${R ? `<div class="tq-rule" id="rule" hidden><b>${esc(R.t)}</b>${R.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
     ${body}
     <div id="fbx"></div>${X ? "</div>" : ""}
@@ -683,7 +728,7 @@
 
   /* ---------- the reward: choose a game; the ticket is paid when the game starts ---------- */
   function reward(back) {
-    V.hush();
+    hush();
     const secs = GAMES.secs + (clean ? GAMES.bonus : 0);
     app.innerHTML = `<section class="card pop"><h2>🎉 Game time!</h2>
     <p class="howto">${clean ? `No mistakes: ${GAMES.bonus} seconds more!` : "Good work! Now have some fun."}</p>
