@@ -334,6 +334,24 @@
   function subjectCards(gs) {
     return `<div class="part"><div class="cards">${gs.slice().sort(bySubject).map(card).join("")}</div></div>`;
   }
+  // ↻: looks for a new version of the app, then loads the page again (pulling the page down does not refresh it, theme.css)
+  const rb = document.getElementById("refreshBtn");
+  rb.onclick = async () => {
+    rb.disabled = true;
+    try {
+      const reg =
+        navigator.onLine &&
+        navigator.serviceWorker &&
+        (await navigator.serviceWorker.getRegistration());
+      if (reg)
+        await Promise.race([
+          reg.update(),
+          new Promise((r) => setTimeout(r, 3000)),
+        ]);
+    } catch (e) {}
+    location.reload();
+  };
+
   // Install button (Android / Chrome / Edge). iPad: Share → Add to Home Screen.
   let deferred = null;
   const ib = document.getElementById("installBtn");

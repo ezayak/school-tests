@@ -70,6 +70,45 @@ h1 span {
   margin-left: auto;
 }
 
+/* the refresh button: an icon as high as the school switch, at the end of the line; on a phone and an upright tablet beside the title */
+.refresh {
+  flex: none;
+  order: 1;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--track);
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .refresh {
+    order: 0;
+  }
+}
+.refresh svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .refresh:disabled svg {
+    animation: refresh 0.8s linear infinite;
+  }
+}
+@keyframes refresh {
+  to {
+    rotate: 360deg;
+  }
+}
+
 /* a switch: every choice on one grey track, the chosen one is a white pill (school switch, grade tabs) */
 .switch {
   display: inline-flex;
