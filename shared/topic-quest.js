@@ -26,6 +26,8 @@
 //   { type: "sort", q, boxes: ["💧 water", …], w: [["hydrant", 0], …], x }            put every word in its box, a point each
 //   { type: "order", q, a: ["I think …", "First, …"], e, x }                           sentences of a paragraph, put in order
 //   { type: "write", word, q, a: model sentence, e, sum: true (then shows all the sentences of the task together) }                                     his own sentence, written or said: no right or wrong
+// « Read taps » (as in the Quest, off when the page opens): while it is on, an answer, a word or a tile is read aloud when it is tapped,
+// and a tapped answer is only chosen: « Check » marks it.
 (function () {
   const D = window.TOPIC_QUEST;
   const { esc, shuf, pick, star } = Kit;
@@ -58,8 +60,16 @@
   const V = Kit.voice("en-US");
   const say = (t) => {
     V.hush();
-    setTimeout(() => V.say(t.replace(/_+/g, "…"), 0.75), 60);
+    const words = t
+      .replace(/_+/g, "…")
+      .replace(/\p{Extended_Pictographic}/gu, "")
+      .trim();
+    setTimeout(() => V.say(words, 0.75), 60);
   };
+  let tapSay = false, // « Read taps »
+    onTapSay = null; // what the question does when it is switched
+  const tapRead = (t) => tapSay && say(t);
+  const tapLabel = () => "👆 Read taps: " + (tapSay ? "On" : "Off");
   const ear = (t) =>
     V.ok
       ? `<button type="button" class="abtn sm" data-say="${esc(t)}" aria-label="Listen">🔊</button>`
@@ -184,6 +194,7 @@
   }
   function ask() {
     V.hush();
+    onTapSay = null;
     if (S.i >= S.list.length) return end();
     const q = S.list[S.i];
     ITEMS[q.type](q);
@@ -194,6 +205,14 @@
         r.hidden = !r.hidden;
         $("ruleBtn").setAttribute("aria-expanded", !r.hidden);
       };
+    if ($("tapSay"))
+      $("tapSay").onclick = () => {
+        tapSay = !tapSay;
+        $("tapSay").setAttribute("aria-pressed", tapSay);
+        $("tapSay").textContent = tapLabel();
+        if (!tapSay) V.hush();
+        if (onTapSay) onTapSay();
+      };
     bind();
     top();
   }
@@ -203,7 +222,7 @@
       X = q.text || S.K.text;
     app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(S.K.t)} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
   <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
-    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}</div>
+    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && q.type !== "write" ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}</div>
     ${Kit.qPic(q)}
     ${R ? `<div class="tq-rule" id="rule" hidden><b>${esc(R.t)}</b>${R.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
     ${body}
@@ -227,6 +246,7 @@
       box.scrollTop +=
         part.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
     }
+    onTapSay = null;
     $("fbx").innerHTML =
       `<div class="fb ${got === all ? "ok" : "no"}"><b>${title}</b><span>${html}</span></div><div class="row tq-end"><button class="btn next" id="nextBtn" type="button">${S.i + 1 < S.list.length ? "Next" : "Finish"}</button></div>`;
     $("nextBtn").onclick = () => {
@@ -239,21 +259,51 @@
     pick(["Correct!", "Great job!", "You got it!", "Nice work!"]);
   const optsHTML = (o) =>
     `<div class="opts${o.some((x) => x.length > 34) ? " long" : ""}">${o.map((t, i) => `<button type="button" class="opt" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>`;
-  // the answers of host: colours them after the tap, then done(right?, the tapped text)
-  function bindOpts(host, o, right, done) {
-    const bs = [...host.querySelectorAll(".opt")];
+  // one of the buttons bs is the answer: a tap answers at once; with « Read taps » on it reads and chooses, « Check » answers.
+  // cls: the class of the chosen one
+  function choose(bs, texts, cls, answer) {
+    let chosen = -1;
+    const show = () => {
+      bs.forEach((b, i) => {
+        b.classList.toggle(cls, i === chosen);
+        b.setAttribute("aria-pressed", i === chosen);
+      });
+      $("fbx").innerHTML = tapSay
+        ? `<div class="row tq-end"><button type="button" class="btn" id="okBtn" ${chosen < 0 ? "disabled" : ""}>Check</button></div>`
+        : "";
+      if ($("okBtn"))
+        $("okBtn").onclick = () => {
+          const k = chosen;
+          chosen = -1;
+          show();
+          answer(k);
+        };
+    };
     bs.forEach(
       (b, k) =>
         (b.onclick = () => {
-          bs.forEach((x, i) => {
-            x.disabled = true;
-            x.classList.add(
-              o[i] === right ? "right" : x === b ? "wrong" : "dim",
-            );
-          });
-          done(o[k] === right, o[k]);
+          if (!tapSay) return answer(k);
+          say(texts[k]);
+          chosen = k;
+          show();
         }),
     );
+    onTapSay = () => {
+      chosen = -1;
+      show();
+    };
+    show();
+  }
+  // the answers of host: colours them after the answer, then done(right?, the chosen text)
+  function bindOpts(host, o, right, done) {
+    const bs = [...host.querySelectorAll(".opt")];
+    choose(bs, o, "chosen", (k) => {
+      bs.forEach((x, i) => {
+        x.disabled = true;
+        x.classList.add(o[i] === right ? "right" : i === k ? "wrong" : "dim");
+      });
+      done(o[k] === right, o[k]);
+    });
   }
 
   const ITEMS = {
@@ -289,36 +339,33 @@
         `<p class="hint">One verb is wrong. Tap it.</p><p class="tq-sent">${words.map((w, i) => `<button type="button" data-w="${i}">${esc(clear(w))}</button>`).join(" ")}</p><div id="step2"></div>`,
       );
       const ws = [...app.querySelectorAll("[data-w]")];
-      ws.forEach(
-        (b, i) =>
-          (b.onclick = () => {
-            if (i !== bad) {
-              ok = false;
-              b.disabled = true;
-              b.classList.add("fine");
-              return;
-            }
-            ws.forEach((x) => (x.disabled = true));
-            b.classList.add("bad");
-            const o = shuf(q.o);
-            $("step2").innerHTML =
-              `<p class="qtext">Which word is right?</p>${optsHTML(o)}`;
-            bindOpts($("step2"), o, q.o[0], (yes, t) => {
-              const all = ok && yes;
-              mark(
-                +all,
-                1,
-                all
-                  ? good()
-                  : yes
-                    ? "Good, you found it in the end."
-                    : "Not quite.",
-                `<strong>${esc(right)}</strong> ${esc(q.x)}`,
-                { q: text, your: yes ? "another word first" : t, right },
-              );
-            });
-          }),
-      );
+      choose(ws, words.map(clear), "on", (i) => {
+        if (i !== bad) {
+          ok = false;
+          ws[i].disabled = true;
+          ws[i].classList.add("fine");
+          return;
+        }
+        ws.forEach((x) => (x.disabled = true));
+        ws[i].classList.add("bad");
+        const o = shuf(q.o);
+        $("step2").innerHTML =
+          `<p class="qtext">Which word is right?</p>${optsHTML(o)}`;
+        bindOpts($("step2"), o, q.o[0], (yes, t) => {
+          const all = ok && yes;
+          mark(
+            +all,
+            1,
+            all
+              ? good()
+              : yes
+                ? "Good, you found it in the end."
+                : "Not quite.",
+            `<strong>${esc(right)}</strong> ${esc(q.x)}`,
+            { q: text, your: yes ? "another word first" : t, right },
+          );
+        });
+      });
     },
 
     build(q) {
@@ -334,6 +381,7 @@
       }));
       const T = Kit.dragTiles($("line"), $("bank"), tiles, {
         ph: "Tap the words in order",
+        onPlace: (w) => tapRead(w.t),
         onChange: (l) => ($("checkBtn").disabled = l.length < 2),
       });
       $("checkBtn").onclick = () => {
@@ -364,6 +412,7 @@
         shuf(q.a).map((t) => ({ t })),
         {
           ph: "Tap the sentences in order",
+          onPlace: (w) => tapRead(w.t),
           onChange: (l, bank) => ($("checkBtn").disabled = bank.length > 0),
         },
       );
@@ -412,6 +461,7 @@
           (b) =>
             (b.onclick = () => {
               const l = +b.dataset.l;
+              tapRead(q.p[l][1]);
               if (pair[l] !== undefined) delete pair[l];
               sel = sel === l ? null : l;
               draw();
@@ -422,6 +472,7 @@
             (b.onclick = () => {
               const r = +b.dataset.r,
                 l = L.find((x) => pair[x] === r);
+              tapRead(q.p[r][2]);
               if (l !== undefined) delete pair[l];
               if (sel !== null) pair[sel] = r;
               sel = null;
@@ -471,6 +522,7 @@
       ws.forEach(
         (b, i) =>
           (b.onclick = () => {
+            tapRead(bare(i));
             on.has(i) ? on.delete(i) : on.add(i);
             b.classList.toggle("on", on.has(i));
             b.setAttribute("aria-pressed", on.has(i));
@@ -533,6 +585,7 @@
           (b) =>
             (b.onclick = () => {
               sel = +b.dataset.w;
+              tapRead(q.w[sel][0]);
               delete at[sel];
               draw();
             }),
@@ -541,6 +594,7 @@
           (b) =>
             (b.onclick = () => {
               at[sel] = +b.dataset.b;
+              tapRead(q.boxes[at[sel]]);
               sel = all.find((i) => at[i] === undefined) ?? null;
               draw();
             }),
