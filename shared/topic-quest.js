@@ -20,6 +20,8 @@
 //   { type: "fix", s: "Right now, the boys [was] playing.", o: [right word, …], e, x }   tap the wrong word, then choose the right one
 //   { type: "build", from, q, a: "She wrote a letter.", more: [extra words], e, x }      the new sentence from word tiles
 //   { type: "match", q, p: [[emoji, left, right], …] }
+//   { type: "find", s: "He took a [raincoat] and a [flashlight].", what: "compound words", e, x }   tap every word in [ ], a point each
+//   { type: "sort", q, boxes: ["💧 water", …], w: [["hydrant", 0], …], x }            put every word in its box, a point each
 //   { type: "write", word, q, a: model sentence, e }                                     his own sentence, written or said: no right or wrong
 (function () {
   const D = window.TOPIC_QUEST;
@@ -149,6 +151,8 @@
 
   /* ---------- one task ---------- */
   const S = {};
+  const points = (q) =>
+    q.type === "find" ? q.s.split("[").length - 1 : (q.p || q.w || [1]).length;
   function start(T, K) {
     Kit.link.set(id(T, K));
     Object.assign(S, {
@@ -157,7 +161,7 @@
       list: K.keep ? K.items : shuf(K.items),
       i: 0,
       score: 0,
-      max: K.items.reduce((n, q) => n + (q.p ? q.p.length : 1), 0),
+      max: K.items.reduce((n, q) => n + points(q), 0),
       miss: [],
     });
     ask();
@@ -383,6 +387,120 @@
             your: q.p[pair[no]][2],
             right: q.p[no][2],
           },
+        );
+      };
+    },
+
+    // a word tapped by mistake takes a point away
+    find(q) {
+      const words = q.s.split(" "),
+        yes = words.map((w) => w.includes("[")),
+        n = points(q),
+        on = new Set();
+      const clear = (w) => w.replace(/[[\]]/g, ""),
+        bare = (i) => clear(words[i]).replace(/[^\w’-]/g, "");
+      const text = clear(q.s);
+      frame(
+        { ...q, say: text },
+        "Find the words",
+        `<p class="hint">Tap the <b>${n}</b> ${esc(q.what)}.</p><p class="tq-sent">${words.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="false">${esc(clear(w))}</button>`).join(" ")}</p><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn" disabled>Check</button></div>`,
+      );
+      const ws = [...app.querySelectorAll("[data-w]")];
+      ws.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            on.has(i) ? on.delete(i) : on.add(i);
+            b.classList.toggle("on", on.has(i));
+            b.setAttribute("aria-pressed", on.has(i));
+            $("checkBtn").disabled = !on.size;
+          }),
+      );
+      $("checkBtn").onclick = () => {
+        const mine = [...on].sort((a, b) => a - b),
+          extra = mine.filter((i) => !yes[i]).length,
+          hit = mine.length - extra,
+          got = Math.max(0, hit - extra);
+        ws.forEach((b, i) => {
+          b.disabled = true;
+          b.classList.remove("on");
+          if (yes[i]) b.classList.add(on.has(i) ? "hit" : "missed");
+          else if (on.has(i)) b.classList.add("bad");
+        });
+        $("chk").remove();
+        const right = words
+          .map((_, i) => i)
+          .filter((i) => yes[i])
+          .map(bare)
+          .join(", ");
+        mark(
+          got,
+          n,
+          got === n ? good() : `You found ${hit} of ${n}.`,
+          `<strong>${esc(right)}</strong>. ${esc(q.x)}`,
+          { q: text, your: mine.map(bare).join(", "), right },
+        );
+      };
+    },
+
+    // the marked word goes into the tapped box, then the next one is marked; a tapped word in a box comes back
+    sort(q) {
+      const all = shuf(q.w.map((_, i) => i)),
+        at = {};
+      let sel = all[0],
+        over = false;
+      frame(
+        q,
+        "Sort the words",
+        `<p class="qtext">${esc(q.q)}</p><div class="tq-bank" id="bank"></div><div class="tq-boxes" id="boxes"></div><div class="row tq-end" id="chk"><button type="button" class="btn" id="checkBtn">Check</button></div>`,
+      );
+      const chip = (i) =>
+        `<button type="button" class="tq-chip${over ? (at[i] === q.w[i][1] ? " ok" : " no") : sel === i ? " sel" : ""}" data-w="${i}" ${over ? "disabled" : ""}>${esc(q.w[i][0])}</button>`;
+      function draw() {
+        const left = all.filter((i) => at[i] === undefined);
+        $("bank").innerHTML = left.map(chip).join("");
+        $("boxes").innerHTML = q.boxes
+          .map(
+            (b, k) =>
+              `<div class="tq-box"><button type="button" class="tq-drop" data-b="${k}" ${over || sel === null ? "disabled" : ""}>${esc(b)}</button><div class="tq-bank">${all
+                .filter((i) => at[i] === k)
+                .map(chip)
+                .join("")}</div></div>`,
+          )
+          .join("");
+        app.querySelectorAll("[data-w]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              sel = +b.dataset.w;
+              delete at[sel];
+              draw();
+            }),
+        );
+        app.querySelectorAll("[data-b]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              at[sel] = +b.dataset.b;
+              sel = all.find((i) => at[i] === undefined) ?? null;
+              draw();
+            }),
+        );
+        if ($("checkBtn")) $("checkBtn").disabled = left.length > 0;
+      }
+      draw();
+      $("checkBtn").onclick = () => {
+        over = true;
+        $("chk").remove();
+        draw();
+        const no = all.filter((i) => at[i] !== q.w[i][1]);
+        const list = (f) => no.map((i) => `${q.w[i][0]} → ${f(i)}`).join(", ");
+        const right = list((i) => q.boxes[q.w[i][1]]);
+        mark(
+          all.length - no.length,
+          all.length,
+          no.length
+            ? `${all.length - no.length} of ${all.length} correct`
+            : "All sorted!",
+          `${no.length ? `<strong>${esc(right)}</strong>. ` : ""}${esc(q.x)}`,
+          { q: q.q, your: list((i) => q.boxes[at[i]]), right },
         );
       };
     },

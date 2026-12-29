@@ -259,6 +259,66 @@ div.tq-ticket {
   color: var(--bad);
   text-decoration: line-through;
 }
+/* tap the words in a sentence: chosen, found, not found */
+.tq-sent .on {
+  border-radius: 8px;
+  background: var(--hl);
+  color: #1b2440;
+}
+.tq-sent .hit {
+  border-bottom-color: var(--good);
+  color: var(--good);
+}
+.tq-sent .missed {
+  border-bottom: 2.5px solid var(--good);
+}
+/* sort: the words, the boxes with their words */
+.tq-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tq-chip {
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.tq-chip.sel {
+  background: var(--hl);
+  color: #1b2440;
+}
+.tq-chip.ok {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 16%, var(--card));
+}
+.tq-chip.no {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, var(--card));
+}
+.tq-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.tq-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  padding: 8px;
+  border: 2.5px dashed var(--ink);
+  border-radius: 16px;
+}
+.tq-drop {
+  min-height: 54px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cool) 18%, var(--card));
+  font-weight: 700;
+}
 .tq-from {
   align-self: flex-start;
   margin: 0;

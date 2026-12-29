@@ -2,7 +2,7 @@
 // Topics: the school's memo «English-G4-FinalTerm2-Memo» (29 Dec 2026, 1 page): Unit 3 Week 2 verb tenses; Unit 3 Week 5 vocabulary (8 words),
 // compound words, Greek roots, argumentative text (reread, maps and headings, author's claim), writing.
 // Every task is new: nothing is copied from the lessons (the lessons have the booklets' exercises). No school key: the answers are unverified.
-// PREVIEW: only the first two topics have tasks.
+// PREVIEW: only the first four topics have tasks.
 (function () {
   const mc = (e, q, o, x) => ({ type: "mc", e, q, o, x });
   const fix = (e, s, o, x) => ({ type: "fix", e, s, o, x });
@@ -15,6 +15,13 @@
     more,
     x,
   });
+  const find = (e, s, x) => ({
+    type: "find",
+    e,
+    what: "compound words",
+    s,
+    x,
+  });
   const write = (e, word, q, a) => ({ type: "write", e, word, q, a });
 
   const CLUES = {
@@ -23,6 +30,14 @@
       "every day → plays · right now → is playing",
       "yesterday → played · at 5 yesterday → was playing",
       "tomorrow → will play · at 5 tomorrow → will be playing",
+    ],
+  };
+
+  const ROOTS = {
+    t: "The 8 Greek roots",
+    lines: [
+      "phys = nature, body · hydro = water · photo = light · astro = stars",
+      "chron = time · gen = race, kind · agr = field · tech = art, skill, method",
     ],
   };
 
@@ -417,6 +432,173 @@
         t: "Compound words",
         sub: "camp + fire",
         c: "green",
+        videos: [{ t: "Compound words", video: "u3w5-compound-words" }],
+        tasks: [
+          {
+            k: "hunt",
+            ic: "🔦",
+            t: "Word hunt",
+            how: "Find the compound words in the story",
+            keep: true,
+            rule: {
+              t: "A compound word",
+              lines: [
+                "Two small words make one new word: sun + flower = sunflower.",
+                "Can you cut it into two real words?",
+              ],
+            },
+            items: [
+              find(
+                "👦 🎒",
+                "Alex put a [flashlight] and a [raincoat] in his [backpack].",
+                "flash + light, rain + coat, back + pack.",
+              ),
+              find(
+                "🌅 🌊",
+                "The boys walked to an old [lighthouse] at [sunset].",
+                "light + house, sun + set.",
+              ),
+              find(
+                "👣 ⭐",
+                "They saw [footprints] and a [starfish] on the sand.",
+                "foot + prints, star + fish.",
+              ),
+              find(
+                "🌕 👒",
+                "Suddenly, the [moonlight] showed a [scarecrow] in a big hat!",
+                "moon + light, scare + crow.",
+              ),
+              find(
+                "😄 🌳",
+                "[Nobody] was scared, and they ran home to the [treehouse].",
+                "no + body, tree + house.",
+              ),
+            ],
+          },
+          {
+            k: "join",
+            ic: "🔗",
+            t: "Join the parts",
+            how: "Match two small words to make a new one",
+            keep: true,
+            items: [
+              {
+                type: "match",
+                q: "Make compound words: animals and things",
+                p: [
+                  ["⌨️", "key", "board"],
+                  ["🪼", "jelly", "fish"],
+                  ["🦗", "grass", "hopper"],
+                  ["🧑‍🦽", "wheel", "chair"],
+                ],
+              },
+              {
+                type: "match",
+                q: "Make compound words: people and things",
+                p: [
+                  ["🚒", "fire", "fighter"],
+                  ["📰", "news", "paper"],
+                  ["👂", "ear", "ring"],
+                  ["🚀", "space", "ship"],
+                ],
+              },
+            ],
+          },
+          {
+            k: "whatis",
+            ic: "🤔",
+            t: "What is it called?",
+            how: "Read the meaning, choose the word",
+            items: [
+              mc(
+                "🚢 💡",
+                "A tall house with a bright light for ships is a ___.",
+                ["lighthouse", "houselight", "treehouse"],
+                "The second word says what it is: a house.",
+              ),
+              mc(
+                "🌧️ 🧥",
+                "A coat for a rainy day is a ___.",
+                ["raincoat", "coatrain", "rainbow"],
+                "The second word says what it is: a coat.",
+              ),
+              mc(
+                "🌊 ⭐",
+                "A sea animal that looks like a star is a ___.",
+                ["starfish", "fishstar", "goldfish"],
+                "star + fish.",
+              ),
+              mc(
+                "🏖️ 👣",
+                "The mark of a foot in the sand is a ___.",
+                ["footprint", "printfoot", "football"],
+                "foot + print.",
+              ),
+              mc(
+                "🌾 🐦",
+                "It stands in a field and scares the crows. It is a ___.",
+                ["scarecrow", "crowscare", "grasshopper"],
+                "scare + crow.",
+              ),
+              mc(
+                "🏕️ 🔦",
+                "You hold this light in your hand in the dark. It is a ___.",
+                ["flashlight", "lightflash", "sunlight"],
+                "flash + light.",
+              ),
+            ],
+          },
+          {
+            k: "test",
+            ic: "🎯",
+            t: "Exam practice",
+            how: "Choose the right compound word",
+            items: [
+              mc(
+                "📰 ☕",
+                "Which of these is a compound word?",
+                ["newspaper", "reading", "teacher"],
+                "news + paper. “Reading” and “teacher” only have an ending: -ing, -er.",
+              ),
+              mc(
+                "🧁 🕯️",
+                "Which word is not a compound word?",
+                ["candle", "cupcake", "popcorn"],
+                "cup + cake, pop + corn. “Candle” has no two words in it.",
+              ),
+              mc(
+                "🍨 ✏️",
+                "“Ice cream” is a compound word too. How do we write it?",
+                ["as two words", "as one word", "with a hyphen (-)"],
+                "Some compound words are written as separate words, like “school day”.",
+              ),
+              mc(
+                "🏃 😓",
+                "You are tired. Don’t ___ it, sit down!",
+                ["overdo", "overhead", "undertake"],
+                "To overdo is to do too much.",
+              ),
+              mc(
+                "⌚ 💦",
+                "My watch is ___, so I can swim with it.",
+                ["waterproof", "blindfold", "overhead"],
+                "Waterproof things keep water out.",
+              ),
+              mc(
+                "✈️ ☁️",
+                "Look up! A plane is flying ___.",
+                ["overhead", "overdo", "yourself"],
+                "Overhead means above your head.",
+              ),
+              mc(
+                "📢 🏟️",
+                "The crowd heard the winner’s name from the ___.",
+                ["loudspeaker", "yardstick", "bedspread"],
+                "A loudspeaker makes a voice loud.",
+              ),
+            ],
+          },
+        ],
       },
       {
         k: "roots",
@@ -424,6 +606,194 @@
         t: "Greek roots",
         sub: "hydro, photo, astro…",
         c: "pe",
+        videos: [
+          { t: "Greek roots", video: "u3w5-greek-roots" },
+          {
+            t: "Grade 4 English: Greek roots",
+            video: "u3w5-grade-4-english-greek-roots",
+          },
+        ],
+        tasks: [
+          {
+            k: "mean",
+            ic: "🔑",
+            t: "The 8 roots",
+            how: "Match each root to its clue",
+            keep: true,
+            items: [
+              {
+                type: "match",
+                q: "What does each root make you think of?",
+                p: [
+                  ["🔤", "hydro", "a glass of water"],
+                  ["🔤", "photo", "a bright light"],
+                  ["🔤", "astro", "stars in the sky"],
+                  ["🔤", "phys", "nature and your body"],
+                ],
+              },
+              {
+                type: "match",
+                q: "And these roots?",
+                p: [
+                  ["🔤", "chron", "a clock: time"],
+                  ["🔤", "agr", "a farmer’s field"],
+                  ["🔤", "tech", "skill: how to do or make things"],
+                  ["🔤", "gen", "a family, the same kind"],
+                ],
+              },
+            ],
+          },
+          {
+            k: "guess",
+            ic: "🕵️",
+            t: "New word, old root",
+            how: "Use the root to guess the word",
+            rule: ROOTS,
+            items: [
+              mc(
+                "🏃 🥵",
+                "After the long run, Lucas was dehydrated. What did he need?",
+                ["water", "light", "time"],
+                "hydr = water. Dehydrated: without enough water.",
+              ),
+              mc(
+                "🖨️ 📄",
+                "Dad made a photocopy of my drawing. What is it?",
+                [
+                  "a copy made with light",
+                  "a copy made with water",
+                  "a copy made in a field",
+                ],
+                "photo = light.",
+              ),
+              mc(
+                "🔭 👩‍🔬",
+                "The astronomer looked at the sky all night. What does an astronomer study?",
+                ["stars", "fields", "families"],
+                "astro = stars.",
+              ),
+              mc(
+                "⛹️ 💪",
+                "Basketball is a physical activity. What do you use?",
+                ["your body", "a computer", "a clock"],
+                "phys = nature or body.",
+              ),
+              mc(
+                "🧑‍🔧 💻",
+                "A technician repaired our computer. What does a technician have?",
+                ["a special skill", "a big farm", "a telescope"],
+                "tech = art, skill, method.",
+              ),
+              mc(
+                "👩‍🌾 🌾",
+                "The agronomist checked the wheat. Where does she work?",
+                ["in the fields", "in space", "under water"],
+                "agr = field.",
+              ),
+              mc(
+                "⛵ 🧭",
+                "The captain had a chronometer on his ship. What did it measure?",
+                ["time", "water", "light"],
+                "chron = time.",
+              ),
+              mc(
+                "👨‍👩‍👦 🧬",
+                "Curly hair is in my genes. Where did I get it?",
+                ["from my family", "from the sun", "from the water"],
+                "gen = race or kind. Genes pass from parents to children.",
+              ),
+            ],
+          },
+          {
+            k: "sort",
+            ic: "🗂️",
+            t: "Sort by root",
+            how: "Find the root, choose the box",
+            keep: true,
+            rule: ROOTS,
+            items: [
+              {
+                type: "sort",
+                q: "Water, light or stars?",
+                boxes: ["💧 water", "💡 light", "⭐ stars"],
+                w: [
+                  ["hydrant", 0],
+                  ["dehydrated", 0],
+                  ["photocopy", 1],
+                  ["photographer", 1],
+                  ["astronomer", 2],
+                  ["astronomy", 2],
+                ],
+                x: "hydr = water, photo = light, astro = stars.",
+              },
+              {
+                type: "sort",
+                q: "Time, field or skill?",
+                boxes: ["⏰ time", "🌾 field", "🛠️ skill"],
+                w: [
+                  ["chronometer", 0],
+                  ["synchronize", 0],
+                  ["agronomist", 1],
+                  ["agronomy", 1],
+                  ["technician", 2],
+                  ["technique", 2],
+                ],
+                x: "chron = time, agr = field, tech = skill. The root can be in the middle: syn-chron-ize.",
+              },
+            ],
+          },
+          {
+            k: "test",
+            ic: "🎯",
+            t: "Exam practice",
+            how: "Put the right word in the sentence",
+            rule: ROOTS,
+            items: [
+              mc(
+                "🥤 ☀️",
+                "It is very hot. Drink water to ___ your body.",
+                ["hydrate", "photocopy", "synchronize"],
+                "hydr = water.",
+              ),
+              mc(
+                "⌚ ⌚",
+                "Let’s ___ our watches, so they show the same time.",
+                ["synchronize", "hydrate", "photocopy"],
+                "chron = time.",
+              ),
+              mc(
+                "🚒 🔥",
+                "The firefighters took water from the ___.",
+                ["hydrant", "technician", "astronomer"],
+                "hydr = water.",
+              ),
+              mc(
+                "🌌 🪐",
+                "I love stars and planets. I want to study ___.",
+                ["astronomy", "agronomy", "technique"],
+                "astro = stars.",
+              ),
+              mc(
+                "🎨 🖌️",
+                "The artist showed us a new ___: a way to paint with a sponge.",
+                ["technique", "hydrant", "chronometer"],
+                "tech = art, skill, method.",
+              ),
+              mc(
+                "📷 💍",
+                "The ___ took pictures at the wedding.",
+                ["photographer", "agronomist", "astronomer"],
+                "photo = light. A camera uses light.",
+              ),
+              mc(
+                "👨‍🌾 🌽",
+                "The ___ told the farmer how to grow better corn.",
+                ["agronomist", "photographer", "astronomer"],
+                "agr = field.",
+              ),
+            ],
+          },
+        ],
       },
       {
         k: "reading",
