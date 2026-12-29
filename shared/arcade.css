@@ -20,6 +20,26 @@
   font-size: 3rem;
   line-height: 1.1;
 }
+/* under the progress bar of the questions: a star for every correct answer on the way to the next game */
+.to-game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+.tg-stars {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.tg-stars i {
+  font-style: normal;
+  color: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+.tg-stars .on {
+  color: var(--ke);
+}
 .arcade {
   display: flex;
   flex-direction: column;
