@@ -1062,8 +1062,10 @@
         .trim()
         .replace(/\s+/g, " ")
         .toLowerCase();
+    // a text that ends with a space ("Hi ") is done only when the space is typed too
     const typedOk = (s, v) =>
-      s.loose ? norm(v).includes(norm(s.text)) : norm(v) === norm(s.text);
+      (!/\s$/.test(s.text) || /\s$/.test(v)) &&
+      (s.loose ? norm(v).includes(norm(s.text)) : norm(v) === norm(s.text));
     function onType(el) {
       const t = el.dataset.t;
       setInput(t, el.value);
