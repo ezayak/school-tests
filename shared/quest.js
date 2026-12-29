@@ -15,7 +15,7 @@
 //           p: "name" | e: "🌍 🌦️" (emoji) | ps: ["a", "b", "c"] (pictures A B C…) | svg: "<…>" (drawn in a 320×180 box) } ],
 //   games: { every: 10, secs: 120, bonus: 30 },  // optional: reward games (the page loads arcade.css and arcade.js before this file):
 //           // with « All » questions chosen, the start screen then asks « Questions only » or « With games »: a game after `every` correct answers
-//           // (a matching round counts as one, when every pair is right); a line under the progress bar shows how many are left;
+//           // (a matching round counts as one, when every pair is right); a circle that floats over the page counts down how many are left;
 //           // a game lasts secs seconds, bonus more when every answer since the last game was right
 //   mt: [ { l, t: "Match each word to its meaning", p: [["🌦️", "Weather", "The condition of the air…"], …] } ],
 // };
@@ -120,13 +120,19 @@
   const ALL = LENS.length - 1,
     playing = () => !!gamesOn && lenIdx === ALL;
   const need = () => Math.max(1, GAMES.every - won);
-  // the way to the next game: a star for every correct answer
-  function toGame() {
+  const more = () =>
+    due
+      ? "You won a game!"
+      : `${need()} more correct answer${need() === 1 ? "" : "s"} to the game`;
+  // the way to the next game: a circle that floats over the page, it counts down the correct answers (arcade.css)
+  function toGame(now) {
     if (!playing()) return "";
     const n = GAMES.every,
+      part = 100 / n,
       has = due ? n : Math.min(won, n - 1),
-      stars = `<span class="tg-stars" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i < has ? "on" : ""}">★</i>`).join("")}</span>`;
-    return `<p class="to-game" id="toGame">🎮 ${stars} <span>${due ? "You won a game!" : `<b>${need()}</b> more correct answer${need() === 1 ? "" : "s"} to the game`}</span></p>`;
+      // one arc for every correct answer
+      arcs = `${part - 2.5} 2.5 `.repeat(has) + "0 200";
+    return `<div class="game-ring${due ? " won" : ""}${now ? " now" : ""}" id="toGame" role="img" aria-label="${more()}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="${part - 2.5} 2.5"/>${has ? `<circle class="on" cx="32" cy="32" r="26" pathLength="100" stroke-dasharray="${arcs}"/>` : ""}</svg><b>${due ? "🎮" : need()}</b>${due ? "" : `<span class="ic" aria-hidden="true">🎮</span>`}</div>`;
   }
   // after every answer
   function count(ok) {
@@ -137,7 +143,7 @@
       due = won >= GAMES.every;
       store("won", won);
     }
-    document.getElementById("toGame").outerHTML = toGame();
+    document.getElementById("toGame").outerHTML = toGame(ok);
   }
   const pool = () => {
     const n = LESSONS[lesIdx].n;
@@ -537,7 +543,7 @@
     <span class="eyebrow">Your score</span>
     <div class="big-score">${S.score}<small> / ${S.max} points</small></div>
     <div class="stars">${[0, 1, 2].map((i) => star(i < st)).join("")}</div>
-    <h2>${pct}% · ${msg}</h2>${toGame()}
+    <h2>${pct}% · ${msg}</h2>${playing() ? `<p class="to-game">🎮 <span>${more()}</span></p>` : ""}
     <div class="row"><button class="btn big" id="againBtn" type="button">Play again</button><button class="btn ghost" id="homeBtn" type="button">Back to start</button></div>
   </section>
   ${S.miss.length ? `<section class="card"><h3>Let's review (${S.miss.length})</h3><ul class="review">${S.miss.map((m) => `<li><div class="q">${esc(m.q)}</div><div class="a">You chose: <s>${esc(m.your)}</s><br>Right answer: <em>${esc(m.right)}</em></div></li>`).join("")}</ul></section>` : ""}`;

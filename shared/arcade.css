@@ -20,25 +20,83 @@
   font-size: 3rem;
   line-height: 1.1;
 }
-/* under the progress bar of the questions: a star for every correct answer on the way to the next game */
+/* the questions: a short line about the games on the start and the score screen */
 .to-game {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: 10px;
   margin: 0;
   font-size: 1.05rem;
 }
-.tg-stars {
+/* the questions: the circle that counts down to the next game. It floats over everything in the top right corner, also when the page is scrolled */
+.game-ring {
+  position: fixed;
+  z-index: 40;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(12px, calc(50vw - 360px));
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 2.5px var(--ink);
+  pointer-events: none;
+}
+@media (orientation: landscape) and (min-width: 760px) {
+  .game-ring {
+    right: max(12px, calc(50vw - 600px));
+  }
+}
+.game-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.game-ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke: var(--grid);
+}
+.game-ring .on {
+  stroke: var(--ke);
+}
+.game-ring b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.game-ring .ic {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
   font-size: 1.35rem;
   line-height: 1;
 }
-.tg-stars i {
-  font-style: normal;
-  color: color-mix(in srgb, var(--muted) 35%, transparent);
+.game-ring.won {
+  background: var(--hl);
 }
-.tg-stars .on {
-  color: var(--ke);
+.game-ring.won .on {
+  stroke: var(--green);
+}
+/* the question's bar leaves the corner free */
+.hud:has(+ .game-ring) {
+  min-height: 68px;
+  padding-right: 80px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-ring.now {
+    animation: ring 0.5s ease;
+  }
+  .game-ring.won {
+    animation: ring 0.9s ease infinite;
+  }
+}
+@keyframes ring {
+  40% {
+    scale: 1.22;
+  }
 }
 .arcade {
   display: flex;
