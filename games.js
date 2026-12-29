@@ -1015,6 +1015,20 @@ window.GAMES = [
     // the page, the week files it loads and the pictures are offline through the English entry's "also"
   },
   {
+    grade: 4,
+    term: 2,
+    period: "Final exam",
+    subject: "English",
+    title: "Word Trail",
+    lesson: "Unit 3 Weeks 2 and 5 · the Final Term 2 memo",
+    topics:
+      "Verb tenses (simple and progressive), the 8 words (advancements, agriculture, characteristics, concern, disagree, inherit, prevalent, resistance), compound words, Greek roots, argumentative texts with maps and headings, the author's claim, writing an argument, mini exam",
+    path: "grade-4/term-2/english/revision-2.html",
+    countLabel: "7 topics · 25 tasks",
+    year: "2026–2027",
+    // the page is offline through the English entry's "also"; its engine is in CORE of sw.js
+  },
+  {
     grade: 3,
     term: 2,
     period: "Mid-term exam",
@@ -1273,6 +1287,8 @@ window.GAMES = [
       "grade-4/term-2/english/revision-1.js",
       "grade-4/term-2/english/story-putting-act.html",
       "grade-4/term-2/english/story-putting-act.js",
+      "grade-4/term-2/english/revision-2.html",
+      "grade-4/term-2/english/revision-2.js",
       "grade-4/term-2/english/img/dessert/desserts.jpg",
       "grade-4/term-2/english/img/putting-act/archery.jpg",
       "grade-4/term-2/english/img/putting-act/badge.jpg",

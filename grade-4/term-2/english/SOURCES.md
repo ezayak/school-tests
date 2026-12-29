@@ -198,3 +198,9 @@ Folder `~/Documents/2026-2027/Alex/English/`. Page = the book page printed at th
 | 2026-12-25 | « Video from Alex »: Greek roots (4:18)                   | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-greek-roots.mp4`                 | built  |
 | 2026-12-25 | « Video from Alex »: Grade 4 English - Greek roots (4:37) | `grade-4/term-2/english/unit3-week5` · Learn tab video `video/u3w5-grade-4-english-greek-roots.mp4` | built  |
 | 2026-12-25 | « Video from Alex »: Verbe tenses (6:58)                  | `grade-4/term-2/english/unit3-week2` · Learn tab video `video/u3w2-tenses.mp4` (new version)        | built  |
+
+## Teacher's file, 29 Dec: Final Term 2 memo (`~/Documents/2026-2027/Alex/English/`)
+
+| File                                    | What                                                                                                                                                    | Where in the app                                                                                                                   | Status |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 20261229-English-G4-FinalTerm2-Memo.pdf | Unit 3 Week 2 verb tenses; Unit 3 Week 5: 8 words, compound words, Greek roots, argumentative text (reread, maps and headings, author's claim), writing | `revision-2` (Word Trail, engine `shared/topic-quest.js`): 7 topics, 25 tasks, 130 items, all new, nothing copied from the lessons | built  |
