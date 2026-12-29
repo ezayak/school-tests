@@ -89,7 +89,8 @@ for (const g of [...(L.games || []), ...(L.exercises || [])]) {
     const id = `${g.k}#${i}`;
     if (
       !["match", "order", "sim", "wsearch", "touch"].includes(it.type) &&
-      !hasPic(it)
+      !hasPic(it) &&
+      !(it.type === "multi" && it.opts.every(hasPic)) // the pictures are on the choices
     )
       bad.push(`no picture ${id}`);
     if (it.type === "mc") {
