@@ -107,19 +107,11 @@
     videos: [
       {
         k: "grade-4-english-greek-roots",
-        g: "📖 Reading · Argumentative text",
+        g: "🧱 Vocabulary strategy · Greek roots",
         t: "Video from Alex",
         en: "🎬 Grade 4 English - Greek roots",
         video: "u3w5-grade-4-english-greek-roots",
         img: "grade-4-english-greek-roots-video",
-      },
-      {
-        k: "greek-roots",
-        g: "🧱 Vocabulary strategy · Greek roots",
-        t: "Video from Alex",
-        en: "🎬 Greek roots",
-        video: "u3w5-greek-roots",
-        img: "greek-roots-video",
         before: "roots",
       },
       {
