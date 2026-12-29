@@ -1232,7 +1232,13 @@
       };
       requestAnimationFrame(f);
     };
+    // a tap on a white box selects what is in it: typing takes its place
+    const fi = (e) => {
+      if (scr.contains(e.target) && e.target.matches(".sc-in, .sc-info input"))
+        setTimeout(() => e.target.select(), 0);
+    };
     const on = [
+      ["focusin", fi],
       ["keydown", kd],
       ["keyup", ku],
       ["pointerdown", pd, true],
