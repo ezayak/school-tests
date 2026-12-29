@@ -324,6 +324,7 @@ window.QUEST = {
     { n: "5-2", l: "5-2 · Prime and composite" },
     { n: "14-2", l: "14-2 · Angles" },
   ],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Lesson 4-3 · Solve comparison problems using multiplication ===== */
     mulQ(

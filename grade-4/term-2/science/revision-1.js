@@ -43,6 +43,7 @@ window.QUEST = {
     ["Graded Homework 1", "ke"],
   ],
   lessons: [{ n: 1, l: "L1 · Properties of waves" }],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Booklet p. 2–3 · Practice sheet (key: wave practice sheet - answer key) ===== */
     ...[

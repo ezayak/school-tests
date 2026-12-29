@@ -98,6 +98,7 @@ window.QUEST = {
     { n: 1, l: "L1 · Robots in our daily lives" },
     { n: 2, l: "L2 · Working with text" },
   ],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Lesson 1 · What is a robot? (Learn cards, Graded Classwork 1) ===== */
     {

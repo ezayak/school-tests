@@ -30,6 +30,7 @@ window.QUEST = {
     { n: 1, l: "L1 · Electric forces" },
     { n: 2, l: "L2 · Magnetic forces" },
   ],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Graded Homework 1 (p. 1), in its order ===== */
     tf(

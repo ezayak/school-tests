@@ -40,6 +40,7 @@ window.QUEST = {
     ["Graded Homework 1", "ke"],
   ],
   lessons: [{ n: 4, l: "L4 · People and the Land" }],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Booklet p. 3–4 · Choose ===== */
     q4(

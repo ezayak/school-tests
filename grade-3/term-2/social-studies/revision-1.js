@@ -33,6 +33,7 @@ window.QUEST = {
     ["England", "pe"],
     ["Graded Homework 1", "ke"],
   ],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Who is it? (the explorers, slides pp. 5, 9, 13, 16) ===== */
     {

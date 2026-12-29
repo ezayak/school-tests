@@ -60,6 +60,7 @@ window.QUEST = {
     { n: 2, l: "L2 · Images and graphics" },
     { n: 3, l: "L3 · Editing and grammar" },
   ],
+  games: { every: 10, secs: 120, bonus: 30 },
   mc: [
     /* ===== Lesson 2 · Which button? (the lesson's game) ===== */
     {
