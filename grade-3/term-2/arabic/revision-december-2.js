@@ -1,4 +1,4 @@
-// Arabic · Grade 3 (Lucas) · Revision December 2 (Term 2). Engine: shared/topic-quest.js with lang: "ar" (format at the top of that file).
+// Arabic · Grade 3 (Lucas) · Final exam revision, Term 2 (the file keeps its first name, December 2: links and saved stars). Engine: shared/topic-quest.js with lang: "ar" (format at the top of that file).
 // Source: the school's sheet «مراجعة (2)» (Lucas/Arabic/20261222-DOC-20261221-WA0342.pdf, 9 pages; 20261223-2.pdf is the same sheet with one
 // spelling question corrected). Key: 20261226-DOC-20261223-WA0226.pdf (answers in red).
 // Reading (p. 1–5, 6 texts, 41 questions), Spelling (p. 5–6: 5 dictation sentences, 7 choices), Poems (p. 6–8, 21 questions), Grammar (p. 9, 10 choices):
@@ -1745,7 +1745,7 @@
     lang: "ar",
     hub: "../../term-1/arabic/index.html",
     back: "Arabic",
-    eyebrow: "Grade 3 Arabic · Revision December 2",
+    eyebrow: "Grade 3 Arabic · Final exam, Term 2",
     title: ["Arabic", "Trail"],
     games: { price: 2, secs: 120, bonus: 30 },
     topics: [

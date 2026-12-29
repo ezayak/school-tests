@@ -632,11 +632,11 @@ window.GAMES = [
   {
     grade: 3,
     term: 2,
-    period: "Mid-term exam",
+    period: "Final exam",
     subject: "Arabic",
-    title: "Arabic Trail · Revision December 2",
+    title: "Arabic Trail",
     lesson:
-      "مُرَاجَعَةُ دِيسَمْبِرَ (٢) · The school's revision sheet (2), December",
+      "مُرَاجَعَةٌ (٢) · Final exam, Term 2 · the school's revision sheet (2)",
     topics:
       "Reading: 6 texts · spelling: dictation (from letters, typed), ة / ه / ت · poems «أسرار النجاح», «أخلاقنا», «وطني» · grammar: small words · tap a word for its translation, reward games",
     path: "grade-3/term-2/arabic/revision-december-2.html",
