@@ -964,6 +964,34 @@ window.GAMES = [
   },
   {
     grade: 4,
+    term: 2,
+    period: "Final exam",
+    subject: "Arabic",
+    title: "Arabic Trail",
+    lesson:
+      "مُرَاجَعَةٌ (١) وَ(٢) وَ(٣) · Final exam, Term 2 · the school's revision sheets 1, 2 and 3 (December)",
+    topics:
+      "Listening: 4 texts · reading: 8 texts · poems «اسلمي يا مصر», «طريق السعادة», «في البستان» · grammar: subject, predicate, present verb and their signs, sound and broken plurals · writing: discuss an idea, a personal letter · tap a word for its translation, reward games",
+    path: "grade-4/term-2/arabic/revision-1.html",
+    questions: 115,
+    year: "2026–2027",
+    // its other pictures are the lessons' (in the "also" of the Arabic entries of Grade 3 and Grade 4)
+    also: [
+      "grade-4/term-2/arabic/revision-1.js",
+      "grade-4/term-2/arabic/img/revision-1/button.jpg",
+      "grade-4/term-2/arabic/img/revision-1/dream-box.jpg",
+      "grade-4/term-2/arabic/img/revision-1/dream.jpg",
+      "grade-4/term-2/arabic/img/revision-1/egypt.jpg",
+      "grade-4/term-2/arabic/img/revision-1/kind.jpg",
+      "grade-4/term-2/arabic/img/revision-1/pyramids.jpg",
+      "grade-4/term-2/arabic/img/revision-1/storyteller.jpg",
+      "grade-4/term-2/arabic/img/revision-1/teacher.jpg",
+      "grade-4/term-2/arabic/img/revision-1/think.jpg",
+      "grade-4/term-2/arabic/img/revision-1/umbrella.jpg",
+    ],
+  },
+  {
+    grade: 4,
     term: 1,
     period: "Final exam",
     subject: "Math",
