@@ -409,3 +409,60 @@
     animation: none;
   }
 }
+
+/* The bird → it → eats: five buttons (he, she, it, we, they) in one row */
+.wl-three.n5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* A mini video: a moving picture, the lines that come one by one, a bar with one part for each scene */
+.wl-clip .wl-pic {
+  width: min(560px, 100%, 72vh);
+}
+.wl-clip .wl-pic .scene {
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 0;
+}
+.wl-lines {
+  min-height: 5.4em;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1.35;
+}
+.wl-lines div {
+  animation: wl-drop 0.4s ease-out;
+}
+.wl-lines .kw {
+  color: #e53935;
+}
+.wl-bar {
+  display: flex;
+  gap: 6px;
+  max-width: 520px;
+  margin: 6px auto 10px;
+}
+.wl-bar i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--muted);
+  opacity: 0.3;
+}
+.wl-bar i.on {
+  background: var(--good);
+  opacity: 1;
+}
+.wl-clip.paused .sc-e,
+.wl-clip.paused .sc-t {
+  animation-play-state: paused !important;
+}
+.wl-ready {
+  animation: wl-glow 1s ease-in-out 3;
+}
+@media (max-width: 480px) {
+  .wl-three.n5 .opt {
+    font-size: 1.05rem;
+  }
+}

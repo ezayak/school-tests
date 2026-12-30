@@ -138,7 +138,7 @@
     },
   ];
 
-  // Play games «I → am, You → are», «I → was, You → were», «I was, I am, I will be», «I play, He plays», «Time words», «Which tense is it?» and «Build the sentence»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
+  // Play games «I → am, You → are», «I → was, You → were», «I was, I am, I will be», «I play, He plays», «The bird → it → eats», «Time words», «Which tense is it?» and «Build the sentence»: errorless learning (shared/word-learn.js, as «Learn 1: parts of a wave»
   // in Science Topic 3 L1). Pictures b-*.jpg, y-*.jpg, t-*.jpg, w-*.jpg: .claude/skills/english-lesson/scripts/pictures/unit3-week2-games.py
   const mix = (a) =>
     a
@@ -318,6 +318,212 @@
       hint: `${w}: ${to === "plays" ? "+ s" : "no s"}`,
     }),
   );
+
+  // «The bird → it → eats»: first who it is (the bird = it), then the verb with or without -s. Our own sentences; other verbs than in
+  // «I play, He plays», only verbs that just take s. New sentences are drawn from the lists every time the page opens.
+  const S_VIDEO = {
+    type: "clip",
+    t: "When do we add s?",
+    scenes: [
+      {
+        vis: SC("grass", [
+          { e: "👦", x: 38, y: 56, s: 44 },
+          { e: "🍎", x: 66, y: 60, s: 22, a: "nod" },
+        ]),
+        lines: ["I eat.", "You eat.", "No s."],
+      },
+      {
+        vis: SC("grass", [
+          { e: "👨", x: 28, y: 56, s: 40 },
+          { e: "🍎", x: 48, y: 64, s: 18, a: "nod" },
+          { e: "👩", x: 72, y: 56, s: 40, a: "pop:2.5" },
+        ]),
+        lines: ["He eat[s].", "She eat[s].", "Add [s]!"],
+      },
+      {
+        vis: SC("sky", [{ e: "🐦", x: 50, y: 50, s: 50, a: "pop:0.3" }]),
+        lines: ["Look, a bird!", "One bird."],
+      },
+      {
+        vis: SC("sky", [
+          { e: "🐦", x: 28, y: 50, s: 42 },
+          { t: "=", x: 52, y: 50, s: 16, c: "plain", a: "pop:1" },
+          { t: "it", x: 76, y: 50, s: 22, c: "good", a: "pop:1.6" },
+        ]),
+        lines: [["The bird = [it]", "For the bird, we say: it."]],
+      },
+      {
+        vis: SC("sky", [
+          { e: "🐦", x: 38, y: 50, s: 44, a: "nod" },
+          { e: "🍎", x: 66, y: 60, s: 24 },
+        ]),
+        lines: ["It eat[s].", "The bird eat[s]."],
+      },
+      {
+        vis: SC("sky", [
+          { e: "🐦", x: 17, y: 50, s: 32 },
+          { e: "🐦", x: 38, y: 50, s: 32, a: "pop:0.4" },
+          { t: "=", x: 57, y: 50, s: 14, c: "plain", a: "pop:2" },
+          { t: "they", x: 79, y: 50, s: 18, c: "good", a: "pop:2.6" },
+        ]),
+        lines: [
+          "Two birds.",
+          ["The birds = [they]", "For the birds, we say: they."],
+        ],
+      },
+      {
+        vis: SC("sky", [
+          { e: "🐦", x: 24, y: 50, s: 34, a: "nod" },
+          { e: "🍎", x: 50, y: 62, s: 20 },
+          { e: "🐦", x: 76, y: 50, s: 34, a: "nod:0.4", f: 1 },
+        ]),
+        lines: ["They eat.", "The birds eat.", "No s."],
+      },
+      {
+        vis: SC("plain", [
+          { t: "he", x: 18, y: 32, s: 17, c: "good", a: "pop:0.2" },
+          { t: "she", x: 48, y: 32, s: 17, c: "good", a: "pop:0.7" },
+          { t: "it", x: 78, y: 32, s: 17, c: "good", a: "pop:1.2" },
+          { t: "+ s", x: 48, y: 72, s: 24, c: "bad", a: "pop:1.8 pulse:2.4" },
+        ]),
+        lines: [
+          ["He, she, it: add [s]!", "He, she, it: add s!"],
+          ["He, she, it: add [s]!", "He, she, it: add s!"],
+        ],
+      },
+    ],
+  };
+  // who is it? [who, its word, emoji]
+  const who = (opts, show) =>
+    function ([w, to, emoji]) {
+      return {
+        type: "pair",
+        w,
+        to,
+        emoji,
+        opts,
+        show,
+        said: `${w}: ${to}`,
+      };
+    };
+  const ONE = ["he", "she", "it"];
+  const MANY = ["it", "we", "they"];
+  const WHO_ONE = [
+    ["Tom", "he", "👦"],
+    ["My mom", "she", "👩"],
+    ["The bird", "it", "🐦"],
+  ];
+  const WHO_NEW = [
+    ["The tree", "it", "🌳"],
+    ["Dad", "he", "👨"],
+    ["The cat", "it", "🐱"],
+    ["Mia", "she", "👧"],
+  ];
+  const WHO_MANY = [
+    ["The birds", "they", "🐦🐦"],
+    ["Tom and Sam", "they", "👦👦"],
+    ["Mia and I", "we", "👧👦"],
+  ];
+  // [who, its word, verb, the rest, emoji]
+  const swapIt = ([w, to, verb, rest, emoji], more) => ({
+    type: "swap",
+    w,
+    to,
+    verb,
+    rest,
+    emoji,
+    ...more,
+  });
+  const S_ONE = mix([
+    ["The cat", "it", "drink", "milk", "🐱🥛"],
+    ["Tom", "he", "swim", "in the sea", "👦🌊"],
+    ["Mia", "she", "jump", "on the bed", "👧🛏️"],
+    ["The dog", "it", "bark", "at the cat", "🐶🐱"],
+    ["My mom", "she", "smile", "at me", "👩😊"],
+    ["The flower", "it", "grow", "in the sun", "🌸☀️"],
+    ["Dad", "he", "climb", "the mountain", "👨⛰️"],
+    ["The frog", "it", "hop", "to the water", "🐸💧"],
+    ["The lion", "it", "roar", "at night", "🦁🌙"],
+    ["Grandma", "she", "sit", "on the sofa", "👵🛋️"],
+    ["The ball", "it", "roll", "down the hill", "⚽⛰️"],
+    ["My brother", "he", "ride", "a bike", "👦🚲"],
+    ["The rabbit", "it", "hide", "in the grass", "🐰🌿"],
+  ]);
+  const S_MANY = mix([
+    ["The cats", "they", "sleep", "on the sofa", "🐱🐱🛋️"],
+    ["Tom and Sam", "they", "climb", "a tree", "👦👦🌳"],
+    ["Mia and I", "we", "laugh", "at the clown", "👧👦🤡"],
+    ["The ducks", "they", "swim", "in the water", "🦆🦆💧"],
+    ["My mom and I", "we", "open", "the door", "👩👦🚪"],
+    ["The trees", "they", "grow", "in the park", "🌳🌳☀️"],
+    ["Mia and Lily", "they", "clap", "after the song", "👧👧👏"],
+    ["Dad and I", "we", "ride", "our bikes", "👨👦🚲"],
+  ]);
+  // look-alikes, one and more than one: the bird eats, the birds eat (only one s: on the verb or on the animals)
+  const S_TWINS = mix([
+    ["bird", "eat", "an apple", "🐦", "🍎"],
+    ["dog", "dig", "a hole", "🐶", "🕳️"],
+    ["monkey", "climb", "the tree", "🐒", "🌳"],
+    ["horse", "drink", "water", "🐴", "💧"],
+    ["frog", "jump", "into the water", "🐸", "🌊"],
+  ])
+    .slice(0, 3)
+    .flatMap(([n, verb, rest, e, e2]) => [
+      swapIt([`The ${n}`, "it", verb, rest, e + e2], {
+        alone: true,
+        note: `One ${n}: the s is on ${verb}[s].`,
+      }),
+      swapIt([`The ${n}s`, "they", verb, rest, e + e + e2], {
+        alone: true,
+        note: `Many ${n}[s]: no s on ${verb}.`,
+      }),
+    ]);
+  const LEARN_WHO_S = [
+    S_VIDEO,
+    // the answer is shown, then the same from memory, then new ones
+    ...WHO_ONE.map(who(ONE, true)),
+    ...mix(WHO_ONE).map(who(ONE)),
+    ...mix(WHO_NEW).map(who(ONE)),
+    ...WHO_MANY.map(who(MANY, true)),
+    ...mix([...WHO_MANY, WHO_ONE[2]]).map(who(MANY)),
+    {
+      type: "sort",
+      q: "[+ s] or [no s]? Tap a word, then its box.",
+      cols: [
+        { k: "s", t: "+ s", ex: "he, she, it" },
+        { k: "no", t: "no s", ex: "I, you, we, they" },
+      ],
+      words: [
+        { w: "The bird", k: "s", e: "🐦" },
+        { w: "Tom", k: "s", e: "👦" },
+        { w: "My mom", k: "s", e: "👩" },
+        { w: "The tree", k: "s", e: "🌳" },
+        { w: "The birds", k: "no", e: "🐦🐦" },
+        { w: "Tom and Sam", k: "no", e: "👦👦" },
+        { w: "Mia and I", k: "no", e: "👧👦" },
+        { w: "You", k: "no", e: "🧒" },
+      ],
+    },
+    // two steps: the bird → it → eats
+    swapIt(["The bird", "it", "eat", "an apple", "🐦🍎"], { show: true }),
+    swapIt(["The birds", "they", "eat", "an apple", "🐦🐦🍎"], { show: true }),
+    ...mix([...S_ONE.slice(0, 5), ...S_MANY.slice(0, 3)]).map((x) => swapIt(x)),
+    ...S_TWINS,
+    // on his own: only the verb, «it» behind 💡
+    ...mix([...S_ONE.slice(5, 9), ...S_MANY.slice(3, 6)]).map((x) =>
+      swapIt(x, { alone: true }),
+    ),
+    ...mix([...S_ONE.slice(9, 11), S_MANY[6]]).map(([w, to, verb, , emoji]) => {
+      const v = verb + (ONE.includes(to) ? "s" : "");
+      return {
+        type: "sayit",
+        w: `${w} ${v}`,
+        start: `${w} → ${verb}?`,
+        hint: `${to}: ${v === verb ? "no s" : "+ s"}`,
+        emoji,
+      };
+    }),
+  ];
 
   // «Build the sentence»: the tense is given, he makes the verb step by step (shared/word-learn.js, type build).
   // Only verbs that just take an ending (no dancing, running, went). A sentence: [who, "I" | "one" | "many", verb, the rest, emoji]
@@ -1054,6 +1260,15 @@
         ic: "➕",
         keep: true,
         items: LEARN_S,
+      },
+      {
+        k: "learn-who-s",
+        g: "🧩 Grammar · Verb tenses",
+        t: "The bird → it → eats",
+        en: "🎬 Mini video, then: who is it? + s or no s?",
+        ic: "🐦",
+        keep: true,
+        items: LEARN_WHO_S,
       },
       {
         k: "learn-time",

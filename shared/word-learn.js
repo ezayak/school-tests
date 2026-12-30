@@ -21,6 +21,13 @@
 //      Every tap changes the sentence on top; the steps done stay under it. The verb only takes endings (play, jump: no danc-ing, no went);
 //      p: who does it ("many" also for you). show: true → the right button glows in every step (no points).
 //      alone: true → he taps the whole verb (was playing); 💡 opens the steps.
+//   {type: "swap", w: "The bird", to: "it", verb: "eat", rest: "an apple", emoji, show, alone, note} – With or without -s, in two steps on
+//      one screen: 1 the bird → it (he, she, it, we, they), 2 it → eats (eat or eats?). The word of step 1 stays on the screen.
+//      The verb only takes s (no go-es, no fl-ies). show: true → the right button glows in both steps (no points).
+//      alone: true → only step 2; 💡 shows the word of step 1. note: a line under the sentence at the end.
+//   {type: "clip", t, scenes: [{vis, lines: ["He eat[s].", ["The bird = [it]", "For the bird, we say: it."]]}]} – A mini video: moving
+//      pictures (vis, a Kit.scene) with lines that come one by one while they are said ([shown, said] = other words for the voice).
+//      It plays by itself, works offline; ⏸, ↻ from the start, → at any time. No points.
 //   {type: "spot", img, ask, marks: [...]}   – Tap on the picture: grey marks drawn over it (720×440 units), tap the one asked; alt: what the picture shows (for a screen reader).
 //      marks: {k, w, dot: [x, y]} | {k, w, line: [x1, y1, x2, y2]} (an arrow to x2 y2; both: true → two heads); guide: [[x1, y1, x2, y2], …]
 //      thin dashed lines that can't be tapped. A right tap turns the mark red and writes its word under the picture.
@@ -521,16 +528,193 @@
     A.autoSayQ(ask);
   }
 
+  // With or without -s: The bird → it → eats
+  const WHO = ["he", "she", "it", "we", "they"];
+  function swap(it, A) {
+    let tries = 0,
+      at = it.alone ? 1 : 0; // 0: who is it? 1: the verb; 2: done
+    let hint = !it.alone; // is the word of step 1 on the screen?
+    const s = WHO.indexOf(it.to) < 3;
+    const verb = it.verb + (s ? "s" : "");
+    const full = `${it.w} ${verb} ${it.rest}.`;
+    const gap = (t) => `<span class="wl-gap on">${t}</span>`;
+    const arrow = ' <span class="wl-arrow">→</span> ';
+    const chain = () =>
+      A.esc(it.w) +
+      (hint ? arrow + gap(at ? A.esc(it.to) : "?") : "") +
+      (at
+        ? arrow +
+          gap(
+            at === 2
+              ? A.esc(it.verb) + (s ? '<b class="wl-end">s</b>' : "")
+              : "?",
+          )
+        : "");
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc">${A.split(
+      A.pic(it),
+      `<div class="q wl-pair long"><span class="wl-word" id="wlWord" aria-live="polite">${chain()}</span><button type="button" class="abtn" id="sq" aria-label="Listen">🔊</button></div>
+    <div id="wlStep"></div>
+    <div id="fbx" class="fbx"></div>`,
+    )}</section>`;
+    A.bindHome();
+    const box = document.getElementById("wlStep");
+    const word = document.getElementById("wlWord");
+    const fbx = document.getElementById("fbx");
+    const ask = () =>
+      at === 2
+        ? full
+        : at && hint
+          ? `${it.to}. ${it.verb}, or ${it.verb}s?`
+          : at
+            ? `${it.w}. ${it.verb}, or ${it.verb}s?`
+            : `${it.w}. ${WHO.slice(0, 4).join(", ")}, or they?`;
+    document.getElementById("sq").onclick = () => A.say(ask());
+    const step = () => {
+      const opts = at ? [it.verb, it.verb + "s"] : WHO;
+      const right = opts.indexOf(at ? verb : it.to);
+      box.innerHTML = `<div class="wl-three long n${opts.length}">${opts.map((o) => `<button type="button" class="opt"><span class="ot">${A.esc(o)}</span></button>`).join("")}</div>`;
+      const btns = [...box.querySelectorAll(".opt")];
+      if (it.show) btns[right].classList.add("wl-show");
+      btns.forEach(
+        (b, j) =>
+          (b.onclick = () => {
+            if (j !== right) {
+              // errorless: the right one lights up, he taps it
+              tries++;
+              b.classList.add("wrong");
+              b.disabled = true;
+              btns[right].classList.add("wl-show");
+              A.say(at ? `${it.to} ${verb}` : `${it.w}: ${it.to}`);
+              return;
+            }
+            at++;
+            if (at === 1) {
+              word.innerHTML = chain();
+              step();
+              A.say(ask());
+              return;
+            }
+            hint = true; // the whole chain at the end, also when he did it alone
+            word.innerHTML = chain();
+            box.innerHTML = "";
+            if (!it.show) {
+              if (!tries) A.addPts(1);
+              else A.S.miss.push({ emoji: it.emoji, right: full });
+            }
+            A.feedback(
+              true,
+              `<b class="kw">${A.esc(full)}</b>${it.note ? `<br>${kw(it.note)}` : ""}`,
+            );
+            A.say(`${it.to} ${verb}. ${full}`);
+          }),
+      );
+    };
+    step();
+    if (it.alone) {
+      fbx.innerHTML = `<div class="row center"><button class="btn ghost" id="helpBtn" type="button">💡 Who is it?</button></div>`;
+      document.getElementById("helpBtn").onclick = () => {
+        hint = true;
+        word.innerHTML = chain();
+        fbx.innerHTML = "";
+        A.say(`${it.w}: ${it.to}`);
+      };
+    }
+    A.autoSayQ(ask());
+  }
+
+  // A mini video: the scenes one after the other, each line comes when it is said
+  function clip(it, A) {
+    let at = 0,
+      run = 0; // a new number stops the scenes that were playing
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    A.app.innerHTML = `${A.hud()}<section class="card pop fc wl-meet wl-clip">
+    <div class="row center"><span class="qtype">🎬 ${A.esc(it.t)}</span></div>
+    <div class="wl-pic" id="wlPic"></div>
+    <div class="wl-lines" id="wlLines" aria-live="polite"></div>
+    <div class="wl-bar" aria-hidden="true">${it.scenes.map(() => "<i></i>").join("")}</div>
+    <div class="row center"><button class="btn ghost" id="playBtn" type="button"></button><button class="btn ghost" id="againBtn" type="button">↻ Again</button></div>
+    <div id="fbx" class="fbx"></div></section>`;
+    A.bindHome();
+    const card = A.app.querySelector(".wl-clip");
+    const pic = document.getElementById("wlPic");
+    const lines = document.getElementById("wlLines");
+    const bar = [...card.querySelectorAll(".wl-bar i")];
+    const playBtn = document.getElementById("playBtn");
+    const draw = () => {
+      pic.innerHTML = A.visHTML(it.scenes[at].vis);
+      lines.innerHTML = "";
+      bar.forEach((b, j) => b.classList.toggle("on", j <= at));
+    };
+    const state = (playing) => {
+      card.classList.toggle("paused", !playing);
+      playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+      playBtn.onclick = playing ? pause : play;
+    };
+    function pause() {
+      run++;
+      A.hush();
+      state(false);
+    }
+    async function play() {
+      const my = ++run;
+      const off = () => my !== run || !card.isConnected; // paused, started again, or he left the screen
+      state(true);
+      for (; at < it.scenes.length; at++) {
+        draw();
+        await wait(700);
+        for (const l of it.scenes[at].lines) {
+          if (off()) return;
+          const [shown, said] = Array.isArray(l) ? l : [l, A.plain(l)];
+          lines.insertAdjacentHTML("beforeend", `<div>${kw(shown)}</div>`);
+          // without a voice the line still stays long enough to read
+          await Promise.all([A.say(said), wait(900 + said.length * 55)]);
+          if (off()) return;
+          await wait(500);
+        }
+        if (off()) return;
+        await wait(600);
+        if (off()) return;
+      }
+      at = 0; // ▶ starts again; the last scene stays
+      state(false);
+      document.getElementById("nextBtn").classList.add("wl-ready");
+    }
+    document.getElementById("againBtn").onclick = () => {
+      A.hush();
+      at = 0;
+      play();
+    };
+    nextBtn(A);
+    draw();
+    // opened by a direct link: the browser gives no sound before the first tap, so ▶ waits for him
+    const ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) state(false);
+    else play();
+  }
+
   const X = window.CS_EXT || {};
   window.CS_EXT = {
     ...X,
-    items: { ...(X.items || {}), meet, find, sayit, spot, gap, pair, build },
+    items: {
+      ...(X.items || {}),
+      meet,
+      find,
+      sayit,
+      spot,
+      gap,
+      pair,
+      build,
+      swap,
+      clip,
+    },
     pts: {
       ...(X.pts || {}),
       meet: () => 0,
       sayit: () => 0,
       pair: (it) => (it.show ? 0 : 1),
       build: (it) => (it.show ? 0 : 1),
+      swap: (it) => (it.show ? 0 : 1),
+      clip: () => 0,
     },
   };
 })();

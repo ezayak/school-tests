@@ -43,7 +43,7 @@ const key = (w) =>
 for (const g of [...L.games, ...L.exercises])
   g.items.forEach((it, i) => {
     const id = `${g.k}#${i}`;
-    if (!["match", "sort"].includes(it.type) && !hasPic(it))
+    if (!["match", "sort", "clip"].includes(it.type) && !hasPic(it))
       bad.push("no picture " + id);
     if (it.type === "tapw") {
       const words = it.s.split(/\s+/).map(key);
