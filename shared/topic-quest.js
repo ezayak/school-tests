@@ -469,9 +469,9 @@
   function frame(q, label, body) {
     const R = S.K.rule,
       X = q.text === undefined ? S.K.text : q.text;
-    app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(name(S.K))} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div></div>${ticket()}
+    app.innerHTML = `<div class="hud"><button type="button" class="abtn" id="exitBtn">✕ Exit</button><span class="qnum">${esc(name(S.K))} · ${S.i + 1} of ${S.list.length}</span><div class="meter" role="progressbar" aria-valuenow="${S.i}" aria-valuemin="0" aria-valuemax="${S.list.length}" aria-label="Progress"><i style="width:${(S.i / S.list.length) * 100}%"></i></div>${X ? trSeg() : ""}</div>${ticket()}
   <section class="card pop${X ? " tq-read" : ""}">${X ? `<div class="tq-text" id="text" tabindex="0">${textHTML(X)}</div><div class="tq-q">` : ""}
-    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && !["write", "letters", "typing"].includes(q.type) ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}${trSeg()}</div>
+    <div class="qbar"><span class="qtype mc">${label}</span>${ear(q.say || q.q || "")}${R ? `<button type="button" class="abtn sm" id="ruleBtn" aria-expanded="false">💡 Help</button>` : ""}${V.ok && !["write", "letters", "typing"].includes(q.type) ? `<button type="button" class="abtn sm" id="tapSay" aria-pressed="${tapSay}">${tapLabel()}</button>` : ""}${X ? "" : trSeg()}</div>
     ${pic(q)}
     ${R ? `<div class="tq-rule" id="rule" hidden><b>${why(R.t)}</b>${R.lines.map((l) => `<span>${why(l)}</span>`).join("")}</div>` : ""}
     ${body}
