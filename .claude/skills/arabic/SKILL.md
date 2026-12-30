@@ -44,8 +44,8 @@ Rules for every Arabic file:
 - Full tashkeel on all Arabic. `en` and `uk` on every text, section and item.
 - `gloss` has every Arabic word of the texts, questions, options and model answers (one entry per word without tashkeel is enough). Check it with a script before calling it done: no word without a gloss, no item without a picture (tests: the text has it), every `img` path exists.
 - Pictures: crop from the scan (`pdftoppm -r 400`, then PIL), or reuse one from `img/lesson-*/`. An emoji `ic` is at most 2 emoji with no space ("🧴🧴"); more get cut off on a landscape tablet.
-- **Revision** (a separate sheet: مراجعة لغة عربية, monthly or mid-term, its key نموذج حل): the `revision` skill, kind A. A new file goes in `grade-3/term-1/arabic/` (`revision-<name>.js`),
-  shaped like `mid-term-1/arabic-revision.js`: `stories` with the texts the sheet asks about (copied from the lessons), `gloss` ("4. Gloss"), `exercises` in the sheet's order, `exSub`, `exPics`.
+- **Revision** (a separate sheet: مراجعة لغة عربية, monthly, mid-term or final, its key نموذج حل): the `revision` skill, kind A, on the Topic Quest engine `shared/topic-quest.js` (`lang: "ar"`), never on `arabic-lesson.js`.
+  Model: `grade-3/term-2/arabic/revision-december-2.js`: the sheet's exercises in its order, the texts as Story and Words cards, dictation by letters and typed.
 - Then: entry in `LESSONS` / `TESTS` / `HOMEWORK` (`lessons.js`); the new files and pictures in `also` of the Arabic entry in `games.js`, plus its `countLabel` / `topics`; `VERSION` bump in `sw.js` last.
 - Check in the browser: the list on `index.html`, each tab, one typed answer.
 
