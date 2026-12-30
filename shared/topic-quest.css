@@ -264,7 +264,7 @@ div.tq-ticket {
   margin: 0;
   text-align: center;
 }
-.tq-group h3 .ar {
+.tq-group h3 :is(.ar, .frt) {
   font-size: 1.6rem;
 }
 .tq-gn {
@@ -592,15 +592,15 @@ div.tq-ticket {
   padding: 4px 10px;
   border-radius: 10px;
 }
-.tq-ln .ar {
+.tq-ln :is(.ar, .frt) {
   display: block;
   font-size: 1.45rem;
   line-height: 1.9;
 }
-.tq-page .tq-ln .ar {
+.tq-page .tq-ln :is(.ar, .frt) {
   font-size: 1.65rem;
 }
-.qtext > .ar {
+.qtext > :is(.ar, .frt) {
   display: block;
   font-size: 1.6rem;
 }
@@ -633,6 +633,14 @@ div.tq-ticket {
 .tq-write.ar {
   font-family: "Noto Naskh Arabic", "Geeza Pro", serif;
   font-size: 1.8rem;
+}
+/* French: the accent buttons under the typing box */
+.tq-acc {
+  gap: 6px;
+}
+.tq-acc .abtn {
+  min-width: 42px;
+  font-size: 1.2rem;
 }
 .tile.ar {
   font-size: 1.5rem;
