@@ -33,7 +33,7 @@
 // An Arabic revision (model: grade-3/term-2/arabic/revision-december-2.js) has lang: "ar", back: "All games" (the name on the back link) and
 // gloss: { word: [en, uk] } (every word; found with or without tashkeel). Its page also loads arabic.css and has the no-referrer meta (online voice).
 // Arabic is drawn right to left, every word can be tapped (pop-up: both translations, 🔊); 🌐 shows the translation of the sentences (off at first).
-// « Read taps » is on when the page opens: a tapped answer is read and its meaning shown, « Check » marks it. What is different in the data:
+// « Read taps » is on when the page opens: a tapped answer is read (its meaning is shown when 🌐 is on), « Check » marks it. What is different in the data:
 //   text: { t, parts: [{ img, lines: [[ar, en, uk], …] }] }       lines: at most about 12 words (the online voice); at: the number of the line
 //   every item: tr: [en, uk] (the question), x: [en, uk]; text: null = the text is not shown next to this question
 //   mc: ot: [[en, uk], …] in the order of o;  build: no from, at the end tra: [en, uk] (the sentence);  match: p: [["", ar, en, uk], …]
@@ -158,14 +158,14 @@
         .join("");
     return isAr(t) ? run(t) : esc(t);
   }
-  // both translations; the CSS shows the chosen one (.rv: also when translations are off, for what has been answered or tapped)
+  // both translations; the CSS shows the chosen one, none when translations are off.
+  // .rv: a text with no Arabic of its own (an explanation, 💡 Help, the right side of Matching): in English when they are off
   const trs = (o) =>
     AR && o
       ? `<span class="tr en">${tx(o[0])}</span><span class="tr uk">${tx(o[1])}</span>`
       : "";
   const why = (x) => (AR ? `<span class="rv">${trs(x)}</span>` : esc(x));
-  let trMode = load("tr", "off"),
-    trLang = load("tr-lang", "en"); // the language of .rv
+  let trMode = load("tr", "off");
   const langs = [
     ["off", "Off"],
     ["en", "EN"],
@@ -177,7 +177,6 @@
       : "";
   function showTr() {
     app.dataset.tr = trMode;
-    app.dataset.trl = trLang;
     app
       .querySelectorAll("[data-tr-set]")
       .forEach((b) =>
@@ -190,7 +189,7 @@
     const g = gloss(cut(w)[1]);
     $("mean").innerHTML = g ? `${tx(cut(w)[1])} = ${trs(g)}` : "";
   };
-  const meanHTML = AR ? `<p class="tq-mean rv" id="mean"></p>` : "";
+  const meanHTML = AR ? `<p class="tq-mean" id="mean"></p>` : "";
   let popEl = null;
   function closePop() {
     if (!popEl) return;
@@ -218,9 +217,7 @@
         w = e.target.closest(".tapw .w");
       if (lang) {
         trMode = lang.dataset.trSet;
-        if (trMode !== "off") trLang = trMode;
         store("tr", trMode);
-        store("tr-lang", trLang);
         showTr();
       } else if (w) pop(w);
       else if (popEl && !popEl.contains(e.target)) closePop();
@@ -325,7 +322,7 @@
       ? `<div class="tq-groups">${groups(T)
           .map(
             (l) =>
-              `<section class="tq-group"><h3><span class="tq-gn">${esc(l[0].g.n)}</span>${tx(l[0].g.t)}<span class="rv">${trs(l[0].g.tr)}</span></h3><div class="tq-gos">${l.map(small).join("")}</div></section>`,
+              `<section class="tq-group"><h3><span class="tq-gn">${esc(l[0].g.n)}</span>${tx(l[0].g.t)}${trs(l[0].g.tr)}</h3><div class="tq-gos">${l.map(small).join("")}</div></section>`,
           )
           .join("")}</div>`
       : `<div class="tq-tasks">${T.tasks.map(tile).join("")}</div>`;
@@ -614,7 +611,7 @@
       n,
       list.length,
       n === list.length ? good() : `${n} of ${list.length} words are right`,
-      `${wrong.map(([m, w]) => `<span class="tq-dict" dir="rtl">${wordHTML(m, w)}</span>`).join("")}<strong>${tx(q.a)}</strong>${why(q.tra)}`,
+      `${wrong.map(([m, w]) => `<span class="tq-dict" dir="rtl">${wordHTML(m, w)}</span>`).join("")}<strong>${tx(q.a)}</strong>${trs(q.tra)}`,
       {
         q: q.a,
         your: wrong.map((x) => onlyLetters(x[0]) || "—").join(" ، "),
@@ -837,7 +834,7 @@
           +ok,
           1,
           ok ? good() : "Not quite.",
-          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${why(AR ? q.tra : q.x)}`,
+          `${ok ? "" : `<strong>${tx(q.a)}</strong> `}${AR ? trs(q.tra) : why(q.x)}`,
           { q: AR ? q.q : `${q.from} ${q.q}`, your: mine + end, right: q.a },
         );
       };
@@ -880,10 +877,10 @@
       const L = shuf(q.p.map((_, i) => i)),
         R = shuf(L);
       const col = ["ke", "pe", "cool", "heat", "green"];
-      // the right side: a text, or the translation of the Arabic word (in the language of .rv)
+      // the right side: a text, or the translation of the Arabic word (.rv)
       const side = (i) =>
         AR ? `<span class="rv">${trs(q.p[i].slice(2))}</span>` : esc(q.p[i][2]);
-      const plain = (i) => q.p[i][AR && trLang === "uk" ? 3 : 2];
+      const plain = (i) => q.p[i][AR && trMode === "uk" ? 3 : 2];
       let sel = null,
         pair = {},
         over = false;

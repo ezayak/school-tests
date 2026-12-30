@@ -531,7 +531,7 @@ div.tq-ticket {
   font: 700 1.1rem var(--body);
   text-align: left;
 }
-/* Arabic (lang: "ar"): translations (off, English, Ukrainian; .rv: shown also when they are off) */
+/* Arabic (lang: "ar"): translations (off, English, Ukrainian; .rv: in English when they are off) */
 .tr {
   display: none;
   color: var(--muted);
@@ -539,18 +539,20 @@ div.tq-ticket {
 }
 [data-tr="en"] .tr.en,
 [data-tr="uk"] .tr.uk,
-[data-trl="en"] :is(.rv, .opt.chosen, .opt.right, .opt.wrong) .tr.en,
-[data-trl="uk"] :is(.rv, .opt.chosen, .opt.right, .opt.wrong) .tr.uk {
+[data-tr="off"] .rv .tr.en {
   display: block;
 }
 .fb .tr,
 .mi .tr {
   color: inherit;
 }
-[data-trl="en"] .tq-mean.rv .tr.en,
-[data-trl="uk"] .tq-mean.rv .tr.uk {
+[data-tr="en"] .tq-mean .tr.en,
+[data-tr="uk"] .tq-mean .tr.uk {
   display: inline;
   color: var(--ink);
+}
+[data-tr="off"] .tq-mean {
+  visibility: hidden;
 }
 .tq-mean {
   min-height: 2rem;
