@@ -1035,6 +1035,21 @@ window.GAMES = [
   },
   {
     grade: 4,
+    term: 2,
+    period: "Mid-term exam",
+    subject: "French",
+    title: "French Trail",
+    lesson:
+      "Leçon 3 Quel âge tu as ? · Leçon 4 En classe · like the school’s Mid-term 2 exam",
+    topics:
+      "Reading (4 short texts), the verb avoir, school things (un / une, C’est / Ce sont, Il y a), age and numbers 1–10, questions, dictation (from letters, typed), mini exam · tap a word for its translation, reward games",
+    path: "grade-4/term-2/french/revision-1.html",
+    countLabel: "7 topics · 33 tasks",
+    year: "2026–2027",
+    // the page is offline through the Français entry's "also" (pictures: the lessons'); its engine is in CORE of sw.js
+  },
+  {
+    grade: 4,
     term: 1,
     period: "Final exam",
     subject: "English",
@@ -2969,6 +2984,10 @@ window.GAMES = [
       "grade-4/term-1/french/img/lesson-4/regle.jpg",
       "grade-4/term-1/french/img/lesson-4/tableau.jpg",
       "grade-4/term-1/french/img/lesson-4/trousse.jpg",
+      "grade-4/term-2/french/revision-1.html",
+      "grade-4/term-2/french/revision-1.js",
+      "grade-4/term-2/french/img/revision-1/age-3.jpg",
+      "grade-4/term-2/french/img/revision-1/age-5.jpg",
     ],
   },
   {
