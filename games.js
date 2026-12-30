@@ -932,6 +932,38 @@ window.GAMES = [
   },
   {
     grade: 4,
+    term: 2,
+    period: "Final exam",
+    subject: "Religion",
+    title: "Religion Trail",
+    lesson:
+      "مُرَاجَعَةٌ · Final exam, Term 2 · the school's revision sheet (December), Units 1–3",
+    topics:
+      "Right or wrong, complete, choose, answer, who said it, who am I · Zechariah and Elizabeth, John the Baptist, the birth of Christ, the temptation, Joshua, Elijah, Elisha, Deborah, Gideon, Zacchaeus, the widow's two mites, Saint Abanoub, Mar Girgis · tap a word for its translation, reward games",
+    path: "grade-4/term-2/religion/revision-1.html",
+    questions: 75,
+    year: "2026–2027",
+    // its other pictures are in the "also" of the two mid-term Religion cards of Grade 4 (Term 1 and November)
+    also: [
+      "grade-4/term-2/religion/revision-1.js",
+      "grade-4/term-2/religion/img/revision-1/angels-serve.jpg",
+      "grade-4/term-2/religion/img/revision-1/birth.jpg",
+      "grade-4/term-2/religion/img/revision-1/fasting.jpg",
+      "grade-4/term-2/religion/img/revision-1/george-edict.jpg",
+      "grade-4/term-2/religion/img/revision-1/george-poison.jpg",
+      "grade-4/term-2/religion/img/revision-1/george.jpg",
+      "grade-4/term-2/religion/img/revision-1/gideon-angel.jpg",
+      "grade-4/term-2/religion/img/revision-1/gideon-jars.jpg",
+      "grade-4/term-2/religion/img/revision-1/gideon-win.jpg",
+      "grade-4/term-2/religion/img/revision-1/john-baptises.jpg",
+      "grade-4/term-2/religion/img/revision-1/john-desert.jpg",
+      "grade-4/term-2/religion/img/revision-1/joseph-dream.jpg",
+      "grade-4/term-2/religion/img/revision-1/widow-jesus.jpg",
+      "grade-4/term-2/religion/img/revision-1/widow.jpg",
+    ],
+  },
+  {
+    grade: 4,
     term: 1,
     period: "Final exam",
     subject: "Math",
