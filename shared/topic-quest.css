@@ -77,6 +77,17 @@ div.tq-ticket {
   width: 30px;
   height: 30px;
 }
+/* a star half earned: the left half of a full star over an empty one */
+.tq-holes .half {
+  position: relative;
+}
+.tq-holes .half svg + svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 50% 0 0);
+}
 /* three stamps: smaller stars */
 .tq-holes i:nth-last-child(n + 3),
 .tq-holes i:nth-last-child(n + 3) ~ i {

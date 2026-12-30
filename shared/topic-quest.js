@@ -38,7 +38,7 @@
 //   every item: tr: [en, uk] (the question), x: [en, uk]; text: null = the text is not shown next to this question
 //   mc: ot: [[en, uk], …] in the order of o;  build: no from, at the end tra: [en, uk] (the sentence);  match: p: [["", ar, en, uk], …]
 //   a task can have g: { n: "Text 1", t: Arabic title, tr: [en, uk] }: tasks with the same g are one card (the title, a button for each task),
-//   one dot on the trail and one stamp for all of them together
+//   one dot on the trail and one stamp for all of them together (its star on the ticket is half filled while only a part of them is done)
 //   { type: "letters", a: sentence, tra }   dictation: every word is heard and built from its letters, a point a word
 //   { type: "typing", a: sentence, tra }    dictation: the sentence is heard and typed, a point a word
 //           both read the sentence when they open and check only the letters: no vowel marks, no punctuation, أ إ آ = ا when typed (ة, ه and ت differ)
@@ -99,6 +99,15 @@
       .filter((x) => !(part[T.k + "/" + K.g.n] || []).includes(x.k))
       .map((x) => x.t)
       .join(" and ");
+  // the groups with a part of their tasks done: each one is a half-filled star on the ticket
+  const halves = () =>
+    D.topics
+      .filter((T) => T.tasks)
+      .flatMap((T) =>
+        groups(T).filter(
+          ([K]) => K.g && (part[T.k + "/" + K.g.n] || []).length,
+        ),
+      ).length;
   const name = (K) => (K.g ? K.g.n + " · " : "") + K.t;
 
   /* ---------- reading aloud ---------- */
@@ -238,6 +247,7 @@
     if (!GAMES) return "";
     const n = GAMES.price,
       have = Math.min(stamps, n),
+      half = Math.min(halves(), n - have),
       go = tap && won(),
       tag = go ? "button" : "div";
     const inside = won()
@@ -247,9 +257,9 @@
         : Array.from(
             { length: n },
             (_, i) =>
-              `<i class="${i < have ? "on" : ""}${fresh && i === have - 1 ? " new" : ""}">${star(i < have)}</i>`,
+              `<i class="${i < have ? "on" : ""}${fresh && i === have - 1 ? " new" : ""}${i >= have && i < have + half ? "half" : ""}">${star(i < have)}${i >= have && i < have + half ? star(true) : ""}</i>`,
           ).join("");
-    return `<${tag} class="tq-ticket${won() ? " won" : ""}" ${go ? `type="button" data-play` : `role="img"`} aria-label="Game ticket. ${toGame()}"><svg viewBox="0 0 132 60" aria-hidden="true"><path d="M8 2H124a6 6 0 0 1 6 6V22a8 8 0 0 0 0 16V52a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V38a8 8 0 0 0 0-16V8a6 6 0 0 1 6-6Z"/><path class="cut" d="M46 8V52"/></svg><span class="tq-tk" aria-hidden="true">🎮</span><span class="tq-holes" aria-hidden="true">${inside}</span></${tag}>`;
+    return `<${tag} class="tq-ticket${won() ? " won" : ""}" ${go ? `type="button" data-play` : `role="img"`} aria-label="Game ticket. ${toGame()}${half ? `, ${half} half done` : ""}"><svg viewBox="0 0 132 60" aria-hidden="true"><path d="M8 2H124a6 6 0 0 1 6 6V22a8 8 0 0 0 0 16V52a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V38a8 8 0 0 0 0-16V8a6 6 0 0 1 6-6Z"/><path class="cut" d="M46 8V52"/></svg><span class="tq-tk" aria-hidden="true">🎮</span><span class="tq-holes" aria-hidden="true">${inside}</span></${tag}>`;
   }
   const gameLine = () =>
     GAMES ? `<p class="to-game">🎮 <span>${toGame()}</span></p>` : "";
