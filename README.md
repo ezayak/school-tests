@@ -373,7 +373,8 @@ Games:
   Хто що робить? (`data-view="who"`: choose who and the verb, or 🎲; the card shows «👦 він + 🧸 грати» and both pictures,
   he says the sentence, a tap on the card (Перевір) shows and says «Він грає»; another choice hides it again).
   English only: Alex and Mama → they (`data-view="real"`, `real` in `grammar.js`): from real people and animals to their pronoun in five short steps
-  (the dog eats · the dog = it · it eats · find the picture · new ones); the answer glows first, then the same from memory, a wrong tap lights up the right one.
+  (the dog eats · the dog = it · it eats · find the picture · new ones); the answer glows first, then he answers himself, a wrong tap lights up the right one.
+  Every question draws another verb (`real.acts`: `animal`, `person`), so he learns the s, not one verb.
 - **Частини тіла** (topic Body): Картки (`data-deck="body"`: the word big, the poster picture, «Це моя [голова]»); Покажи (`data-view="guess"`:
   «🔊 Слухати» says the word, «🔤 Читати» shows it and says it only with 🔊 (`deck.read`); pictures that look alike share a family `f`
   and never come together); Склади слово (`data-deck="bodyWords"`: the one-word parts, no ’); Речення, Склади речення, Вгадай речення

@@ -1578,7 +1578,8 @@
   /* ================= real people and animals → their pronoun ================= */
   // «Alex and Mama → they» (deck.D.real, English): five short steps, chosen on the start screen. 1 the dog → eats · 2 the dog = it ·
   // 3 it → eats (first with «The dog eats» over it, then alone) · 4 «They swim»: tap the picture · 5 new ones.
-  // Errorless: in steps 1–3 the right answer glows first, then the same from memory; a wrong tap lights up the right one.
+  // Every question has another verb (R.acts, drawn anew every time), so he learns the s and not one verb by heart.
+  // Errorless: in steps 1–3 the right answer glows first, then he answers himself, with a new verb; a wrong tap lights up the right one.
   // The buttons keep their places; who and the pronoun have the same colour (sp-k0…, «it» sp-k6).
   function real() {
     const R = deck.D.real;
@@ -1626,27 +1627,52 @@
       ask: show ? `${x.w} ${verb(x)}.` : cap(x.p),
       said: `${cap(x.p)} ${verb(x)}.`,
     });
-    // the pictures of the same verb: only one of them fits the pronoun
+    // the pictures of who could do it: only one of them fits the pronoun
     const find = (x) => ({
+      pic: x.act,
       line: () => `${name(x, cap(x.p))} ${verbHtml(x)}`,
       opts: R.who
-        .filter((y) => y.v === x.v)
-        .map((y) => ({ html: emo(y.ic), label: y.w, ok: y === x })),
+        .filter((y) => y.k === x.k)
+        .map((y) => ({ html: emo(y.ic), label: y.w, ok: y.w === x.w })),
       ask: `${cap(x.p)} ${verb(x)}.`,
       said: `${x.w} ${verb(x)}. ${cap(x.p)} ${verb(x)}.`,
       over: `${name(x, x.w)} ${verbHtml(x)}`,
       late: true, // the line over it only with the answer
     });
+    // who with the next verb of its kind: all of them come before one comes again, never the same one twice in a row
+    const left = {};
+    let last = "";
+    const deal = (x) => {
+      if (!(left[x.k] || []).some((a) => a.v !== last))
+        left[x.k] = [...(left[x.k] || []), ...Kit.shuf(R.acts[x.k])];
+      const pile = left[x.k];
+      const [a] = pile.splice(
+        pile.findIndex((y) => y.v !== last),
+        1,
+      );
+      last = a.v;
+      return { ...x, ...a };
+    };
     const twice = (list, f) => [
-      ...list.map((x) => f(x, true)),
-      ...Kit.shuf(list).map((x) => f(x)),
+      ...list.map((x) => f(deal(x), true)),
+      ...Kit.shuf(list).map((x) => f(deal(x))),
     ];
     const make = [
-      () => twice([...R.who, ...R.me], does),
+      () =>
+        // the dog eats (shown), then at once the dog with another verb
+        [...R.who, ...R.me].flatMap((x) => [
+          does(deal(x), true),
+          does(deal(x)),
+        ]),
       () => twice(R.who, is),
       () => twice(R.who, swaps),
-      () => Kit.shuf(R.who).map(find),
-      () => Kit.shuf(R.fresh).flatMap((x) => [does(x), is(x), swaps(x)]),
+      () => [...Kit.shuf(R.who), ...Kit.shuf(R.who)].map((x) => find(deal(x))),
+      () =>
+        Kit.shuf(R.fresh).flatMap((x) => [
+          does(deal(x)),
+          is(x),
+          swaps(deal(x)),
+        ]),
     ];
     let step = 0,
       q = [],
