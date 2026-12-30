@@ -1135,6 +1135,20 @@ window.GAMES = [
   },
   {
     grade: 3,
+    term: 2,
+    period: "Final exam",
+    subject: "English",
+    title: "Folktale Trail",
+    lesson: "Unit 3 Weeks 2 and 3 · the Final Term 2 memo",
+    topics:
+      "The 8 words (disbelief, dismay, fabulous, features, offered, splendid, unique, watchful), vowels with r (air, are, ear, ere, eer), past tense verbs (regular and irregular), abbreviations and titles, synonyms, folktales (illustrations, lesson, problem and solution), present tense verbs, mini exam",
+    path: "grade-3/term-2/english/revision-2.html",
+    countLabel: "10 topics · 46 tasks",
+    year: "2026–2027",
+    // the page and its picture are offline through the English entry's "also"; its engine is in CORE of sw.js
+  },
+  {
+    grade: 3,
     period: "Subjects",
     subject: "English",
     title: "English",
@@ -1142,9 +1156,9 @@ window.GAMES = [
     lesson:
       "Dictations · Learn, Match, Listen & spell, Build the word · Stories",
     topics:
-      "Long O Words (oa, o_e, ow, old) · Long A Words (ai, ay, a_e, eigh, ey) · Term 2: Unit 2 Week 5 (consonant digraphs ch, tch, th, wh, sh), Unit 3 Week 3 dictation (vowels with r: are, air, ear, eer, ere), story Problem Solved (leveled reader, paired poem Rainy Day) · Mid-term 2 Revision under Revision 2",
+      "Long O Words (oa, o_e, ow, old) · Long A Words (ai, ay, a_e, eigh, ey) · Term 2: Unit 2 Week 5 (consonant digraphs ch, tch, th, wh, sh), Unit 3 Week 3 dictation (vowels with r: are, air, ear, eer, ere), story Problem Solved (leveled reader, paired poem Rainy Day) · Mid-term 2 Revision and Final Revision (Folktale Trail) under Revision 2",
     path: "grade-3/term-1/english/index.html",
-    countLabel: "4 dictations · 1 story · 1 revision",
+    countLabel: "4 dictations · 1 story · 2 revisions",
     year: "2026–2027",
     also: [
       "grade-3/term-1/english/dictations.js",
@@ -1162,6 +1176,8 @@ window.GAMES = [
       "grade-3/term-2/english/revision-1.js",
       "grade-3/term-2/english/story-problem-solved.html",
       "grade-3/term-2/english/story-problem-solved.js",
+      "grade-3/term-2/english/revision-2.html",
+      "grade-3/term-2/english/revision-2.js",
       "grade-3/term-2/english/img/revision-1/cover.jpg",
       "grade-3/term-2/english/img/revision-1/learning-to-read.jpg",
       "grade-3/term-2/english/img/revision-1/limericks.jpg",
@@ -1179,6 +1195,7 @@ window.GAMES = [
       "grade-3/term-2/english/img/problem-solved/signing.jpg",
       "grade-3/term-2/english/img/problem-solved/talk.jpg",
       "grade-3/term-2/english/img/problem-solved/working-bee.jpg",
+      "grade-3/term-2/english/img/revision-2/crow.jpg",
     ],
   },
   {
