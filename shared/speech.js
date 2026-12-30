@@ -178,6 +178,8 @@
       doing: "Doing what?",
       saySent: "Say the sentence!",
       another: "🎲 Another card",
+      nextStep: "Next step →",
+      steps: "Steps",
       places: "Places",
       sayIt: "Say it yourself!",
       check: "Check",
@@ -1573,5 +1575,174 @@
     show(); // he speaks first; the voice only with Перевір
   }
 
-  ({ cards, say: cards, guess, build, fly, place, table, who })[view]();
+  /* ================= real people and animals → their pronoun ================= */
+  // «Alex and Mama → they» (deck.D.real, English): five short steps, chosen on the start screen. 1 the dog → eats · 2 the dog = it ·
+  // 3 it → eats (first with «The dog eats» over it, then alone) · 4 «They swim»: tap the picture · 5 new ones.
+  // Errorless: in steps 1–3 the right answer glows first, then the same from memory; a wrong tap lights up the right one.
+  // The buttons keep their places; who and the pronoun have the same colour (sp-k0…, «it» sp-k6).
+  function real() {
+    const R = deck.D.real;
+    const one = (x) => R.one.includes(x.p);
+    const verb = (x) => x.v + (one(x) ? "s" : "");
+    const col = (x) => {
+      const k = deck.D.who.findIndex((p) => p.w === x.p);
+      return `sp-k${k < 0 ? 6 : k}`;
+    };
+    const emo = (ic) =>
+      `<span class="sp-emo sp-ltr" aria-hidden="true">${esc(ic)}</span>`;
+    const name = (x, w) => `<b class="sp-e ${col(x)}">${esc(w)}</b>`;
+    const verbHtml = (x) =>
+      esc(x.v) + (one(x) ? `<b class="sp-e ${col(x)}">s</b>` : "");
+    const GAP = '<span class="sp-gap">?</span>';
+    const words = (list, right) =>
+      list.map((t) => ({ html: esc(t), ok: t === right }));
+    const verbs = (x) => words([x.v, x.v + "s"], verb(x));
+    // one question: pic, line(done) = the sentence, opts, ask / said = the voice before and after
+    const does = (x, show) => ({
+      show,
+      pic: x.ic + x.act,
+      line: (done) => `${name(x, x.w)} ${done ? verbHtml(x) : GAP}`,
+      opts: verbs(x),
+      ask: x.w,
+      said: `${x.w} ${verb(x)}.`,
+    });
+    const is = (x, show) => ({
+      show,
+      pic: x.ic,
+      line: (done) => `${name(x, x.w)} = ${done ? name(x, x.p) : GAP}`,
+      opts: words(
+        /^The /.test(x.w) ? ["it", "they"] : ["he", "she", "they"],
+        x.p,
+      ),
+      ask: x.w,
+      said: `${x.w}: ${x.p}.`,
+    });
+    const swaps = (x, show) => ({
+      show,
+      pic: x.ic + x.act,
+      over: show ? `${name(x, x.w)} ${verbHtml(x)}` : "",
+      line: (done) => `${name(x, cap(x.p))} ${done ? verbHtml(x) : GAP}`,
+      opts: verbs(x),
+      ask: show ? `${x.w} ${verb(x)}.` : cap(x.p),
+      said: `${cap(x.p)} ${verb(x)}.`,
+    });
+    // the pictures of the same verb: only one of them fits the pronoun
+    const find = (x) => ({
+      line: () => `${name(x, cap(x.p))} ${verbHtml(x)}`,
+      opts: R.who
+        .filter((y) => y.v === x.v)
+        .map((y) => ({ html: emo(y.ic), label: y.w, ok: y === x })),
+      ask: `${cap(x.p)} ${verb(x)}.`,
+      said: `${x.w} ${verb(x)}. ${cap(x.p)} ${verb(x)}.`,
+      over: `${name(x, x.w)} ${verbHtml(x)}`,
+      late: true, // the line over it only with the answer
+    });
+    const twice = (list, f) => [
+      ...list.map((x) => f(x, true)),
+      ...Kit.shuf(list).map((x) => f(x)),
+    ];
+    const make = [
+      () => twice([...R.who, ...R.me], does),
+      () => twice(R.who, is),
+      () => twice(R.who, swaps),
+      () => Kit.shuf(R.who).map(find),
+      () => Kit.shuf(R.fresh).flatMap((x) => [does(x), is(x), swaps(x)]),
+    ];
+    let step = 0,
+      q = [],
+      n = 0,
+      score = 0,
+      run = 0; // a newer sound or screen stops the older one
+    app.innerHTML = `<section class="card sp-game">
+      ${top('<span class="sp-count" id="count"></span>')}
+      <div class="sp-head"><h1 class="les-title">${esc(R.title)}</h1></div>
+      <div class="sp-stage" id="stage"></div>
+      ${WARN}
+    </section>`;
+    const stage = document.getElementById("stage");
+    const count = document.getElementById("count");
+    document.title = `${R.title} · ${deck.group}`;
+    async function speak(text) {
+      const my = ++run;
+      hush();
+      warn();
+      await sound(text);
+      return my === run;
+    }
+    function menu() {
+      run++;
+      hush();
+      count.textContent = "";
+      stage.innerHTML = `<div class="sp-steps" role="group" aria-label="${esc(T.steps)}">${R.steps.map((x, k) => `<button type="button" class="btn ghost" data-step="${k}"><span>${k + 1}</span>${emo(x.ic)}<span>${esc(x.t)}</span></button>`).join("")}</div>`;
+      stage
+        .querySelectorAll("[data-step]")
+        .forEach((b) => (b.onclick = () => start(+b.dataset.step)));
+    }
+    function start(k) {
+      step = k;
+      q = make[k]();
+      n = score = 0;
+      ask();
+    }
+    const tally = () =>
+      (count.textContent = `${n + 1} / ${q.length} · ⭐ ${score}`);
+    function ask() {
+      if (n >= q.length) return end();
+      const it = q[n];
+      let miss = false,
+        done = false;
+      tally();
+      stage.innerHTML = `${it.pic ? `<div class="sp-realpic">${emo(it.pic)}</div>` : ""}
+        <p class="sp-over" id="over"${it.over ? "" : " hidden"}>${it.late ? "&nbsp;" : it.over || ""}</p>
+        <div class="sp-realline"><span id="line" aria-live="polite">${it.line(it.show)}</span><button type="button" class="sp-snd sp-listen" id="listen" aria-label="${T.again}">${SPEAKER}</button></div>
+        <div class="sp-choices sp-n${it.opts.length}">${it.opts.map((o, k) => `<button type="button" class="sp-choice ${o.label ? "sp-photo" : "sp-form"}${it.show && o.ok ? " sp-glow" : ""}" data-k="${k}"${o.label ? ` aria-label="${esc(o.label)}"` : ""}>${o.html}</button>`).join("")}</div>`;
+      const bs = [...stage.querySelectorAll("[data-k]")];
+      const right = bs[it.opts.findIndex((o) => o.ok)];
+      document.getElementById("listen").onclick = () => {
+        if (!done) speak(it.show ? it.said : it.ask);
+      };
+      bs.forEach(
+        (b) =>
+          (b.onclick = async () => {
+            if (b !== right) {
+              miss = true;
+              b.disabled = true;
+              b.classList.add("no");
+              right.classList.add("sp-glow");
+              speak(it.said);
+              return;
+            }
+            done = true;
+            bs.forEach((x) => (x.disabled = true));
+            b.classList.remove("sp-glow");
+            b.classList.add("ok");
+            document.getElementById("line").innerHTML = it.line(true);
+            if (it.late) document.getElementById("over").innerHTML = it.over;
+            if (!miss) score++;
+            tally();
+            if (!(await speak(it.said))) return;
+            await wait(900);
+            if (!stage.contains(b)) return; // the page moved on meanwhile
+            n++;
+            ask();
+          }),
+      );
+      speak(it.show ? it.said : it.ask);
+    }
+    function end() {
+      const stars = Math.round((score / q.length) * 3);
+      const more = step + 1 < make.length;
+      count.textContent = "";
+      stage.innerHTML = `<div class="sp-stars">${[0, 1, 2].map((k) => Kit.star(k < stars)).join("")}</div>
+        <p class="sp-result">${score === q.length ? T.well : ""}${T.first(score, q.length)}</p>
+        <div class="sp-row">${more ? `<button type="button" class="btn" id="nextStep">${esc(T.nextStep)}</button>` : ""}<button type="button" class="btn ghost" id="again">${T.more}</button><button type="button" class="btn ghost" id="steps">${esc(T.steps)}</button></div>`;
+      if (more)
+        document.getElementById("nextStep").onclick = () => start(step + 1);
+      document.getElementById("again").onclick = () => start(step);
+      document.getElementById("steps").onclick = menu;
+    }
+    menu();
+  }
+
+  ({ cards, say: cards, guess, build, fly, place, table, who, real })[view]();
 })();

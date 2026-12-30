@@ -6195,16 +6195,18 @@ window.GAMES = [
     subject: "Grammar",
     title: "Grammar",
     hub: true,
-    lesson: "Grammar · pronouns, how the verb changes, who is doing what?",
+    lesson:
+      "Grammar · pronouns, how the verb changes, who is doing what?, Alex and Mama → they",
     topics:
       "I, you, he, she, we, they; sleep, drink, sing, read, play, swim, write, eat, jump: I play, he plays…",
     path: "speech/en/grammar/index.html",
-    countLabel: "3 games",
+    countLabel: "4 games",
     year: "2026–2027",
     also: [
       "speech/en/grammar.js",
       "speech/en/grammar/list.js",
       "speech/en/grammar/pronouns.html",
+      "speech/en/grammar/real.html",
       "speech/en/grammar/table.html",
       "speech/en/grammar/who.html",
     ],

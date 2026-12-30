@@ -1552,3 +1552,69 @@ body[data-lang="ar"]
   fill: color-mix(in srgb, var(--green) 35%, var(--card));
   stroke-width: 3;
 }
+
+/* «Alex and Mama → they» (data-view="real"): the steps to choose, the picture, the sentence with its gap, 2 or 3 answers */
+.sp-steps {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  gap: 12px;
+}
+.sp-steps .btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.3rem;
+  text-align: start;
+}
+.sp-realpic {
+  font-size: clamp(3.5rem, min(18dvh, 17vw), 8rem);
+  line-height: 1;
+}
+.sp-over,
+.sp-realline {
+  margin: 0;
+  font-family: "Nunito", var(--body);
+  font-weight: 800;
+  text-align: center;
+}
+.sp-over {
+  font-size: clamp(1.2rem, min(5dvh, 5vw), 2rem);
+}
+.sp-realline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: clamp(1.6rem, min(8dvh, 7vw), 3.2rem);
+  line-height: 1.15;
+}
+.sp-gap {
+  display: inline-block;
+  min-width: 1.8em;
+  border-bottom: 4px dashed var(--muted);
+  color: var(--muted);
+}
+.sp-choices.sp-n2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 520px;
+}
+.sp-choices.sp-n3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* the answer shown to him */
+.sp-choice.sp-glow {
+  border-color: var(--good);
+  animation: sp-glow 1s ease-in-out infinite;
+}
+@keyframes sp-glow {
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--good) 45%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-choice.sp-glow {
+    animation: none;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--good) 45%, transparent);
+  }
+}

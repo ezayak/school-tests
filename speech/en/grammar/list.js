@@ -2,7 +2,7 @@
 window.SPEECH_LIST = {
   title: "Grammar",
   intro:
-    "Choose a game. Pronouns: who is it? How the verb changes: see how the ending change. Who is doing what?: choose who and what, say the sentence and check.",
+    "Choose a game. Pronouns: who is it? How the verb changes: see how the ending change. Who is doing what?: choose who and what, say the sentence and check. Alex and Mama → they: from real people and animals to he, she, it, they.",
   items: [
     {
       n: 1,
@@ -27,6 +27,14 @@ window.SPEECH_LIST = {
       path: "who.html",
       ic: "🗣️",
       note: "Say it yourself, then check",
+    },
+    {
+      n: 4,
+      title: "Alex and Mama → they",
+      en: "The dog eats → it eats, Alex and Mama swim → they swim",
+      path: "real.html",
+      ic: "👦",
+      note: "5 short steps",
     },
   ],
 };
