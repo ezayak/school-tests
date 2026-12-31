@@ -469,6 +469,21 @@ window.GAMES = [
     grade: 3,
     term: 2,
     period: "Final exam",
+    subject: "Social Studies",
+    title: "New Nation Quest",
+    lesson:
+      "Ch. 3 L6 · Creating a New Nation, parts 1 and 2 · booklet + slides + Graded Homework 2",
+    topics:
+      "The 13 colonies, colonists, taxes, protest, Boston Tea Party · American Revolution, Declaration of Independence, constitution, George Washington, Thomas Jefferson · 🎮 with or without games",
+    path: "grade-3/term-2/social-studies/revision-2.html",
+    questions: 53,
+    year: "2026–2027",
+    // the page is offline through the Grade 3 Social Studies entry's "also" (three pictures are the Grade 4 lesson's)
+  },
+  {
+    grade: 3,
+    term: 2,
+    period: "Final exam",
     subject: "Science",
     title: "Weather & Magnets Quest",
     lesson:
@@ -4534,7 +4549,7 @@ window.GAMES = [
     topics:
       "Ch. 3 · Early Explorers: Columbus, Amerigo Vespucci, Louis Jolliet, John Cabot · Spain, France and England",
     path: "grade-3/social-studies/index.html",
-    countLabel: "1 lesson · Chapter 3 · 1 revision",
+    countLabel: "1 lesson · Chapter 3 · 2 revisions",
     year: "2026–2027",
     also: [
       "grade-3/social-studies/lessons.js",
@@ -4574,6 +4589,25 @@ window.GAMES = [
       "grade-3/social-studies/chapter-3/lesson-2.js",
       "grade-3/term-2/social-studies/revision-1.html",
       "grade-3/term-2/social-studies/revision-1.js",
+      "grade-3/term-2/social-studies/revision-2.html",
+      "grade-3/term-2/social-studies/revision-2.js",
+      "grade-3/term-2/social-studies/img/revision-2/angry.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/colonist.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/colony.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/crates.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/goods.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/government.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/harbor.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/map-13.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/protest.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/redcoats.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/settlement.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/settlers.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/ship-map.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/tea-party.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/throw-tea.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/two-sides.jpg",
+      "grade-3/term-2/social-studies/img/revision-2/washington.jpg",
     ],
   },
   {
