@@ -1,4 +1,4 @@
-"""Places and animals of the Runner (shared/arcade.js), drawn here: no originals.
+"""The beach and most animals of the Runner (shared/arcade.js), drawn here: no originals (the other places and the cave animals: cut.py).
 
     python3 .claude/scripts/arcade/places.py shared/arcade
 
@@ -6,7 +6,6 @@ The ground starts at y = 808 of 960 in the game, the game draws its own strip of
 The animals are Noto Color Emoji (they look to the left, to the runner).
 """
 
-import random
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -91,125 +90,6 @@ def beach():
     s.save("run-beach")
 
 
-def pine(s, x, y, h, c):
-    s.box(x - h * 0.04, y - h * 0.16, h * 0.08, h * 0.18, "#7a5638")
-    for i in range(3):
-        w, top = h * (0.3 - i * 0.065), y - h * (0.5 + i * 0.25)
-        s.poly([(x - w, y - h * (0.12 + i * 0.24)), (x, top), (x + w, y - h * (0.12 + i * 0.24))], c)
-
-
-def forest():
-    s = Scene("#a9dcd2", "#d5ecd0", "#f5f2cf")
-    r = random.Random(4)
-    for x in range(-20, 1320, 74):
-        pine(s, x, 720, 380 + r.randrange(120), "#a4cfb6")
-    s.box(0, 700, W, 260, "#a4cfb6")
-    for x in range(20, 1320, 128):
-        pine(s, x, 770, 420 + r.randrange(130), "#6fae8a")
-    s.box(0, 745, W, 215, "#6fae8a")
-    for x, h in ((90, 610), (400, 520), (850, 560), (1180, 640)):
-        pine(s, x, 810, h, "#3f8562")
-    for x, rx in ((0, 130), (250, 100), (620, 150), (1010, 120), (1280, 110)):
-        s.oval(x, 806, rx, 58, "#2f6f50")
-    for x in (505, 720, 960):  # mushrooms
-        s.box(x - 9, 756, 18, 50, "#fff3dc", 8)
-        s.d.pieslice([(x - 34) * K, 722 * K, (x + 34) * K, 794 * K], 180, 360, fill="#e2604f")
-        s.oval(x - 12, 742, 6, 6, "#fff3dc")
-        s.oval(x + 12, 744, 6, 6, "#fff3dc")
-    s.box(0, 796, W, 164, "#6aa84f")
-    s.save("run-forest")
-
-
-def desert():
-    s = Scene("#f9c98a", "#fbdca6", "#fff0cf")
-    s.oval(300, 210, 96, 96, "#ffe9b0")
-    s.oval(300, 210, 72, 72, "#fff6dc")
-    for x, w, h in ((560, 230, 270), (850, 330, 400), (1130, 200, 230)):  # pyramids
-        s.poly([(x - w, 700), (x, 700 - h), (x + w, 700)], "#e6b36a")
-        s.poly([(x, 700 - h), (x + w, 700), (x + w * 0.28, 700)], "#cf9850")
-    s.box(0, 690, W, 270, "#ebb96c")
-    s.oval(180, 850, 560, 210, "#f0c47c")
-    s.oval(1050, 880, 640, 220, "#ebb96c")
-    s.oval(600, 960, 620, 230, "#f5cf8c")
-    s.box(0, 795, W, 165, "#f0c47c")
-    for x, y, k in ((130, 806, 1.1), (760, 806, 0.8), (1150, 806, 1.25)):  # cactuses
-        c = "#5c9e68"
-        s.line([(x, y - 14), (x, y - 170 * k)], round(42 * k), c)
-        s.line([(x, y - 70 * k), (x - 58 * k, y - 70 * k), (x - 58 * k, y - 118 * k)], round(26 * k), c)
-        s.line([(x, y - 92 * k), (x + 56 * k, y - 92 * k), (x + 56 * k, y - 146 * k)], round(26 * k), c)
-        s.oval(x, y - 192 * k, 13 * k, 10 * k, "#ef7f8e")
-    s.box(0, 804, W, 156, "#f0c47c")
-    s.save("run-desert")
-
-
-def snow():
-    s = Scene("#8fbfe6", "#c3def2", "#f2f6fb")
-    r = random.Random(7)
-    for x, w, h in ((180, 330, 380), (560, 300, 300), (930, 380, 440), (1260, 280, 300)):
-        s.poly([(x - w, 740), (x, 740 - h), (x + w, 740)], "#8fb0d0")
-        k = 0.32
-        s.poly([(x - w * k, 740 - h * (1 - k)), (x, 740 - h), (x + w * k, 740 - h * (1 - k)), (x + w * 0.12, 740 - h * 0.76), (x - w * 0.02, 740 - h * 0.62), (x - w * 0.15, 740 - h * 0.77)], "#ffffff")
-    s.oval(250, 880, 620, 230, "#dcebf7")
-    s.oval(1030, 890, 620, 230, "#e8f2fa")
-    for x, h in ((90, 330), (270, 250), (1010, 270), (1190, 360)):
-        pine(s, x, 806, h, "#4d8a86")
-        for i in range(3):  # snow on the branches
-            w, base = h * (0.3 - i * 0.065) * 0.45, h * (0.5 + i * 0.25)
-            drop = (base - h * (0.12 + i * 0.24)) * 0.45
-            s.poly([(x - w, 806 - base + drop), (x, 806 - base), (x + w, 806 - base + drop)], "#ffffff")
-    s.oval(640, 750, 66, 62, "#ffffff")  # a snowman
-    s.oval(640, 660, 48, 46, "#ffffff")
-    s.oval(640, 590, 36, 35, "#ffffff")
-    s.box(603, 552, 74, 9, "#3b4a66", 4)
-    s.box(616, 508, 48, 48, "#3b4a66", 4)
-    s.oval(628, 584, 5, 5, "#3b4a66")
-    s.oval(652, 584, 5, 5, "#3b4a66")
-    s.poly([(640, 592), (640, 604), (606, 600)], "#f08a3c")
-    s.box(604, 616, 72, 15, "#e2604f", 7)
-    s.box(0, 795, W, 165, "#f4f9fd")
-    for _ in range(70):
-        q = r.choice((4, 5, 7))
-        s.oval(r.randrange(W), r.randrange(740), q, q, "#ffffff")
-    s.save("run-snow")
-
-
-def city():
-    s = Scene("#86cdf0", "#c6e6f3", "#fdf2dc")
-    r = random.Random(3)
-    s.cloud(230, 150, 1.1)
-    s.cloud(860, 210, 0.9)
-    x = -20
-    while x < W:  # far houses
-        w, h = r.randrange(90, 150), r.randrange(280, 470)
-        s.box(x, 800 - h, w, h, "#b3cfe0")
-        x += w
-    x, i = -10, 0
-    walls = ("#f2a777", "#f6d17d", "#8fc7b5", "#e98d86", "#a9b7e0", "#f3c9a5")
-    while x < W:
-        w, h = r.choice((170, 200, 230)), r.randrange(220, 370)
-        top = 800 - h
-        s.box(x + 5, top, w - 10, h, walls[i % 6])
-        if i % 2:
-            s.poly([(x - 6, top), (x + w / 2, top - 74), (x + w + 6, top)], "#b5574a")
-        else:
-            s.box(x - 2, top - 14, w + 4, 18, "#8a6a5a", 4)
-        n = w // 58
-        for a in range(n):
-            for b in range((h - 110) // 74 + 1):
-                s.box(x + w * (a + 0.5) / n - 17, top + 26 + b * 74, 34, 44, "#eaf6fb" if (a + b) % 3 else "#fff0b0", 4)
-        s.box(x + w / 2 - 20, 728, 40, 76, "#7d5a48", 6)
-        x += w
-        i += 1
-    for x in (190, 610, 1040):  # trees and lamps
-        s.box(x - 8, 700, 16, 106, "#8a6244")
-        s.oval(x, 660, 56, 62, "#6db36b")
-        s.oval(x - 16, 640, 30, 32, "#86c67c")
-        s.box(x + 170, 610, 8, 196, "#46566e")
-        s.oval(x + 174, 602, 17, 17, "#fff0b0")
-    s.box(0, 796, W, 164, "#c9ccd2")
-    s.save("run-city")
-
-
 def animals():
     f = ImageFont.truetype(FONT, 109)
     for name, e in ANIMALS.items():
@@ -221,6 +101,6 @@ def animals():
 
 
 if __name__ == "__main__":
-    with Pool(3) as pool:
-        for job in [pool.apply_async(make) for make in (beach, forest, desert, snow, city, animals)]:
+    with Pool(2) as pool:
+        for job in [pool.apply_async(make) for make in (beach, animals)]:
             job.get()

@@ -1465,7 +1465,7 @@
     how: "Tap to jump, tap again to jump higher. Jump on the animals: if they touch you, you lose 5 points!",
     speeds: true,
     // prettier-ignore
-    art: ["run-bg", "run-rock", "run-log", "run-box", "run-alex", "run-alex-jump", "run-lucas", "run-lucas-jump", "food-1", "food-2", "food-3", "food-4", "food-5", "food-star", "run-beach", "run-forest", "run-desert", "run-snow", "run-city", "run-hedgehog", "run-rooster", "run-goat", "run-crab", "run-turtle", "run-squirrel", "run-deer", "run-camel", "run-lizard", "run-penguin", "run-rabbit", "run-cat", "run-rat"],
+    art: ["run-bg", "run-rock", "run-log", "run-box", "run-alex", "run-alex-jump", "run-lucas", "run-lucas-jump", "food-1", "food-2", "food-3", "food-4", "food-5", "food-star", "run-beach", "run-forest", "run-desert", "run-snow", "run-city", "run-cave", "run-hedgehog", "run-rooster", "run-goat", "run-crab", "run-turtle", "run-squirrel", "run-deer", "run-camel", "run-lizard", "run-penguin", "run-rabbit", "run-cat", "run-rat", "run-mole", "run-bat", "run-beetle"],
     make({ col, pts, miss, beep, speed: sp, pic, burst, float, confetti }) {
       // v: pixels a second, up: more after every flag, gap: seconds between two things to jump over, run: how fast the animals run
       const C = [
@@ -1483,7 +1483,7 @@
         { n: "run-log", e: "🪵", w: 68, h: 43 },
         { n: "run-box", e: "📦", w: 52, h: 52 },
       ];
-      // the places: the picture, the ground (earth, stones, edge) and the animals that live there [picture, how high]
+      // the places: the picture, the ground (earth, stones, edge) and the animals that live there [picture, how high, steps: a strip of so many steps]
       // prettier-ignore
       const PLACES = [
         { n: "run-bg", c: ["--wood", "--sand2", "--grass"], who: [["hedgehog", 44], ["rooster", 56], ["goat", 64]] },
@@ -1492,6 +1492,7 @@
         { n: "run-desert", c: ["#d99f58", "#b97f40", "#f3cd8a"], who: [["camel", 66], ["lizard", 52]] },
         { n: "run-snow", c: ["#a9c6de", "#88abc9", "#ffffff"], who: [["penguin", 60], ["rabbit", 54]] },
         { n: "run-city", c: ["#6d7482", "#f4f1e6", "#aab0bb"], who: [["cat", 56], ["rat", 42]] },
+        { n: "run-cave", c: ["#7a5540", "#9c765a", "#b08062"], who: [["mole", 52, 3], ["bat", 68, 3], ["beetle", 54, 3]] },
       ];
       // every game goes through them in another order
       for (let i = PLACES.length - 1; i > 0; i--) {
@@ -1536,8 +1537,8 @@
         calm = !calm && rnd(4) > 0;
         if (calm) {
           const who = place(flags).who,
-            [n, h] = who[rnd(who.length)];
-          animals.push({ x, n: "run-" + n, h });
+            [n, h, steps = 1] = who[rnd(who.length)];
+          animals.push({ x, n: "run-" + n, h, steps });
           return;
         }
         const t = THINGS[rnd(THINGS.length)];
@@ -1714,13 +1715,19 @@
               emoji(g, t.e, x, GY - t.h / 2 + 4, t.h * 1.05);
             }
           for (const a of animals) {
-            // little hops: it runs
-            const hop = Math.abs(Math.sin(time * 9 + a.x / 90)) * 6,
-              im = pics[a.n],
-              w = im && im.ok ? (a.h * im.width) / im.height : a.h;
-            if (!pic(g, a.n, a.x - w / 2, GY - a.h + 4 - hop, w, a.h)) {
+            // one picture: it runs with little hops; a strip: the steps one after another
+            const im = pics[a.n],
+              hop =
+                a.steps > 1 ? 0 : Math.abs(Math.sin(time * 9 + a.x / 90)) * 6,
+              y = GY - a.h + 4 - hop;
+            if (im && im.ok) {
+              const cw = im.width / a.steps,
+                w = (a.h * cw) / im.height,
+                i = Math.floor(time * 8) % a.steps;
+              g.drawImage(im, i * cw, 0, cw, im.height, a.x - w / 2, y, w, a.h);
+            } else {
               g.fillStyle = col("--heat");
-              disc(g, a.x, GY - a.h / 2 - hop, a.h / 2);
+              disc(g, a.x, y + a.h / 2, a.h / 2);
             }
           }
           // the runner

@@ -28,6 +28,9 @@ SHEETS = {
 }
 HOLES = {"jump-lucas": 0.66, "cheer": 0.5}  # sheets with closed-in white pieces: from this part of the width on (only Lucas: Alex has white clothes)
 BACKS = ("bricks-bg", "snake-bg", "bubbles-bg", "blocks-bg", "run-bg")
+# places of the Runner with the ground line at y = 1318 of 1728: cropped, so the line lies under the game's own ground (the beach is drawn by places.py)
+PLACES = ("run-cave", "run-forest", "run-desert", "run-snow", "run-city")
+STEPS = {"run-mole": 120, "run-bat": 140, "run-beetle": 120}  # animals in 3 steps of a run: how high the strip is
 SIZE = {"run-rock": 116, "run-log": 136, "run-box": 104, "paddle": 380, "ball": 72, "fire": 100, "gift-wide": 104, "gift-balls": 104, "gift-fire": 104}
 
 
@@ -95,6 +98,31 @@ def lines(mask, axis):
 
 def background(name):
     Image.open(SRC / f"{name}.jpeg").convert("RGB").resize((1280, 960), Image.LANCZOS).save(OUT / f"{name}.webp", quality=78, method=6)
+
+
+def place(name):
+    im = Image.open(SRC / f"{name}.jpeg").convert("RGB")
+    h = round(1318 / 0.84)
+    w = round(h * 4 / 3)
+    x = (im.width - w) // 2
+    im.crop((x, 0, x + w, h)).resize((1280, 960), Image.LANCZOS).save(OUT / f"{name}.webp", quality=78, method=6)
+
+
+def steps(name):
+    """One strip of 3 cells: the animal in the middle of its cell, the lowest foot of all three is the lower edge."""
+    im = cutout(Image.open(SRC / f"{name}.jpeg").convert("RGB"))
+    solid = im.getchannel("A").point(lambda v: 255 * (v > 60))
+    (y0, y1), *_ = runs(lines(solid, "y"), 12)
+    xs = runs(lines(solid, "x"), 12)
+    assert len(xs) == 3, (name, xs)
+    cell, k = max(b - a for a, b in xs) + 8, STEPS[name] / (y1 - y0)
+    w = round(cell * k)
+    strip = Image.new("RGBA", (w * 3, STEPS[name]))
+    for i, (a, b) in enumerate(xs):
+        x = (a + b - cell) // 2
+        strip.paste(im.crop((x, y0, x + cell, y1)).resize((w, STEPS[name]), Image.LANCZOS), (i * w, 0))
+    strip.save(OUT / f"{name}.webp", quality=88, method=6)
+    print(name, strip.size, "cell", w)
 
 
 def sheet(name):
@@ -170,11 +198,13 @@ def run(name):
 
 
 if __name__ == "__main__":
-    only = sys.argv[3:] or [*SHEETS, *RUNS, *BACKS]
+    only = sys.argv[3:] or [*SHEETS, *RUNS, *BACKS, *PLACES, *STEPS]
     OUT.mkdir(parents=True, exist_ok=True)
     with Pool(3) as pool:
         jobs = [pool.apply_async(sheet, (n,)) for n in SHEETS if n in only]
         jobs += [pool.apply_async(background, (n,)) for n in BACKS if n in only]
         jobs += [pool.apply_async(run, (n,)) for n in RUNS if n in only]
+        jobs += [pool.apply_async(place, (n,)) for n in PLACES if n in only]
+        jobs += [pool.apply_async(steps, (n,)) for n in STEPS if n in only]
         for j in jobs:
             j.get()

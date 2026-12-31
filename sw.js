@@ -2,7 +2,7 @@
 // Every game listed in games.js is downloaded automatically, so adding a game
 // only needs games.js to change. Shared styles/scripts live in shared/ and are listed in CORE.
 // Bump VERSION if you want to force a full refresh.
-const VERSION = "v453";
+const VERSION = "v454";
 const CACHE = "study-games-" + VERSION;
 const CORE = [
   "./",
@@ -63,11 +63,14 @@ const CORE = [
   "./shared/arcade/paddle.webp",
   "./shared/arcade/run-alex-jump.webp",
   "./shared/arcade/run-alex.webp",
+  "./shared/arcade/run-bat.webp",
   "./shared/arcade/run-beach.webp",
+  "./shared/arcade/run-beetle.webp",
   "./shared/arcade/run-bg.webp",
   "./shared/arcade/run-box.webp",
   "./shared/arcade/run-camel.webp",
   "./shared/arcade/run-cat.webp",
+  "./shared/arcade/run-cave.webp",
   "./shared/arcade/run-city.webp",
   "./shared/arcade/run-crab.webp",
   "./shared/arcade/run-deer.webp",
@@ -79,6 +82,7 @@ const CORE = [
   "./shared/arcade/run-log.webp",
   "./shared/arcade/run-lucas-jump.webp",
   "./shared/arcade/run-lucas.webp",
+  "./shared/arcade/run-mole.webp",
   "./shared/arcade/run-penguin.webp",
   "./shared/arcade/run-rabbit.webp",
   "./shared/arcade/run-rat.webp",
