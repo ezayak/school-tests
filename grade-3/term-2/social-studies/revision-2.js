@@ -42,6 +42,12 @@
       ["American Revolution", "pe"],
       ["Graded Homework 2", "ke"],
     ],
+    videos: [
+      {
+        t: "Grade 3 SS - Create a new nation",
+        video: "r2-grade-3-ss-create-a-new-nation",
+      },
+    ],
     lessons: [
       { n: 1, l: "Part 1 · Colonies and taxes" },
       { n: 2, l: "Part 2 · A new country" },
