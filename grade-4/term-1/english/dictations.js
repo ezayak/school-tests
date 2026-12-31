@@ -252,6 +252,12 @@ window.ENGLISH = {
         "story-dessert.html",
         "4 pages · 4 questions",
       ],
+      [
+        "The Battle Against Pests",
+        "Leveled Reader · Unit 3 Week 5",
+        "story-battle-pests.html",
+        "4 chapters, 1 paired read · 25 questions",
+      ],
     ].map(([title, words, path, note]) => ({
       kind: "Story",
       title,

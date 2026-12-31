@@ -101,6 +101,12 @@
         path: "story-dessert.html",
         cover: { src: "img/dessert/desserts.jpg" },
       },
+      {
+        t: "The Battle Against Pests",
+        en: "Leveled Reader · are pesticides good or bad?",
+        path: "story-battle-pests.html",
+        cover: { src: "img/battle-pests/cover.jpg" },
+      },
     ].map((s) => ({ ...s, g: "📖 Reading · Argumentative text" })),
 
     // the video from Alex (online only): a tile in the Vocabulary section, before the 8 new words, plays it at once
