@@ -3,6 +3,7 @@
 
 The list of subjects is in subjects.json (add a subject there). A file counts as used when
 its path is in done.txt (every file there when the tool started, plus what was built since).
+A book ("books" of a subject) is never new: the report only names it, so its pages can be read when a lesson needs them.
 A file moved to another folder (at the end of a term into "Term N/") is still used: a used file of the same
 child with the same name counts (the downloader starts every name with the date). Its notes follow it.
 
@@ -107,6 +108,31 @@ def is_used(r, done, done_names):
     return r in done or by_name(r) in done_names
 
 
+def is_book(r, subject):
+    """A file in the subject's "books" folders: a source to look up, never a new file."""
+    return any(r.startswith(b + "/") for b in subject.get("books", []))
+
+
+def books_of(subject):
+    """The subject's books, for the report and the build jobs: a PDF or video, or a folder of page pictures as one book."""
+    out = []
+    for folder in subject.get("books", []):
+        d = ROOT / folder
+        files = [p for p in d.rglob("*") if p.is_file() and p.name not in SKIP_NAMES and not ignored(rel(p))]
+        pages = {}
+        for p in files:
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                pages[p.parent] = pages.get(p.parent, 0) + 1
+            else:
+                out.append({"path": rel(p)})
+        out += [{"path": rel(k) + "/", "pages": n} for k, n in pages.items()]
+    return sorted(out, key=lambda b: b["path"])
+
+
+def book_lines(books):
+    return [f"- `{b['path']}`" + (f" · {b['pages']} page pictures" if "pages" in b else "") for b in books]
+
+
 def add_done(paths):
     """Mark files as used. A file with a 📌 page (keep for later, set on the sorting page) stays in the inbox."""
     paths = set(paths)
@@ -173,7 +199,7 @@ def used_files(subject):
     back = load_reopened()
     files = [rel(p) for p in files_of(subject)]
     name = lambda r: r.split("/")[-1]  # noqa: E731
-    used = (r for r in files if is_used(r, done, done_names) and r not in back)
+    used = (r for r in files if (is_used(r, done, done_names) or is_book(r, subject)) and r not in back)
     return sorted(used, key=lambda r: (bool(re.match(r"20\d{6}-", name(r))), name(r)), reverse=True)  # dated first
 
 
@@ -277,7 +303,8 @@ def scan(only=None):
         claimed |= {rel(p) for p in files}
         if only and s["id"] != only:
             continue
-        new = sorted((p for p in files if not is_used(rel(p), done, done_names) or rel(p) in back), key=lambda p: p.name)
+        fresh = [r for r in map(rel, files) if not is_used(r, done, done_names) and not is_book(r, s)]
+        new = sorted((ROOT / r for r in {*fresh, *(back & set(map(rel, files)))}), key=lambda p: p.name)
         app = REPO / s["app"]
         result.append(
             {
@@ -289,6 +316,7 @@ def scan(only=None):
                 "log": (s["app"] + "/SOURCES.md") if (app / "SOURCES.md").exists() else None,
                 "skill": s.get("skill"),
                 "ocr": s.get("ocr"),
+                "books": books_of(s),
                 "new": [{**describe(p, cache), **({"reopened": True} if rel(p) in back else {})} for p in new],
             }
         )
@@ -367,6 +395,8 @@ def report(result, other):
     waiting = [s for s in result if s["new"]]
     if not waiting:
         out.append("No new files.")
+        if len(result) == 1 and result[0]["books"]:
+            out += ["", "Books:", *book_lines(result[0]["books"])]
     for s in waiting:
         flag = " · **ready**" if ready(s) else ""
         out.append(f"## {s['kid']} · {s['name']} ({s['id']}) · {len(s['new'])} new{flag}")
@@ -391,6 +421,9 @@ def report(result, other):
                 bits.append(", ".join(x["hints"]))
             out.append(f"- `{x['file']}` · " + " · ".join(bits))
             out += note_lines(notes.get(x["file"], {}))
+        if s["books"]:
+            out += ["", f"Books (not new files: open only the pages this lesson needs, `prep.py --ocr {s['ocr']} <page>`):"]
+            out += book_lines(s["books"])
         out.append("")
     if other:
         out.append("## Not watched (no subject in subjects.json)")

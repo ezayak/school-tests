@@ -52,7 +52,8 @@ That press is the approval: do not ask questions, do not wait for approval, do n
   any term folder of its grade (grade-N/term-T/<subject>/), e.g. a revision moved to another term.
   Never change an engine, shared/, a skill or CLAUDE.md: if the lesson needs that, build what you can without it and say so at the end.
 - A revision (the file's kind is `revision`, or the job is a revision / review): also the `revision` skill.
-- When ticked pages are given, use only those. Run `inbox.py done` only for files that are used up:
+- When ticked pages are given, use only those, plus the pages of a book (the job's "Books" list) that the parent's description names
+  or a ticked sheet refers to. Open only the book pages needed, never the whole book. Run `inbox.py done` only for files that are used up:
   a big file (a book) of which only some pages were ticked stays in the inbox.
 - A «Fix notes» job: fix only the review notes given, as in a «fix review notes» session (the subject's skill),
   in one commit together with the bump. Never run `review.py done`: the job script marks the notes fixed after the push.
@@ -160,6 +161,8 @@ def prompt(job):
                 out.append(f"- {p['file']} (whole file)")
     else:
         out.append("No pages ticked: use the subject's new files that belong to this lesson, with the parent's notes.")
+    if books := inbox.book_lines(inbox.books_of(s)):
+        out += ["Books (not in the inbox; in ~/Documents/2026-2027/, for the pages the description or a sheet asks for):", *books]
     return "\n".join(out)
 
 

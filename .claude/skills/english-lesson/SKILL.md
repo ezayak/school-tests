@@ -16,7 +16,9 @@ Engines: lessons `shared/computer-lesson.js` (`<body data-subject="English">`), 
 Format in README: "English stories", "English lessons (Grade 4)", "English revision"; `term-1/english/unit1-week5.js` is the fullest example.
 Step-by-step procedure, lessons learned and the check scripts (data check, play-through, screenshots, offline list): this skill in `.claude/skills/english-lesson/`.
 Sources: the term booklets in `~/Documents/2026-2027/Alex/!booklets/` (Classwork and Homework Booklet), and `~/Documents/2026-2027/Alex/English/Term N/`
-(shared reads, leveled readers, model answers, memos, dictations). Alex is learning to read again: everything is read aloud, a picture on every item.
+(shared reads, leveled readers, model answers, memos, dictations).
+The Wonders book of Units 3–4: `~/Documents/2026-2027/Alex/English/books/Reading Writing Companion Grade 4 Units 3-4/`, one picture per page, the printed page number
+in the name (`0020_page-14.png` = p. 14); not in the inbox. Look a page up when the parent names the book, or a sheet or a `TODO.md` task needs its text. Alex is learning to read again: everything is read aloud, a picture on every item.
 
 Sources log (Term 2 on; Term 1 sources are in the `// Sources:` line at the top of each file):
 

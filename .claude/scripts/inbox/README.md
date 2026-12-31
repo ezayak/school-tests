@@ -164,6 +164,7 @@ python3 .claude/scripts/inbox/sorter.py --set-password     # in a terminal; then
       "kid": "Alex",
       "name": "Math",
       "folders": ["Alex/Math"], // watched folders (all files below them)
+      "books": ["Alex/Math/books"], // optional: book folders, never new files (below)
       "booklets": ["Science"], // optional: words that pick this subject's files out of <Kid>/!booklets/
       "app": "grade-4/math", // the app folder (its SOURCES.md is the log)
       "skill": "math-lesson", // the skill to build with
@@ -174,6 +175,9 @@ python3 .claude/scripts/inbox/sorter.py --set-password     # in a terminal; then
 ```
 
 - **Add a subject**: one more entry. Files in folders that no subject watches are listed under "Not watched" in the report (only counted).
+- **Books** (`books`): the files in these folders never show as new, don't make a subject "ready" and are not prepared at 19:00. The report and the build jobs
+  name them, so a lesson can use their pages: write it in the description or a note («with the Companion p. 14–20»), or bring single pages back with **+ Add an old file** and tick them.
+  A scanned book is a folder of page pictures; add a new book by putting it in the subject's book folder.
 - **Change a subject** (e.g. English moves to a new term folder): edit its `app`; the id stays, so the notes and `done.txt` still match.
 - A subject without a `skill` is watched and reported, but «build inbox» and the Build bar have no rules for it yet: build it in a normal session.
 - Not watched: Lucas Math, Optima, Music, Speech, projects.
