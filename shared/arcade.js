@@ -5,16 +5,16 @@
 // Arcade.list                       → [{ k, ic, t, how }]
 // Arcade.play(host, k, { secs, onEnd, back })
 //   draws game k in host and plays it for secs seconds (the clock stands still on ⏸, in the 3-2-1, when the game waits for a tap and when the page is hidden);
-//   nobody loses: a miss only costs time. onEnd() is called once, by the button (text: back) to the revision. Returns { stop }.
+//   nobody loses the game: a miss costs 5 points (never below 0). onEnd() is called once, by the button (text: back) to the revision. Returns { stop }.
 //
 // A game: add({ k, ic, t, how, make(api) }), make returns { step(dt), draw(g) } and, when it needs them:
 //   move(x, y) the finger is here · swipe(dir) every 26 px of a stroke, "left" … "down" · down(x, y) a touch begins (true: used up, no swipe or up follows)
 //   up(moved) the finger is lifted (moved: it was a swipe) · key(dir) an arrow key (without it: swipe).
 //   idle() true: the game waits for the child, the clock stands still.
-//   The board is always W × H; api: W, H, col("--ke") (a theme colour), pts(n), beep(name, step) (step: higher and higher), held (the arrow keys held down),
+//   The board is always W × H; api: W, H, col("--ke") (a theme colour), pts(n), miss(x, y) (−5 points and the sound of a miss), beep(name, step) (step: higher and higher), held (the arrow keys held down),
 //   speed (0 slow · 1 normal · 2 fast, for a game with speeds: true), pic(g, name, x, y, w, h) (a picture of art: […], false when it is not there),
 //   burst(x, y, colour), float(x, y, text), confetti().
-// The pictures: shared/arcade/<name>.webp, made by .claude/scripts/arcade/cut.py.
+// The pictures: shared/arcade/<name>.webp, made by .claude/scripts/arcade/cut.py; the places and the animals of the Runner by places.py next to it.
 (function () {
   const W = 640,
     H = 480,
@@ -22,6 +22,7 @@
   const list = [];
   const add = (g) => list.push(g);
   const rnd = (n) => Math.floor(Math.random() * n);
+  const MISS = 5; // points a miss costs, in every game
   const SPEEDS = ["🐢 Slow", "🙂 Normal", "🐇 Fast"];
 
   /* ---------- pictures ---------- */
@@ -243,6 +244,10 @@
       g.globalAlpha = 1;
     }
 
+    function pts(n) {
+      points = Math.max(0, points + n);
+      el("arcPts").textContent = points;
+    }
     const make = () =>
       G.make({
         W,
@@ -255,9 +260,11 @@
         burst,
         float,
         confetti,
-        pts(n) {
-          points += n;
-          el("arcPts").textContent = points;
+        pts,
+        miss(x, y) {
+          pts(-MISS);
+          float(x, y, "−" + MISS);
+          beep("miss");
         },
       });
     let game = make();
@@ -496,7 +503,18 @@
     speeds: true,
     // prettier-ignore
     art: ["bricks-bg", "brick-1", "brick-2", "brick-3", "brick-4", "brick-5", "paddle", "ball", "fire", "gift-wide", "gift-balls", "gift-fire"],
-    make({ col, pts, beep, held, speed: sp, pic, burst, float, confetti }) {
+    make({
+      col,
+      pts,
+      miss,
+      beep,
+      held,
+      speed: sp,
+      pic,
+      burst,
+      float,
+      confetti,
+    }) {
       // v: the ball's speed, up: more with every level, R: the ball, half: half of the board, one gift in every `gift` bricks
       const C = [
         { v: 190, up: 0, R: 14, half: 92, cols: 6, rows: 4, gift: 3 },
@@ -715,7 +733,7 @@
           });
           if (!bricks.length) return done();
           if (!balls.length) {
-            beep("miss");
+            miss(px, PY - 40);
             serve(Infinity);
           }
         },
@@ -757,7 +775,7 @@
     speeds: true,
     // prettier-ignore
     art: ["snake-bg", "snake-head", "snake-eat", "snake-body", "snake-tail", "food-1", "food-2", "food-3", "food-4", "food-5", "food-star"],
-    make({ col, pts, beep, speed: sp, pic, burst, float, confetti }) {
+    make({ col, pts, miss, beep, speed: sp, pic, burst, float, confetti }) {
       // S: a square, wait: seconds for one square, min: the shortest, less: shorter with every fruit
       const C = [
         { S: 160 / 3, wait: 0.42, min: 0.42, less: 0 },
@@ -883,7 +901,7 @@
             for (const p of body.slice(Math.min(hit, 3)))
               burst(mid(p[0]), mid(p[1]), "--cool", 4);
             body = body.slice(0, Math.max(1, Math.min(hit, 3)));
-            beep("miss");
+            miss(mid(x), mid(y) - 20);
           }
           body.unshift([x, y]);
           if (ate) {
@@ -943,7 +961,18 @@
     speeds: true,
     // prettier-ignore
     art: ["bubbles-bg", "bubble-1", "bubble-2", "bubble-3", "bubble-4", "bubble-5", "cannon", "cannon-base"],
-    make({ col, pts, beep, held, speed: sp, pic, burst, float, confetti }) {
+    make({
+      col,
+      pts,
+      miss,
+      beep,
+      held,
+      speed: sp,
+      pic,
+      burst,
+      float,
+      confetti,
+    }) {
       // N: bubbles in a long row, ROWS: a bubble below this row is too low, start: rows at the start, miss: shots without a hit before a new row
       const C = [
         { N: 11, ROWS: 6, start: 4, miss: 8, hues: 3, v: 640 },
@@ -1081,8 +1110,8 @@
           hues = Math.min(5, hues + 1);
           return;
         } else if (grid.length > ROWS) {
-          // too low: the lower part falls down, the points stay
-          beep("miss");
+          // too low: the lower part falls down
+          miss(W / 2, H / 2);
           for (let y = 3; y < grid.length; y++)
             grid[y].forEach((h, x) => h && drop(y, x, 0));
           grid.length = 3;
@@ -1202,16 +1231,16 @@
     },
   });
 
-  /* ==================== Falling blocks ==================== */
+  /* ==================== Tetris ==================== */
   add({
     k: "blocks",
     ic: "🟦",
-    t: "Falling blocks",
+    t: "Tetris",
     how: "Use the buttons, or slide the block. Tap it to turn it. Fill a whole row!",
     speeds: true,
     // prettier-ignore
     art: ["blocks-bg", "block-1", "block-2", "block-3", "block-4", "block-5", "block-6", "block-7"],
-    make({ col, pts, beep, speed: sp, pic, burst, float, confetti }) {
+    make({ col, pts, miss, beep, speed: sp, pic, burst, float, confetti }) {
       // the board, wait: seconds for one step down, min: the shortest, less: shorter with every full row
       const C = [
         { NX: 8, NY: 12, wait: 1.2, min: 1.2, less: 0 },
@@ -1279,8 +1308,8 @@
         fast = false;
         calm = 0.25;
         if (!free(cur.x, cur.y, cur.cells)) {
-          // full to the top: an empty board, the points stay
-          beep("miss");
+          // full to the top: an empty board
+          miss(W / 2, H / 2);
           grid.forEach((row, y) =>
             row.forEach(
               (h, x) => h && burst(LEFT + (x + 0.5) * S, (y + 0.5) * S, h, 2),
@@ -1433,16 +1462,16 @@
     k: "runner",
     ic: "🏃",
     t: "Runner",
-    how: "Tap to jump. Tap again in the air to jump higher!",
+    how: "Tap to jump, tap again to jump higher. Jump on the animals: if they touch you, you lose 5 points!",
     speeds: true,
     // prettier-ignore
-    art: ["run-bg", "run-rock", "run-log", "run-box", "run-alex", "run-alex-jump", "run-lucas", "run-lucas-jump", "food-1", "food-2", "food-3", "food-4", "food-5", "food-star"],
-    make({ col, pts, beep, speed: sp, pic, burst, float, confetti }) {
-      // v: pixels a second, up: more after every flag, gap: seconds between two things to jump over
+    art: ["run-bg", "run-rock", "run-log", "run-box", "run-alex", "run-alex-jump", "run-lucas", "run-lucas-jump", "food-1", "food-2", "food-3", "food-4", "food-5", "food-star", "run-beach", "run-forest", "run-desert", "run-snow", "run-city", "run-hedgehog", "run-rooster", "run-goat", "run-crab", "run-turtle", "run-squirrel", "run-deer", "run-camel", "run-lizard", "run-penguin", "run-rabbit", "run-cat", "run-rat"],
+    make({ col, pts, miss, beep, speed: sp, pic, burst, float, confetti }) {
+      // v: pixels a second, up: more after every flag, gap: seconds between two things to jump over, run: how fast the animals run
       const C = [
-        { v: 200, up: 0, gap: 2.6 },
-        { v: 280, up: 10, gap: 2 },
-        { v: 360, up: 18, gap: 1.6 },
+        { v: 200, up: 0, gap: 2.6, run: 45 },
+        { v: 280, up: 10, gap: 2, run: 60 },
+        { v: 360, up: 18, gap: 1.6, run: 80 },
       ][sp];
       const GY = 404, // the ground
         X = 130, // the runner's place
@@ -1454,6 +1483,21 @@
         { n: "run-log", e: "🪵", w: 68, h: 43 },
         { n: "run-box", e: "📦", w: 52, h: 52 },
       ];
+      // the places: the picture, the ground (earth, stones, edge) and the animals that live there [picture, how high]
+      // prettier-ignore
+      const PLACES = [
+        { n: "run-bg", c: ["--wood", "--sand2", "--grass"], who: [["hedgehog", 44], ["rooster", 56], ["goat", 64]] },
+        { n: "run-beach", c: ["#e3c27c", "#c9a45f", "#f6e3b0"], who: [["crab", 44], ["turtle", 48]] },
+        { n: "run-forest", c: ["#6b4a32", "#8a6547", "#4f8a45"], who: [["squirrel", 52], ["hedgehog", 44], ["deer", 68]] },
+        { n: "run-desert", c: ["#d99f58", "#b97f40", "#f3cd8a"], who: [["camel", 66], ["lizard", 52]] },
+        { n: "run-snow", c: ["#a9c6de", "#88abc9", "#ffffff"], who: [["penguin", 60], ["rabbit", 54]] },
+        { n: "run-city", c: ["#6d7482", "#f4f1e6", "#aab0bb"], who: [["cat", 56], ["rat", 42]] },
+      ];
+      // every game goes through them in another order
+      for (let i = PLACES.length - 1; i > 0; i--) {
+        const j = rnd(i + 1);
+        [PLACES[i], PLACES[j]] = [PLACES[j], PLACES[i]];
+      }
       const WHO = ["alex", "lucas"];
       let y = 0, // how high the feet are
         vy = 0,
@@ -1469,7 +1513,11 @@
         toFlag = 24,
         things = [],
         fruit = [],
+        animals = [],
+        calm = true, // the last one was a thing that stands still: an animal may come
+        fade = 0, // the old place goes away behind the new one
         flag = null;
+      const place = (i) => PLACES[i % PLACES.length];
       const speed = () =>
         Math.min(C.v + flags * C.up, C.v * 1.3) * (trip > 0 ? 0.45 : 1);
       function jump() {
@@ -1481,9 +1529,18 @@
       const fresh = (x, h) =>
         fruit.push({ x, y: GY - h, n: rnd(5), star: false });
       function more() {
-        const t = THINGS[rnd(THINGS.length)],
-          x = W + 60;
+        const x = W + 60;
         next = C.gap * (1 + Math.random() * 0.5);
+        for (let i = 0; i < 2; i++) fresh(x + C.v * C.gap * 0.5 + i * 60, 45);
+        // after every thing that stands still, mostly an animal
+        calm = !calm && rnd(4) > 0;
+        if (calm) {
+          const who = place(flags).who,
+            [n, h] = who[rnd(who.length)];
+          animals.push({ x, n: "run-" + n, h });
+          return;
+        }
+        const t = THINGS[rnd(THINGS.length)];
         things.push({ x, t });
         // fruit in a bow over the thing: it shows the way to jump
         for (const [dx, h] of [
@@ -1493,14 +1550,57 @@
         ])
           fresh(x + dx, h);
         fruit[fruit.length - 2].star = rnd(4) === 0;
-        // and on the ground before the next one
-        for (let i = 0; i < 2; i++) fresh(x + C.v * C.gap * 0.5 + i * 60, 45);
+      }
+      // touched by an animal or against a thing: slower for a moment, 5 points less
+      function bump(list, o, c) {
+        list.splice(list.indexOf(o), 1);
+        burst(o.x, GY - 20, c, 16);
+        miss(X + 20, GY - HIGH - 30);
+        trip = 0.7;
+        safe = 1.6;
+        combo = 0;
+      }
+      // the feet come down on an animal: it is gone, and the runner hops up again
+      function stomp(a) {
+        animals.splice(animals.indexOf(a), 1);
+        burst(a.x, GY - a.h / 2, "--hl", 18);
+        pts(10);
+        float(a.x + 20, GY - a.h - 30, "+10");
+        beep("brick", 4);
+        vy = JUMP * 0.7;
+        jumps = 1;
       }
       const move = (list, d) =>
         list.filter((o) => {
           o.x -= d;
           return o.x > -80;
         });
+      function ground(g, p) {
+        const [earth, stones, edge] = p.c.map((c) =>
+          c[0] === "#" ? c : col(c),
+        );
+        // the hills go slowly; every second picture is a mirror, so the edges fit
+        const at = (way * 0.12) % (W * 2);
+        for (let i = 0; i < 4; i++) {
+          const x = i * W - at;
+          if (x <= -W || x >= W) continue;
+          g.save();
+          g.translate(i % 2 ? x + W : x, 0);
+          if (i % 2) g.scale(-1, 1);
+          pic(g, p.n, 0, 0, W + 1, H);
+          g.restore();
+        }
+        g.fillStyle = earth;
+        g.fillRect(0, GY, W, H - GY);
+        g.fillStyle = stones;
+        for (let x = -(way % 90); x < W; x += 90) {
+          g.fillRect(x + 14, GY + 34, 26, 7);
+          g.fillRect(x + 58, GY + 54, 18, 6);
+        }
+        g.fillStyle = edge;
+        g.fillRect(0, GY - 4, W, 18);
+        for (let x = -(way % 32); x < W + 16; x += 32) disc(g, x, GY + 12, 11);
+      }
       return {
         down() {
           jump();
@@ -1520,6 +1620,8 @@
           }
           things = move(things, d);
           fruit = move(fruit, d);
+          animals = move(animals, d + C.run * (trip > 0 ? 0.45 : 1) * dt);
+          fade -= dt;
           if (trip <= 0) next -= dt;
           toFlag -= dt;
           if (toFlag <= 0 && !flag) flag = { x: W + 60 };
@@ -1527,9 +1629,10 @@
           if (flag) {
             flag.x -= d;
             if (flag.x < X) {
-              // the flag: now the other boy runs
+              // the flag: now the other boy runs, in another place
               flag = null;
               flags++;
+              fade = 0.8;
               who = 1 - who;
               toFlag = 24;
               next = 1.2;
@@ -1539,18 +1642,24 @@
               confetti();
             }
           }
+          // a jump on an animal is easier than being touched by it: the feet may land a little beside it
+          const near = animals.find(
+            (a) => Math.abs(a.x - X) < a.h / 2 + 36 && y < a.h,
+          );
+          if (near) {
+            if (jumps && vy < 0 && y > near.h * 0.35) stomp(near);
+            else if (
+              safe <= 0 &&
+              Math.abs(near.x - X) < near.h / 2 + 18 &&
+              y < near.h * 0.7
+            )
+              bump(animals, near, "--heat");
+          }
           if (safe <= 0) {
             const hit = things.find(
               (o) => Math.abs(o.x - X) < o.t.w / 2 + 16 && y < o.t.h * 0.75,
             );
-            if (hit) {
-              things.splice(things.indexOf(hit), 1);
-              burst(hit.x, GY - 20, "--wood", 16);
-              beep("miss");
-              trip = 0.7;
-              safe = 1.6;
-              combo = 0;
-            }
+            if (hit) bump(things, hit, "--wood");
           }
           fruit = fruit.filter((f) => {
             if (
@@ -1568,28 +1677,12 @@
           });
         },
         draw(g) {
-          // the hills go slowly; every second picture is a mirror, so the edges fit
-          const at = (way * 0.12) % (W * 2);
-          for (let i = 0; i < 4; i++) {
-            const x = i * W - at;
-            if (x <= -W || x >= W) continue;
-            g.save();
-            g.translate(i % 2 ? x + W : x, 0);
-            if (i % 2) g.scale(-1, 1);
-            pic(g, "run-bg", 0, 0, W + 1, H);
-            g.restore();
+          ground(g, place(flags));
+          if (fade > 0) {
+            g.globalAlpha = fade / 0.8;
+            ground(g, place(flags - 1));
+            g.globalAlpha = 1;
           }
-          g.fillStyle = col("--wood");
-          g.fillRect(0, GY, W, H - GY);
-          g.fillStyle = col("--sand2");
-          for (let x = -((way * 1) % 90); x < W; x += 90) {
-            g.fillRect(x + 14, GY + 34, 26, 7);
-            g.fillRect(x + 58, GY + 54, 18, 6);
-          }
-          g.fillStyle = col("--grass");
-          g.fillRect(0, GY - 4, W, 18);
-          for (let x = -(way % 32); x < W + 16; x += 32)
-            disc(g, x, GY + 12, 11);
           if (flag) {
             g.fillStyle = col("--snow");
             g.fillRect(flag.x - 3, GY - 170, 6, 168);
@@ -1620,6 +1713,16 @@
               g.fillStyle = col("--ink");
               emoji(g, t.e, x, GY - t.h / 2 + 4, t.h * 1.05);
             }
+          for (const a of animals) {
+            // little hops: it runs
+            const hop = Math.abs(Math.sin(time * 9 + a.x / 90)) * 6,
+              im = pics[a.n],
+              w = im && im.ok ? (a.h * im.width) / im.height : a.h;
+            if (!pic(g, a.n, a.x - w / 2, GY - a.h + 4 - hop, w, a.h)) {
+              g.fillStyle = col("--heat");
+              disc(g, a.x, GY - a.h / 2 - hop, a.h / 2);
+            }
+          }
           // the runner
           g.fillStyle = col("--deep");
           g.globalAlpha = 0.25;
@@ -1673,7 +1776,7 @@
     speeds: true,
     // prettier-ignore
     art: ["snake-bg", "bug-ladybird", "bug-ant", "bug-snail", "cannon", "bubble-1", "bubble-4", "bubble-5", "food-1", "food-2", "food-3", "food-4", "food-5"],
-    make({ col, pts, beep, speed: sp, pic, burst, float, confetti }) {
+    make({ col, pts, miss, beep, speed: sp, pic, burst, float, confetti }) {
       // v: how fast the bugs walk, gap: seconds between two bugs, hp: how strong they are, coins at the start
       const C = [
         { v: 46, gap: 2, hp: 1, coins: 90 },
@@ -1928,7 +2031,7 @@
             // it takes one fruit; when all are gone, there is a new picnic
             b.out = true;
             food--;
-            beep("miss");
+            miss(b.x, b.y - 40);
             burst(b.x, b.y, "--heat", 8);
             if (food <= 0) {
               food = 5;
