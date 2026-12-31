@@ -863,6 +863,21 @@ window.GAMES = [
   {
     grade: 4,
     term: 2,
+    period: "Final exam",
+    subject: "Computer",
+    title: "Word & Excel Quest",
+    lesson:
+      "Unit 2 · L2 Images and graphics, L3 Editing and grammar check, L4 Views and print · Unit 5 · L1 What is a spreadsheet?",
+    topics:
+      "Picture Format, Crop, Wrap Text, SmartArt, Shapes · Find and Replace, Spelling and Grammar · Read Mode, Print Layout, Web Layout, print settings, copies · Spreadsheets, data, Excel, who uses them · 🎮 with or without games",
+    path: "grade-4/term-2/computer/revision-2.html",
+    questions: 143,
+    year: "2026–2027",
+    // the page is offline through the Grade 4 Computer entry's "also" (pictures: the lessons'; it also loads revision-1.js)
+  },
+  {
+    grade: 4,
+    term: 2,
     period: "Mid-term exam",
     subject: "Math",
     title: "Math Quest",
@@ -3079,7 +3094,7 @@ window.GAMES = [
     topics:
       "Ch. 1 · My desktop, Files and folders, Computer settings, Protect my computer · Ch. 2 · Paragraphs, Images and graphics, Editing & grammar, Views & print · Ch. 3 · My friends, Forward an email, Sending files, Email rules · Ch. 4 · Capture devices, Images and videos, Create a movie, Transitions and animations · Ch. 5 · What is a spreadsheet?, Row - Column - Cell, Numbers and text, Simple calculations · Ch. 6 · How to design a program, Sprites in Scratch, Conditions, Movement in Scratch",
     path: "grade-4/computer/index.html",
-    countLabel: "24 lessons · 6 chapters · 1 revision",
+    countLabel: "24 lessons · 6 chapters · 2 revisions",
     year: "2026–2027",
     // the school videos (computer/video/) are online only, so they are not listed here
     also: [
@@ -3468,6 +3483,8 @@ window.GAMES = [
       "grade-4/computer/chapter-6/img/lesson-4/wait.jpg",
       "grade-4/term-2/computer/revision-1.html",
       "grade-4/term-2/computer/revision-1.js",
+      "grade-4/term-2/computer/revision-2.html",
+      "grade-4/term-2/computer/revision-2.js",
     ],
   },
   {
