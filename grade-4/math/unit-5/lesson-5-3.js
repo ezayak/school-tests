@@ -114,10 +114,10 @@ window.LESSON = {
   videos: [
     {
       k: "multiples",
-      t: "Multiples · Kangaroo jumps",
-      en: "🎬 Video from Alex",
+      t: "Video from Alex",
+      en: "🎬 Grade 4 Math - Multiples",
       video: "l5-3-multiples",
-      img: "multiples-video",
+      img: "multiples-video-2",
       first: true,
     },
   ],
