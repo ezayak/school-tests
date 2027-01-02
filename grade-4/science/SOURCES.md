@@ -67,6 +67,18 @@ Book: `book/NA_Elevate_Gr4_T<topic>.pdf` (the lessons' Learn tab and "Book quest
 | 1    | T3 L1 choose 1–5 (medium, empty space, trough to trough, frequency, amplitude) | `topic-3/lesson-1` · `hw1` 1–5  | built  |
 | 2    | T3 L1 true or false 1–5                                                        | `topic-3/lesson-1` · `hw1` 6–10 | built  |
 
+## 20261205-Graded Cw 1.pdf (1 page, Graded CW (1), Term 2, text layer) and its key 20261205-model answer graded 1.pdf
+
+| Page | Content                                                                                      | Goes to                                                                                    | Status |
+| ---- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------ |
+| 1    | T3 L1 choose 1–4 (wave, light wave, crest, transverse); write the wave type under 2 patterns | `topic-3/lesson-1` · `cw1` 1–6 (pictures `cw1-wave-1`, `cw1-wave-2`), answers from the key | built  |
+
+## 20261205-H.W (1) g4 term 2 MA.docx (the key of Graded Homework (1), Term 2)
+
+| Page | Content                            | Goes to                                             | Status |
+| ---- | ---------------------------------- | --------------------------------------------------- | ------ |
+| 1    | Key: choose 1–5; true or false 1–5 | `topic-3/lesson-1` · `hw1` (all as built, verified) | built  |
+
 ## 20261122-wave practice sheet - answer key.pdf (2 pages, the key of the T3 L1 Practice sheet, booklet pp. 2–3, text layer)
 
 | Page | Content                                          | Goes to                                                                                            | Status |

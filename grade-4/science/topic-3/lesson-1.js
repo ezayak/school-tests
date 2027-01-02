@@ -1,8 +1,8 @@
 // Science · Grade 4 · Topic 3 · Lesson 1 « Properties of Waves » (book pages 106–113).
 // All the content of the lesson. The engine is shared/computer-lesson.js (no Mini Windows).
-// Learn: the book and the teacher's slides (WAVE PROPERTIES). Exercises: the slides' fill-in blanks, Term 2 booklet practice sheet (pp. 2–3) + Lesson Quiz (pp. 4–6), Term 2 Graded Homework (1),
+// Learn: the book and the teacher's slides (WAVE PROPERTIES). Exercises: the slides' fill-in blanks, Term 2 booklet practice sheet (pp. 2–3) + Lesson Quiz (pp. 4–6), Term 2 Graded Homework (1) and Graded CW (1),
 // and the book's own questions. Video: «Properties of Waves - Alex and Lucas» (first tile after Key words, Learn tab). Practice sheet and Lesson Quiz answers checked against the school's keys (20261122-wave practice sheet - answer key.pdf,
-// 20261122-ELS19_NA_04_T3_L1_Quiz_AK.pdf): all as built.
+// 20261122-ELS19_NA_04_T3_L1_Quiz_AK.pdf): all as built. Graded Homework (1) and Graded CW (1): the school's model answers.
 // Every answer has a picture (Alex has aphasia: the picture explains the word or the sentence).
 // mc(q, [[answer, picture], …], more): the first answer is right; a picture is a file name in img/lesson-1/
 // (the e-*.jpg drawings: .claude/skills/science-lesson/scripts/pictures/topic-3-lesson-1.py) or 1–2 emoji.
@@ -1182,6 +1182,74 @@ window.LESSON = {
           img: "e-longitudinal",
           x: "In a [longitudinal] wave the particles go back and forth the [same] way as the wave moves.",
         },
+      ],
+    },
+    {
+      k: "cw1",
+      t: "Graded Classwork 1",
+      en: "Choose · which type of wave?",
+      ic: "🏫",
+      from: "Graded CW (1) · Term 2",
+      keep: true,
+      items: [
+        mc(
+          "___ is the disturbance that carries the energy and lets it travel in a repeating pattern.",
+          [
+            ["Wave", "🌊"],
+            ["Speed", "🏃💨"],
+            ["Amplitude", "e-amplitude"],
+          ],
+          {
+            img: "surfer",
+            x: "A [wave] carries energy: it can move the surfer. Speed is how fast, amplitude is how high.",
+          },
+        ),
+        mc(
+          "___ is the [fastest] wave.",
+          [
+            ["Light wave", "💡"],
+            ["Sound wave", "🔊"],
+            ["Water wave", "🌊"],
+          ],
+          {
+            vis: RACE,
+            x: "[Light] is the fastest, then sound, then a water wave.",
+          },
+        ),
+        mc(
+          "The [top] point of the transverse wave is the ___",
+          [
+            ["crest", "e-crest"],
+            ["trough", "e-trough"],
+            ["compression", "e-compression"],
+          ],
+          {
+            img: "e-transverse",
+            x: "The top is the [crest]. The bottom is the trough. A compression is in a longitudinal wave.",
+          },
+        ),
+        mc(
+          "___ waves move [perpendicular] to the direction of the particles.",
+          [
+            ["Transverse", "e-transverse"],
+            ["Longitudinal", "e-longitudinal"],
+            ["Wave speed", "🏃💨"],
+          ],
+          {
+            img: "e-perpendicular",
+            x: "In a [transverse] wave the particles go up and down and the wave goes sideways: that is perpendicular.",
+          },
+        ),
+        mc("Look at the pattern. Which type of wave is it?", [LONG, TRANS], {
+          img: "cw1-wave-1",
+          two: true,
+          x: "The lines are [squeezed] together in one place and [spread out] in another: a [longitudinal] wave.",
+        }),
+        mc("Look at the pattern. Which type of wave is it?", [TRANS, LONG], {
+          img: "cw1-wave-2",
+          two: true,
+          x: "It goes up to a [crest] and down to a [trough]: a [transverse] wave.",
+        }),
       ],
     },
     {

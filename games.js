@@ -3695,6 +3695,8 @@ window.GAMES = [
       "grade-4/science/topic-3/img/lesson-1/v-vibration-hi.jpg",
       "grade-4/science/topic-3/img/lesson-1/v-wavelength-hi.jpg",
       "grade-4/science/topic-3/img/lesson-1/v-wave.jpg",
+      "grade-4/science/topic-3/img/lesson-1/cw1-wave-1.jpg",
+      "grade-4/science/topic-3/img/lesson-1/cw1-wave-2.jpg",
       "grade-4/science/topic-3/lesson-2.html",
       "grade-4/science/topic-3/lesson-2.js",
       "grade-4/science/topic-3/img/lesson-2/circular.jpg",
